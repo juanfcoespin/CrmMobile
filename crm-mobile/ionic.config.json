@@ -1,0 +1,7 @@
+{
+  "name": "crm-mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
