@@ -8,15 +8,33 @@ import { StatusBar } from '@ionic-native/status-bar/ngx';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { Network } from '@ionic-native/network/ngx';
+import {IonicStorageModule} from '@ionic/storage';
+import { NetworkServices } from './services/networkServices';
+import { HeaderComponent } from './components/header/header.component';
+import { HttpClientModule } from '@angular/common/http';
+import { ClientServices } from './services/clientServices';
+import { StorageServices } from './services/storageService';
+
+
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, HeaderComponent],
   entryComponents: [],
-  imports: [BrowserModule, IonicModule.forRoot(), AppRoutingModule],
+  imports: [
+    BrowserModule, 
+    HttpClientModule,
+    IonicModule.forRoot(), 
+    IonicStorageModule.forRoot(),
+    AppRoutingModule],
   providers: [
     StatusBar,
     SplashScreen,
-    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy }
+    Network,
+    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+    NetworkServices,
+    ClientServices,
+    StorageServices
   ],
   bootstrap: [AppComponent]
 })

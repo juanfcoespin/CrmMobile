@@ -1,0 +1,13 @@
+{
+  "appId": "mobile.jbp.com.ec",
+  "appName": "crm-mobile",
+  "bundledWebRuntime": false,
+  "npmClient": "npm",
+  "webDir": "www",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  },
+  "cordova": {}
+}

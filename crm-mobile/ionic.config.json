@@ -1,7 +1,8 @@
 {
   "name": "crm-mobile",
   "integrations": {
-    "capacitor": {}
+    "capacitor": {},
+    "cordova": {}
   },
   "type": "angular",
   "id": "a194c5ae"

@@ -17,6 +17,10 @@ const routes: Routes = [
   {
     path: 'notification',
     loadChildren: () => import('./pages/notification/notification.module').then( m => m.NotificationPageModule)
+  },
+  {
+    path: 'header',
+    loadChildren: () => import('./components/header/header.component').then( m => m.HeaderComponent)
   }
 ];
 @NgModule({

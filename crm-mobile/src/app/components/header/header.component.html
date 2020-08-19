@@ -1,0 +1,16 @@
+<table align="right" *ngIf="online" class="online">
+    <tr>
+        <td>online</td>
+        <td class="icon">
+            <ion-icon name="cloud-done"></ion-icon>
+        </td>
+    </tr>
+</table>
+<table align="right" *ngIf="!online" class="offline">
+    <tr>
+        <td>offline</td>
+        <td class="icon">
+            <ion-icon name="cloud-outline"></ion-icon>
+        </td>
+    </tr>
+</table>
