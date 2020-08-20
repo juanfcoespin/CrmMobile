@@ -1,15 +1,19 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, NgModule } from '@angular/core';
+import { ShowMoreComponent } from '../show-more/show-more.component';
 
 @Component({
   selector: 'app-client-info',
   templateUrl: './client-info.component.html',
   styleUrls: ['./client-info.component.scss'],
 })
+
 export class ClientInfoComponent implements OnInit {
   @Input()
   client: any;
+  showDetailInfo: boolean;
   constructor() { }
 
   ngOnInit() {}
+  
 
 }

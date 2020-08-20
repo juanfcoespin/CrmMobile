@@ -15,6 +15,7 @@ import { HeaderComponent } from './components/header/header.component';
 import { HttpClientModule } from '@angular/common/http';
 import { ClientServices } from './services/clientServices';
 import { StorageServices } from './services/storageService';
+import { ShowMoreComponent } from './components/show-more/show-more.component';
 
 
 

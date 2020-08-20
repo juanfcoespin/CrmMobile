@@ -10,6 +10,6 @@ import { CatalogServices } from './catalogServices';
 @Injectable()
 export class ClientServices extends CatalogServices{
     constructor(public http: HttpClient, public ns: NetworkServices, public storage: StorageServices){
-        super(http,ns,storage,'http://services.jbp.com.ec/api/socioNegocio/getBycodVendedor/24','clients');
+        super(http,ns,storage,'http://services.jbp.com.ec/api/socioNegocio/getBycodVendedor/57','clients');
     }
 }

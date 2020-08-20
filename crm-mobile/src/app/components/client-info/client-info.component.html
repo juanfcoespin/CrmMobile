@@ -2,12 +2,66 @@
 <div style="padding-left: 20px;">
   <table>
     <tr>
-      <td class="title">{{client.name}}</td>
+      <td class="title">{{client.name}} ({{client.ruc}})</td>
     </tr>
     <tr>
       <td class="subTitle">{{client.comercialName}}</td>
     </tr>
+    <tr>
+      <td class="subTitle">{{client.birthDate}}</td>
+    </tr>
   </table>
 </div>
+<app-show-more [readMore]="showDetailInfo"></app-show-more>
+<div *ngIf="showDetailInfo">
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Direcciones:</ion-label>
+    </ion-list-header>
+    <ion-item *ngFor="let dir of client.directions">
+      <table>
+        <tr>
+          <td>{{dir.city}}</td>
+        </tr>
+        <tr>
+          <td class="subTitle">
+            {{dir.direction}}
+          </td>
+        </tr>
+      </table>
+    </ion-item>
+  </ion-list>
+  <ion-list *ngIf="client.contacts && client.contacts.length>0">
+    <ion-list-header>
+      <ion-label>Contactos:</ion-label>
+    </ion-list-header>
+    <ion-item *ngFor="let c of client.contacts">
+      <table>
+        <tr>
+          <td>{{c.name}}</td>
+        </tr>
+        <tr>
+          <td class="subTitle">
+            {{c.direction}}
+          </td>
+        </tr>
+        <tr>
+          <td class="subTitle">
+            {{c.phone}} {{c.cellular}}
+          </td>
+        </tr>
+        <tr>
+          <td class="subTitle">
+            {{c.email}}
+          </td>
+        </tr>
+      </table>
+    </ion-item>
+  </ion-list>
+</div>
+
+
+
+
 
 
