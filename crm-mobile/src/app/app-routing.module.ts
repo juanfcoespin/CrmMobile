@@ -21,6 +21,10 @@ const routes: Routes = [
   {
     path: 'header',
     loadChildren: () => import('./components/header/header.component').then( m => m.HeaderComponent)
+  },
+  {
+    path: 'pedido',
+    loadChildren: () => import('./pages/pedido/pedido.module').then( m => m.PedidoPageModule)
   }
 ];
 @NgModule({

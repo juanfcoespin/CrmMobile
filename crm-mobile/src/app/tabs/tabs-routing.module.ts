@@ -16,6 +16,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/client/client.module').then(m => m.ClientPageModule)
       },
       {
+        path: 'pedido',
+        loadChildren: () => import('../pages/pedido/pedido.module').then(m => m.PedidoPageModule)
+      },
+      {
         path: 'notification',
         loadChildren: () => import('../pages/notification/notification.module').then(m => m.NotificationPageModule)
       },

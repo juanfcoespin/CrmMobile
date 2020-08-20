@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { ClientPageRoutingModule } from './client-routing.module';
 import { ClientPage } from './client.page';
+import { MenuItemComponent } from 'src/app/components/menu-item/menu-item.component';
+import { ClientInfoComponent } from 'src/app/components/client-info/client-info.component';
 
 @NgModule({
   imports: [
@@ -12,6 +14,6 @@ import { ClientPage } from './client.page';
     IonicModule,
     ClientPageRoutingModule
   ],
-  declarations: [ClientPage]
+  declarations: [ClientPage, MenuItemComponent, ClientInfoComponent]
 })
 export class ClientPageModule {}

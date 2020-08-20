@@ -6,7 +6,7 @@ import { ClientPage } from './client.page';
 const routes: Routes = [
   {
     path: '',
-    component: ClientPage
+    component: ClientPage,
   }
 ];
 

@@ -5,6 +5,7 @@ import { Network } from '@ionic-native/network/ngx';
 import { NetworkServices } from 'src/app/services/networkServices';
 import { ClientServices } from 'src/app/services/clientServices';
 import { VirtualTimeScheduler } from 'rxjs';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-client',
@@ -15,16 +16,21 @@ export class ClientPage extends BasePage implements OnInit {
   clients: any[]=[];
   clientsResp: any[]=[];
   selectedClient: any;
-  clientName: string='Cliente';
+  showMenu: boolean;
+  viewVisit: boolean;
+  slideOpts = {
+    initialSlide: 0,
+    speed: 400
+  };
   constructor(public a: AlertController, private cs: ClientServices) { 
     super(a);
   }
 
   ngOnInit() {
-    this.cs.onClientsArrived().subscribe(clients=>{
+    this.cs.onCatalogArrived().subscribe(clients=>{
       this.clients=clients;
     });
-    this.cs.onImposibleObtainClients().subscribe(()=>{
+    this.cs.onImposibleObtainCatalog().subscribe(()=>{
       this.show("Es imposible obtener clientes al menos una vez tiene que estar conectado a internet","Problema de Sincronización","Catálogo de clientes");
     });
   }
@@ -37,19 +43,23 @@ export class ClientPage extends BasePage implements OnInit {
   }
 
   filter(token: string){
-    this.clientName=null;
     this.selectedClient=null;
     if(token.length===0)//if text of search is deleted
       return this.clients;
     token=token.toLocaleLowerCase();
     return this.clients.filter(client=>{
+      this.showMenu=false;
       return client.name.toLocaleLowerCase().includes(token) || client.comercialName.toLocaleLowerCase().includes(token)
     });
   }
   selectClient(client){
     this.selectedClient=client;
-    this.clientName=this.selectedClient.name;
     this.clientsResp=[];
+    this.showMenu=false;
+    this.viewVisit=true;
   }
-
+  visit(){
+    this.showMenu=true;
+    this.viewVisit=false;
+  }
 }

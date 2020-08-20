@@ -1,0 +1,20 @@
+<ion-card (click)="goTo();">
+  <ion-card-header>
+    <ion-card-subtitle>{{subtitle}}</ion-card-subtitle>
+    <ion-card-title>{{name}}</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <table>
+      <tr>
+        <td><ion-icon style="zoom:10.0; color:rgb(5, 26, 83)" name="{{iconName}}"></ion-icon></td>
+      </tr>
+      <tr>
+        <td style="width: 300px;">
+          {{description}}
+        </td>
+      </tr>
+    </table>
+  </ion-card-content>
+</ion-card>
+
