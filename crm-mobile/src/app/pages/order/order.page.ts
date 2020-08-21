@@ -4,18 +4,22 @@ import { ProductServices } from 'src/app/services/productServices';
 import { BasePage } from '../basePage';
 
 @Component({
-  selector: 'app-pedido',
-  templateUrl: './pedido.page.html',
-  styleUrls: ['./pedido.page.scss'],
+  selector: 'app-order',
+  templateUrl: './order.page.html',
+  styleUrls: ['./order.page.scss'],
 })
-export class PedidoPage extends BasePage implements OnInit {
+export class OrderPage extends BasePage implements OnInit {
 
   products: any[]=[];
   productsResp: any[]=[];
   selectedProduct: any;
   catalogLoaded: boolean;
+  client: any;
+  order: any;
+
   constructor(public a: AlertController, private ps: ProductServices) { 
     super(a);
+    this.client=window.history.state.customData;
   }
 
   ngOnInit() {
@@ -33,6 +37,13 @@ export class PedidoPage extends BasePage implements OnInit {
       return;
     let token = me.detail.value;
     this.productsResp=this.filter(token);
+  }
+  valid(){
+    if(!this.client){
+      this.show("No se ha seleccionado cliente para la orden");
+      return false;
+    }
+    return true;
   }
 
   filter(token: string){

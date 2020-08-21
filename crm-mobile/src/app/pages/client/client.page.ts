@@ -60,6 +60,7 @@ export class ClientPage extends BasePage implements OnInit {
     this.clientsResp=[];
     this.showMenu=false;
     this.viewVisit=true;
+    ClientServices.selectedClient=client;
   }
   visit(){
     this.showMenu=true;

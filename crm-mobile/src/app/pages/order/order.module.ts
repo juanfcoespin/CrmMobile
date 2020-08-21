@@ -4,9 +4,9 @@ import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
-import { PedidoPageRoutingModule } from './pedido-routing.module';
+import { OrderPageRoutingModule } from './order-routing.module';
 
-import { PedidoPage } from './pedido.page';
+import { OrderPage } from './order.page';
 import { ProductInfoComponent } from 'src/app/components/product-info/product-info.component';
 import { LoadingComponent } from 'src/app/components/loading/loading.component';
 
@@ -15,8 +15,8 @@ import { LoadingComponent } from 'src/app/components/loading/loading.component';
     CommonModule,
     FormsModule,
     IonicModule,
-    PedidoPageRoutingModule
+    OrderPageRoutingModule
   ],
-  declarations: [PedidoPage, ProductInfoComponent, LoadingComponent]
+  declarations: [OrderPage, ProductInfoComponent, LoadingComponent]
 })
-export class PedidoPageModule {}
+export class OrderPageModule {}

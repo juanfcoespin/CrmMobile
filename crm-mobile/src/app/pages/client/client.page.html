@@ -32,8 +32,9 @@
         description="Vea información detallada de cartera del cliente: Facturas con deuda, Notas de crédito, Cheques Protestados, etc"></app-menu-item>
     </ion-slide>
     <ion-slide>
-      <app-menu-item iconName="cart" url="tabs/pedido"
+      <app-menu-item iconName="cart" url="tabs/order"
         name="Pedido" subtitle="Toma de pedidos del cliente"
+        [data]="selectedClient"
         description="Realice los pedidos de productos requeridos por el cliente, registre bonificaciones y valide stock"></app-menu-item>
     </ion-slide>
     <ion-slide>
