@@ -12,11 +12,11 @@
     </tr>
   </table>
 </div>
-<app-show-more [readMore]="showDetailInfo"></app-show-more>
+<app-show-more [(readMore)]="showDetailInfo"></app-show-more>
 <div *ngIf="showDetailInfo">
   <ion-list>
     <ion-list-header>
-      <ion-label>Direcciones:</ion-label>
+      <ion-label>Direccion(es):</ion-label>
     </ion-list-header>
     <ion-item *ngFor="let dir of client.directions">
       <table>
@@ -33,7 +33,7 @@
   </ion-list>
   <ion-list *ngIf="client.contacts && client.contacts.length>0">
     <ion-list-header>
-      <ion-label>Contactos:</ion-label>
+      <ion-label>Contacto(s):</ion-label>
     </ion-list-header>
     <ion-item *ngFor="let c of client.contacts">
       <table>

@@ -18,6 +18,7 @@ export class ClientPage extends BasePage implements OnInit {
   selectedClient: any;
   showMenu: boolean;
   viewVisit: boolean;
+  catalogLoaded: boolean;
   slideOpts = {
     initialSlide: 0,
     speed: 400
@@ -29,8 +30,10 @@ export class ClientPage extends BasePage implements OnInit {
   ngOnInit() {
     this.cs.onCatalogArrived().subscribe(clients=>{
       this.clients=clients;
+      this.catalogLoaded=true;
     });
     this.cs.onImposibleObtainCatalog().subscribe(()=>{
+      this.catalogLoaded=true;
       this.show("Es imposible obtener clientes al menos una vez tiene que estar conectado a internet","Problema de Sincronización","Catálogo de clientes");
     });
   }

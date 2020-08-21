@@ -1,22 +1,13 @@
-<div style="color: rgb(13, 137, 253)" >
-  <div>
-    <table align="right">
-      <tr *ngIf="!readMore" (click)="showDetail()">
-        <td>Mostrar Mas</td>
-        <td>
-          <ion-icon style="zoom:2.0;" name="chevron-down-outline"></ion-icon>
-        </td>
-      </tr>
-    </table>
-  </div>
-  <div>
-    <table align="right">
-      <tr *ngIf="readMore" (click)="showDetail()">
-        <td>Mostrar Menos</td>
-        <td>
-          <ion-icon style="zoom:2.0;" name="chevron-up-outline"></ion-icon>
-        </td>
-      </tr>
-    </table>
-  </div>
-</div>
+<ion-item lines="none" style="color: rgb(13, 137, 253)"  *ngIf="!readMore" (click)="showDetail()">
+  <ion-label style="text-align: right;">
+    Mostrar Mas
+  </ion-label>
+  <ion-icon name="chevron-down-outline"></ion-icon>
+</ion-item>
+<ion-item lines="none" style="color: rgb(13, 137, 253)"  *ngIf="readMore" (click)="showDetail()">
+  <ion-label style="text-align: right;">
+    Mostrar Menos
+  </ion-label>
+  <ion-icon name="chevron-up-outline"></ion-icon>
+</ion-item>
+   

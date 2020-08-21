@@ -7,6 +7,7 @@ import { ClientPage } from './client.page';
 import { MenuItemComponent } from 'src/app/components/menu-item/menu-item.component';
 import { ClientInfoComponent } from 'src/app/components/client-info/client-info.component';
 import { ShowMoreComponent } from 'src/app/components/show-more/show-more.component';
+import { LoadingComponent } from 'src/app/components/loading/loading.component';
 
 @NgModule({
   imports: [
@@ -15,6 +16,6 @@ import { ShowMoreComponent } from 'src/app/components/show-more/show-more.compon
     IonicModule,
     ClientPageRoutingModule
   ],
-  declarations: [ClientPage, MenuItemComponent, ClientInfoComponent, ShowMoreComponent]
+  declarations: [ClientPage, MenuItemComponent, ClientInfoComponent, ShowMoreComponent, LoadingComponent]
 })
 export class ClientPageModule {}

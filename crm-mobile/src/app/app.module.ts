@@ -16,6 +16,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { ClientServices } from './services/clientServices';
 import { StorageServices } from './services/storageService';
 import { ShowMoreComponent } from './components/show-more/show-more.component';
+import { ProductServices } from './services/productServices';
 
 
 
@@ -35,6 +36,7 @@ import { ShowMoreComponent } from './components/show-more/show-more.component';
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     NetworkServices,
     ClientServices,
+    ProductServices,
     StorageServices
   ],
   bootstrap: [AppComponent]

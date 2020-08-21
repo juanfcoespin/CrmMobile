@@ -1,5 +1,5 @@
 import { Network } from '@ionic-native/network/ngx';
-import { Observable, Subject } from 'rxjs';
+import { Observable, Subject, Subscription } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { NetworkServices } from './networkServices';
@@ -16,6 +16,7 @@ export class CatalogServices{
     private imposibleObtainCatalogSended: boolean;
     private catalog:any =null;
     private busy:boolean;
+    private wsSubscriber: Subscription;
     constructor(
         public http: HttpClient, public ns: NetworkServices,
         public storage: StorageServices, urlWs: string, catalogName: string){
@@ -58,7 +59,8 @@ export class CatalogServices{
                 this.busy=false;
                 return;
             }
-            this.http.get<any>(this.urlWs).subscribe(catalog=>{
+            this.wsSubscriber= this.http.get<any>(this.urlWs).subscribe(catalog=>{
+                this.wsSubscriber.unsubscribe();
                 this.catalog=catalog;
                 console.log('from ws');
                 console.log(this.catalog);

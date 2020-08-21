@@ -7,6 +7,8 @@ import { IonicModule } from '@ionic/angular';
 import { PedidoPageRoutingModule } from './pedido-routing.module';
 
 import { PedidoPage } from './pedido.page';
+import { ProductInfoComponent } from 'src/app/components/product-info/product-info.component';
+import { LoadingComponent } from 'src/app/components/loading/loading.component';
 
 @NgModule({
   imports: [
@@ -15,6 +17,6 @@ import { PedidoPage } from './pedido.page';
     IonicModule,
     PedidoPageRoutingModule
   ],
-  declarations: [PedidoPage]
+  declarations: [PedidoPage, ProductInfoComponent, LoadingComponent]
 })
 export class PedidoPageModule {}

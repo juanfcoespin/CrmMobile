@@ -1,10 +1,23 @@
 <ion-content>
   <ion-header no-border>
     <ion-toolbar>
-      <ion-title>Pedido</ion-title><br>
+      <ion-title style="text-align: center;">Pedido</ion-title><br>
       <ion-back-button defaultHref="tabs/client" slot="start"></ion-back-button>
     </ion-toolbar>
   </ion-header>
-  <ion-searchbar placeholder="Buscar Producto" animated
+  <app-loading [show]="!catalogLoaded" text="Cargando Productos"></app-loading>
+  
+  <ion-searchbar *ngIf="catalogLoaded" placeholder="Buscar Producto" animated
     (ionChange)="searchProduct($event);"></ion-searchbar>
+  <ion-list>
+    <ion-item *ngFor="let p of productsResp" (click)="selectProduct(p);">
+      <ion-label class="ion-text-wrap">
+        <ion-text color="primary">
+          <h3>{{p.name}}</h3>
+        </ion-text>
+        <p>{{p.id}}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  <app-product-info *ngIf="selectedProduct" [product]="selectedProduct"></app-product-info>
 </ion-content>

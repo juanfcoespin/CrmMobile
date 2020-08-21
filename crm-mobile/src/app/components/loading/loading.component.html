@@ -1,0 +1,13 @@
+<!-- <ion-item text-center *ngIf="show" lines="none" style="color: rgb(13, 137, 253)">
+  <ion-label>{{text}}</ion-label>
+  <ion-spinner  name="crescent"></ion-spinner>
+</ion-item> -->
+<div *ngIf="show" style="padding-top:30px">
+  <table align="center">
+    <tr>
+      <td><ion-spinner  name="crescent"></ion-spinner></td>
+      <td style="padding-left: 15px;">{{text}}</td>
+    </tr>
+  </table>
+</div>
+

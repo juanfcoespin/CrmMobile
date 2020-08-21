@@ -1,18 +1,32 @@
 import { Component, OnInit } from '@angular/core';
+import { AlertController } from '@ionic/angular';
+import { ProductServices } from 'src/app/services/productServices';
+import { BasePage } from '../basePage';
 
 @Component({
   selector: 'app-pedido',
   templateUrl: './pedido.page.html',
   styleUrls: ['./pedido.page.scss'],
 })
-export class PedidoPage implements OnInit {
+export class PedidoPage extends BasePage implements OnInit {
 
   products: any[]=[];
   productsResp: any[]=[];
   selectedProduct: any;
-  constructor() { }
+  catalogLoaded: boolean;
+  constructor(public a: AlertController, private ps: ProductServices) { 
+    super(a);
+  }
 
   ngOnInit() {
+    this.ps.onCatalogArrived().subscribe(clients=>{
+      this.products=clients;
+      this.catalogLoaded=true;
+    });
+    this.ps.onImposibleObtainCatalog().subscribe(()=>{
+      this.catalogLoaded=true;
+      this.show("Es imposible obtener clientes al menos una vez tiene que estar conectado a internet","Problema de Sincronización","Catálogo de clientes");
+    });
   }
   searchProduct(me){
     if(!this.products)
@@ -31,7 +45,7 @@ export class PedidoPage implements OnInit {
     });
   }
   selectProduct(product){
-    this.selectProduct=product;
+    this.selectedProduct=product;
     this.productsResp=[];
   }
 

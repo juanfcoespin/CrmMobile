@@ -1,0 +1,32 @@
+<table>
+  <tr>
+    <td class="title">{{product.name}}</td>
+  </tr>
+  <tr>
+    <td class="subTitle">Código: {{product.id}}</td>
+  </tr>
+  <tr>
+    <td [class]="product.stock>0?'stockOk':'noStock'">Stock: {{product.stock}}</td>
+  </tr>
+</table>
+<ion-item>
+  <ion-label>Precios</ion-label>
+  <ion-select [(ngModel)]="orderItem.price" placeholder="Seleccione uno" okText="Aceptar" cancelText="Cancelar">
+    <ion-select-option *ngFor="let lp of product.prices" value="{{lp.price}}">{{lp.priceList}} $ {{lp.price}}</ion-select-option>
+  </ion-select>
+</ion-item>
+
+<ion-item>
+  <ion-label>Cantidad Solicitada:</ion-label>
+  <ion-input type="number" min="0" [(ngModel)]="orderItem.CantSolicitada"></ion-input>
+</ion-item>
+<ion-item>
+  <ion-label>Cantidad Bonificación:</ion-label>
+  <ion-input type="number" min="0" [(ngModel)]="orderItem.CantBonificacion"></ion-input>
+</ion-item>
+<ion-button expand="block" fill="clear" (click)="add();">Agregar</ion-button>
+
+
+
+
+

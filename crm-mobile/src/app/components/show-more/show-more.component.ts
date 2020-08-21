@@ -7,15 +7,15 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 })
 export class ShowMoreComponent implements OnInit {
 
-  private _readMore:boolean;
+  private _readMore=false;
   @Input()
-  get readMore():boolean{
+  get readMore(){
     return this._readMore;
   }
-  @Output('readMore') readMoreEventChange = new EventEmitter<boolean>();
+  @Output() readMoreChange = new EventEmitter();
   set readMore(value){
     this._readMore=value;
-    this.readMoreEventChange.emit(this._readMore);
+    this.readMoreChange.emit(this._readMore);
   }
 
   constructor() { 
