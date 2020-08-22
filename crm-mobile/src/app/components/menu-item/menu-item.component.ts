@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, NavigationExtras } from '@angular/router';
 
 @Component({
   selector: 'app-menu-item',
@@ -17,12 +17,22 @@ export class MenuItemComponent implements OnInit {
   description: string;
   @Input()
   url: string;
+  @Input()
+  data: any;
   constructor(private router: Router) { }
 
-  ngOnInit() {}
+  ngOnInit() {
+
+  }
 
   goTo(){
-    this.router.navigateByUrl(this.url);
+    //send data parameter to page
+    const navigationExtras: NavigationExtras = {
+      state: {
+        customData: this.data
+      }
+    }
+    this.router.navigateByUrl(this.url, navigationExtras);
   }
 
 }
