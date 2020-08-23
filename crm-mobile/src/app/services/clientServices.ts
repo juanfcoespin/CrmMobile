@@ -9,7 +9,7 @@ import { CatalogServices } from './catalogServices';
 
 @Injectable()
 export class ClientServices extends CatalogServices{
-    static selectedClient: any;
+    public selectedClient: any;
     constructor(public http: HttpClient, public ns: NetworkServices, public storage: StorageServices){
         super(http,ns,storage,'http://services.jbp.com.ec/api/socioNegocio/getBycodVendedor/24','clients');
     }

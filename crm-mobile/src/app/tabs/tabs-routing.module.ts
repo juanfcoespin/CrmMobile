@@ -24,6 +24,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/notification/notification.module').then(m => m.NotificationPageModule)
       },
       {
+        path: 'config',
+        loadChildren: () => import('../pages/config/config.module').then(m => m.ConfigPageModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'

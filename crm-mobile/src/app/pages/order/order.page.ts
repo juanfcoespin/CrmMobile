@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { ProductServices } from 'src/app/services/productServices';
 import { BasePage } from '../basePage';
+import { ClientServices } from 'src/app/services/clientServices';
+import { Order, eOrderItemAction, OrderItem } from 'src/app/msg/orderMsg';
 
 @Component({
   selector: 'app-order',
@@ -13,18 +15,22 @@ export class OrderPage extends BasePage implements OnInit {
   products: any[]=[];
   productsResp: any[]=[];
   selectedProduct: any;
+  selectedOrderItem: any;
   catalogLoaded: boolean;
-  client: any;
-  order: any;
+  order: Order;
+  orderAction: eOrderItemAction;
+  editing: boolean;
 
-  constructor(public a: AlertController, private ps: ProductServices) { 
+  constructor(public a: AlertController, private ps: ProductServices, public cs: ClientServices) { 
     super(a);
-    this.client=window.history.state.customData;
+    this.order=new Order();
+    this.order.CodCliente=cs.selectedClient.id;
+    this.editing=false;
   }
 
   ngOnInit() {
-    this.ps.onCatalogArrived().subscribe(clients=>{
-      this.products=clients;
+    this.ps.onCatalogArrived().subscribe(products=>{
+      this.products=products;
       this.catalogLoaded=true;
     });
     this.ps.onImposibleObtainCatalog().subscribe(()=>{
@@ -39,7 +45,7 @@ export class OrderPage extends BasePage implements OnInit {
     this.productsResp=this.filter(token);
   }
   valid(){
-    if(!this.client){
+    if(!this.cs.selectedClient){
       this.show("No se ha seleccionado cliente para la orden");
       return false;
     }
@@ -47,7 +53,7 @@ export class OrderPage extends BasePage implements OnInit {
   }
 
   filter(token: string){
-    this.selectedProduct=null;
+    this.selectedOrderItem=null;
     if(token.length===0)//if text of search is deleted
       return this.products;
     token=token.toLocaleLowerCase();
@@ -56,8 +62,65 @@ export class OrderPage extends BasePage implements OnInit {
     });
   }
   selectProduct(product){
-    this.selectedProduct=product;
+    if(this.existProductOnLines(product)){
+      this.show('Ya existe el producto '+product.name+' en la orden!!','Validación','Producto Duplicado');
+    }else{
+      this.selectedProduct=product;
+      this.initOrderItem(product);
+      this.orderAction=eOrderItemAction.Add;
+    }
     this.productsResp=[];
+    
   }
+  saveOrderItem(orderItem){
+    switch(this.orderAction){
+      case eOrderItemAction.Add:
+        this.addOrderItem(orderItem);
+        break;
+      case eOrderItemAction.Edit:
+          this.editOrderItem(orderItem);
+          break;
+    }
+    this.orderAction=eOrderItemAction.None;
+  }
+  addOrderItem(orderItem){
+    this.order.Lines.push(orderItem);
+    this.order.total += orderItem.subtotal;
+    this.selectedOrderItem=false;
+  }
+  initOrderItem(product){
+    this.selectedOrderItem=new OrderItem();
+    this.selectedOrderItem.CodArticulo=product.id;
+    this.selectedOrderItem.productName=product.name;
+  }
+  existProductOnLines(product){
+    if(this.order.Lines.length==0)
+      return false;
+    let index=this.order.Lines.findIndex(o=>o.CodArticulo==product.id);
+    return index>-1;
+  }
+  deleteOrderItem(orderItem){
+    const indexToRemove=this.order.Lines.findIndex(o=>o.CodArticulo==orderItem.CodArticulo);
+    this.order.total-=orderItem.subtotal;
+    this.order.Lines.splice(indexToRemove,1);
+  }
+  prepareToEditOrderItem(orderItem, slidingItem){
+    slidingItem.close();
+    this.editing=true;
+    this.selectedProduct=this.products.filter(p=>p.id==orderItem.CodArticulo).shift();
+    this.selectedOrderItem=orderItem;
+    this.orderAction=eOrderItemAction.Edit;
+    this.order.total-=orderItem.subtotal;
 
+  }
+  editOrderItem(orderItem){
+    this.order.total += orderItem.subtotal;
+    this.selectedOrderItem=false;
+    this.editing=false;
+  }
+  sendOrder(){
+    if(this.valid()){
+      console.log(this.order);
+    }
+  }
 }

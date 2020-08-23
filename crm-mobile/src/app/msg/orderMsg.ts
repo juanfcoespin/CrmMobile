@@ -1,0 +1,31 @@
+
+export class Order{
+    Id: number;
+    CodCliente: string;
+    Comentario: string;
+    Lines: OrderItem[];
+    total: number;
+    constructor(){
+        this.Lines=[];
+        this.total=0;
+    }
+    
+    
+}
+export class OrderItem{
+    CodArticulo: string;
+    CantSolicitada: number;
+    CantBonificacion: number;
+    price: number;
+    productName: string;
+    subtotal:number;
+    constructor(){
+        this.CantSolicitada=0;
+        this.CantBonificacion=0;
+    }
+}
+export enum eOrderItemAction{
+    Add,
+    Edit,
+    None
+}

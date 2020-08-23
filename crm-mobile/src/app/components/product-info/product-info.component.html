@@ -6,7 +6,7 @@
     <td class="subTitle">Código: {{product.id}}</td>
   </tr>
   <tr>
-    <td class="subTitle">Precio: {{priceObj.price}} ({{priceObj.priceList}})</td>
+    <td class="subTitle">Precio Unitario: {{priceObj.price}} ({{priceObj.priceList}})</td>
   </tr>
   <tr>
     <td [class]="product.stock>0?'stockOk':'noStock'">Stock: {{product.stock}}</td>
@@ -20,7 +20,7 @@
   <ion-label>Cantidad Bonificación:</ion-label>
   <ion-input type="number" min="0" [(ngModel)]="orderItem.CantBonificacion"></ion-input>
 </ion-item>
-<ion-button expand="block" fill="clear" (click)="add();">Agregar</ion-button>
+<ion-button expand="block" fill="clear" (click)="save();">{{saveText}}</ion-button>
 
 
 

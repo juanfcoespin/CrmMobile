@@ -19,5 +19,76 @@
       </ion-label>
     </ion-item>
   </ion-list>
-  <app-product-info *ngIf="selectedProduct" [product]="selectedProduct" [client]="client"></app-product-info>
+  <app-product-info *ngIf="selectedOrderItem" 
+    [action]="orderAction" (onOrderItemAdded)="saveOrderItem($event)" 
+    [product]="selectedProduct" [orderItem]="selectedOrderItem"></app-product-info>
+  <ion-item-group *ngIf="order.Lines.length>0 && !editing">
+    <ion-item-divider>
+      <ion-label>Detalle</ion-label>
+    </ion-item-divider>
+    <ion-item-sliding #slidingItem *ngFor="let l of order.Lines">
+      <ion-item>
+        <table width="100%">
+          <tr>
+            <td width="60%">
+              <table>
+                <tr>
+                  <td class="productName">{{l.productName}}</td>
+                </tr>
+                <tr>
+                  <td class="productInfo">{{l.CodArticulo}} (USD {{l.price.toFixed(2)}})</td>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table>
+                <tr>
+                  <td class="orderItemHeader">Cantidad:</td>
+                </tr>
+                <tr>
+                  <td class="orderItem" width="100%">
+                    {{l.CantSolicitada}}{{l.CantBonificacion>0?'+'+l.CantBonificacion:''}}
+                  </td>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table>
+                <tr>
+                  <td class="orderItemHeader">Total:</td>
+                </tr>
+                <tr>
+                  <td class="orderItem">
+                    USD {{l.subtotal.toFixed(2)}}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </ion-item>
+      <ion-item-options>
+        <ion-item-option (click)="prepareToEditOrderItem(l, slidingItem)">
+          Editar
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="deleteOrderItem(l)">
+          Borrar
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+    <ion-item>
+      <ion-label>
+        <div style="text-align: right;">
+          Total: USD {{order.total.toFixed(2)}}
+        </div>
+      </ion-label>
+    </ion-item>
+    <ion-item-divider>
+      <ion-label>Comentarios del pedido</ion-label>
+    </ion-item-divider>
+    <ion-item>
+      <ion-textarea [(ngModel)]="order.Comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
+    </ion-item>
+    <ion-button expand="block" fill="clear" (click)="sendOrder();">Enviar Pedido</ion-button>
+  </ion-item-group>
 </ion-content>

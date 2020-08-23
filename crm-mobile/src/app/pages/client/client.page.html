@@ -23,7 +23,7 @@
       </ion-label>
     </ion-item>
   </ion-list>
-  <app-client-info *ngIf="selectedClient" [client]="selectedClient"></app-client-info>
+  <app-client-info *ngIf="cs.selectedClient" [client]="cs.selectedClient"></app-client-info>
     
   <ion-slides *ngIf="showMenu" pager="true"  [options]="slideOpts">
     <ion-slide>
@@ -34,7 +34,6 @@
     <ion-slide>
       <app-menu-item iconName="cart" url="tabs/order"
         name="Pedido" subtitle="Toma de pedidos del cliente"
-        [data]="selectedClient"
         description="Realice los pedidos de productos requeridos por el cliente, registre bonificaciones y valide stock"></app-menu-item>
     </ion-slide>
     <ion-slide>

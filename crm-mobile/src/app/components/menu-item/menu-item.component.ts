@@ -17,22 +17,13 @@ export class MenuItemComponent implements OnInit {
   description: string;
   @Input()
   url: string;
-  @Input()
-  data: any;
+  
   constructor(private router: Router) { }
 
-  ngOnInit() {
-
-  }
+  ngOnInit() {}
 
   goTo(){
-    //send data parameter to page
-    const navigationExtras: NavigationExtras = {
-      state: {
-        customData: this.data
-      }
-    }
-    this.router.navigateByUrl(this.url, navigationExtras);
+    this.router.navigateByUrl(this.url);
   }
 
 }

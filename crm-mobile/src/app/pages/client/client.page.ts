@@ -1,11 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { BasePage } from '../basePage';
-import { Network } from '@ionic-native/network/ngx';
-import { NetworkServices } from 'src/app/services/networkServices';
 import { ClientServices } from 'src/app/services/clientServices';
-import { VirtualTimeScheduler } from 'rxjs';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-client',
@@ -15,7 +11,6 @@ import { Router } from '@angular/router';
 export class ClientPage extends BasePage implements OnInit {
   clients: any[]=[];
   clientsResp: any[]=[];
-  selectedClient: any;
   showMenu: boolean;
   viewVisit: boolean;
   catalogLoaded: boolean;
@@ -23,7 +18,7 @@ export class ClientPage extends BasePage implements OnInit {
     initialSlide: 0,
     speed: 400
   };
-  constructor(public a: AlertController, private cs: ClientServices) { 
+  constructor(public a: AlertController, public cs: ClientServices) { 
     super(a);
   }
 
@@ -46,7 +41,7 @@ export class ClientPage extends BasePage implements OnInit {
   }
 
   filter(token: string){
-    this.selectedClient=null;
+    this.cs.selectedClient=null;
     if(token.length===0)//if text of search is deleted
       return this.clients;
     token=token.toLocaleLowerCase();
@@ -56,11 +51,10 @@ export class ClientPage extends BasePage implements OnInit {
     });
   }
   selectClient(client){
-    this.selectedClient=client;
+    this.cs.selectedClient=client;
     this.clientsResp=[];
     this.showMenu=false;
     this.viewVisit=true;
-    ClientServices.selectedClient=client;
   }
   visit(){
     this.showMenu=true;
