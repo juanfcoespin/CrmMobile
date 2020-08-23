@@ -4,6 +4,8 @@ import { ProductServices } from 'src/app/services/productServices';
 import { BasePage } from '../basePage';
 import { ClientServices } from 'src/app/services/clientServices';
 import { Order, eOrderItemAction, OrderItem } from 'src/app/msg/orderMsg';
+import { StringUtils } from 'src/app/utils/stringUtils';
+import { OrderServices } from 'src/app/services/orderServices';
 
 @Component({
   selector: 'app-order',
@@ -21,14 +23,13 @@ export class OrderPage extends BasePage implements OnInit {
   orderAction: eOrderItemAction;
   editing: boolean;
 
-  constructor(public a: AlertController, private ps: ProductServices, public cs: ClientServices) { 
+  constructor(public a: AlertController, private ps: ProductServices, 
+    public cs: ClientServices, private orderService: OrderServices) { 
     super(a);
-    this.order=new Order();
-    this.order.CodCliente=cs.selectedClient.id;
-    this.editing=false;
   }
 
   ngOnInit() {
+    this.initForm();
     this.ps.onCatalogArrived().subscribe(products=>{
       this.products=products;
       this.catalogLoaded=true;
@@ -63,13 +64,14 @@ export class OrderPage extends BasePage implements OnInit {
   }
   selectProduct(product){
     if(this.existProductOnLines(product)){
-      this.show('Ya existe el producto '+product.name+' en la orden!!','Validación','Producto Duplicado');
+      this.show('Ya existe el producto '+product.name+' en la orden!!','Producto Duplicado');
     }else{
       this.selectedProduct=product;
       this.initOrderItem(product);
       this.orderAction=eOrderItemAction.Add;
     }
     this.productsResp=[];
+    this.editing=true;
     
   }
   saveOrderItem(orderItem){
@@ -87,6 +89,7 @@ export class OrderPage extends BasePage implements OnInit {
     this.order.Lines.push(orderItem);
     this.order.total += orderItem.subtotal;
     this.selectedOrderItem=false;
+    this.editing=false;
   }
   initOrderItem(product){
     this.selectedOrderItem=new OrderItem();
@@ -120,7 +123,17 @@ export class OrderPage extends BasePage implements OnInit {
   }
   sendOrder(){
     if(this.valid()){
-      console.log(this.order);
+      this.order.CodCliente=this.cs.selectedClient.id;
+      this.order.orderDate=StringUtils.getCurrentDate();
+      this.orderService.saveOrderOnCache(this.order);
+      this.show("Pedido Guardado Correctamente")
+      console.log(this.order)
+      console.log(this.cs.selectedClient.id);
+      this.initForm();  
     }
+  }
+  initForm(){
+    this.order=new Order();
+    this.editing=false;
   }
 }

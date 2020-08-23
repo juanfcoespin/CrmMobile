@@ -1,9 +1,28 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>notification</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content>
-
-</ion-content>
+<ion-item-group>
+  <ion-item-divider>
+    <ion-label>Pedidos Pendientes de enviar al servidor</ion-label>
+  </ion-item-divider>
+  <ion-item-sliding #slidingItem>
+    <ion-item style="padding-top: 10px; padding-bottom: 10px;">
+      <table>
+        <thead>
+          <th>Cliente</th>
+          <th>Total</th>
+          <th>Fecha</th>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orders">
+            <td>{{order.CodCliente}}</td>
+            <td>USD {{order.total.toFixed(2)}}</td>
+            <td>{{order.orderDate}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </ion-item>
+    <ion-item-options>
+      <ion-item-option (click)="sendToServer(orders, slidingItem)">
+        Enviar
+      </ion-item-option>
+    </ion-item-options>
+  </ion-item-sliding>
+</ion-item-group>

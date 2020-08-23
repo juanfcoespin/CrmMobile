@@ -44,10 +44,12 @@ export class StorageServices{
             const result = await this.storage.get(key);
             if (result != null) {
                 return JSON.parse(result);
-        }
-        return null;
-        } catch (reason) {
+            }
+            return null;
+        }catch (reason) {
             this.error=reason;
+            console.log('error from storage services');
+            console.log(this.error);
             return null;
         }
     }

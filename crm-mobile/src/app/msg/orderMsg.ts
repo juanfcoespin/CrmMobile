@@ -5,6 +5,7 @@ export class Order{
     Comentario: string;
     Lines: OrderItem[];
     total: number;
+    orderDate: string;
     constructor(){
         this.Lines=[];
         this.total=0;

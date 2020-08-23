@@ -16,6 +16,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { ClientServices } from './services/clientServices';
 import { StorageServices } from './services/storageService';
 import { ProductServices } from './services/productServices';
+import { OrderServices } from './services/orderServices';
+import { StringUtils } from './utils/stringUtils';
 
 
 @NgModule({
@@ -35,7 +37,9 @@ import { ProductServices } from './services/productServices';
     NetworkServices,
     ClientServices,
     ProductServices,
-    StorageServices
+    StorageServices,
+    OrderServices,
+    StringUtils
   ],
   bootstrap: [AppComponent]
 })
