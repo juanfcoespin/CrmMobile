@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { BasePage } from '../basePage';
 import { ClientServices } from 'src/app/services/clientServices';
+import { HeaderServices } from 'src/app/services/headerServices';
 
 @Component({
   selector: 'app-client',
@@ -13,24 +14,26 @@ export class ClientPage extends BasePage implements OnInit {
   clientsResp: any[]=[];
   showMenu: boolean;
   viewVisit: boolean;
-  catalogLoaded: boolean;
+  busy: boolean;
   slideOpts = {
     initialSlide: 0,
     speed: 400
   };
-  constructor(public a: AlertController, public cs: ClientServices) { 
+  constructor(public a: AlertController, public cs: ClientServices, private headerService: HeaderServices) { 
     super(a);
+    this.cs.onCatalogArrived().subscribe(clients=>{
+      this.clients=clients;
+      this.busy=false;
+    });
+    this.cs.onImposibleObtainCatalog().subscribe(()=>{
+      this.busy=false;
+      this.show("Es imposible obtener clientes al menos una vez tiene que estar conectado a internet","Problema de Sincronización","Catálogo de clientes");
+    });
   }
 
   ngOnInit() {
-    this.cs.onCatalogArrived().subscribe(clients=>{
-      this.clients=clients;
-      this.catalogLoaded=true;
-    });
-    this.cs.onImposibleObtainCatalog().subscribe(()=>{
-      this.catalogLoaded=true;
-      this.show("Es imposible obtener clientes al menos una vez tiene que estar conectado a internet","Problema de Sincronización","Catálogo de clientes");
-    });
+    this.busy=true;
+    this.cs.setCatalog();
   }
 
   searchClient(me){
@@ -59,5 +62,9 @@ export class ClientPage extends BasePage implements OnInit {
   visit(){
     this.showMenu=true;
     this.viewVisit=false;
+  }
+  changeTitle(title){
+    this.headerService.changeTitle.next(title);
+    this.headerService.showBackToClient.next(true);
   }
 }

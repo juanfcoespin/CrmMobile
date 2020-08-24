@@ -6,6 +6,7 @@ import { ClientServices } from 'src/app/services/clientServices';
 import { Order, eOrderItemAction, OrderItem } from 'src/app/msg/orderMsg';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { OrderServices } from 'src/app/services/orderServices';
+import { HeaderServices } from 'src/app/services/headerServices';
 
 @Component({
   selector: 'app-order',

@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { NotificationPageRoutingModule } from './notification-routing.module';
 
 import { NotificationPage } from './notification.page';
+import { LoadingComponent } from 'src/app/components/loading/loading.component';
 
 @NgModule({
   imports: [
@@ -15,6 +16,6 @@ import { NotificationPage } from './notification.page';
     IonicModule,
     NotificationPageRoutingModule
   ],
-  declarations: [NotificationPage]
+  declarations: [NotificationPage, LoadingComponent]
 })
 export class NotificationPageModule {}

@@ -1,7 +1,8 @@
 <ion-app>
   <ion-header>
     <ion-toolbar>
-      <ion-title>CRM - Mobile</ion-title>
+      <ion-back-button *ngIf="showBackToClient" (click)="showBackToClient=false;" defaultHref="tabs/client" slot="start"></ion-back-button>
+      <ion-title>{{appTitle}}</ion-title>
       <app-header></app-header>
     </ion-toolbar>
   </ion-header>

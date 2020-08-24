@@ -5,10 +5,12 @@ export class Order{
     Comentario: string;
     Lines: OrderItem[];
     total: number;
+    synchronized: boolean;
     orderDate: string;
     constructor(){
         this.Lines=[];
         this.total=0;
+        this.synchronized=false;
     }
     
     

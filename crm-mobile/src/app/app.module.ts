@@ -18,6 +18,7 @@ import { StorageServices } from './services/storageService';
 import { ProductServices } from './services/productServices';
 import { OrderServices } from './services/orderServices';
 import { StringUtils } from './utils/stringUtils';
+import { HeaderServices } from './services/headerServices';
 
 
 @NgModule({
@@ -39,7 +40,8 @@ import { StringUtils } from './utils/stringUtils';
     ProductServices,
     StorageServices,
     OrderServices,
-    StringUtils
+    StringUtils,
+    HeaderServices
   ],
   bootstrap: [AppComponent]
 })

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { OrderServices } from 'src/app/services/orderServices';
 import { StorageServices } from 'src/app/services/storageService';
+import { HeaderServices } from 'src/app/services/headerServices';
 
 @Component({
   selector: 'app-notification',
@@ -8,19 +9,23 @@ import { StorageServices } from 'src/app/services/storageService';
   styleUrls: ['./notification.page.scss'],
 })
 export class NotificationPage implements OnInit {
-
+  busy:boolean;
   orders: any[];
-  constructor(private orderService: OrderServices, public storage: StorageServices) { 
+  loadingText: string;
+  constructor(private orderService: OrderServices, public storage: StorageServices) {
     this.orders=[];
-    this.orderService.onOrdersArrived().subscribe(orders=>{
+    this.orderService.onPrepareOrdersToSync().subscribe(orders=>{
+      this.busy=false;
       this.orders=orders;
     });
   }
+  ngOnInit() {
+    this.busy=true;
+    this.loadingText="Cargando Pedidos...";
+    this.orderService.prepareOrdersToSync();
+  }
 
-  ngOnInit() {}
-
-  sendToServer(orders, slidingItem){
-    slidingItem.close();
+  sendToServer(orders){
     console.log(orders);
   }
 }

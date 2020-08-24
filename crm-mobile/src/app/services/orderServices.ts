@@ -6,10 +6,9 @@ import { Subject, Observable } from 'rxjs';
 
 @Injectable()
 export class OrderServices{
-    private ordersArrived: Subject<any>;
+    private ordersToSync: Subject<any>;
     constructor(public http: HttpClient, public ns: NetworkServices,public storage: StorageServices){
-        this.ordersArrived=new Subject<any>();
-        this.prepareOrdersFromCache();
+        this.ordersToSync=new Subject<any>();
     }
     
     async saveOrderOnCache(order){
@@ -19,15 +18,16 @@ export class OrderServices{
         }
         orders.push(order);
         this.storage.setObject('orders',orders);
-        this.prepareOrdersFromCache();
+        this.ordersToSync.next(orders);
     }
-    onOrdersArrived():Observable<any>{
-        return this.ordersArrived.asObservable();
+    onPrepareOrdersToSync():Observable<any>{
+        return this.ordersToSync.asObservable();
     }
-    async prepareOrdersFromCache(){
+    async prepareOrdersToSync(){
         let orders = await this.storage.getObject('orders');
         if(orders){
-            this.ordersArrived.next(orders);
+            orders = orders.filter(o=>o.synchronized==false);
         }
+        this.ordersToSync.next(orders);
     }
 }

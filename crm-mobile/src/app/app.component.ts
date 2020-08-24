@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
+import { HeaderServices } from './services/headerServices';
 
 @Component({
   selector: 'app-root',
@@ -10,12 +11,21 @@ import { StatusBar } from '@ionic-native/status-bar/ngx';
   styleUrls: ['app.component.scss']
 })
 export class AppComponent {
+  appTitle: string;
+  showBackToClient:boolean;
   constructor(
     private platform: Platform,
     private splashScreen: SplashScreen,
-    private statusBar: StatusBar
+    private statusBar: StatusBar,
+    private headerService: HeaderServices
   ) {
+    
     this.initializeApp();
+    this.appTitle='CMR - Mobile';
+    this.showBackToClient=false;
+    this.headerService.onChangeTitle().subscribe(title=>this.appTitle=title);
+    this.headerService.onShowBackToClient().subscribe(show=>this.showBackToClient=show);
+    
   }
 
   initializeApp() {

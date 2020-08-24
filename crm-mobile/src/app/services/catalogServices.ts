@@ -5,27 +5,28 @@ import { HttpClient } from '@angular/common/http';
 import { NetworkServices } from './networkServices';
 import { StorageServices } from './storageService';
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
+import { StringUtils } from '../utils/stringUtils';
 
 @Injectable()
 export class CatalogServices{
     private urlWs: string;
     private catalogName: string;
-    private online: boolean;
     private catalogArrived: Subject<any>;
     private imposibleObtainCatalog: Subject<any>;
     private imposibleObtainCatalogSended: boolean;
-    private catalog:any =null;
-    private busy:boolean;
     private wsSubscriber: Subscription;
-    constructor(
-        public http: HttpClient, public ns: NetworkServices,
-        public storage: StorageServices, urlWs: string, catalogName: string){
+    private catalogSetted:boolean;
+    private busy:boolean;
+    constructor(public http: HttpClient, public ns: NetworkServices,
+                public storage: StorageServices, urlWs: string, catalogName: string){
+        this.busy=false;
+        this.catalogSetted=false;
         this.catalogName=catalogName;
         this.urlWs=urlWs;
         ns.onNetworkChange().subscribe(online=>{
-            this.online=online;
-            if(!this.catalog && !this.busy)
-                this.setCatalog();
+            if(!this.busy && !this.catalogSetted && online)
+                this.setCatalogFromWs();
+
         });
         this.catalogArrived=new Subject<any>();
         this.imposibleObtainCatalog=new Subject<any>();
@@ -37,42 +38,32 @@ export class CatalogServices{
         return this.imposibleObtainCatalog.asObservable();
     }
     async setCatalog(){
-       this.busy=true;
+        this.busy=true;
        let cacheItem = await this.storage.getObject(this.catalogName); 
        if(cacheItem){
+        this.catalogSetted=true;
         console.log('from cache');
         console.log(cacheItem);
-        this.catalog=cacheItem.data;
-        this.catalogArrived.next(this.catalog);
-        this.busy=false;
-       }else
-        this.setCatalogFromWs();
+        let catalog=cacheItem.data;
+        this.catalogArrived.next(catalog);
+       }
+       this.busy=false;
     }
     setCatalogFromWs(){
         try{
-            this.busy=true;
-            if(!this.online){
-                if(!this.imposibleObtainCatalogSended){
-                    this.imposibleObtainCatalog.next();
-                    this.imposibleObtainCatalogSended=true;
-                }
-                this.busy=false;
-                return;
-            }
             this.wsSubscriber= this.http.get<any>(this.urlWs).subscribe(catalog=>{
                 this.wsSubscriber.unsubscribe();
-                this.catalog=catalog;
+                this.catalogSetted=true;
                 console.log('from ws');
-                console.log(this.catalog);
+                console.log(catalog);
                 let cacheItem:any ={};
-                cacheItem.data=this.catalog;
-                cacheItem.date=new Date();
+                cacheItem.data=catalog;
+                cacheItem.date=StringUtils.getCurrentDate();
                 this.storage.setObject(this.catalogName,cacheItem);
-                this.catalogArrived.next(this.catalog);
+                this.catalogArrived.next(catalog);
             });
         }catch(error){
             console.log(error);
         }
-        this.busy=false;
-    }
+     }
 }

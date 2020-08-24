@@ -1,17 +1,7 @@
-<!-- <ion-header>
-  <ion-toolbar>
-    <ion-title>client</ion-title>
-    <app-header></app-header>
-  </ion-toolbar>
-</ion-header> -->
+
 <ion-content>
-  <ion-header no-border>
-    <ion-toolbar>
-      <ion-title size="large">Menu Cliente</ion-title>
-    </ion-toolbar>
-  </ion-header>
-  <app-loading [show]="!catalogLoaded" text="Cargando Clientes"></app-loading>
-  <ion-searchbar *ngIf="catalogLoaded" placeholder="Buscar Cliente" animated
+  <app-loading [show]="busy" text="Cargando Clientes"></app-loading>
+  <ion-searchbar *ngIf="this.clients.length>0" placeholder="Buscar Cliente" animated
     (ionChange)="searchClient($event);"></ion-searchbar>
   <ion-list>
     <ion-item *ngFor="let c of clientsResp" (click)="selectClient(c);">
@@ -32,7 +22,7 @@
         description="Vea información detallada de cartera del cliente: Facturas con deuda, Notas de crédito, Cheques Protestados, etc"></app-menu-item>
     </ion-slide>
     <ion-slide>
-      <app-menu-item iconName="cart" url="tabs/order"
+      <app-menu-item iconName="cart" url="tabs/order" (click)="changeTitle('Pedido')"
         name="Pedido" subtitle="Toma de pedidos del cliente"
         description="Realice los pedidos de productos requeridos por el cliente, registre bonificaciones y valide stock"></app-menu-item>
     </ion-slide>

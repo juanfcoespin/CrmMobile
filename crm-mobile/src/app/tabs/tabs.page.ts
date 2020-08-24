@@ -1,8 +1,5 @@
 import { Component } from '@angular/core';
-import { Network } from '@ionic-native/network/ngx';
-import { Dialogs } from '@ionic-native/dialogs/ngx';
-import { AlertController } from '@ionic/angular';
-import { BasePage } from '../pages/basePage';
+import { HeaderServices } from '../services/headerServices';
 
 @Component({
   selector: 'app-tabs',
@@ -10,7 +7,11 @@ import { BasePage } from '../pages/basePage';
   styleUrls: ['tabs.page.scss']
 })
 export class TabsPage{
-  constructor() {
+  constructor(private headerServices: HeaderServices) {
     
+  }
+  changeTitle(title){
+    this.headerServices.changeTitle.next(title);
+    this.headerServices.showBackToClient.next(false);
   }
 }
