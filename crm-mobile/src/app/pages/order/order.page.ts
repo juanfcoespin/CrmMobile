@@ -19,7 +19,7 @@ export class OrderPage extends BasePage implements OnInit {
   productsResp: any[]=[];
   selectedProduct: any;
   selectedOrderItem: any;
-  catalogLoaded: boolean;
+  busy: boolean;
   order: Order;
   orderAction: eOrderItemAction;
   editing: boolean;
@@ -30,15 +30,20 @@ export class OrderPage extends BasePage implements OnInit {
   }
 
   ngOnInit() {
+    this.busy=true; //catalog services is working
     this.initForm();
+    this.show(this.cs.selectedClient.name);
+    //cuando dejan una orden a medias y se regresan al menu de cliente
+    this.cs.onSelectedClient().subscribe(client=>this.initForm());
     this.ps.onCatalogArrived().subscribe(products=>{
       this.products=products;
-      this.catalogLoaded=true;
+      this.busy=false;
     });
     this.ps.onImposibleObtainCatalog().subscribe(()=>{
-      this.catalogLoaded=true;
+      this.busy=false;
       this.show("Es imposible obtener clientes al menos una vez tiene que estar conectado a internet","Problema de Sincronización","Catálogo de clientes");
     });
+
   }
   searchProduct(me){
     if(!this.products)
@@ -129,7 +134,6 @@ export class OrderPage extends BasePage implements OnInit {
       this.orderService.saveOrderOnCache(this.order);
       this.show("Pedido Guardado Correctamente")
       console.log(this.order)
-      console.log(this.cs.selectedClient.id);
       this.initForm();  
     }
   }

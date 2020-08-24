@@ -7,27 +7,33 @@ import { Subject, Observable } from 'rxjs';
 @Injectable()
 export class OrderServices{
     private ordersToSync: Subject<any>;
-    constructor(public http: HttpClient, public ns: NetworkServices,public storage: StorageServices){
+    private orderSaved:any;
+    constructor(public http: HttpClient, 
+                public ns: NetworkServices,
+                public storageService: StorageServices){
         this.ordersToSync=new Subject<any>();
+        this.storageService.onValueArrived().subscribe(orders=>{
+            if(orders){
+                orders = orders.filter(o=>o.synchronized==false);
+            }
+            if(!orders)
+                orders=[];
+            if(this.orderSaved){ //when saved order from order page
+                orders.push(this.orderSaved);
+                this.storageService.setObject('orders',orders);
+                this.orderSaved=null;
+            }
+            this.ordersToSync.next(orders);
+        });
     }
-    
-    async saveOrderOnCache(order){
-        let orders = await this.storage.getObject('orders');
-        if(!orders){
-            orders=[];
-        }
-        orders.push(order);
-        this.storage.setObject('orders',orders);
-        this.ordersToSync.next(orders);
+    saveOrderOnCache(order){
+        this.orderSaved=order;
+        this.storageService.prepareGetObject('orders');
     }
-    onPrepareOrdersToSync():Observable<any>{
+    onOrdersToSyncArrived():Observable<any>{
         return this.ordersToSync.asObservable();
     }
-    async prepareOrdersToSync(){
-        let orders = await this.storage.getObject('orders');
-        if(orders){
-            orders = orders.filter(o=>o.synchronized==false);
-        }
-        this.ordersToSync.next(orders);
+    prepareOrdersToSync(){
+        this.storageService.prepareGetObject('orders');
     }
 }

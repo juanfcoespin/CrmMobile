@@ -1,21 +1,15 @@
 import { Injectable } from '@angular/core';
 import { Storage } from '@ionic/storage';
+import { Subject, Observable } from 'rxjs';
 
 @Injectable()
 export class StorageServices{
     error: string;
-    constructor(private storage: Storage){
-        
-    }
-    set(key: string, value: any){
-        try {
-            this.error=null;
-            this.storage.set(key, value);
-            return true;
-        } catch (error) {
-            this.error=error;
-            return false;
-        }
+    valueArrive: Subject<any>=new Subject<any>();
+    constructor(private storage: Storage){}
+    
+    onValueArrived():Observable<any>{
+        return this.valueArrive.asObservable();
     }
     setObject(key: string, value: any){
         try {
@@ -27,30 +21,19 @@ export class StorageServices{
             return false;
         }
     }
-    async get(key: string): Promise<any> {
+    async prepareGetObject(key: string) {
+        this.valueArrive=new Subject<any>();
+        let ms=null;
         try {
             const result = await this.storage.get(key);
             if (result != null) {
-                return result;
-        }
-        return null;
-        } catch (reason) {
-            this.error=reason;
-            return null;
-        }
-    }
-    async getObject(key: string): Promise<any> {
-        try {
-            const result = await this.storage.get(key);
-            if (result != null) {
-                return JSON.parse(result);
+                ms=JSON.parse(result);
             }
-            return null;
         }catch (reason) {
             this.error=reason;
             console.log('error from storage services');
             console.log(this.error);
-            return null;
         }
+        this.valueArrive.next(ms);
     }
  }

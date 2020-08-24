@@ -12,16 +12,18 @@ export class NotificationPage implements OnInit {
   busy:boolean;
   orders: any[];
   loadingText: string;
-  constructor(private orderService: OrderServices, public storage: StorageServices) {
+  constructor(private orderService: OrderServices) {
     this.orders=[];
-    this.orderService.onPrepareOrdersToSync().subscribe(orders=>{
+    this.orderService.onOrdersToSyncArrived().subscribe(orders=>{
       this.busy=false;
       this.orders=orders;
+      console.log(this.orders);
     });
   }
   ngOnInit() {
-    this.busy=true;
     this.loadingText="Cargando Pedidos...";
+    this.orderService.prepareOrdersToSync();
+    this.busy=true;
     this.orderService.prepareOrdersToSync();
   }
 

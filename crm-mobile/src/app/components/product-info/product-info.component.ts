@@ -49,13 +49,14 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
     }
   }
   setPrice(){
-    if(this.product && this.product.prices){
+    if(this.product && this.product.prices && this.cs.selectedClient){
       this.priceObj=this.product.prices.filter(p=>p.id==this.cs.selectedClient.priceListId).shift();
       if(this.priceObj)
         this.orderItem.price=this.priceObj.price;
       else
         this.show("El cliente no tiene asignado lista de precio para este producto");
-    }
+    }else
+      this.show("No se ha asignado cliente para el pedido!!");
   }
   save(){
     if(this.valid()){

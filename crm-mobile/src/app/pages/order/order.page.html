@@ -1,6 +1,6 @@
 <ion-content>
-  <app-loading [show]="!catalogLoaded" text="Cargando Productos"></app-loading>
-  <ion-searchbar *ngIf="catalogLoaded" placeholder="Buscar Producto" animated
+  <app-loading [show]="busy" text="Cargando Productos"></app-loading>
+  <ion-searchbar *ngIf="!busy" placeholder="Buscar Producto" animated
     (ionChange)="searchProduct($event);"></ion-searchbar>
   <ion-list>
     <ion-item *ngFor="let p of productsResp" (click)="selectProduct(p);">
@@ -16,6 +16,12 @@
     [action]="orderAction" (onOrderItemAdded)="saveOrderItem($event)" 
     [product]="selectedProduct" [orderItem]="selectedOrderItem"></app-product-info>
   <ion-item-group *ngIf="order.Lines.length>0 && !editing">
+    <ion-item-divider>
+      <ion-label>Cliente</ion-label>
+    </ion-item-divider>
+    <ion-item style="padding-top:20px">
+      <app-client-info  [client]="cs.selectedClient"></app-client-info>
+    </ion-item>
     <ion-item-divider>
       <ion-label>Detalle</ion-label>
     </ion-item-divider>

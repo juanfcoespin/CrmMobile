@@ -33,7 +33,6 @@ export class ClientPage extends BasePage implements OnInit {
 
   ngOnInit() {
     this.busy=true;
-    this.cs.setCatalog();
   }
 
   searchClient(me){
@@ -55,6 +54,7 @@ export class ClientPage extends BasePage implements OnInit {
   }
   selectClient(client){
     this.cs.selectedClient=client;
+    this.cs.selectClient.next(client);
     this.clientsResp=[];
     this.showMenu=false;
     this.viewVisit=true;
