@@ -7,13 +7,14 @@
     <tr>
       <td class="subTitle">{{client.comercialName}}</td>
     </tr>
-    <tr>
-      <td class="subTitle">{{client.birthDate}}</td>
-    </tr>
+    
   </table>
 </div>
 <app-show-more [(readMore)]="showDetailInfo"></app-show-more>
 <div *ngIf="showDetailInfo">
+  <ion-item>
+    Fecha Cumpleaños: {{client.birthDate}}
+  </ion-item>
   <ion-list>
     <ion-list-header>
       <ion-label>Direccion(es):</ion-label>

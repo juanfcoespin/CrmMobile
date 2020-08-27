@@ -17,8 +17,8 @@ export class Order{
 }
 export class OrderItem{
     CodArticulo: string;
-    CantSolicitada: number;
-    CantBonificacion: number;
+    CantSolicitada: number=0;
+    CantBonificacion: number=0;
     price: number;
     productName: string;
     subtotal:number;

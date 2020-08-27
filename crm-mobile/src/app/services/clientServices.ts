@@ -11,8 +11,9 @@ import { CatalogServices } from './catalogServices';
 export class ClientServices extends CatalogServices{
     public selectedClient: any;
     public selectClient: Subject<any>;
+    
     constructor(public http: HttpClient, public ns: NetworkServices, public storage: StorageServices){
-        super(http,ns,storage,'http://services.jbp.com.ec/api/socioNegocio/getBycodVendedor/24','clients');
+        super(http,ns,storage,'clients');
         this.selectClient=new Subject<any>();
     }
     onSelectedClient():Observable<any>{

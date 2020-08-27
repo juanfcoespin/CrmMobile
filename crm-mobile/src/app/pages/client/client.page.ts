@@ -38,6 +38,7 @@ export class ClientPage extends BasePage implements OnInit {
   searchClient(me){
     if(!this.clients)
       return;
+    this.viewVisit=false;
     let token = me.detail.value;
     this.clientsResp=this.filter(token);
   }

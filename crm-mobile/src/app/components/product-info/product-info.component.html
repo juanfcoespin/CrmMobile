@@ -5,8 +5,8 @@
   <tr>
     <td class="subTitle">Código: {{product.id}}</td>
   </tr>
-  <tr>
-    <td class="subTitle">Precio Unitario: {{priceObj.price}} ({{priceObj.priceList}})</td>
+  <tr *ngIf="priceObj">
+    <td class="subTitle">Precio Unitario: USD {{priceObj.price}} ({{priceObj.priceList}})</td>
   </tr>
   <tr>
     <td [class]="product.stock>0?'stockOk':'noStock'">Stock: {{product.stock}}</td>

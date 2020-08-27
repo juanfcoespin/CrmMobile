@@ -1,20 +1,20 @@
 <ion-tabs>
   <ion-tab-bar slot="bottom">
-    <ion-tab-button tab="home" (click)="changeTitle('Menu')">
+    <ion-tab-button tab="home" (click)="selectTab('Menu')">
       <ion-icon name="home"></ion-icon>
       <ion-label>Inicio</ion-label>
     </ion-tab-button>
 
-    <ion-tab-button tab="client" (click)="changeTitle('Cliente')">
+    <ion-tab-button tab="client" (click)="selectTab('Cliente')">
       <ion-icon name="person-circle-outline"></ion-icon>
       <ion-label>Cliente</ion-label>
     </ion-tab-button>
 
-    <ion-tab-button tab="notification" (click)="changeTitle('Notificaciones')">
+    <ion-tab-button tab="notification" (click)="selectTab('Notificaciones')">
       <ion-icon name="notifications"></ion-icon>
       <ion-label>Notificaciones</ion-label>
     </ion-tab-button>
-    <ion-tab-button tab="config" (click)="changeTitle('Configuraciones')">
+    <ion-tab-button tab="config" (click)="selectTab('Configuraciones')">
       <ion-icon name="settings"></ion-icon>
       <ion-label>Configuraciones</ion-label>
     </ion-tab-button>

@@ -1,5 +1,5 @@
 <ion-content>
-  <app-loading [show]="busy" text="Cargando Productos"></app-loading>
+  <app-loading [show]="busy" text="Cargando Productos..."></app-loading>
   <ion-searchbar *ngIf="!busy" placeholder="Buscar Producto" animated
     (ionChange)="searchProduct($event);"></ion-searchbar>
   <ion-list>
@@ -70,7 +70,8 @@
         <ion-item-option (click)="prepareToEditOrderItem(l, slidingItem)">
           Editar
         </ion-item-option>
-        <ion-item-option color="danger" (click)="deleteOrderItem(l)">
+        <!-- <ion-item-option color="danger" (click)="deleteOrderItem(l)"> -->
+        <ion-item-option style="background-color: red;" (click)="deleteOrderItem(l)">
           Borrar
         </ion-item-option>
       </ion-item-options>

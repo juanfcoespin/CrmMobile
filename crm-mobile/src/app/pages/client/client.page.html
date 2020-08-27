@@ -1,6 +1,6 @@
 
 <ion-content>
-  <app-loading [show]="busy" text="Cargando Clientes"></app-loading>
+  <app-loading [show]="busy" text="Cargando Clientes..."></app-loading>
   <ion-searchbar *ngIf="this.clients.length>0" placeholder="Buscar Cliente" animated
     (ionChange)="searchClient($event);"></ion-searchbar>
   <ion-list>
@@ -17,7 +17,7 @@
   
   <ion-slides *ngIf="showMenu" pager="true"  [options]="slideOpts">
     <ion-slide>
-      <app-menu-item iconName="search"  
+      <app-menu-item iconName="search" url="tabs/cartera" (click)="changeTitle('Cartera')"  
         name="Cartera" subtitle="Información de cartera"
         description="Vea información detallada de cartera del cliente: Facturas con deuda, Notas de crédito, Cheques Protestados, etc"></app-menu-item>
     </ion-slide>
@@ -34,7 +34,7 @@
   </ion-slides>
     
   
-  <ion-fab *ngIf="viewVisit" vertical="top" horizontal="end" slot="fixed">
+  <ion-fab *ngIf="viewVisit" vertical="bottom" horizontal="end" slot="fixed">
     <ion-fab-button>
       <ion-fab-button (click)="visit();"><ion-icon name="pin"></ion-icon></ion-fab-button>
     </ion-fab-button>

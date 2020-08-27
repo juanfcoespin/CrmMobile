@@ -1,0 +1,17 @@
+import { Network } from '@ionic-native/network/ngx';
+import { Observable, Subject } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { NetworkServices } from './networkServices';
+import { StorageServices } from './storageService';
+import { CatalogServices } from './catalogServices';
+
+
+@Injectable()
+export class CarteraServices extends CatalogServices{
+    
+    constructor(public http: HttpClient, public ns: NetworkServices, public storage: StorageServices){
+        super(http,ns,storage,'cartera');
+    }
+
+}

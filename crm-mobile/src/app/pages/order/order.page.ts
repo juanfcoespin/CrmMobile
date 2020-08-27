@@ -32,7 +32,6 @@ export class OrderPage extends BasePage implements OnInit {
   ngOnInit() {
     this.busy=true; //catalog services is working
     this.initForm();
-    this.show(this.cs.selectedClient.name);
     //cuando dejan una orden a medias y se regresan al menu de cliente
     this.cs.onSelectedClient().subscribe(client=>this.initForm());
     this.ps.onCatalogArrived().subscribe(products=>{

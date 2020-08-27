@@ -5,8 +5,10 @@ import { Subject, Observable } from 'rxjs';
 @Injectable()
 export class StorageServices{
     error: string;
-    valueArrive: Subject<any>=new Subject<any>();
-    constructor(private storage: Storage){}
+    valueArrive: Subject<any>;
+    constructor(private storage: Storage){
+        this.valueArrive=new Subject<any>();
+    }
     
     onValueArrived():Observable<any>{
         return this.valueArrive.asObservable();
@@ -22,18 +24,17 @@ export class StorageServices{
         }
     }
     async prepareGetObject(key: string) {
-        this.valueArrive=new Subject<any>();
         let ms=null;
         try {
-            const result = await this.storage.get(key);
+            let result = await this.storage.get(key);
             if (result != null) {
                 ms=JSON.parse(result);
             }
+            this.valueArrive.next(ms);
         }catch (reason) {
             this.error=reason;
             console.log('error from storage services');
             console.log(this.error);
         }
-        this.valueArrive.next(ms);
     }
  }

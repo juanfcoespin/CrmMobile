@@ -1,0 +1,32 @@
+<ion-content>
+  <app-loading [show]="busy" text="Cargando Cartera..."></app-loading>
+  <div style="padding-top:20px">
+    <app-client-info [client]="clientService.selectedClient"></app-client-info>
+  </div>
+  <ion-label>
+    <h3 class="totalSaldo">USD {{totalSaldoVencido.toFixed(2)}} </h3>
+    <p class="catalogDate">{{this.carteraService.catalogDate}} </p>
+  </ion-label>
+  <ion-item-group *ngFor="let item of cartera">
+    <ion-label>
+      <h1 class="docType">{{item.docType}}</h1>
+    </ion-label>
+    <ion-item-group *ngFor="let r of item.ranges">
+      <ion-item-divider *ngIf="item.docType=='Factura'">
+        <ion-label >
+          <h2 class="range">{{r.range}} (USD {{r.totalRange.toFixed(2)}})</h2>
+        </ion-label>
+      </ion-item-divider>
+      <ion-item *ngFor="let doc of r.docs">
+        <table>
+          <tr>
+            <td class="doc">USD {{doc.total}} (Saldo: USD {{doc.toPay}})</td>
+          </tr>
+          <tr>
+            <td align="right" class="catalogDate">{{doc.numDoc}} ({{doc.date}} / {{doc.dueDate}})</td>
+          </tr>
+        </table>
+      </ion-item>
+    </ion-item-group>
+  </ion-item-group>
+</ion-content>

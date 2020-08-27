@@ -4,8 +4,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { NetworkServices } from './networkServices';
 import { StorageServices } from './storageService';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { StringUtils } from '../utils/stringUtils';
+import { ConfigUtils } from '../utils/configUtils';
+
 
 @Injectable()
 export class CatalogServices{
@@ -16,51 +17,78 @@ export class CatalogServices{
     private imposibleObtainCatalogSended: boolean;
     private wsSubscriber: Subscription;
     private cacheSubscriber: Subscription;
-    private online:boolean;
+    private catalogSetted:boolean;
+    private busy:boolean;
+    catalogDate: string;
     constructor(public http: HttpClient, public ns: NetworkServices,
-                public storageService: StorageServices, urlWs: string, catalogName: string){
-        this.online=false;
-        this.catalogName=catalogName;
-        this.urlWs=urlWs;
-        this.catalogArrived=new Subject<any>();
-        this.imposibleObtainCatalog=new Subject<any>();
-        this.ns.onNetworkChange().subscribe(online=>this.online);
+                public storageService: StorageServices, endPointName: string){
+        this.initVariables(endPointName);
+        this.ns.onNetworkChange().subscribe(online=>{
+            this.tryToDownloadCatalog(online);
+        });
         this.cacheSubscriber = this.storageService.onValueArrived().subscribe(cacheCatalog=>{
             this.cacheSubscriber.unsubscribe();
-            if(cacheCatalog){
-                let catalog=cacheCatalog.data;
-                console.log('from cache');
-                console.log(catalog)
-                this.catalogArrived.next(catalog);
-            }else{
-                if(this.online){
-                    console.log(this.online);
-                    this.setCatalogFromWs();
-                }else
-                    this.imposibleObtainCatalog.next()
-            }
-                
+            this.setCacheCatalog(cacheCatalog);
         });
         this.storageService.prepareGetObject(this.catalogName);
+        this.busy=true;
     }
+    
+    tryToDownloadCatalog(online){
+        if(!this.catalogSetted && this.urlWs){
+            if(online){
+                if(!this.busy && !this.catalogSetted){
+                    this.setCatalogFromWs();
+                }
+            }else if(!this.imposibleObtainCatalogSended){
+                this.imposibleObtainCatalog.next()
+                this.imposibleObtainCatalogSended=true;
+            }
+        }
+    }
+    initVariables(endPointName){
+        this.catalogSetted=false;
+        this.busy=false;
+        this.catalogName=endPointName;
+        this.urlWs=  ConfigUtils.getUrlFromEndPointName(endPointName);
+        this.catalogArrived=new Subject<any>();
+        this.imposibleObtainCatalog=new Subject<any>();
+    }
+ 
     onCatalogArrived():Observable<any>{
         return this.catalogArrived.asObservable();
     }
     onImposibleObtainCatalog():Observable<any>{
         return this.imposibleObtainCatalog.asObservable();
     }
-    
+    setCacheCatalog(cacheCatalog){
+        if(cacheCatalog){
+            let catalog=cacheCatalog.data;
+            this.catalogDate=cacheCatalog.date;
+            console.log('from cache');
+            //console.log(catalog)
+            this.catalogSetted=true;
+            this.catalogArrived.next(catalog);
+        }   
+        this.busy=false;
+    }
     setCatalogFromWs(){
         try{
+            this.busy=true;
+            console.log('call ws: '+this.urlWs);
             this.wsSubscriber= this.http.get<any>(this.urlWs).subscribe(catalog=>{
                 this.wsSubscriber.unsubscribe();
                 console.log('from ws');
-                console.log(catalog);
-                let cacheItem:any ={};
-                cacheItem.data=catalog;
-                cacheItem.date=StringUtils.getCurrentDate();
-                this.storageService.setObject(this.catalogName,cacheItem);
+                //console.log(catalog);
+                let cacheItem={
+                    data: catalog,
+                    date: StringUtils.getCurrentDate()
+                };
+                this.catalogDate=cacheItem.date;
+                this.storageService.setObject(this.catalogName, cacheItem);
+                this.catalogSetted=true;
                 this.catalogArrived.next(catalog);
+                this.busy=false;
             });
         }catch(error){
             console.log(error);

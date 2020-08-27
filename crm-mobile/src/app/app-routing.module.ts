@@ -29,6 +29,10 @@ const routes: Routes = [
   {
     path: 'config',
     loadChildren: () => import('./pages/config/config.module').then( m => m.ConfigPageModule)
+  },
+  {
+    path: 'cartera',
+    loadChildren: () => import('./pages/cartera/cartera.module').then( m => m.CarteraPageModule)
   }
 
 ];
