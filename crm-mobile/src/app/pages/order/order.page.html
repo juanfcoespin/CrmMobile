@@ -1,6 +1,6 @@
 <ion-content>
   <app-loading [show]="busy" text="Cargando Productos..."></app-loading>
-  <ion-searchbar *ngIf="!busy" placeholder="Buscar Producto" animated
+  <ion-searchbar *ngIf="!busy && !selectedOrderItem" placeholder="Buscar Producto" animated
     (ionChange)="searchProduct($event);"></ion-searchbar>
   <ion-list>
     <ion-item *ngFor="let p of productsResp" (click)="selectProduct(p);">
@@ -14,57 +14,61 @@
   </ion-list>
   <app-product-info *ngIf="selectedOrderItem" 
     [action]="orderAction" (onOrderItemAdded)="saveOrderItem($event)" 
-    [product]="selectedProduct" [orderItem]="selectedOrderItem"></app-product-info>
+    (onCancel)="backToOrder()"
+    [product]="selectedProduct" [orderItem]="selectedOrderItem">
+  </app-product-info>
   <ion-item-group *ngIf="order.Lines.length>0 && !editing">
     <ion-item-divider>
       <ion-label>Cliente</ion-label>
     </ion-item-divider>
-    <ion-item style="padding-top:20px">
+    <div style="padding-top:20px">
       <app-client-info  [client]="cs.selectedClient"></app-client-info>
-    </ion-item>
+    </div>
     <ion-item-divider>
       <ion-label>Detalle</ion-label>
     </ion-item-divider>
     <ion-item-sliding #slidingItem *ngFor="let l of order.Lines">
       <ion-item>
-        <table width="100%">
-          <tr>
-            <td width="60%">
-              <table>
-                <tr>
-                  <td class="productName">{{l.productName}}</td>
-                </tr>
-                <tr>
-                  <td class="productInfo">{{l.CodArticulo}} (USD {{l.price.toFixed(2)}})</td>
-                </tr>
-              </table>
-            </td>
-            <td>
-              <table>
-                <tr>
-                  <td class="orderItemHeader">Cantidad:</td>
-                </tr>
-                <tr>
-                  <td class="orderItem" width="100%">
-                    {{l.CantSolicitada}}{{l.CantBonificacion>0?'+'+l.CantBonificacion:''}}
-                  </td>
-                </tr>
-              </table>
-            </td>
-            <td>
-              <table>
-                <tr>
-                  <td class="orderItemHeader">Total:</td>
-                </tr>
-                <tr>
-                  <td class="orderItem">
-                    USD {{l.subtotal.toFixed(2)}}
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>
+        <div [class]="l.itemCssClass" style="width: 100%;">
+          <table width="100%">
+            <tr>
+              <td width="60%">
+                <table>
+                  <tr>
+                    <td class="productName">{{l.productName}}</td>
+                  </tr>
+                  <tr>
+                    <td class="productInfo">{{l.CodArticulo}} (USD {{l.price.toFixed(2)}})</td>
+                  </tr>
+                </table>
+              </td>
+              <td valign="top">
+                <table>
+                  <tr>
+                    <td class="orderItemHeader">Cantidad:</td>
+                  </tr>
+                  <tr>
+                    <td class="orderItem" >
+                      {{l.CantSolicitada}}{{l.CantBonificacion>0?'+'+l.CantBonificacion:''}}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+              <td valign="top">
+                <table>
+                  <tr>
+                    <td class="orderItemHeader" width="100%">Total:</td>
+                  </tr>
+                  <tr>
+                    <td class="orderItem">
+                      USD {{l.subtotal.toFixed(2)}}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </div>
       </ion-item>
       <ion-item-options>
         <ion-item-option (click)="prepareToEditOrderItem(l, slidingItem)">

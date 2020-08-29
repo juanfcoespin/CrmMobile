@@ -21,8 +21,8 @@ export class CarteraPage implements OnInit {
         this.setCarteraByClient();
       }
     });
-    
     this.clientService.onSelectedClient().subscribe(client=>this.setCarteraByClient());
+    this.carteraService.prepareToGetCatalog();
    }
 
   ngOnInit() {
@@ -48,6 +48,7 @@ export class CarteraPage implements OnInit {
             r.range=c.RangoDiasVencido;
             r.totalRange=0;
             r.docs=[];
+            r.showDocs=(c.TipoDocumento=='Nota Credito');
             item.ranges.push(r);
           }
           item.ranges.forEach(obj=>{
@@ -100,6 +101,9 @@ export class CarteraPage implements OnInit {
           this.totalSaldoVencido+=doc.TotalDocumento;
       });
     }
+  }
+  showDocs(range){
+    range.showDocs=!range.showDocs
   }
 
 }

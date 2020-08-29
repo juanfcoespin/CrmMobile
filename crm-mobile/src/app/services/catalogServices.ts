@@ -30,10 +30,11 @@ export class CatalogServices{
             this.cacheSubscriber.unsubscribe();
             this.setCacheCatalog(cacheCatalog);
         });
-        this.storageService.prepareGetObject(this.catalogName);
         this.busy=true;
     }
-    
+    prepareToGetCatalog(){
+        this.storageService.prepareGetObject(this.catalogName);
+    }
     tryToDownloadCatalog(online){
         if(!this.catalogSetted && this.urlWs){
             if(online){
@@ -66,7 +67,7 @@ export class CatalogServices{
             let catalog=cacheCatalog.data;
             this.catalogDate=cacheCatalog.date;
             console.log('from cache');
-            //console.log(catalog)
+            // console.log(catalog)
             this.catalogSetted=true;
             this.catalogArrived.next(catalog);
         }   
@@ -79,7 +80,7 @@ export class CatalogServices{
             this.wsSubscriber= this.http.get<any>(this.urlWs).subscribe(catalog=>{
                 this.wsSubscriber.unsubscribe();
                 console.log('from ws');
-                //console.log(catalog);
+                // console.log(catalog);
                 let cacheItem={
                     data: catalog,
                     date: StringUtils.getCurrentDate()

@@ -11,10 +11,15 @@
   </table>
 </div>
 <app-show-more [(readMore)]="showDetailInfo"></app-show-more>
-<div *ngIf="showDetailInfo">
-  <ion-item>
-    Fecha Cumpleaños: {{client.birthDate}}
-  </ion-item>
+<div *ngIf="showDetailInfo" style="padding-bottom: 20px;">
+  <ion-list *ngIf="client.birthDate">
+    <ion-list-header>
+      <ion-label>Fecha Cumpleaños:</ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-label>{{client.birthDate}}</ion-label>
+    </ion-item>
+  </ion-list>
   <ion-list>
     <ion-list-header>
       <ion-label>Direccion(es):</ion-label>

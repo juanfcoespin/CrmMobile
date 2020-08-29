@@ -12,21 +12,37 @@
       <h1 class="docType">{{item.docType}}</h1>
     </ion-label>
     <ion-item-group *ngFor="let r of item.ranges">
-      <ion-item-divider *ngIf="item.docType=='Factura'">
-        <ion-label >
-          <h2 class="range">{{r.range}} (USD {{r.totalRange.toFixed(2)}})</h2>
-        </ion-label>
-      </ion-item-divider>
-      <ion-item *ngFor="let doc of r.docs">
-        <table>
+      <ion-item-divider *ngIf="item.docType=='Factura'" class="rangeDivider" (click)="showDocs(r)">
+        <table width="100%">
           <tr>
-            <td class="doc">USD {{doc.total}} (Saldo: USD {{doc.toPay}})</td>
-          </tr>
-          <tr>
-            <td align="right" class="catalogDate">{{doc.numDoc}} ({{doc.date}} / {{doc.dueDate}})</td>
+            <td width="100%">
+              <ion-label>
+                <h2 class="range">{{r.range}} (USD {{r.totalRange.toFixed(2)}})</h2>
+              </ion-label>
+            </td>
+            <td>
+              <ion-icon [name]="(!r.showDocs)?'chevron-down-outline':'chevron-up-outline'"></ion-icon>
+            </td>
           </tr>
         </table>
-      </ion-item>
+      </ion-item-divider>
+      <div *ngIf="r.showDocs">
+        <ion-item *ngFor="let doc of r.docs">
+          <table>
+            <tr>
+              <td align="right" class="doc">
+                <span class="docEnfasis">{{doc.numDoc}}</span> ({{doc.date}} / {{doc.dueDate}})
+              </td>
+            </tr>
+            <tr>
+              <td class="doc">
+                <span class="docEnfasis">USD {{doc.total}}</span> (Saldo: USD {{doc.toPay}})
+              </td>
+            </tr>
+          </table>
+        </ion-item>
+      </div>
+      
     </ion-item-group>
   </ion-item-group>
 </ion-content>

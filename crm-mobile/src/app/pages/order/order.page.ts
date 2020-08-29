@@ -23,10 +23,16 @@ export class OrderPage extends BasePage implements OnInit {
   order: Order;
   orderAction: eOrderItemAction;
   editing: boolean;
+  
 
   constructor(public a: AlertController, private ps: ProductServices, 
     public cs: ClientServices, private orderService: OrderServices) { 
     super(a);
+    this.ps.onCatalogArrived().subscribe(products=>{
+      this.products=products;
+      this.busy=false;
+    });
+    this.ps.prepareToGetCatalog();
   }
 
   ngOnInit() {
@@ -34,10 +40,7 @@ export class OrderPage extends BasePage implements OnInit {
     this.initForm();
     //cuando dejan una orden a medias y se regresan al menu de cliente
     this.cs.onSelectedClient().subscribe(client=>this.initForm());
-    this.ps.onCatalogArrived().subscribe(products=>{
-      this.products=products;
-      this.busy=false;
-    });
+    
     this.ps.onImposibleObtainCatalog().subscribe(()=>{
       this.busy=false;
       this.show("Es imposible obtener clientes al menos una vez tiene que estar conectado a internet","Problema de Sincronización","Catálogo de clientes");
@@ -92,14 +95,14 @@ export class OrderPage extends BasePage implements OnInit {
   }
   addOrderItem(orderItem){
     this.order.Lines.push(orderItem);
-    this.order.total += orderItem.subtotal;
-    this.selectedOrderItem=false;
-    this.editing=false;
+    this.backToOrder();
   }
   initOrderItem(product){
     this.selectedOrderItem=new OrderItem();
     this.selectedOrderItem.CodArticulo=product.id;
     this.selectedOrderItem.productName=product.name;
+    this.selectedOrderItem.CantSolicitada=null;
+    this.selectedOrderItem.CantBonificacion=null;
   }
   existProductOnLines(product){
     if(this.order.Lines.length==0)
@@ -109,8 +112,8 @@ export class OrderPage extends BasePage implements OnInit {
   }
   deleteOrderItem(orderItem){
     const indexToRemove=this.order.Lines.findIndex(o=>o.CodArticulo==orderItem.CodArticulo);
-    this.order.total-=orderItem.subtotal;
     this.order.Lines.splice(indexToRemove,1);
+    this.calcTotalOrder();
   }
   prepareToEditOrderItem(orderItem, slidingItem){
     slidingItem.close();
@@ -122,9 +125,7 @@ export class OrderPage extends BasePage implements OnInit {
 
   }
   editOrderItem(orderItem){
-    this.order.total += orderItem.subtotal;
-    this.selectedOrderItem=false;
-    this.editing=false;
+    this.backToOrder();
   }
   sendOrder(){
     if(this.valid()){
@@ -139,5 +140,16 @@ export class OrderPage extends BasePage implements OnInit {
   initForm(){
     this.order=new Order();
     this.editing=false;
+  }
+  backToOrder(){
+    this.selectedOrderItem=null;
+    this.editing=false;
+    this.calcTotalOrder();
+  }
+  calcTotalOrder(){
+    this.order.total=0;
+    this.order.Lines.forEach(line=>{
+      this.order.total+=line.subtotal;
+    });
   }
 }

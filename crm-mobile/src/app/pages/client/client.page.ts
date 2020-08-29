@@ -14,11 +14,12 @@ export class ClientPage extends BasePage implements OnInit {
   clientsResp: any[]=[];
   showMenu: boolean;
   viewVisit: boolean;
-  busy: boolean;
+  busy: boolean = true;
   slideOpts = {
     initialSlide: 0,
     speed: 400
   };
+  showClientInfo: boolean=true;
   constructor(public a: AlertController, public cs: ClientServices, private headerService: HeaderServices) { 
     super(a);
     this.cs.onCatalogArrived().subscribe(clients=>{
@@ -29,11 +30,10 @@ export class ClientPage extends BasePage implements OnInit {
       this.busy=false;
       this.show("Es imposible obtener clientes al menos una vez tiene que estar conectado a internet","Problema de Sincronización","Catálogo de clientes");
     });
+    this.cs.prepareToGetCatalog();
   }
 
-  ngOnInit() {
-    this.busy=true;
-  }
+  ngOnInit() {}
 
   searchClient(me){
     if(!this.clients)
@@ -56,6 +56,7 @@ export class ClientPage extends BasePage implements OnInit {
   selectClient(client){
     this.cs.selectedClient=client;
     this.cs.selectClient.next(client);
+    this.showClientInfo=true;
     this.clientsResp=[];
     this.showMenu=false;
     this.viewVisit=true;
@@ -63,6 +64,7 @@ export class ClientPage extends BasePage implements OnInit {
   visit(){
     this.showMenu=true;
     this.viewVisit=false;
+    this.showClientInfo=false;
   }
   changeTitle(title){
     this.headerService.changeTitle.next(title);

@@ -1,13 +1,13 @@
 .totalSaldo{
     color: red;
-    font-size: 22px;
+    font-size: 26px;
     text-align: right; 
     padding-right: 20px;
 }
 .catalogDate{
-    font-size: 12px;
+    font-size: 14px;
     font-weight: lighter;
-    color: gray;
+    color: black;
     text-align: right; 
     padding-right: 20px;
 }
@@ -17,9 +17,16 @@
     color: rgb(5, 38, 99)
 }
 .range{
-    text-align: right;
+    font-size: 20px;
+    text-align: left;
 }
 .doc{
-    font-weight: lighter;
-    font-size: 16px;
+    font-size: 14px;
+}
+.docEnfasis{
+    color: rgb(5, 38, 99);
+    font-weight: normal;
+}
+.rangeDivider{
+    border-bottom: solid 1px #fff;
 }

@@ -11,7 +11,6 @@ export class OrderServices{
     private ordersToSync: Subject<any>=new Subject<any>();
     private raiseOrdersSync: Subject<any>=new Subject<any>();
     orders: any[];
-    private ordersCacheSubs: Subscription;
     private orderToSave:any;
     private urlWs: string;
     
@@ -32,8 +31,8 @@ export class OrderServices{
         return this.raiseOrdersSync.asObservable();
     }
     prepareOrdersToSync(){
-        this.ordersCacheSubs=this.storageService.onValueArrived().subscribe(cacheCatalog=>{
-            this.ordersCacheSubs.unsubscribe();
+        let call=this.storageService.onValueArrived().subscribe(cacheCatalog=>{
+            call.unsubscribe();
             this.setCacheOrders(cacheCatalog);
         });
         this.storageService.prepareGetObject('orders');
@@ -74,6 +73,7 @@ export class OrderServices{
             });
             this.storageService.setObject('orders',this.orders);
             this.raiseOrdersSync.next();
+            this.orders=[];
             this.prepareOrdersToSync();
         });
     }

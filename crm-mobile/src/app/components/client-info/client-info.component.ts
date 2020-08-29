@@ -10,6 +10,8 @@ import { ShowMoreComponent } from '../show-more/show-more.component';
 export class ClientInfoComponent implements OnInit {
   @Input()
   client: any;
+
+  @Input()
   showDetailInfo: boolean;
   constructor() { }
 

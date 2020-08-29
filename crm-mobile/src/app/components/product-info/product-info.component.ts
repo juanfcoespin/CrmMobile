@@ -16,6 +16,9 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
 
   @Output()
   onOrderItemAdded = new EventEmitter();
+
+  @Output()
+  onCancel = new EventEmitter();
   
   @Input()
   orderItem:OrderItem;
@@ -29,7 +32,6 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
   
   constructor(a: AlertController, public cs: ClientServices) {
     super(a); 
-    
   }
 
   ngOnInit() {
@@ -37,8 +39,10 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
       this.show("El Producto no ha sido seleccionaldo");
       return;
     }
-    
     this.setPrice();
+    this.setButtonText();
+  }
+  setButtonText(){
     switch(this.action){
       case eOrderItemAction.Add:
         this.saveText="Agregar";
@@ -54,6 +58,8 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
       if(!this.priceObj){
         this.setEmtyPriceObj();
         this.show("El cliente no tiene asignado lista de precio para este producto");
+        this.onCancel.emit();
+        return;
       }
       this.orderItem.price=this.priceObj.price;
         
@@ -67,8 +73,11 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
   }
   save(){
     if(this.valid()){
+      this.orderItem.itemCssClass='';
       this.orderItem.subtotal=this.orderItem.price*this.orderItem.CantSolicitada;
       this.onOrderItemAdded.emit(this.orderItem);
+      if(this.product.stock<this.orderItem.getCantBruta())
+        this.orderItem.itemCssClass='outOfStock';
     }
   }
   valid(){
@@ -76,7 +85,14 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
       this.show("La cantidad Solicitada es requerida !!",'Advertencia');
       return false;
     }
+    if(this.orderItem.CantBonificacion && this.orderItem.CantBonificacion>this.orderItem.CantSolicitada){
+      this.show("La Cantidad de Bonificación no puede ser mayor a la Cantidad Solicitada !!",'Advertencia');
+      return false;
+    }
     return true;
+  }
+  cancel(){
+    this.onCancel.emit();
   }
 
 }
