@@ -8,7 +8,6 @@ import { ConfigUtils } from '../utils/configUtils';
 
 @Injectable()
 export class OrderServices{
-    private ordersToSync: Subject<any>=new Subject<any>();
     private raiseOrdersSync: Subject<any>=new Subject<any>();
     orders: any[];
     private orderToSave:any;
@@ -24,9 +23,7 @@ export class OrderServices{
         });
         this.urlWs= ConfigUtils.getUrlFromEndPointName('order');
     }
-    onOrdersToSyncArrived():Observable<any>{
-        return this.ordersToSync.asObservable();
-    }
+    
     onOrdersSync():Observable<any>{
         return this.raiseOrdersSync.asObservable();
     }
@@ -53,11 +50,10 @@ export class OrderServices{
             this.orderToSave=null;
             this.storageService.setObject('orders',this.orders);
         }
-        this.ordersToSync.next(this.orders);
     }
     saveOrderOnCache(order){
         this.orderToSave=order;
-        this.prepareOrdersToSync();
+        this.prepareOrdersToSync(); // para siempre guardar en la lista que esta en cache
     }
     syncOrders(){
         console.log(this.orders);
@@ -73,8 +69,6 @@ export class OrderServices{
             });
             this.storageService.setObject('orders',this.orders);
             this.raiseOrdersSync.next();
-            this.orders=[];
-            this.prepareOrdersToSync();
         });
     }
 }
