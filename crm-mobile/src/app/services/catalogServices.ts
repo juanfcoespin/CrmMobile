@@ -21,7 +21,7 @@ export class CatalogServices{
     private busy:boolean;
     catalogDate: string;
     constructor(public http: HttpClient, public ns: NetworkServices,
-                public storageService: StorageServices, endPointName: string){
+        public storageService: StorageServices, endPointName: string){
         this.initVariables(endPointName);
         this.ns.onNetworkChange().subscribe(online=>{
             this.tryToDownloadCatalog(online);
@@ -95,4 +95,5 @@ export class CatalogServices{
             console.log(error);
         }
     }
+    getCatalogDate(){}
 }

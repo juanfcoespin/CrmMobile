@@ -7,6 +7,7 @@ import { Order, eOrderItemAction, OrderItem } from 'src/app/msg/orderMsg';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { OrderServices } from 'src/app/services/orderServices';
 import { HeaderServices } from 'src/app/services/headerServices';
+import { NotificationServices } from 'src/app/services/notificationServices';
 
 @Component({
   selector: 'app-order',
@@ -26,7 +27,8 @@ export class OrderPage extends BasePage implements OnInit {
   
 
   constructor(public a: AlertController, private ps: ProductServices, 
-    public cs: ClientServices, private orderService: OrderServices) { 
+              public cs: ClientServices, private orderService: OrderServices,
+              private notificationService: NotificationServices) { 
     super(a);
     this.ps.onCatalogArrived().subscribe(products=>{
       this.products=products;
@@ -132,6 +134,7 @@ export class OrderPage extends BasePage implements OnInit {
       this.order.CodCliente=this.cs.selectedClient.id;
       this.order.orderDate=StringUtils.getCurrentDate();
       this.orderService.saveOrderOnCache(this.order);
+      this.notificationService.pushNotification(1);
       this.show("Pedido Guardado Correctamente")
       console.log(this.order)
       this.initForm();  

@@ -33,6 +33,10 @@ const routes: Routes = [
   {
     path: 'cartera',
     loadChildren: () => import('./pages/cartera/cartera.module').then( m => m.CarteraPageModule)
+  },
+  {
+    path: 'sync-catalogs',
+    loadChildren: () => import('./pages/configPages/sync-catalogs/sync-catalogs.module').then( m => m.SyncCatalogsPageModule)
   }
 
 ];

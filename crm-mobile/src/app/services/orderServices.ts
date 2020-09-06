@@ -28,17 +28,17 @@ export class OrderServices{
         return this.raiseOrdersSync.asObservable();
     }
     prepareOrdersToSync(){
-        let call=this.storageService.onValueArrived().subscribe(cacheCatalog=>{
+        let call=this.storageService.onValueArrived().subscribe(orders=>{
             call.unsubscribe();
-            this.setCacheOrders(cacheCatalog);
+            this.setCacheOrders(orders);
         });
         this.storageService.prepareGetObject('orders');
     }
-    setCacheOrders(cacheCatalog){
-        if(!cacheCatalog){
+    setCacheOrders(orders){
+        if(!orders){
             this.orders=[];
         }else{
-            this.orders=cacheCatalog;
+            this.orders=orders;
             if(this.orders && this.orders.length>0){
                 this.orders = this.orders.filter(o=>o.synchronized==false);
             }

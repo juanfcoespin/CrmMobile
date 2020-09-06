@@ -12,6 +12,7 @@
 
     <ion-tab-button tab="notification" (click)="selectTab('Notificaciones')">
       <ion-icon name="notifications"></ion-icon>
+      <ion-badge *ngIf="numNotifications>0" id="notifications-badge" color="danger">{{numNotifications}}</ion-badge>
       <ion-label>Notificaciones</ion-label>
     </ion-tab-button>
     <ion-tab-button tab="config" (click)="selectTab('Configuraciones')">
