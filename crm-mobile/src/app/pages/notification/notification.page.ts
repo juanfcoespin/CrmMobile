@@ -27,12 +27,17 @@ export class NotificationPage extends BasePage implements OnInit {
       this.show('Necesita estar conectado a internet para enviar los pedidos!!');
       return;
     }
-    let call=this.orderService.onOrdersSync().subscribe(()=>{
+    let call=this.orderService.onOrdersSync().subscribe(error=>{
       call.unsubscribe();
       this.busy=false;
       this.syncText='Sincronizar';
-      this.show("Se han sincronizado los pedidos con el servidor")
-      this.clearOrders();
+      if(!error){
+        this.show("Se han sincronizado los pedidos con el servidor")
+        this.clearOrders();
+      }else{
+        this.show(error, 'Error');
+      }
+        
     });
     this.busy=true;
     this.syncText='Sincronizando...'

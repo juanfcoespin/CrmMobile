@@ -9,7 +9,8 @@ export class NotificationServices{
     constructor(private storageService: StorageServices){
         let call=this.storageService.onValueArrived().subscribe(orders=>{
             call.unsubscribe();
-            this.pushNotification(orders.length);
+            if(orders)
+                this.pushNotification(orders.length);
         });
     }
     prepareNotifications(){

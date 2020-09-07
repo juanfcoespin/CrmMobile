@@ -6,9 +6,8 @@ import { NetworkServices } from './networkServices';
 import { StorageServices } from './storageService';
 import { StringUtils } from '../utils/stringUtils';
 import { ConfigUtils } from '../utils/configUtils';
+import { CatalogUtils } from '../utils/catalogUtils';
 
-
-@Injectable()
 export class CatalogServices{
     private urlWs: string;
     private catalogName: string;
@@ -21,7 +20,8 @@ export class CatalogServices{
     private busy:boolean;
     catalogDate: string;
     constructor(public http: HttpClient, public ns: NetworkServices,
-        public storageService: StorageServices, endPointName: string){
+                public storageService: StorageServices, 
+                endPointName: string, public catalogUtils: CatalogUtils){
         this.initVariables(endPointName);
         this.ns.onNetworkChange().subscribe(online=>{
             this.tryToDownloadCatalog(online);
@@ -87,6 +87,7 @@ export class CatalogServices{
                 };
                 this.catalogDate=cacheItem.date;
                 this.storageService.setObject(this.catalogName, cacheItem);
+                this.catalogUtils.cacheCatalogArrived.next();
                 this.catalogSetted=true;
                 this.catalogArrived.next(catalog);
                 this.busy=false;

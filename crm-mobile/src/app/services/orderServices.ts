@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { NetworkServices } from './networkServices';
 import { StorageServices } from './storageService';
-import { Subject, Observable, Subscribable, Subscription } from 'rxjs';
+import { Subject, Observable, Subscribable, Subscription, throwError } from 'rxjs';
 import { TabServices } from './tabServices';
 import { ConfigUtils } from '../utils/configUtils';
+import { catchError } from 'rxjs/operators';
 
 @Injectable()
 export class OrderServices{
@@ -68,7 +69,12 @@ export class OrderServices{
                 i++;
             });
             this.storageService.setObject('orders',this.orders);
-            this.raiseOrdersSync.next();
-        });
+            this.raiseOrdersSync.next(null);
+        },
+            error=>{
+                console.log(error);
+                this.raiseOrdersSync.next('Ha ocurido un error, intente mas tarde!');
+            }
+        );
     }
-}
+ }

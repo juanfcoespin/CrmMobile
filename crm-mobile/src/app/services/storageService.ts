@@ -5,10 +5,8 @@ import { Subject, Observable } from 'rxjs';
 @Injectable()
 export class StorageServices{
     error: string;
-    valueArrive: Subject<any>;
-    constructor(private storage: Storage){
-        this.valueArrive=new Subject<any>();
-    }
+    valueArrive: Subject<any>=new Subject<any>();
+    constructor(private storage: Storage){}
     
     onValueArrived():Observable<any>{
         return this.valueArrive.asObservable();

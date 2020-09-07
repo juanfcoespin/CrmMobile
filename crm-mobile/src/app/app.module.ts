@@ -22,6 +22,7 @@ import { HeaderServices } from './services/headerServices';
 import { TabServices } from './services/tabServices';
 import { CarteraServices } from './services/carteraServices';
 import { NotificationServices } from './services/notificationServices';
+import { CatalogUtils } from './utils/catalogUtils';
 
 @NgModule({
   declarations: [AppComponent, HeaderComponent],
@@ -46,7 +47,8 @@ import { NotificationServices } from './services/notificationServices';
     HeaderServices,
     TabServices,
     CarteraServices, 
-    NotificationServices
+    NotificationServices,
+    CatalogUtils
   ],
   bootstrap: [AppComponent]
 })

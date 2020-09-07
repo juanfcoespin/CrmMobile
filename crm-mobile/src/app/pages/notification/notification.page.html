@@ -20,7 +20,9 @@
       </table>
     </ion-item>
   </ion-item-group>
-  <ion-button *ngIf="this.orderService.orders && this.orderService.orders.length>0" expand="block" fill="clear" (click)="syncOrders();">
+  <ion-button *ngIf="this.orderService.orders && this.orderService.orders.length>0" 
+    expand="block" fill="clear" (click)="syncOrders();"
+    [attr.disabled]="busy">
     <ion-spinner *ngIf="busy" name="crescent"></ion-spinner>
     {{syncText}}
   </ion-button>
