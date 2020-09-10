@@ -1,6 +1,5 @@
-
 <ion-content>
-  <app-loading [show]="busy" text="Cargando Clientes..."></app-loading>
+  <!-- <app-loading [show]="busy" text="Cargando Clientes..."></app-loading> -->
   <ion-searchbar *ngIf="this.clients.length>0" placeholder="Buscar Cliente" animated
     (ionChange)="searchClient($event);"></ion-searchbar>
   <ion-list>
@@ -27,7 +26,7 @@
         description="Realice los pedidos de productos requeridos por el cliente, registre bonificaciones y valide stock"></app-menu-item>
     </ion-slide>
     <ion-slide>
-      <app-menu-item iconName="gift"
+      <app-menu-item iconName="gift" url="tabs/order_report"
         name="Plan Puntos" subtitle="Información del plan puntos"
         description="Revice información del estado de puntos del participante, cuanto le falta para cumplir la meta de compras del mes, etc."></app-menu-item>
     </ion-slide>

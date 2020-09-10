@@ -12,6 +12,7 @@ export class TabsPage{
   numNotifications:number=0;
   constructor(private headerServices: HeaderServices, 
               private tabService: TabServices,
+              //private 
               private notificacionService: NotificationServices) {
     this.notificacionService.onNumNofificationChange().subscribe(numNotifications=>{
       this.numNotifications=numNotifications;

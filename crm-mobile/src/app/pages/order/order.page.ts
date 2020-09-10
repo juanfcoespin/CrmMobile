@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
-import { ProductServices } from 'src/app/services/productServices';
 import { BasePage } from '../basePage';
 import { ClientServices } from 'src/app/services/clientServices';
 import { Order, eOrderItemAction, OrderItem } from 'src/app/msg/orderMsg';
@@ -8,6 +7,7 @@ import { StringUtils } from 'src/app/utils/stringUtils';
 import { OrderServices } from 'src/app/services/orderServices';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { NotificationServices } from 'src/app/services/notificationServices';
+import { CatalogServices } from 'src/app/services/catalogServices';
 
 @Component({
   selector: 'app-order',
@@ -20,34 +20,22 @@ export class OrderPage extends BasePage implements OnInit {
   productsResp: any[]=[];
   selectedProduct: any;
   selectedOrderItem: any;
-  busy: boolean;
   order: Order;
   orderAction: eOrderItemAction;
   editing: boolean;
   
 
-  constructor(public a: AlertController, private ps: ProductServices, 
+  constructor(public a: AlertController, catalogService: CatalogServices, 
               public cs: ClientServices, private orderService: OrderServices,
               private notificationService: NotificationServices) { 
     super(a);
-    this.ps.onCatalogArrived().subscribe(products=>{
-      this.products=products;
-      this.busy=false;
-    });
-    this.ps.prepareToGetCatalog();
+    this.products=catalogService.getCatalogByName('products');
   }
 
   ngOnInit() {
-    this.busy=true; //catalog services is working
     this.initForm();
     //cuando dejan una orden a medias y se regresan al menu de cliente
     this.cs.onSelectedClient().subscribe(client=>this.initForm());
-    
-    this.ps.onImposibleObtainCatalog().subscribe(()=>{
-      this.busy=false;
-      this.show("Es imposible obtener clientes al menos una vez tiene que estar conectado a internet","Problema de Sincronización","Catálogo de clientes");
-    });
-
   }
   searchProduct(me){
     if(!this.products)

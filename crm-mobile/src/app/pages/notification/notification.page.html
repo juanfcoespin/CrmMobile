@@ -1,5 +1,5 @@
-<ion-list>
-  <ion-item-group *ngIf="this.orderService.orders && this.orderService.orders.length>0">
+<ion-list *ngIf="this.orderService.orders && this.orderService.orders.length>0">
+  <ion-item-group>
     <ion-item-divider>
       <ion-label>Pedidos por Sincronizar</ion-label>
     </ion-item-divider>
@@ -20,10 +20,8 @@
       </table>
     </ion-item>
   </ion-item-group>
-  <ion-button *ngIf="this.orderService.orders && this.orderService.orders.length>0" 
-    expand="block" fill="clear" (click)="syncOrders();"
-    [attr.disabled]="busy">
+  <ion-button expand="block" fill="clear" (click)="syncOrders();" [attr.disabled]="busy">
     <ion-spinner *ngIf="busy" name="crescent"></ion-spinner>
-    {{syncText}}
+    {{busy ? 'Sincronizado...' : 'Sincronizar'}}
   </ion-button>
 </ion-list>

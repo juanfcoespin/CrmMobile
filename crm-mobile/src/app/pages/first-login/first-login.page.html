@@ -1,0 +1,67 @@
+<!--  -->
+<ion-content *ngIf="showForm">
+  <form [formGroup]="loginForm" *ngIf="!loged">
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input formControlName="User"></ion-input>
+    </ion-item>
+    <ion-item>
+      <table width="100%">
+        <tr>
+          <td width="100%">
+            <ion-label position="floating">Contraseña</ion-label>
+            <ion-input [type]="hide ? 'password' : 'text'" formControlName="Pwd"></ion-input>
+          </td>
+          <td valign="bottom">
+            <ion-button (click)="hide=!hide;" fill="clear">
+              <ion-icon [name]="hide ? 'eye-off-outline' : 'eye-outline'"></ion-icon>      
+            </ion-button>
+          </td>
+        </tr>
+      </table>
+    </ion-item>
+    <ion-button expand="block" fill="clear" (click)="loginOnServer();" [attr.disabled]="busy">
+      <ion-spinner *ngIf="busy" name="crescent"></ion-spinner>
+      {{busy? 'Ingresando...': 'Ingresar por Primera Vez'}}
+    </ion-button>
+  </form>
+  <form [formGroup]="pinForm" *ngIf="loged">
+    <h2>Registro de pin de acceso</h2>
+    <ion-item>
+      <table width="100%">
+        <tr>
+          <td width="100%">
+            <ion-label position="floating">Pin (4 números)</ion-label>
+            <ion-input [type]="hidePin ? 'password' : 'text'" formControlName="pin"></ion-input>
+          </td>
+          <td valign="bottom">
+            <ion-button (click)="hidePin=!hidePin;" fill="clear">
+              <ion-icon [name]="hidePin ? 'eye-off-outline' : 'eye-outline'"></ion-icon>      
+            </ion-button>
+          </td>
+        </tr>
+      </table>
+    </ion-item>
+    <ion-item>
+      <table width="100%">
+        <tr>
+          <td width="100%">
+            <ion-label position="floating">Confirmación Pin (4 números)</ion-label>
+            <ion-input [type]="hideConfirmationPin ? 'password' : 'text'" formControlName="confirmationPin"></ion-input>
+          </td>
+          <td valign="bottom">
+            <ion-button (click)="hideConfirmationPin=!hideConfirmationPin;" fill="clear">
+              <ion-icon [name]="hideConfirmationPin ? 'eye-off-outline' : 'eye-outline'"></ion-icon>      
+            </ion-button>
+          </td>
+        </tr>
+      </table>
+    </ion-item>
+    <ion-button expand="block" fill="clear" (click)="pinRegistration();">
+      Registrar Pin
+    </ion-button>
+  </form>
+</ion-content>
+
+
+

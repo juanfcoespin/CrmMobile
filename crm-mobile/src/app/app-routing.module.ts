@@ -2,6 +2,11 @@ import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
+  
+  {
+    path: 'first-login',
+    loadChildren: () => import('./pages/first-login/first-login.module').then( m => m.FirstLoginPageModule)
+  },
   {
     path: '',
     loadChildren: () => import('./tabs/tabs.module').then(m => m.TabsPageModule)
@@ -37,8 +42,15 @@ const routes: Routes = [
   {
     path: 'sync-catalogs',
     loadChildren: () => import('./pages/configPages/sync-catalogs/sync-catalogs.module').then( m => m.SyncCatalogsPageModule)
+  },
+  {
+    path: 'order-report',
+    loadChildren: () => import('./pages/reports/order-report/order-report.module').then( m => m.OrderReportPageModule)
+  },
+  {
+    path: 'login',
+    loadChildren: () => import('./pages/login/login.module').then( m => m.LoginPageModule)
   }
-
 ];
 @NgModule({
   imports: [

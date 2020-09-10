@@ -24,6 +24,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/order/order.module').then(m => m.OrderPageModule)
       },
       {
+        path: 'order_report',
+        loadChildren: () => import('../pages/reports/order-report/order-report.module').then(m => m.OrderReportPageModule)
+      },
+      {
         path: 'notification',
         loadChildren: () => import('../pages/notification/notification.module').then(m => m.NotificationPageModule)
       },

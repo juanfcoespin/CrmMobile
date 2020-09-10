@@ -1,18 +1,17 @@
 import { Network } from '@ionic-native/network/ngx';
+import { Observable, Subject } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { NetworkServices } from './networkServices';
 import { StorageServices } from './storageService';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { CatalogServices } from './catalogServices';
 import { CatalogUtils } from '../utils/catalogUtils';
 
-
 @Injectable()
-export class CarteraServices extends CatalogServices{
+export class VendorServices {
+    pin: number;
+    currentVendor: any;
+    constructor(){}
     
-    constructor(public http: HttpClient, public ns: NetworkServices, 
-                public storage: StorageServices, public catalogUtils: CatalogUtils){
-        super(http,ns,storage,'cartera', catalogUtils);
-    }
-
 }

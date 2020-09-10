@@ -1,0 +1,23 @@
+<ion-content>
+  <app-loading [show]="busy" [text]="catalogMessage"></app-loading>
+  <h3>Bienvenido {{vendorName}}</h3>
+  <ion-item *ngIf="!busy">
+    <table width="100%">
+      <tr>
+        <td width="100%">
+          <ion-label position="floating">Pin de acceso</ion-label>
+          <ion-input [type]="hide ? 'password' : 'text'" [(ngModel)]="pin"></ion-input>
+        </td>
+        <td valign="bottom">
+          <ion-button (click)="hide=!hide;" fill="clear">
+            <ion-icon [name]="hide ? 'eye-off-outline' : 'eye-outline'"></ion-icon>      
+          </ion-button>
+        </td>
+      </tr>
+    </table>
+  </ion-item>
+  <ion-button *ngIf="!busy" expand="block" fill="clear" (click)="login();">
+    Ingresar
+  </ion-button>
+</ion-content>
+

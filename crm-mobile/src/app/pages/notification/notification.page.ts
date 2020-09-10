@@ -5,6 +5,7 @@ import { HeaderServices } from 'src/app/services/headerServices';
 import { NetworkServices } from 'src/app/services/networkServices';
 import { BasePage } from '../basePage';
 import { AlertController } from '@ionic/angular';
+import { NotificationServices } from 'src/app/services/notificationServices';
 
 @Component({
   selector: 'app-notification',
@@ -12,38 +13,22 @@ import { AlertController } from '@ionic/angular';
   styleUrls: ['./notification.page.scss'],
 })
 export class NotificationPage extends BasePage implements OnInit {
-  online: boolean=false;
-  syncText: string="Sincronizar";
   busy:boolean=false;
-  constructor(public ac: AlertController, private orderService: OrderServices, networkService: NetworkServices) {
+  constructor(public ac: AlertController, private orderService: OrderServices) {
     super(ac);
-    networkService.onNetworkChange().subscribe(online=>this.online=online);
+    this.orderService.onShowMessage().subscribe(msg=>this.show(msg));
+    this.orderService.onBusy().subscribe(busy=>this.busy=busy);
+    
   }
   ngOnInit() {
     this.orderService.prepareOrdersToSync();
   }
+
   syncOrders(){
-    if(!this.online){
-      this.show('Necesita estar conectado a internet para enviar los pedidos!!');
-      return;
-    }
-    let call=this.orderService.onOrdersSync().subscribe(error=>{
-      call.unsubscribe();
-      this.busy=false;
-      this.syncText='Sincronizar';
-      if(!error){
-        this.show("Se han sincronizado los pedidos con el servidor")
-        this.clearOrders();
-      }else{
-        this.show(error, 'Error');
-      }
-        
-    });
-    this.busy=true;
-    this.syncText='Sincronizando...'
     this.orderService.syncOrders();
   }
-  clearOrders(){
-    this.orderService.orders=[];
-  }
+  
+  // clearOrders(){
+  //   this.orderService.orders=[];
+  // }
 }

@@ -1,28 +1,28 @@
 import { Component, OnInit } from '@angular/core';
-import { CarteraServices } from 'src/app/services/carteraServices';
 import { ClientServices } from 'src/app/services/clientServices';
-import { typeWithParameters } from '@angular/compiler/src/render3/util';
+
+import { BasePage } from '../basePage';
+import { AlertController } from '@ionic/angular';
+import { CatalogServices } from 'src/app/services/catalogServices';
 
 @Component({
   selector: 'app-cartera',
   templateUrl: './cartera.page.html',
   styleUrls: ['./cartera.page.scss'],
 })
-export class CarteraPage implements OnInit {
-  busy: boolean=true;
+export class CarteraPage extends BasePage implements OnInit {
   cartera: any[];
   carteraTotal: any[];
+  carteraDate: string;
   totalSaldoVencido: number=0;
-  constructor(private carteraService: CarteraServices, private clientService: ClientServices) {
-    this.carteraService.onCatalogArrived().subscribe(cartera=>{
-      this.busy=false;
-      if(cartera){
-        this.carteraTotal=cartera;
-        this.setCarteraByClient();
-      }
-    });
+  constructor(ac:AlertController, private catalogService: CatalogServices,
+              private clientService: ClientServices) {
+    super(ac);
+    let carteraObj=catalogService.getCatalogObjByName('cartera');
+    this.carteraTotal=carteraObj.data;
+    this.carteraDate=carteraObj.date;
+    this.setCarteraByClient();
     this.clientService.onSelectedClient().subscribe(client=>this.setCarteraByClient());
-    this.carteraService.prepareToGetCatalog();
    }
 
   ngOnInit() {

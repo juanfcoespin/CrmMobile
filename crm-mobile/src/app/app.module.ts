@@ -15,14 +15,15 @@ import { HeaderComponent } from './components/header/header.component';
 import { HttpClientModule } from '@angular/common/http';
 import { ClientServices } from './services/clientServices';
 import { StorageServices } from './services/storageService';
-import { ProductServices } from './services/productServices';
 import { OrderServices } from './services/orderServices';
 import { StringUtils } from './utils/stringUtils';
 import { HeaderServices } from './services/headerServices';
 import { TabServices } from './services/tabServices';
-import { CarteraServices } from './services/carteraServices';
 import { NotificationServices } from './services/notificationServices';
 import { CatalogUtils } from './utils/catalogUtils';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { VendorServices } from './services/vendorServices';
+import { CatalogServices } from './services/catalogServices';
 
 @NgModule({
   declarations: [AppComponent, HeaderComponent],
@@ -30,6 +31,8 @@ import { CatalogUtils } from './utils/catalogUtils';
   imports: [
     BrowserModule, 
     HttpClientModule,
+    FormsModule,
+    ReactiveFormsModule,
     IonicModule.forRoot(), 
     IonicStorageModule.forRoot(),
     AppRoutingModule],
@@ -40,15 +43,15 @@ import { CatalogUtils } from './utils/catalogUtils';
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     NetworkServices,
     ClientServices,
-    ProductServices,
     StorageServices,
     OrderServices,
     StringUtils,
     HeaderServices,
     TabServices,
-    CarteraServices, 
     NotificationServices,
-    CatalogUtils
+    CatalogUtils,
+    VendorServices,
+    CatalogServices
   ],
   bootstrap: [AppComponent]
 })

@@ -2,7 +2,7 @@
   <ion-item-divider>
     <ion-label>Sincronizar Catalogos</ion-label>
   </ion-item-divider>
-  <ion-item *ngFor="let cItem of catalogArray">
+  <ion-item *ngFor="let cItem of catalogService.catalogs">
       <ion-label>
           <h5>Catálogo: {{cItem.name}}</h5>
           <p>Fecha ultima sincronización:</p>

@@ -1,6 +1,5 @@
 <ion-content>
-  <app-loading [show]="busy" text="Cargando Productos..."></app-loading>
-  <ion-searchbar *ngIf="!busy && !selectedOrderItem" placeholder="Buscar Producto" animated
+  <ion-searchbar *ngIf="!selectedOrderItem" placeholder="Buscar Producto" animated
     (ionChange)="searchProduct($event);"></ion-searchbar>
   <ion-list>
     <ion-item *ngFor="let p of productsResp" (click)="selectProduct(p);">
@@ -74,7 +73,6 @@
         <ion-item-option (click)="prepareToEditOrderItem(l, slidingItem)">
           Editar
         </ion-item-option>
-        <!-- <ion-item-option color="danger" (click)="deleteOrderItem(l)"> -->
         <ion-item-option style="background-color: red;" (click)="deleteOrderItem(l)">
           Borrar
         </ion-item-option>

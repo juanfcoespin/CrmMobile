@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { BasePage } from '../basePage';
-import { ClientServices } from 'src/app/services/clientServices';
 import { HeaderServices } from 'src/app/services/headerServices';
+import { CatalogServices } from 'src/app/services/catalogServices';
+import { ClientServices } from 'src/app/services/clientServices';
 
 @Component({
   selector: 'app-client',
@@ -14,23 +15,17 @@ export class ClientPage extends BasePage implements OnInit {
   clientsResp: any[]=[];
   showMenu: boolean;
   viewVisit: boolean;
-  busy: boolean = true;
   slideOpts = {
     initialSlide: 0,
     speed: 400
   };
   showClientInfo: boolean=true;
-  constructor(public a: AlertController, public cs: ClientServices, private headerService: HeaderServices) { 
-    super(a);
-    this.cs.onCatalogArrived().subscribe(clients=>{
-      this.clients=clients;
-      this.busy=false;
-    });
-    this.cs.onImposibleObtainCatalog().subscribe(()=>{
-      this.busy=false;
-      this.show("Es imposible obtener clientes al menos una vez tiene que estar conectado a internet","Problema de Sincronización","Catálogo de clientes");
-    });
-    this.cs.prepareToGetCatalog();
+  constructor(public ac: AlertController, 
+              public cs: ClientServices,
+              catalogServices: CatalogServices, 
+              private headerService: HeaderServices) { 
+    super(ac);
+    this.clients=catalogServices.getCatalogByName('clients');
   }
 
   ngOnInit() {}

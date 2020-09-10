@@ -4,11 +4,15 @@ const conf=[
         "value":[
             {
                 "endPointName": "cartera",
-                "url": "http://services.jbp.com.ec/api/vededor/getCarteraByCodVendedor/24"
+                "url": "http://services.jbp.com.ec/api/vendor/getCarteraByCodVendedor"
+            },
+            {
+                "endPointName": "login",
+                "url": "http://services.jbp.com.ec/api/vendor/login"
             },
             {
                 "endPointName": "clients",
-                "url": "http://services.jbp.com.ec/api/socioNegocio/getBycodVendedor/24"
+                "url": "http://services.jbp.com.ec/api/socioNegocio/getBycodVendedor"
             },
             {
                 "endPointName": "products",

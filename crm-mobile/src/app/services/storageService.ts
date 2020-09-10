@@ -14,12 +14,17 @@ export class StorageServices{
     setObject(key: string, value: any){
         try {
             this.error=null;
-            this.storage.set(key, JSON.stringify(value));
+            let obj=JSON.stringify(value);
+            this.storage.set(key, obj);
             return true;
         } catch (error) {
             this.error=error;
             return false;
         }
+    }
+    async removeObject(key: string){
+        var resp = await this.storage.remove(key);
+        console.log(resp);
     }
     async prepareGetObject(key: string) {
         let ms=null;
