@@ -26,21 +26,21 @@ export class LoginPage extends BasePage implements OnInit {
               ) { 
     super(ac);
     console.log(vendorService.pin);
-    networkService.onNetworkChange().subscribe(online=>{
-      if(this.needSync && online && 
-        vendorService.pin &&
-        vendorService.currentVendor && 
-        vendorService.currentVendor.IdVendor){
-        this.catalogService.prepareSyncCatalogs();
-      }
-    })
+    // networkService.onNetworkChange().subscribe(online=>{
+    //   if(this.needSync && online && 
+    //     vendorService.pin &&
+    //     vendorService.currentVendor && 
+    //     vendorService.currentVendor.IdVendor){
+    //     this.catalogService.prepareSyncCatalogs();
+    //   }
+    // })
     let call=storageService.onValueArrived().subscribe(obj=>{
       call.unsubscribe();
       console.log(obj);
       if(obj){
         this.vendorService.currentVendor=obj;
         this.vendorName=obj.Nombre;
-        this.catalogService.prepareCacheCatalogs();
+        
       }
     });
     catalogService.onShow().subscribe(msg=>this.show(msg));
@@ -55,12 +55,13 @@ export class LoginPage extends BasePage implements OnInit {
     catalogService.onNeedSyncAllCatalogs().subscribe(()=>{
       console.log('need sync');
       this.busy=true;
-      this.needSync=true;
+      this.catalogService.prepareSyncCatalogs();
     });
   }
 
   ngOnInit() {
     this.storageService.prepareGetObject('vendor');  
+    this.catalogService.prepareCacheCatalogs();
   }
 
   login(){
