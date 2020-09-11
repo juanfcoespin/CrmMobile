@@ -27,7 +27,10 @@ export class LoginPage extends BasePage implements OnInit {
     super(ac);
     console.log(vendorService.pin);
     networkService.onNetworkChange().subscribe(online=>{
-      if(this.needSync && online){
+      if(this.needSync && online && 
+        vendorService.pin &&
+        vendorService.currentVendor && 
+        vendorService.currentVendor.IdVendor){
         this.catalogService.prepareSyncCatalogs();
       }
     })
@@ -39,7 +42,6 @@ export class LoginPage extends BasePage implements OnInit {
         this.vendorName=obj.Nombre;
         this.catalogService.prepareCacheCatalogs();
       }
-      
     });
     catalogService.onShow().subscribe(msg=>this.show(msg));
     catalogService.onSyncMessage().subscribe(msg=>{

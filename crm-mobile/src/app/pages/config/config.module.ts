@@ -8,6 +8,7 @@ import { ConfigPageRoutingModule } from './config-routing.module';
 
 import { ConfigPage } from './config.page';
 import { SyncCatalogsPage } from '../configPages/sync-catalogs/sync-catalogs.page';
+import { ConfigVendorPage } from '../configPages/config-vendor/config-vendor.page';
 
 @NgModule({
   imports: [
@@ -16,6 +17,6 @@ import { SyncCatalogsPage } from '../configPages/sync-catalogs/sync-catalogs.pag
     IonicModule,
     ConfigPageRoutingModule
   ],
-  declarations: [ConfigPage, SyncCatalogsPage]
+  declarations: [ConfigPage, SyncCatalogsPage, ConfigVendorPage]
 })
 export class ConfigPageModule {}

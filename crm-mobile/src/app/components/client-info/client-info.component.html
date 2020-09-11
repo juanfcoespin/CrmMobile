@@ -2,7 +2,10 @@
 <div style="padding-left: 20px;">
   <table>
     <tr>
-      <td class="title">{{client.name}} ({{client.ruc}})</td>
+      <td class="title">{{client.name}}</td>
+    </tr>
+    <tr>
+      <td class="title">RUC: {{client.ruc}}</td>
     </tr>
     <tr>
       <td class="subTitle">{{client.comercialName}}</td>
@@ -22,7 +25,7 @@
   </ion-list>
   <ion-list>
     <ion-list-header>
-      <ion-label>Direccion(es):</ion-label>
+      <ion-label>Dirección(es):</ion-label>
     </ion-list-header>
     <ion-item *ngFor="let dir of client.directions">
       <table>
@@ -53,7 +56,7 @@
         </tr>
         <tr>
           <td class="subTitle">
-            {{c.phone}} {{c.cellular}}
+            {{c.phone}} / {{c.cellular}}
           </td>
         </tr>
         <tr>

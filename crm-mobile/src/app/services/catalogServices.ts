@@ -21,6 +21,7 @@ export class CatalogServices{
     private syncMessage: Subject<string>=new Subject<string>();
     private syncAllCompleate: Subject<any>=new Subject<any>();
     private needSyncAllCatalogs: Subject<any>=new Subject<any>();
+    private catalogsRemoved: Subject<any>=new Subject<any>();
     constructor(
             private http: HttpClient, 
             networkService: NetworkServices,
@@ -28,6 +29,9 @@ export class CatalogServices{
             private vendorService: VendorServices
         ){
             networkService.onNetworkChange().subscribe(online=>this.online=online);
+    }
+    onCatalogsRemoved():Observable<any>{
+        return this.catalogsRemoved.asObservable();
     }
     onNeedSyncAllCatalogs():Observable<string>{
         return this.needSyncAllCatalogs.asObservable();
@@ -152,5 +156,29 @@ export class CatalogServices{
             if(catalog.catalogName==catalogName)
                 return catalog;
         }
+    }
+    clearCacheCatalogs(){
+        this.catalogsToProcess=[];
+        this.catalogs.forEach(c=>{
+            this.catalogsToProcess.push(c.catalogName);
+        });
+        this.clearCacheCatalog(this.catalogsToProcess[0]);
+
+    }
+    private clearCacheCatalog(catalogName){
+        let call=this.storageService.onObjRemoved().subscribe(()=>{
+            call.unsubscribe();
+            this.removeCatalogToProcess(catalogName);
+            console.log('catalog '+catalogName+' removed');
+            if(this.catalogsToProcess && this.catalogsToProcess.length>0)
+                this.clearCacheCatalog(this.catalogsToProcess[0]);
+            else{
+                this.catalogsToProcess=[];
+                this.catalogsRemoved.next();
+                this.needSyncAllCatalogs.next();
+            }
+                
+        });
+        this.storageService.removeObject(catalogName);
     }
 }

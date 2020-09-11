@@ -18,6 +18,7 @@ export class NotificationPage extends BasePage implements OnInit {
     super(ac);
     this.orderService.onShowMessage().subscribe(msg=>this.show(msg));
     this.orderService.onBusy().subscribe(busy=>this.busy=busy);
+    this.orderService.onOrdersSync().subscribe(()=>this.clearOrders());
     
   }
   ngOnInit() {
@@ -28,7 +29,7 @@ export class NotificationPage extends BasePage implements OnInit {
     this.orderService.syncOrders();
   }
   
-  // clearOrders(){
-  //   this.orderService.orders=[];
-  // }
+  clearOrders(){
+    this.orderService.orders=[];
+  }
 }

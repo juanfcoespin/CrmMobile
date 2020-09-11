@@ -8,6 +8,7 @@ import { HttpClient } from '@angular/common/http';
 import { StorageServices } from 'src/app/services/storageService';
 import { Router } from '@angular/router';
 import { VendorServices } from 'src/app/services/vendorServices';
+import { CatalogServices } from 'src/app/services/catalogServices';
 
 @Component({
   selector: 'app-first-login',
@@ -27,26 +28,40 @@ export class FirstLoginPage extends BasePage implements OnInit {
   loged:boolean=false;
   times:number=0;
   
-  constructor(ac:AlertController, networkService: NetworkServices, 
-              private fb: FormBuilder, private http: HttpClient,
-              private storageService: StorageServices, private router: Router,
-              private vendorService: VendorServices) { 
-    super(ac);
+  constructor(
+    ac:AlertController, networkService: NetworkServices, 
+    private fb: FormBuilder, private http: HttpClient,
+    private storageService: StorageServices, private router: Router,
+    private vendorService: VendorServices,
+    catalogService: CatalogServices) { 
+      super(ac);
+      this.initForms();
+      networkService.onNetworkChange().subscribe(online=>this.online=online);
+      catalogService.onCatalogsRemoved().subscribe(()=>{
+        this.showForm=true;
+        this.loged=false;
+        this.initForms();
+      });
+    this.checkPin();
+  }
+  ngOnInit() {
+    
+  }
+  initForms(){
     this.setLoginForm();
     this.setPinForm();
-    networkService.onNetworkChange().subscribe(online=>this.online=online);
-    let call=storageService.onValueArrived().subscribe(obj=>{
-      console.log(obj);
+  }
+  checkPin(){
+    let call=this.storageService.onValueArrived().subscribe(obj=>{
       call.unsubscribe();
-      if(obj){ 
+      console.log(obj);
+      if(obj && obj>0){ 
         this.vendorService.pin=obj;
         this.goToLoginPage();
       }else{
         this.showForm=true;
       }
     });
-  }
-  ngOnInit() {
     this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
   }
   setLoginForm(){
@@ -79,11 +94,12 @@ export class FirstLoginPage extends BasePage implements OnInit {
         if(resp && resp.IdVendor>0){ //is a vendor
           this.show(' Registre su pin para futuros accesos','Mensaje','Bienvenido '+resp.Nombre);
           this.saveVendor(resp);
+          this.vendorService.currentVendor=resp;
           this.loged=true;
         }
           
         else
-          this.show('Usuario no registrado en el sistema!!')
+          this.show('Usuario no registrado en el sistema, o contraseña incorrecta!!')
       },error=>{
         this.busy=false;
         this.show("Error de comunicación, intente mas tarde",'Error');

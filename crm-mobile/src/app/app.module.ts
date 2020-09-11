@@ -20,7 +20,6 @@ import { StringUtils } from './utils/stringUtils';
 import { HeaderServices } from './services/headerServices';
 import { TabServices } from './services/tabServices';
 import { NotificationServices } from './services/notificationServices';
-import { CatalogUtils } from './utils/catalogUtils';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { VendorServices } from './services/vendorServices';
 import { CatalogServices } from './services/catalogServices';
@@ -48,8 +47,7 @@ import { CatalogServices } from './services/catalogServices';
     StringUtils,
     HeaderServices,
     TabServices,
-    NotificationServices,
-    CatalogUtils,
+    NotificationServices,    
     VendorServices,
     CatalogServices
   ],

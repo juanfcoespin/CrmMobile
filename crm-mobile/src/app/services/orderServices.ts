@@ -18,6 +18,7 @@ export class OrderServices{
     private showMessage: Subject<string>=new Subject<string>();
     private showStatusMessage: Subject<string>=new Subject<string>();
     private busy: Subject<boolean>=new Subject<boolean>();
+    private orderSetted: Subject<any>=new Subject<any>();
     private online:boolean=false;
     
     constructor(public http: HttpClient, 
@@ -34,6 +35,9 @@ export class OrderServices{
             this.prepareOrdersToSync(); //to load orders from cache when select notification tab
         });
         this.urlWs= ConfigUtils.getUrlFromEndPointName('order');
+    }
+    onOrdersSetted():Observable<any>{
+        return this.orderSetted.asObservable();
     }
     onBusy():Observable<boolean>{
         return this.busy.asObservable();
@@ -70,6 +74,10 @@ export class OrderServices{
             this.orders.push(this.orderToSave);
             this.orderToSave=null;
         }
+        let call=this.storageService.onObjSetted().subscribe(()=>{
+            call.unsubscribe();
+            this.orderSetted.next();
+        });
         this.storageService.setObject('orders',this.orders);
     }
     saveOrderOnCache(order){
@@ -103,9 +111,9 @@ export class OrderServices{
                 this.notificationService.pushNotification(-orderSynchronized.length);
             this.showMessage.next('Se han sincronizado los pedidos con el servidor');
             this.showStatusMessage.next('');
-            this.raiseOrdersSync.next(null);
             this.busy.next(false);
-            this.prepareOrdersToSync();
+            //this.prepareOrdersToSync();
+            this.raiseOrdersSync.next(null);
         },
             error=>{
                 console.log(error);

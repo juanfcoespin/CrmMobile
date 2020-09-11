@@ -50,6 +50,10 @@ const routes: Routes = [
   {
     path: 'login',
     loadChildren: () => import('./pages/login/login.module').then( m => m.LoginPageModule)
+  },
+  {
+    path: 'config-vendor',
+    loadChildren: () => import('./pages/configPages/config-vendor/config-vendor.module').then( m => m.ConfigVendorPageModule)
   }
 ];
 @NgModule({

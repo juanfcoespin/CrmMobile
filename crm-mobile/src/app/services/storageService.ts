@@ -6,16 +6,25 @@ import { Subject, Observable } from 'rxjs';
 export class StorageServices{
     error: string;
     valueArrive: Subject<any>=new Subject<any>();
+    objRemoved: Subject<any>=new Subject<any>();
+    objSetted: Subject<any>=new Subject<any>();
     constructor(private storage: Storage){}
-    
+    onObjSetted():Observable<any>{
+        return this.objSetted.asObservable();
+    }
     onValueArrived():Observable<any>{
         return this.valueArrive.asObservable();
     }
+    onObjRemoved():Observable<any>{
+        return this.objRemoved.asObservable();
+    }
+
     setObject(key: string, value: any){
         try {
             this.error=null;
             let obj=JSON.stringify(value);
-            this.storage.set(key, obj);
+            let resp=this.storage.set(key, obj);
+            this.objSetted.next();
             return true;
         } catch (error) {
             this.error=error;
@@ -24,7 +33,7 @@ export class StorageServices{
     }
     async removeObject(key: string){
         var resp = await this.storage.remove(key);
-        console.log(resp);
+        this.objRemoved.next();
     }
     async prepareGetObject(key: string) {
         let ms=null;
