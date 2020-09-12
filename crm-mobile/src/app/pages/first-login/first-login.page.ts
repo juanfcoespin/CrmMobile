@@ -54,10 +54,8 @@ export class FirstLoginPage extends BasePage implements OnInit {
   checkPin(){
     let call=this.storageService.onValueArrived().subscribe(obj=>{
       call.unsubscribe();
-      console.log(obj);
-      if(obj && obj>0){ 
-        this.vendorService.pin=obj;
-        this.goToLoginPage();
+      if(obj){ 
+        this.goToLoginPage(obj);
       }else{
         this.showForm=true;
       }
@@ -85,28 +83,27 @@ export class FirstLoginPage extends BasePage implements OnInit {
   loginOnServer(){
     if(!this.validLogin())
       return;
-    console.log(this.loginForm.value);
     this.busy=true;
     const url=ConfigUtils.getUrlFromEndPointName('login');
     this.http.post<any>(url,this.loginForm.value).subscribe(resp=>{
         console.log(resp);
         this.busy=false;
-        if(resp && resp.IdVendor>0){ //is a vendor
-          this.show(' Registre su pin para futuros accesos','Mensaje','Bienvenido '+resp.Nombre);
+        if(resp && resp.IdVendor>0) //is a vendor profile
           this.saveVendor(resp);
-          this.vendorService.currentVendor=resp;
-          this.loged=true;
-        }
-          
         else
           this.show('Usuario no registrado en el sistema, o contraseña incorrecta!!')
       },error=>{
         this.busy=false;
         this.show("Error de comunicación, intente mas tarde",'Error');
       });
-
   }
-  saveVendor(vendor) {
+  saveVendor(vendor){
+    let call=this.storageService.onObjSetted().subscribe(()=>{
+      call.unsubscribe();
+      this.loged=true;
+      this.show('Registre su pin para futuros accesos','Mensaje','Bienvenido '+vendor.Nombre);
+    });
+    this.vendorService.currentVendor=vendor;
     this.storageService.setObject('vendor',vendor);
   }
   validLogin(){
@@ -122,11 +119,12 @@ export class FirstLoginPage extends BasePage implements OnInit {
   }
   pinRegistration(){
     if(this.validPin()){
-      console.log(this.pinForm.value);
       let pin=this.pinForm.value.pin;
+      let call=this.storageService.onObjSetted().subscribe(()=>{
+        call.unsubscribe();
+        this.goToLoginPage(pin);
+      });
       this.storageService.setObject('pin',pin);
-      this.vendorService.pin=pin;
-      this.goToLoginPage();
     }
   }
   validPin(){
@@ -140,7 +138,8 @@ export class FirstLoginPage extends BasePage implements OnInit {
     }
     return true;
   }
-  goToLoginPage(){
+  goToLoginPage(pin){
+    this.vendorService.pin=pin;
     this.router.navigateByUrl('login');
   }
 }

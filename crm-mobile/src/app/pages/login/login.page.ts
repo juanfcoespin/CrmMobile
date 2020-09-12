@@ -7,6 +7,7 @@ import { VendorServices } from 'src/app/services/vendorServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { NetworkServices } from 'src/app/services/networkServices';
 import { OrderServices } from 'src/app/services/orderServices';
+import { Subscriber, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -19,50 +20,55 @@ export class LoginPage extends BasePage implements OnInit {
   catalogMessage: string='Preparando Sincronización de catálogos';
   busy:boolean=false;
   vendorName:string;
-  private needSync:boolean=false;
+  
   constructor(ac:AlertController, private storageService: StorageServices,
               private route: Router, private vendorService: VendorServices,
-              private catalogService: CatalogServices, networkService: NetworkServices
+              private catalogService: CatalogServices
               ) { 
     super(ac);
     console.log(vendorService.pin);
-    // networkService.onNetworkChange().subscribe(online=>{
-    //   if(this.needSync && online && 
-    //     vendorService.pin &&
-    //     vendorService.currentVendor && 
-    //     vendorService.currentVendor.IdVendor){
-    //     this.catalogService.prepareSyncCatalogs();
-    //   }
-    // })
     let call=storageService.onValueArrived().subscribe(obj=>{
       call.unsubscribe();
       console.log(obj);
       if(obj){
         this.vendorService.currentVendor=obj;
         this.vendorName=obj.Nombre;
-        
       }
+      this.setCatalogServiceSubscriptions(); 
+      this.catalogService.prepareCacheCatalogs();
     });
-    catalogService.onShow().subscribe(msg=>this.show(msg));
-    catalogService.onSyncMessage().subscribe(msg=>{
+    this.storageService.prepareGetObject('vendor');
+  }
+  setCatalogServiceSubscriptions(){
+    let call=this.catalogService.onShow().subscribe(msg=>this.show(msg));
+    let call1=this.catalogService.onSyncMessage().subscribe(msg=>{
       console.log(msg);
       this.catalogMessage=msg;
     });
-    catalogService.onSyncAllCompleate().subscribe(()=>{
+    
+    let call2=this.catalogService.onErrorToSyncCatalog().subscribe(()=>{
+      call2.unsubscribe();
       this.busy=false;
-      this.needSync=false;
     });
-    catalogService.onNeedSyncAllCatalogs().subscribe(()=>{
-      console.log('need sync');
-      this.busy=true;
-      this.catalogService.prepareSyncCatalogs();
+    
+    let call3=this.catalogService.onNeedSyncAllCatalogs().subscribe(()=>{
+      call3.unsubscribe();
+      if(this.vendorService.pin && !this.busy){
+        console.log('need sync');
+        this.busy=true;
+        this.catalogService.prepareSyncCatalogs();
+      }
+    });
+    let call4=this.catalogService.onSyncAllCompleate().subscribe(()=>{
+      call.unsubscribe();
+      call1.unsubscribe();
+      call2.unsubscribe();
+      call3.unsubscribe();
+      call4.unsubscribe();
+      this.busy=false;
     });
   }
-
-  ngOnInit() {
-    this.storageService.prepareGetObject('vendor');  
-    this.catalogService.prepareCacheCatalogs();
-  }
+  ngOnInit() {  }
 
   login(){
     if(this.valid()){

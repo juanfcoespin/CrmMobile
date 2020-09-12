@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { StorageServices } from 'src/app/services/storageService';
+import { VendorServices } from 'src/app/services/vendorServices';
+import { ClientServices } from 'src/app/services/clientServices';
 
 @Component({
   selector: 'app-config-vendor',
@@ -14,7 +16,9 @@ export class ConfigVendorPage implements OnInit {
   constructor(
     private route: Router, 
     private catalogService: CatalogServices, 
-    private storageService: StorageServices) {
+    private storageService: StorageServices,
+    private vendorServices: VendorServices,
+    private clientService: ClientServices) {
 
   }
 
@@ -22,15 +26,17 @@ export class ConfigVendorPage implements OnInit {
   
   }
   changeVendor(){
+    this.vendorServices.pin=null;
+    this.vendorServices.currentVendor=null;
+    this.clientService.selectedClient=null;
     this.catalogsDeleting=true;
-    let call=this.storageService.onObjSetted().subscribe(()=>{
+    let call=this.storageService.onObjRemoved().subscribe(()=>{
       call.unsubscribe();
-      console.log('pin encered');
+      console.log('pin removed');
       let call2=this.storageService.onObjRemoved().subscribe(()=>{
         call2.unsubscribe();
-        console.log('vendor deleted');
+        console.log('vendor removed');
         let call3=this.catalogService.onCatalogsRemoved().subscribe(()=>{
-          console.log('catalogs removed');
           call3.unsubscribe();
           this.catalogsDeleting=false;
           this.route.navigateByUrl('first-login');
@@ -39,7 +45,7 @@ export class ConfigVendorPage implements OnInit {
       });
       this.storageService.removeObject('vendor');
     });
-    this.storageService.setObject('pin',0);
+    this.storageService.removeObject('pin');
   }
 
 }

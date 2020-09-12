@@ -11,9 +11,9 @@ import { VendorServices } from './vendorServices';
 @Injectable()
 export class CatalogServices{
     catalogs: any[]=[
-        {name: "Cartera", catalogName: 'cartera', busy: false, data:null, date: '(Nunca sincronizado)', requireVendor:true},
-        {name: "Clientes", catalogName: 'clients', busy: false, data:null, date: '(Nunca sincronizado)', requireVendor:true},
-        {name: "Productos", catalogName: 'products', busy: false, data:null, date: '(Nunca sincronizado)', requireVendor:false}
+        {name: "Cartera", catalogName: 'cartera', busy: false, data:null, date: null, requireVendor:true},
+        {name: "Clientes", catalogName: 'clients', busy: false, data:null, date: null, requireVendor:true},
+        {name: "Productos", catalogName: 'products', busy: false, data:null, date: null, requireVendor:false}
       ];
     online: boolean=false;
     private catalogsToProcess: any[]=[];
@@ -21,8 +21,9 @@ export class CatalogServices{
     private syncMessage: Subject<string>=new Subject<string>();
     private syncAllCompleate: Subject<any>=new Subject<any>();
     private needSyncAllCatalogs: Subject<any>=new Subject<any>();
+    private errorToSyncCatalog: Subject<any>=new Subject<any>();
     private catalogsRemoved: Subject<any>=new Subject<any>();
-    private syncCatalogInProcess:boolean=false;
+    
     constructor(
             private http: HttpClient, 
             networkService: NetworkServices,
@@ -30,6 +31,9 @@ export class CatalogServices{
             private vendorService: VendorServices
         ){
             networkService.onNetworkChange().subscribe(online=>this.online=online);
+    }
+    onErrorToSyncCatalog():Observable<any>{
+        return this.errorToSyncCatalog.asObservable();
     }
     onCatalogsRemoved():Observable<any>{
         return this.catalogsRemoved.asObservable();
@@ -51,7 +55,6 @@ export class CatalogServices{
         this.catalogs.forEach(c=>{
             this.catalogsToProcess.push(c.catalogName);
         });
-        
         this.setCacheCatalog(this.catalogsToProcess[0]);
     }
     prepareSyncCatalogs(){
@@ -59,12 +62,9 @@ export class CatalogServices{
         this.catalogs.forEach(c=>{
             this.catalogsToProcess.push(c.catalogName);
         });
-        console.log(this.catalogsToProcess);
-        this.syncCatalog(this.catalogsToProcess[0],true);
-        
+        this.syncCatalog(this.catalogsToProcess[0],false,true);
     }
-    syncCatalog(catalogName, syncAll:boolean=false){
-        this.syncCatalogInProcess=true;
+    syncCatalog(catalogName, showPopupMessageWhenSynchroniced:boolean=true, syncAll:boolean=false){
         if(!this.online){
           this.show.next("Debe estar conectado a internet para sincronizar el catálogo");
           return;
@@ -82,14 +82,14 @@ export class CatalogServices{
           
           let call2=this.storageService.onObjSetted().subscribe(()=>{
             call2.unsubscribe();
-            //this.show.next('Catalogo sincronizado');
+            if(showPopupMessageWhenSynchroniced)
+                this.show.next('Catalogo sincronizado');
             this.syncMessage.next('');
             this.setBusy(catalogName, false);
             this.removeCatalogToProcess(catalogName);
-            this.syncCatalogInProcess=false;
             if(syncAll){
                 if(this.catalogsToProcess.length>0)
-                    this.syncCatalog(this.catalogsToProcess[0],true);
+                    this.syncCatalog(this.catalogsToProcess[0],false,true);
                 else
                     this.syncAllCompleate.next();
                 
@@ -104,6 +104,7 @@ export class CatalogServices{
         },error=>{
           this.show.next('Error de comunicacion, intente mas tarde!!');
           this.setBusy(catalogName, false);
+          this.errorToSyncCatalog.next();
         });
     }
     setCacheCatalog(catalogName){
@@ -142,46 +143,6 @@ export class CatalogServices{
             this.catalogsToProcess.splice(index,1);
         }
     }
-    
-    // syncCatalog(catalogName, syncAll=false){
-    //     if(!this.online){
-    //       this.show.next("Debe estar conectado a internet para sincronizar el catálogo");
-    //       return;
-    //     }
-    //     let cacheCatalog=this.catalogs.filter(c=>c.catalogName==catalogName).shift();
-    //     if(syncAll){
-    //         this.removeCatalogToProcess(catalogName);
-    //         console.log(this.catalogsToProcess);
-    //         if(cacheCatalog.data && this.catalogsToProcess.length>0)
-    //             return this.syncCatalog(this.catalogsToProcess[0],true);
-    //         if(this.catalogsToProcess.length==0)
-    //             this.syncAllCompleate.next();
-    //     }  
-            
-    //     this.syncMessage.next('Sincronizando '+cacheCatalog.name+'...');
-    //     this.setBusy(catalogName, true);
-    //     let url=ConfigUtils.getUrlFromEndPointName(catalogName);
-    //     if(cacheCatalog.requireVendor)
-    //         url+='/'+this.vendorService.currentVendor.IdVendor;
-    //     console.log(url);
-    //     /*let call=this.http.get<any>(url).subscribe(catalog=>{
-    //       call.unsubscribe();
-    //       console.log(catalog);
-    //       let cacheItem={
-    //         data: catalog,
-    //         date: StringUtils.getCurrentDate()
-    //       };
-    //       this.storageService.setObject(catalogName, cacheItem);
-    //       if(!syncAll)
-    //         this.show.next('Catalogo sincronizado');
-    //       this.syncMessage.next('');
-    //       this.updateCacheCatalog(catalogName, cacheItem);
-    //       this.setBusy(catalogName, false);
-    //     },error=>{
-    //       this.show.next('Error de comunicacion, intente mas tarde!!');
-    //       this.setBusy(catalogName, false);
-    //     });*/
-    // }
     updateCacheCatalog(catalogName, catalog){
         this.catalogs.forEach(c=>{
             if(c.catalogName==catalogName){
@@ -208,6 +169,8 @@ export class CatalogServices{
     clearCacheCatalogs(){
         this.catalogsToProcess=[];
         this.catalogs.forEach(c=>{
+            c.data=null;
+            c.date=null;
             this.catalogsToProcess.push(c.catalogName);
         });
         this.clearCacheCatalog(this.catalogsToProcess[0]);
@@ -223,9 +186,7 @@ export class CatalogServices{
             else{
                 this.catalogsToProcess=[];
                 this.catalogsRemoved.next();
-                this.needSyncAllCatalogs.next();
             }
-                
         });
         this.storageService.removeObject(catalogName);
     }
