@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { HeaderServices } from '../services/headerServices';
-import { TabServices, eTabItem } from '../services/tabServices';
+
 import { NotificationServices } from '../services/notificationServices';
 
 @Component({
@@ -11,8 +11,6 @@ import { NotificationServices } from '../services/notificationServices';
 export class TabsPage{
   numNotifications:number=0;
   constructor(private headerServices: HeaderServices, 
-              private tabService: TabServices,
-              //private 
               private notificacionService: NotificationServices) {
     this.notificacionService.onNumNofificationChange().subscribe(numNotifications=>{
       this.numNotifications=numNotifications;
@@ -26,10 +24,5 @@ export class TabsPage{
   }
   selectTab(title){
     this.changeTitle(title);
-    switch(title){
-      case 'Notificaciones':
-        this.tabService.selectTab(eTabItem.Notification);
-        break;
-    }
   }
 }
