@@ -18,9 +18,7 @@ export class ShowMoreComponent implements OnInit {
     this.readMoreChange.emit(this._readMore);
   }
 
-  constructor() { 
-    this._readMore=false;
-  }
+  constructor() { }
 
   ngOnInit() {}
   

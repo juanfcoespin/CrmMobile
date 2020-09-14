@@ -6,7 +6,9 @@ import { ShowMoreComponent } from '../show-more/show-more.component';
   templateUrl: './client-info.component.html',
   styleUrls: ['./client-info.component.scss'],
 })
-
+@NgModule({
+  declarations: [ShowMoreComponent]
+})
 export class ClientInfoComponent implements OnInit {
   @Input()
   client: any;
@@ -16,6 +18,9 @@ export class ClientInfoComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {}
+  showDetail(){
+    this.showDetailInfo= !this.showDetailInfo;
+  }
   
 
 }

@@ -54,6 +54,10 @@ const routes: Routes = [
   {
     path: 'config-vendor',
     loadChildren: () => import('./pages/configPages/config-vendor/config-vendor.module').then( m => m.ConfigVendorPageModule)
+  },
+  {
+    path: 'product',
+    loadChildren: () => import('./pages/product/product.module').then( m => m.ProductPageModule)
   }
 ];
 @NgModule({

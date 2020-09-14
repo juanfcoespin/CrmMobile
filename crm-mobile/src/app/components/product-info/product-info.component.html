@@ -1,4 +1,16 @@
-<table>
+<ion-searchbar *ngIf="!selectedOrderItem" placeholder="Buscar Producto" animated
+    (ionChange)="searchProduct($event);"></ion-searchbar>
+<ion-list *ngIf="showList">
+  <ion-item *ngFor="let p of productsResp" (click)="selectProduct(p);">
+    <ion-label class="ion-text-wrap">
+      <ion-text color="primary">
+        <h3>{{p.name}}</h3>
+      </ion-text>
+      <p>{{p.id}}</p>
+    </ion-label>
+  </ion-item>
+</ion-list>
+<table *ngIf="product && !clearSelectedProduct">
   <tr>
     <td class="title">{{product.name}}</td>
   </tr>
@@ -6,22 +18,13 @@
     <td class="subTitle">Código: {{product.id}}</td>
   </tr>
   <tr *ngIf="priceObj">
-    <td class="subTitle">Precio Unitario: USD {{priceObj.price}} ({{priceObj.priceList}})</td>
+    <td class="subTitle">Precio Unitario: USD {{product.price}} ({{product.priceList}})</td>
   </tr>
   <tr>
     <td [class]="product.stock>0?'stockOk':'noStock'">Stock: {{product.stock}}</td>
   </tr>
 </table>
-<ion-item>
-  <ion-label>Cantidad Solicitada:</ion-label>
-  <ion-input type="number" min="0" [(ngModel)]="orderItem.CantSolicitada"></ion-input>
-</ion-item>
-<ion-item>
-  <ion-label>Cantidad Bonificación:</ion-label>
-  <ion-input type="number" min="0" [(ngModel)]="orderItem.CantBonificacion"></ion-input>
-</ion-item>
-<ion-button expand="block" fill="clear" (click)="save();">{{saveText}}</ion-button>
-<ion-button expand="block" fill="clear" (click)="cancel();">Cancelar</ion-button>
+
 
 
 

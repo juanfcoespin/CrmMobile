@@ -13,7 +13,19 @@
     
   </table>
 </div>
-<app-show-more [(readMore)]="showDetailInfo"></app-show-more>
+<!-- <app-show-more [(readMore)]="showDetailInfo"></app-show-more> -->
+<ion-item lines="none" style="color: rgb(13, 137, 253)"  *ngIf="!showDetailInfo" (click)="showDetail()">
+  <ion-label style="text-align: right;">
+    Mostrar Mas
+  </ion-label>
+  <ion-icon name="chevron-down-outline"></ion-icon>
+</ion-item>
+<ion-item lines="none" style="color: rgb(13, 137, 253)"  *ngIf="showDetailInfo" (click)="showDetail()">
+  <ion-label style="text-align: right;">
+    Mostrar Menos
+  </ion-label>
+  <ion-icon name="chevron-up-outline"></ion-icon>
+</ion-item>
 <div *ngIf="showDetailInfo" style="padding-bottom: 20px;">
   <ion-list *ngIf="client.birthDate">
     <ion-list-header>

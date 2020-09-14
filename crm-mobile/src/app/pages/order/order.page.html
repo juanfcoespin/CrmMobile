@@ -1,21 +1,20 @@
 <ion-content>
-  <ion-searchbar *ngIf="!selectedOrderItem" placeholder="Buscar Producto" animated
-    (ionChange)="searchProduct($event);"></ion-searchbar>
-  <ion-list>
-    <ion-item *ngFor="let p of productsResp" (click)="selectProduct(p);">
-      <ion-label class="ion-text-wrap">
-        <ion-text color="primary">
-          <h3>{{p.name}}</h3>
-        </ion-text>
-        <p>{{p.id}}</p>
-      </ion-label>
-    </ion-item>
-  </ion-list>
-  <app-product-info *ngIf="selectedOrderItem" 
-    [action]="orderAction" (onOrderItemAdded)="saveOrderItem($event)" 
-    (onCancel)="backToOrder()"
-    [product]="selectedProduct" [orderItem]="selectedOrderItem">
+  <app-product-info  
+     (onProductSelected)="onProductSelected($event)"
+     [clearSelectedProduct]="!editing">
   </app-product-info>
+  <ion-list *ngIf="editing">
+    <ion-item>
+      <ion-label>Cantidad Solicitada:</ion-label>
+      <ion-input type="number" min="0" [(ngModel)]="orderItem.CantSolicitada"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Cantidad Bonificación:</ion-label>
+      <ion-input type="number" min="0" [(ngModel)]="orderItem.CantBonificacion"></ion-input>
+    </ion-item>
+    <ion-button expand="block" fill="clear" (click)="save();">{{saveText}}</ion-button>
+    <ion-button expand="block" fill="clear" (click)="backToOrder();">Cancelar</ion-button>
+  </ion-list>
   <ion-item-group *ngIf="order.Lines.length>0 && !editing">
     <ion-item-divider>
       <ion-label>Cliente</ion-label>

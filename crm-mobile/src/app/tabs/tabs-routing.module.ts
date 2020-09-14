@@ -36,6 +36,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/config/config.module').then(m => m.ConfigPageModule)
       },
       {
+        path: 'product',
+        loadChildren: () => import('../pages/product/product.module').then(m => m.ProductPageModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'

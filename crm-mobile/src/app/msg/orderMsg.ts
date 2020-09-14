@@ -19,17 +19,12 @@ export class OrderItem{
     CodArticulo: string;
     CantSolicitada: number;
     CantBonificacion: number;
+    stock:number;
     price: number;
     productName: string;
     subtotal:number;
     itemCssClass: string;
-    constructor(){
-        this.CantSolicitada=0;
-        this.CantBonificacion=0;
-    }
-    getCantBruta(){
-        return this.CantSolicitada + this.CantBonificacion;
-    }
+    constructor(){}
 }
 export enum eOrderItemAction{
     Add,

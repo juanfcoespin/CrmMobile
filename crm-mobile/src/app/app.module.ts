@@ -22,9 +22,11 @@ import { NotificationServices } from './services/notificationServices';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { VendorServices } from './services/vendorServices';
 import { CatalogServices } from './services/catalogServices';
+import { LoadingComponent } from './components/loading/loading.component';
+import { ShowMoreComponent } from './components/show-more/show-more.component';
 
 @NgModule({
-  declarations: [AppComponent, HeaderComponent],
+  declarations: [AppComponent, HeaderComponent, LoadingComponent, ShowMoreComponent],
   entryComponents: [],
   imports: [
     BrowserModule, 

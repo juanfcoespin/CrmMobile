@@ -9,27 +9,24 @@ import { HeaderServices } from 'src/app/services/headerServices';
 import { NotificationServices } from 'src/app/services/notificationServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 
+
 @Component({
   selector: 'app-order',
   templateUrl: './order.page.html',
   styleUrls: ['./order.page.scss'],
 })
 export class OrderPage extends BasePage implements OnInit {
-
-  products: any[]=[];
-  productsResp: any[]=[];
-  selectedProduct: any;
-  selectedOrderItem: any;
   order: Order;
   orderAction: eOrderItemAction;
-  editing: boolean;
+  editing: boolean=true;
   
+  orderItem: OrderItem=new OrderItem();
+  saveText:string;
 
-  constructor(public a: AlertController, catalogService: CatalogServices, 
+  constructor(public a: AlertController, 
               public cs: ClientServices, private orderService: OrderServices,
               private notificationService: NotificationServices) { 
     super(a);
-    this.products=catalogService.getCatalogByName('products');
   }
 
   ngOnInit() {
@@ -37,11 +34,33 @@ export class OrderPage extends BasePage implements OnInit {
     //cuando dejan una orden a medias y se regresan al menu de cliente
     this.cs.onSelectedClient().subscribe(client=>this.initForm());
   }
-  searchProduct(me){
-    if(!this.products)
+  onProductSelected(product){
+    if(this.existProductOnLines(product)){
+      this.show('Ya esta registrado este producto!!');
       return;
-    let token = me.detail.value;
-    this.productsResp=this.filter(token);
+    }
+    console.log(product);
+    this.initOrderItemBySelectedProduct(product);
+    this.orderAction=eOrderItemAction.Add;
+    this.setButtonText();
+    this.editing=true;
+  }
+  initOrderItemBySelectedProduct(product){
+    this.orderItem.CodArticulo=product.id;
+    this.orderItem.productName=product.name;
+    this.orderItem.price=product.price;
+    this.orderItem.stock=product.stock;
+  }
+  validOrderItem(){
+    if(!this.orderItem.CantSolicitada || this.orderItem.CantSolicitada==0){
+      this.show("La cantidad Solicitada es requerida !!",'Advertencia');
+      return false;
+    }
+    if(this.orderItem.CantBonificacion && this.orderItem.CantBonificacion>this.orderItem.CantSolicitada){
+      this.show("La Cantidad de Bonificación no puede ser mayor a la Cantidad Solicitada !!",'Advertencia');
+      return false;
+    }
+    return true;
   }
   valid(){
     if(!this.cs.selectedClient){
@@ -50,49 +69,48 @@ export class OrderPage extends BasePage implements OnInit {
     }
     return true;
   }
-
-  filter(token: string){
-    this.selectedOrderItem=null;
-    if(token.length===0)//if text of search is deleted
-      return this.products;
-    token=token.toLocaleLowerCase();
-    return this.products.filter(product=>{
-      return product.name.toLocaleLowerCase().includes(token)
-    });
-  }
-  selectProduct(product){
-    if(this.existProductOnLines(product)){
-      this.show('Ya existe el producto '+product.name+' en la orden!!','Producto Duplicado');
-    }else{
-      this.selectedProduct=product;
-      this.initOrderItem(product);
-      this.orderAction=eOrderItemAction.Add;
+  save(){
+    if(this.validOrderItem()){
+      this.orderItem.itemCssClass='';
+      this.orderItem.subtotal=this.orderItem.price*this.orderItem.CantSolicitada;
+      
+      if(this.orderItem.stock<this.getCantBruta())
+        this.orderItem.itemCssClass='outOfStock';
+      this.saveOrderItem()
     }
-    this.productsResp=[];
-    this.editing=true;
-    
   }
-  saveOrderItem(orderItem){
+  getCantBruta(){
+    return this.orderItem.CantSolicitada+this.orderItem.CantBonificacion;
+  }
+  setButtonText(){
     switch(this.orderAction){
       case eOrderItemAction.Add:
-        this.addOrderItem(orderItem);
+        this.saveText="Agregar";
         break;
       case eOrderItemAction.Edit:
-          this.editOrderItem(orderItem);
+        this.saveText="Modificar";
+        break;
+    }
+  }
+  saveOrderItem(){
+    switch(this.orderAction){
+      case eOrderItemAction.Add:
+        this.addOrderItem();
+        break;
+      case eOrderItemAction.Edit:
+          this.editOrderItem();
           break;
     }
     this.orderAction=eOrderItemAction.None;
-  }
-  addOrderItem(orderItem){
-    this.order.Lines.push(orderItem);
     this.backToOrder();
   }
-  initOrderItem(product){
-    this.selectedOrderItem=new OrderItem();
-    this.selectedOrderItem.CodArticulo=product.id;
-    this.selectedOrderItem.productName=product.name;
-    this.selectedOrderItem.CantSolicitada=null;
-    this.selectedOrderItem.CantBonificacion=null;
+  addOrderItem(){
+    this.order.Lines.push(this.orderItem);
+  }
+  editOrderItem(){
+    const index=this.order.Lines.findIndex(o=>o.CodArticulo==this.orderItem.CodArticulo);
+    this.order.Lines[index]= JSON.parse(JSON.stringify(this.orderItem));
+    console.log(this.order);
   }
   existProductOnLines(product){
     if(this.order.Lines.length==0)
@@ -107,16 +125,13 @@ export class OrderPage extends BasePage implements OnInit {
   }
   prepareToEditOrderItem(orderItem, slidingItem){
     slidingItem.close();
-    this.editing=true;
-    this.selectedProduct=this.products.filter(p=>p.id==orderItem.CodArticulo).shift();
-    this.selectedOrderItem=orderItem;
+    this.orderItem=JSON.parse(JSON.stringify(orderItem))  ;
     this.orderAction=eOrderItemAction.Edit;
+    this.setButtonText();
     this.order.total-=orderItem.subtotal;
-
+    this.editing=true;
   }
-  editOrderItem(orderItem){
-    this.backToOrder();
-  }
+  
   sendOrder(){
     if(this.valid()){
       this.order.CodCliente=this.cs.selectedClient.id;
@@ -133,9 +148,10 @@ export class OrderPage extends BasePage implements OnInit {
     this.editing=false;
   }
   backToOrder(){
-    this.selectedOrderItem=null;
     this.editing=false;
+    this.orderItem=new OrderItem();
     this.calcTotalOrder();
+    
   }
   calcTotalOrder(){
     this.order.total=0;

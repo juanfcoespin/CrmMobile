@@ -29,12 +29,11 @@ export class AppComponent {
   ) {
     
     this.initializeApp();
-    this.appTitle='CMR - Mobile';
+    this.appTitle='JB - Mobile';
     this.showBackToClient=false;
     this.headerService.onChangeTitle().subscribe(title=>this.appTitle=title);
     this.headerService.onShowBackToClient().subscribe(show=>this.showBackToClient=show);
     this.orderService.onShowStatusMessage().subscribe(msg=>this.statusMessage=msg);
-    
   }
 
   initializeApp() {
