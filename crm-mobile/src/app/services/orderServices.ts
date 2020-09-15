@@ -6,6 +6,7 @@ import { Subject, Observable, Subscribable, Subscription, throwError } from 'rxj
 import { ConfigUtils } from '../utils/configUtils';
 
 import { NotificationServices } from './notificationServices';
+import { JsonPipe } from '@angular/common';
 
 
 @Injectable()
@@ -50,17 +51,17 @@ export class OrderServices{
                 if(!orders)
                     orders=[];
                 orders.push(orderToSave);
-                let call2=this.storageService.onObjSetted().subscribe(orders2=>{
+                let call2=this.storageService.onObjSetted().subscribe(()=>{
                     call2.unsubscribe();
-                    this.ordersSetted.next(orders2);
+                    this.ordersSetted.next(orders);
                 });
                 this.storageService.setObject('orders',orders);
             }else{
                 console.log('entro');
                 console.log(orders);
-                this.ordersSetted.next(orders);
+                if(orders)
+                    this.ordersSetted.next(orders);
             }
-                
         });
         this.storageService.prepareGetObject('orders');
     }

@@ -85,6 +85,8 @@ export class FirstLoginPage extends BasePage implements OnInit {
       return;
     this.busy=true;
     const url=ConfigUtils.getUrlFromEndPointName('login');
+    console.log(this.loginForm.value);
+    console.log(url);
     this.http.post<any>(url,this.loginForm.value).subscribe(resp=>{
         console.log(resp);
         this.busy=false;
@@ -93,8 +95,10 @@ export class FirstLoginPage extends BasePage implements OnInit {
         else
           this.show('Usuario no registrado en el sistema, o contraseña incorrecta!!')
       },error=>{
+        console.log('error first login');
+        console.log(error);
         this.busy=false;
-        this.show("Error de comunicación, intente mas tarde",'Error');
+        this.show("Error de comunicación, intente mas tarde: ",'Error');
       });
   }
   saveVendor(vendor){
