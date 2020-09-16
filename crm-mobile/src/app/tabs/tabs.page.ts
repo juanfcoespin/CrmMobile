@@ -20,7 +20,6 @@ export class TabsPage{
   changeTitle(title){
     this.headerServices.changeTitle.next(title);
     this.headerServices.showBackToClient.next(false);
-    
   }
   selectTab(title){
     this.changeTitle(title);

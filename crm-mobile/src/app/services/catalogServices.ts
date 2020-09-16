@@ -110,7 +110,6 @@ export class CatalogServices{
     setCacheCatalog(catalogName){
         let call=this.storageService.onValueArrived().subscribe(catalog=>{
             call.unsubscribe();
-            console.log(catalog);
             if(catalog){
                 this.catalogs.forEach(c=>{
                     if(c.catalogName==catalogName){
@@ -125,7 +124,7 @@ export class CatalogServices{
             else
                 this.evaluateIfNeedSyncAllCatalogs();
         });
-        console.log(catalogName);
+        console.log(catalogName+' from cache');
         this.storageService.prepareGetObject(catalogName);
     }
     evaluateIfNeedSyncAllCatalogs(){

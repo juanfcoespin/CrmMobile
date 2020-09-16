@@ -1,27 +1,4 @@
-<ion-list *ngIf="orders && orders.length>0">
-  <ion-item-group>
-    <ion-item-divider>
-      <ion-label>Pedidos por Sincronizar</ion-label>
-    </ion-item-divider>
-    <ion-item >
-      <table>
-        <thead>
-          <th>Cliente</th>
-          <th>Total</th>
-          <th>Fecha</th>
-        </thead>
-        <tbody>
-          <tr *ngFor="let order of orders">
-            <td>{{order.CodCliente}}</td>
-            <td>USD {{order.total.toFixed(2)}}</td>
-            <td>{{order.orderDate}}</td>
-          </tr>
-        </tbody>
-      </table>
-    </ion-item>
-  </ion-item-group>
-  <ion-button expand="block" fill="clear" (click)="syncOrders();" [attr.disabled]="busy">
-    <ion-spinner *ngIf="busy" name="crescent"></ion-spinner>
-    {{busy ? 'Sincronizado...' : 'Sincronizar'}}
-  </ion-button>
-</ion-list>
+<ion-content>
+    <app-cache-orders ordersType="toSync"></app-cache-orders>
+    <app-cache-orders ordersType="toUpdate"></app-cache-orders>
+</ion-content>

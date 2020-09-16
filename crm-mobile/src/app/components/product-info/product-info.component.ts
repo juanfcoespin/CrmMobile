@@ -54,8 +54,10 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
     this.showList=false;
     this.product=product;
     this.setPrice();
-    this.product.price=this.priceObj.price;
-    this.product.priceList=this.priceObj.priceList;
+    if(product && this.priceObj){
+      this.product.price=this.priceObj.price;
+      this.product.priceList=this.priceObj.priceList;
+    }
     this.onProductSelected.emit(product);
   }
   

@@ -15,7 +15,8 @@ export class OrderServices{
     private showMessage: Subject<string>=new Subject<string>();
     private showStatusMessage: Subject<string>=new Subject<string>();
     private busy: Subject<boolean>=new Subject<boolean>();
-    private ordersSetted: Subject<any[]>=new Subject<any[]>();
+    private ordersToSyncSetted: Subject<any[]>=new Subject<any[]>();
+    private ordersToUpdateSetted: Subject<any[]>=new Subject<any[]>();
     private online:boolean=false;
     
     constructor(public http: HttpClient, 
@@ -29,8 +30,11 @@ export class OrderServices{
         });
         this.urlWs= ConfigUtils.getUrlFromEndPointName('order');
     }
-    onOrdersSetted():Observable<any[]>{
-        return this.ordersSetted.asObservable();
+    onOrdersToSyncSetted():Observable<any[]>{
+        return this.ordersToSyncSetted.asObservable();
+    }
+    onOrdersToUpdateSetted():Observable<any[]>{
+        return this.ordersToUpdateSetted.asObservable();
     }
     onBusy():Observable<boolean>{
         return this.busy.asObservable();
@@ -42,32 +46,40 @@ export class OrderServices{
         return this.showStatusMessage.asObservable();
     }
     
-    prepareOrdersToSync(orderToSave=null){
+    prepareOrdersToSync(orderToSave=null, toUpdateLater=false){
         console.log('prepareOrdersToSync');
+        let cacheName=toUpdateLater ? 'ordersToUpdate' : 'orders';
         let call=this.storageService.onValueArrived().subscribe(orders=>{
             call.unsubscribe();
-            
             if(orderToSave){
                 if(!orders)
                     orders=[];
                 orders.push(orderToSave);
                 let call2=this.storageService.onObjSetted().subscribe(()=>{
                     call2.unsubscribe();
-                    this.ordersSetted.next(orders);
+                    this.showOrders(orders,toUpdateLater);
                 });
-                this.storageService.setObject('orders',orders);
+                this.storageService.setObject(cacheName,orders);
             }else{
-                console.log('entro');
-                console.log(orders);
-                if(orders)
-                    this.ordersSetted.next(orders);
+                this.showOrders(orders,toUpdateLater);
             }
         });
-        this.storageService.prepareGetObject('orders');
+        this.storageService.prepareGetObject(cacheName);
     }
-    
-    saveOrderOnCache(order){
-        this.prepareOrdersToSync(order);
+    private showOrders(orders, toUpdateLater){
+        if(toUpdateLater){
+            console.log('toUpdate');
+            console.log(orders);
+            this.ordersToUpdateSetted.next(orders);
+        }
+        else{
+            console.log('toSync');
+            console.log(orders);
+            this.ordersToSyncSetted.next(orders);
+        }
+    }
+    saveOrderOnCache(order, toUpdateLater){
+        this.prepareOrdersToSync(order, toUpdateLater);
     }
     syncOrders(){
         if(!this.online){
@@ -98,14 +110,13 @@ export class OrderServices{
                 if(ordersToSync.length==0){ //all orders are sync
                     let call3=this.storageService.onObjRemoved().subscribe(()=>{
                         call3.unsubscribe();
-                        this.ordersSetted.next(null);
+                        this.ordersToSyncSetted.next(null);
                     });
                     this.storageService.removeObject('orders');
                 }else{
-                    let call4=this.storageService.onObjSetted().subscribe(orders2=>{
+                    let call4=this.storageService.onObjSetted().subscribe(()=>{
                         call4.unsubscribe();
-                        console.log(orders2);
-                        this.ordersSetted.next(orders2)
+                        this.ordersToSyncSetted.next(ordersToSync)
                     });
                     this.storageService.setObject('orders',ordersToSync);
                 }

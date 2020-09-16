@@ -79,6 +79,18 @@ export class OrderPage extends BasePage implements OnInit {
       this.saveOrderItem()
     }
   }
+  saveOrderItem(){
+    switch(this.orderAction){
+      case eOrderItemAction.Add:
+        this.addOrderItem();
+        break;
+      case eOrderItemAction.Edit:
+          this.editOrderItem();
+          break;
+    }
+    this.orderAction=eOrderItemAction.None;
+    this.backToOrder();
+  }
   getCantBruta(){
     return this.orderItem.CantSolicitada+this.orderItem.CantBonificacion;
   }
@@ -92,18 +104,7 @@ export class OrderPage extends BasePage implements OnInit {
         break;
     }
   }
-  saveOrderItem(){
-    switch(this.orderAction){
-      case eOrderItemAction.Add:
-        this.addOrderItem();
-        break;
-      case eOrderItemAction.Edit:
-          this.editOrderItem();
-          break;
-    }
-    this.orderAction=eOrderItemAction.None;
-    this.backToOrder();
-  }
+  
   addOrderItem(){
     this.order.Lines.push(this.orderItem);
   }
@@ -133,18 +134,22 @@ export class OrderPage extends BasePage implements OnInit {
   }
   
   sendOrder(){
+    this.saveOrderOnCache(false);
+  }
+  saveOrder(){
+    this.saveOrderOnCache(true);
+  }
+  saveOrderOnCache(toUpdateLater){
     if(this.valid()){
       this.order.CodCliente=this.cs.selectedClient.id;
+      this.order.client=this.cs.selectedClient.name;
       this.order.orderDate=StringUtils.getCurrentDate();
-      this.orderService.saveOrderOnCache(this.order);
+      this.orderService.saveOrderOnCache(this.order, toUpdateLater);
       this.notificationService.pushNotification(1);
       this.show("Pedido Guardado Correctamente")
       console.log(this.order)
       this.initForm();  
     }
-  }
-  saveOrder(){
-    
   }
   initForm(){
     this.order=new Order();

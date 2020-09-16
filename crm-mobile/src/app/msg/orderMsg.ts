@@ -7,6 +7,7 @@ export class Order{
     total: number;
     synchronized: boolean;
     orderDate: string;
+    client: string;
     constructor(){
         this.Lines=[];
         this.total=0;

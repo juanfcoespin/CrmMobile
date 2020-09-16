@@ -1,13 +1,10 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
 import { IonicModule } from '@ionic/angular';
-
 import { NotificationPageRoutingModule } from './notification-routing.module';
-
 import { NotificationPage } from './notification.page';
-import { LoadingComponent } from 'src/app/components/loading/loading.component';
+import { CacheOrdersComponent } from 'src/app/components/cache-orders/cache-orders.component';
 
 @NgModule({
   imports: [
@@ -16,6 +13,6 @@ import { LoadingComponent } from 'src/app/components/loading/loading.component';
     IonicModule,
     NotificationPageRoutingModule
   ],
-  declarations: [NotificationPage, LoadingComponent]
+  declarations: [NotificationPage, CacheOrdersComponent]
 })
 export class NotificationPageModule {}
