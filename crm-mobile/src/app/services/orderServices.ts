@@ -47,8 +47,7 @@ export class OrderServices{
     }
     
     prepareOrdersToSync(orderToSave=null, toUpdateLater=false){
-        console.log('prepareOrdersToSync');
-        let cacheName=toUpdateLater ? 'ordersToUpdate' : 'orders';
+        let cacheName=this.getCacheName(toUpdateLater);
         let call=this.storageService.onValueArrived().subscribe(orders=>{
             call.unsubscribe();
             if(orderToSave){
@@ -66,15 +65,28 @@ export class OrderServices{
         });
         this.storageService.prepareGetObject(cacheName);
     }
+    getCacheName(toUpdateLater){
+        return toUpdateLater ? 'ordersToUpdate' : 'orders';
+    }
+    removeOrderFromCache(order, toUpdateLater){
+        let cacheName=this.getCacheName(toUpdateLater);
+        let call=this.storageService.onValueArrived().subscribe(orders=>{
+            if(orders){
+                let idToDelete=orders.indexOf(o=> 
+                    o.orderDate==order.orderDate && o.CodCliente==order.CodCliente);
+                if(idToDelete>=0){
+                    orders=orders.splice(idToDelete,1);
+                    console.log(orders);
+                }
+            }
+        });
+        this.storageService.prepareGetObject(cacheName);
+    }
     private showOrders(orders, toUpdateLater){
         if(toUpdateLater){
-            console.log('toUpdate');
-            console.log(orders);
             this.ordersToUpdateSetted.next(orders);
         }
         else{
-            console.log('toSync');
-            console.log(orders);
             this.ordersToSyncSetted.next(orders);
         }
     }

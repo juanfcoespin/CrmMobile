@@ -2,6 +2,12 @@ import { Component, Input, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { BasePage } from 'src/app/pages/basePage';
 import { OrderServices } from 'src/app/services/orderServices';
+import { ActionSheetController } from '@ionic/angular';
+import { StorageServices } from 'src/app/services/storageService';
+import { Router } from '@angular/router';
+import { ClientServices } from 'src/app/services/clientServices';
+import { CatalogServices } from 'src/app/services/catalogServices';
+import { NotificationServices } from 'src/app/services/notificationServices';
 
 @Component({
   selector: 'app-cache-orders',
@@ -16,8 +22,16 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   ordersType: string; //toSync or toUpdate
 
   ordersTitle: string;
+  deleteOrderPressed:boolean=false;
 
-  constructor(public ac: AlertController, private orderService: OrderServices) { 
+  constructor(public ac: AlertController, 
+              public actionSheetController: ActionSheetController,
+              private orderService: OrderServices, 
+              private storageService: StorageServices,
+              private clientService: ClientServices,
+              private catalogService: CatalogServices,
+              private notificationService: NotificationServices,
+              private route: Router) { 
     super(ac);
     
   }
@@ -28,8 +42,6 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   }
 
   ngOnInit() {
-    console.log(this.orders);
-    console.log(this.orders.length);
     this.setOrdersParamsByType();
   }
   
@@ -48,15 +60,61 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
       case 'toUpdate':
         this.ordersTitle='Pedidos por Actualizar';
         this.orderService.onOrdersToUpdateSetted().subscribe(orders=>{
-          console.log('actualizar');
           this.setOrders(orders);
         });
-        
         break;
     }
   }
   syncOrders(){
     this.orderService.syncOrders();
   }
+  editOrder(slidingItem, order){
+    if(!this.deleteOrderPressed){ //for extrange razon when press delete edit is invoked
+      slidingItem.close();
+      this.clientService.selectedClient=this.getOrderClient(order);
+      let call=this.storageService.onObjSetted().subscribe(()=>{
+        //console.log('order setted');
+        call.unsubscribe();
+        this.route.navigateByUrl('tabs/order');
+        this.notificationService.notifyEditOrder();
+      });
+      this.storageService.setObject('orderToEdit',order);
+    }
+    this.deleteOrderPressed=false;
+  }
+  getOrderClient(order: any): any {
+    let clients=this.catalogService.getCatalogByName('clients');
+    let ms=clients.filter(c=>c.id==order.CodCliente).shift();
+    return ms;
+  }
+  deleteOrder(slidingItem, order){
+    
+    this.deleteOrderPressed=true;
+    this.presentActionSheet(slidingItem);
+  }
+  async presentActionSheet(slidingItem) {
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Esta Seguro de borrar esta orden?',
+      cssClass: 'my-custom-class',
+      buttons: [{
+        text: 'Borrar',
+        role: 'destructive',
+        icon: 'trash',
+        handler: () => {
+          slidingItem.close();
+          console.log('Delete clicked');
+        }
+      }, {
+        text: 'Cancel',
+        icon: 'close',
+        role: 'cancel',
+        handler: () => {
+          slidingItem.close();
+        }
+      }]
+    });
+    await actionSheet.present();
+  }
+
 
 }

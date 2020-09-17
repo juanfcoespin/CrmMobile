@@ -8,6 +8,7 @@ import { OrderServices } from 'src/app/services/orderServices';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { NotificationServices } from 'src/app/services/notificationServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { StorageServices } from 'src/app/services/storageService';
 
 
 @Component({
@@ -25,14 +26,34 @@ export class OrderPage extends BasePage implements OnInit {
 
   constructor(public a: AlertController, 
               public cs: ClientServices, private orderService: OrderServices,
-              private notificationService: NotificationServices) { 
+              private notificationService: NotificationServices,
+              private storageService: StorageServices) { 
     super(a);
+    console.log('entro al constructor');
+    this.notificationService.onEditOrder().subscribe(()=>{
+      console.log('entro desde el servicio de notificacion');
+      this.initForm();
+    });
   }
 
   ngOnInit() {
     this.initForm();
     //cuando dejan una orden a medias y se regresan al menu de cliente
     this.cs.onSelectedClient().subscribe(client=>this.initForm());
+  }
+  initForm(){
+    let call=this.storageService.onValueArrived().subscribe(orderToEdit=>{
+      call.unsubscribe();
+      console.log(orderToEdit);
+      this.editing=false;
+      if(!orderToEdit){
+        this.order=new Order();
+      }else{
+        console.log('editing order from notification');
+        this.order=JSON.parse(JSON.stringify(orderToEdit));
+      }
+    });
+    this.storageService.prepareGetObject('orderToEdit');
   }
   onProductSelected(product){
     if(this.existProductOnLines(product)){
@@ -143,7 +164,8 @@ export class OrderPage extends BasePage implements OnInit {
     if(this.valid()){
       this.order.CodCliente=this.cs.selectedClient.id;
       this.order.client=this.cs.selectedClient.name;
-      this.order.orderDate=StringUtils.getCurrentDate();
+      if(!this.order.orderDate)
+        this.order.orderDate=StringUtils.getCurrentDate();//only to new orders
       this.orderService.saveOrderOnCache(this.order, toUpdateLater);
       this.notificationService.pushNotification(1);
       this.show("Pedido Guardado Correctamente")
@@ -151,10 +173,7 @@ export class OrderPage extends BasePage implements OnInit {
       this.initForm();  
     }
   }
-  initForm(){
-    this.order=new Order();
-    this.editing=false;
-  }
+  
   backToOrder(){
     this.editing=false;
     this.orderItem=new OrderItem();

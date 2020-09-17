@@ -8,13 +8,16 @@ export class NotificationServices{
     
     changeNumNotification: Subject<number>=new Subject<number>();
     numNotifactions: number=0;
-    private online:boolean=false;
+    private editOrder: Subject<any>=new Subject<any>();    
     
-    
-    constructor(private storageService: StorageServices, networkService: NetworkServices){
-        networkService.onNetworkChange().subscribe(online=>{
-            this.online=online;
-        })
+    constructor(private storageService: StorageServices){
+        
+    }
+    onEditOrder():Observable<any>{
+        return this.editOrder.asObservable();
+    }
+    notifyEditOrder(){
+        this.editOrder.next();
     }
     prepareNotifications(){
         this.setOrdersNotification();    

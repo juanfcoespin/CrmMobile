@@ -28,7 +28,16 @@ export class ClientPage extends BasePage implements OnInit {
     this.clients=catalogServices.getCatalogByName('clients');
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    if(this.cs.selectClient)
+      this.setSelectedClientView();
+  }
+  setSelectedClientView() {
+    this.showClientInfo=true;
+    this.clientsResp=[];
+    this.showMenu=false;
+    this.viewVisit=true;
+  }
 
   searchClient(me){
     if(!this.clients)
@@ -51,10 +60,7 @@ export class ClientPage extends BasePage implements OnInit {
   selectClient(client){
     this.cs.selectedClient=client;
     this.cs.selectClient.next(client);
-    this.showClientInfo=true;
-    this.clientsResp=[];
-    this.showMenu=false;
-    this.viewVisit=true;
+    this.setSelectedClientView();
   }
   visit(){
     this.showMenu=true;

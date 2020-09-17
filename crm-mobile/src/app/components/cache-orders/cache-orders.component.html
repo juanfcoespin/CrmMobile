@@ -3,22 +3,27 @@
     <ion-item-divider>
       <ion-label>{{ordersTitle}}</ion-label>
     </ion-item-divider>
-    <ion-item >
-      <table>
-        <thead>
-          <th>Cliente</th>
-          <th>Total</th>
-          <th>Fecha</th>
-        </thead>
-        <tbody>
-          <tr *ngFor="let order of orders" class="orderItem">
-            <td>{{order.CodCliente}}<br>{{order.client}}</td>
-            <td>USD {{order.total.toFixed(2)}}</td>
-            <td>{{order.orderDate}}</td>
-          </tr>
-        </tbody>
-      </table>
-    </ion-item>
+    <ion-item-sliding #slidingItem *ngFor="let order of orders">
+      <ion-item >
+        <table>
+          <tbody>
+            <tr>
+              <td>{{order.CodCliente}}<br>{{order.client}}</td>
+              <td>USD {{order.total.toFixed(2)}}</td>
+              <td>{{order.orderDate}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </ion-item>
+      <ion-item-options *ngIf="ordersType=='toUpdate'" (click)="editOrder(slidingItem, order)">
+        <ion-item-option>
+          Editar
+        </ion-item-option>
+        <ion-item-option style="background-color: red;" (click)="deleteOrder(slidingItem, order)">
+          Borrar
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
   </ion-item-group>
   <ion-button *ngIf="ordersType=='toSync'" expand="block" fill="clear" (click)="syncOrders();" [attr.disabled]="busy">
     <ion-spinner *ngIf="busy" name="crescent"></ion-spinner>
