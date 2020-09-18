@@ -71,11 +71,15 @@ export class OrderServices{
     removeOrderFromCache(order, toUpdateLater){
         let cacheName=this.getCacheName(toUpdateLater);
         let call=this.storageService.onValueArrived().subscribe(orders=>{
+            console.log(orders);
+            console.log(order);
+            call.unsubscribe();
             if(orders){
-                let idToDelete=orders.indexOf(o=> 
+                let idToDelete=orders.findIndex(o=> 
                     o.orderDate==order.orderDate && o.CodCliente==order.CodCliente);
+                    console.log(idToDelete);
                 if(idToDelete>=0){
-                    orders=orders.splice(idToDelete,1);
+                    orders.splice(idToDelete,1);
                     console.log(orders);
                 }
             }

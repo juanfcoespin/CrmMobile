@@ -71,7 +71,7 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   editOrder(slidingItem, order){
     if(!this.deleteOrderPressed){ //for extrange razon when press delete edit is invoked
       slidingItem.close();
-      this.clientService.selectedClient=this.getOrderClient(order);
+      this.clientService.selectedClient=this.getClientFromOrder(order);
       let call=this.storageService.onObjSetted().subscribe(()=>{
         //console.log('order setted');
         call.unsubscribe();
@@ -82,7 +82,7 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
     }
     this.deleteOrderPressed=false;
   }
-  getOrderClient(order: any): any {
+  getClientFromOrder(order: any): any {
     let clients=this.catalogService.getCatalogByName('clients');
     let ms=clients.filter(c=>c.id==order.CodCliente).shift();
     return ms;
@@ -90,9 +90,9 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   deleteOrder(slidingItem, order){
     
     this.deleteOrderPressed=true;
-    this.presentActionSheet(slidingItem);
+    this.presentActionSheet(slidingItem, order);
   }
-  async presentActionSheet(slidingItem) {
+  async presentActionSheet(slidingItem, order) {
     const actionSheet = await this.actionSheetController.create({
       header: 'Esta Seguro de borrar esta orden?',
       cssClass: 'my-custom-class',
@@ -102,7 +102,8 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
         icon: 'trash',
         handler: () => {
           slidingItem.close();
-          console.log('Delete clicked');
+          console.log('delete');
+          this.orderService.removeOrderFromCache(order,true);
         }
       }, {
         text: 'Cancel',

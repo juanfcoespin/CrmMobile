@@ -9,6 +9,7 @@ import { HeaderServices } from 'src/app/services/headerServices';
 import { NotificationServices } from 'src/app/services/notificationServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { StorageServices } from 'src/app/services/storageService';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -17,9 +18,10 @@ import { StorageServices } from 'src/app/services/storageService';
   styleUrls: ['./order.page.scss'],
 })
 export class OrderPage extends BasePage implements OnInit {
-  order: Order;
+  order: Order=new Order();
   orderAction: eOrderItemAction;
   editing: boolean=true;
+  editingCacheOrder: boolean=false;
   
   orderItem: OrderItem=new OrderItem();
   saveText:string;
@@ -27,9 +29,9 @@ export class OrderPage extends BasePage implements OnInit {
   constructor(public a: AlertController, 
               public cs: ClientServices, private orderService: OrderServices,
               private notificationService: NotificationServices,
-              private storageService: StorageServices) { 
+              private storageService: StorageServices,
+              private route: Router) { 
     super(a);
-    console.log('entro al constructor');
     this.notificationService.onEditOrder().subscribe(()=>{
       console.log('entro desde el servicio de notificacion');
       this.initForm();
@@ -44,13 +46,13 @@ export class OrderPage extends BasePage implements OnInit {
   initForm(){
     let call=this.storageService.onValueArrived().subscribe(orderToEdit=>{
       call.unsubscribe();
-      console.log(orderToEdit);
       this.editing=false;
       if(!orderToEdit){
         this.order=new Order();
+        this.editingCacheOrder=false;
       }else{
-        console.log('editing order from notification');
         this.order=JSON.parse(JSON.stringify(orderToEdit));
+        this.editingCacheOrder=true;
       }
     });
     this.storageService.prepareGetObject('orderToEdit');
@@ -168,10 +170,23 @@ export class OrderPage extends BasePage implements OnInit {
         this.order.orderDate=StringUtils.getCurrentDate();//only to new orders
       this.orderService.saveOrderOnCache(this.order, toUpdateLater);
       this.notificationService.pushNotification(1);
-      this.show("Pedido Guardado Correctamente")
-      console.log(this.order)
-      this.initForm();  
+      this.show("Pedido Guardado Correctamente");
+      if(this.editingCacheOrder){
+        this.removeOrderToUpdateFromCache();
+      }else
+        this.initForm();
     }
+  }
+  removeOrderToUpdateFromCache(){
+    let call=this.storageService.onObjRemoved().subscribe(()=>{//to prevent to load a updated order after do save action
+      call.unsubscribe();
+      this.initForm();  
+    });
+    this.storageService.removeObject('orderToEdit');
+  }
+  cancel(){
+    this.removeOrderToUpdateFromCache();
+    this.route.navigateByUrl('tabs/client');
   }
   
   backToOrder(){
