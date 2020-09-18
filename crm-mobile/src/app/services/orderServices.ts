@@ -7,10 +7,12 @@ import { ConfigUtils } from '../utils/configUtils';
 
 import { NotificationServices } from './notificationServices';
 import { JsonPipe } from '@angular/common';
+import { eOrderItemAction, Order } from '../msg/orderMsg';
 
 
 @Injectable()
 export class OrderServices{
+    
     private urlWs: string;
     private showMessage: Subject<string>=new Subject<string>();
     private showStatusMessage: Subject<string>=new Subject<string>();
@@ -18,6 +20,7 @@ export class OrderServices{
     private ordersToSyncSetted: Subject<any[]>=new Subject<any[]>();
     private ordersToUpdateSetted: Subject<any[]>=new Subject<any[]>();
     private online:boolean=false;
+    private _removeOrderToUpdateFromCache:Subject<any>=new Subject<any>();
     
     constructor(public http: HttpClient, 
                 public networkService: NetworkServices,
@@ -29,6 +32,9 @@ export class OrderServices{
             //     this.syncOrders();
         });
         this.urlWs= ConfigUtils.getUrlFromEndPointName('order');
+    }
+    onRemoveOrderToUpdateFromCache():Observable<any>{
+        return this._removeOrderToUpdateFromCache.asObservable();
     }
     onOrdersToSyncSetted():Observable<any[]>{
         return this.ordersToSyncSetted.asObservable();
@@ -46,7 +52,7 @@ export class OrderServices{
         return this.showStatusMessage.asObservable();
     }
     
-    prepareOrdersToSync(orderToSave=null, toUpdateLater=false){
+    prepareCacheOrders(orderToSave=null, toUpdateLater=false){
         let cacheName=this.getCacheName(toUpdateLater);
         let call=this.storageService.onValueArrived().subscribe(orders=>{
             call.unsubscribe();
@@ -69,33 +75,54 @@ export class OrderServices{
         return toUpdateLater ? 'ordersToUpdate' : 'orders';
     }
     removeOrderFromCache(order, toUpdateLater){
+        this.editOrderFromCache(order,toUpdateLater,eOrderItemAction.Delete);
+    }
+    updateOrderFromCache(order, toUpdateLater){
+        this.editOrderFromCache(order,toUpdateLater,eOrderItemAction.Edit);
+    }
+    private editOrderFromCache(order: Order, toUpdateLater: boolean, crudAction: eOrderItemAction) {
         let cacheName=this.getCacheName(toUpdateLater);
         let call=this.storageService.onValueArrived().subscribe(orders=>{
-            console.log(orders);
-            console.log(order);
             call.unsubscribe();
             if(orders){
-                let idToDelete=orders.findIndex(o=> 
+                let idOrder=orders.findIndex(o=> 
                     o.orderDate==order.orderDate && o.CodCliente==order.CodCliente);
-                    console.log(idToDelete);
-                if(idToDelete>=0){
-                    orders.splice(idToDelete,1);
-                    console.log(orders);
+                if(idOrder>=0){
+                    if(crudAction==eOrderItemAction.Delete)
+                        orders.splice(idOrder,1);
+                    if(crudAction==eOrderItemAction.Edit)
+                        orders[idOrder]=order;
+                    let call2=this.storageService.onObjSetted().subscribe(()=>{
+                        call2.unsubscribe();
+                        console.log('orders after edited');
+                        console.log(orders);
+                        this.showOrders(orders,toUpdateLater);
+                    });
+                    this.storageService.setObject(cacheName,orders);
                 }
             }
         });
         this.storageService.prepareGetObject(cacheName);
     }
+    removeOrderToUpdateFromCache(){
+        let call=this.storageService.onObjRemoved().subscribe(()=>{//to prevent to load a updated order after do save action
+          call.unsubscribe();
+          this._removeOrderToUpdateFromCache.next();
+        });
+        this.storageService.removeObject('orderToEdit');
+    }
     private showOrders(orders, toUpdateLater){
         if(toUpdateLater){
+            console.log('ToUpdate');
             this.ordersToUpdateSetted.next(orders);
-        }
-        else{
+        }else{
+            console.log('ToSync');
             this.ordersToSyncSetted.next(orders);
         }
+        console.log(orders);
     }
     saveOrderOnCache(order, toUpdateLater){
-        this.prepareOrdersToSync(order, toUpdateLater);
+        this.prepareCacheOrders(order, toUpdateLater);
     }
     syncOrders(){
         if(!this.online){

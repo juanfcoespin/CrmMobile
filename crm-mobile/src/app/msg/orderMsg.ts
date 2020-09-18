@@ -30,5 +30,6 @@ export class OrderItem{
 export enum eOrderItemAction{
     Add,
     Edit,
+    Delete,
     None
 }

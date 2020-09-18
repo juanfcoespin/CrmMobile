@@ -62,7 +62,6 @@ export class OrderPage extends BasePage implements OnInit {
       this.show('Ya esta registrado este producto!!');
       return;
     }
-    console.log(product);
     this.initOrderItemBySelectedProduct(product);
     this.orderAction=eOrderItemAction.Add;
     this.setButtonText();
@@ -127,7 +126,6 @@ export class OrderPage extends BasePage implements OnInit {
         break;
     }
   }
-  
   addOrderItem(){
     this.order.Lines.push(this.orderItem);
   }
@@ -155,12 +153,19 @@ export class OrderPage extends BasePage implements OnInit {
     this.order.total-=orderItem.subtotal;
     this.editing=true;
   }
-  
   sendOrder(){
+    if(this.editingCacheOrder)
+      this.orderService.removeOrderFromCache(this.order,true);
     this.saveOrderOnCache(false);
   }
   saveOrder(){
-    this.saveOrderOnCache(true);
+    if(this.editingCacheOrder){
+      this.orderService.updateOrderFromCache(this.order,true);
+      this.show("Pedido Guardado Correctamente");
+      this.removeOrderToUpdateFromCache();
+    }
+    else
+      this.saveOrderOnCache(true);
   }
   saveOrderOnCache(toUpdateLater){
     if(this.valid()){
@@ -178,15 +183,18 @@ export class OrderPage extends BasePage implements OnInit {
     }
   }
   removeOrderToUpdateFromCache(){
-    let call=this.storageService.onObjRemoved().subscribe(()=>{//to prevent to load a updated order after do save action
+    let call=this.orderService.onRemoveOrderToUpdateFromCache().subscribe(()=>{
       call.unsubscribe();
-      this.initForm();  
+      this.initForm();
     });
-    this.storageService.removeObject('orderToEdit');
+    this.orderService.removeOrderToUpdateFromCache();
   }
   cancel(){
-    this.removeOrderToUpdateFromCache();
-    this.route.navigateByUrl('tabs/client');
+    let call=this.orderService.onRemoveOrderToUpdateFromCache().subscribe(()=>{
+      call.unsubscribe();
+      this.route.navigateByUrl('tabs/client');
+    });
+    this.orderService.removeOrderToUpdateFromCache();
   }
   
   backToOrder(){

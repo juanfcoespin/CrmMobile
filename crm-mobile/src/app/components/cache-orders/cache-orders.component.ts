@@ -53,9 +53,9 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
         this.orderService.onBusy().subscribe(busy=>this.busy=busy);
         this.orderService.onOrdersToSyncSetted().subscribe(orders=>{
           this.setOrders(orders);
-          this.orderService.prepareOrdersToSync(null,true);
+          this.orderService.prepareCacheOrders(null,true);
         });
-        this.orderService.prepareOrdersToSync(null,false);
+        this.orderService.prepareCacheOrders(null,false);
         break;
       case 'toUpdate':
         this.ordersTitle='Pedidos por Actualizar';

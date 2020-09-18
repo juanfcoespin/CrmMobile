@@ -85,10 +85,7 @@ export class FirstLoginPage extends BasePage implements OnInit {
       return;
     this.busy=true;
     const url=ConfigUtils.getUrlFromEndPointName('login');
-    console.log(this.loginForm.value);
-    console.log(url);
     this.http.post<any>(url,this.loginForm.value).subscribe(resp=>{
-        console.log(resp);
         this.busy=false;
         if(resp && resp.IdVendor>0) //is a vendor profile
           this.saveVendor(resp);

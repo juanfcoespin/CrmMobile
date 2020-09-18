@@ -78,8 +78,6 @@ export class CatalogServices{
         console.log(url);
         let call=this.http.get<any>(url).subscribe(catalog=>{
           call.unsubscribe();
-          console.log(catalog);
-          
           let call2=this.storageService.onObjSetted().subscribe(()=>{
             call2.unsubscribe();
             if(showPopupMessageWhenSynchroniced)

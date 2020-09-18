@@ -14,7 +14,7 @@ export class ClientPage extends BasePage implements OnInit {
   clients: any[]=[];
   clientsResp: any[]=[];
   showMenu: boolean;
-  viewVisit: boolean;
+  viewVisit: boolean=false;
   slideOpts = {
     initialSlide: 0,
     speed: 400
@@ -29,7 +29,7 @@ export class ClientPage extends BasePage implements OnInit {
   }
 
   ngOnInit() {
-    if(this.cs.selectClient)
+    if(this.cs.selectedClient)
       this.setSelectedClientView();
   }
   setSelectedClientView() {
