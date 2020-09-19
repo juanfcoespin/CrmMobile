@@ -104,6 +104,7 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
           slidingItem.close();
           console.log('delete');
           this.orderService.removeOrderFromCache(order,true);
+          this.notificationService.pushNotification(-1);
         }
       }, {
         text: 'Cancel',

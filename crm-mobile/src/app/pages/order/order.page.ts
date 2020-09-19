@@ -199,11 +199,11 @@ export class OrderPage extends BasePage implements OnInit {
   cancel(){
     let call=this.orderService.onRemoveOrderToUpdateFromCache().subscribe(()=>{
       call.unsubscribe();
+      this.initForm();
       this.route.navigateByUrl('tabs/client');
     });
     this.orderService.removeOrderToUpdateFromCache();
   }
-  
   backToOrder(){
     this.editing=false;
     this.orderItem=new OrderItem();
