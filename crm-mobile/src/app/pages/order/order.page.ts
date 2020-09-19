@@ -154,9 +154,15 @@ export class OrderPage extends BasePage implements OnInit {
     this.editing=true;
   }
   sendOrder(){
-    if(this.editingCacheOrder)
+    if(this.editingCacheOrder){
+      let call=this.orderService.onCacheOrderEdited().subscribe(()=>{
+        call.unsubscribe();
+        this.saveOrderOnCache(false);
+      });
       this.orderService.removeOrderFromCache(this.order,true);
-    this.saveOrderOnCache(false);
+    }
+    else
+      this.saveOrderOnCache(false);
   }
   saveOrder(){
     if(this.editingCacheOrder){
@@ -174,7 +180,8 @@ export class OrderPage extends BasePage implements OnInit {
       if(!this.order.orderDate)
         this.order.orderDate=StringUtils.getCurrentDate();//only to new orders
       this.orderService.saveOrderOnCache(this.order, toUpdateLater);
-      this.notificationService.pushNotification(1);
+      if(!this.editingCacheOrder)
+        this.notificationService.pushNotification(1);
       this.show("Pedido Guardado Correctamente");
       if(this.editingCacheOrder){
         this.removeOrderToUpdateFromCache();

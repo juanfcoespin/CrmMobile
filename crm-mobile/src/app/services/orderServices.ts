@@ -19,8 +19,10 @@ export class OrderServices{
     private busy: Subject<boolean>=new Subject<boolean>();
     private ordersToSyncSetted: Subject<any[]>=new Subject<any[]>();
     private ordersToUpdateSetted: Subject<any[]>=new Subject<any[]>();
+
     private online:boolean=false;
     private _removeOrderToUpdateFromCache:Subject<any>=new Subject<any>();
+    private cacheOrderEdited:Subject<any>=new Subject<any>();
     
     constructor(public http: HttpClient, 
                 public networkService: NetworkServices,
@@ -32,6 +34,9 @@ export class OrderServices{
             //     this.syncOrders();
         });
         this.urlWs= ConfigUtils.getUrlFromEndPointName('order');
+    }
+    onCacheOrderEdited():Observable<any>{
+        return this.cacheOrderEdited.asObservable();
     }
     onRemoveOrderToUpdateFromCache():Observable<any>{
         return this._removeOrderToUpdateFromCache.asObservable();
@@ -97,6 +102,7 @@ export class OrderServices{
                         console.log('orders after edited');
                         console.log(orders);
                         this.showOrders(orders,toUpdateLater);
+                        this.cacheOrderEdited.next();
                     });
                     this.storageService.setObject(cacheName,orders);
                 }
