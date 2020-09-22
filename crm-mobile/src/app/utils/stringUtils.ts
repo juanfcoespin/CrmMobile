@@ -38,4 +38,7 @@ export class StringUtils {
         const time=new Date().toLocaleTimeString();
         return year+'-'+month+'-'+day+' '+time;
     }
+    static setThousandSeparator(value: any) {
+        return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
 }

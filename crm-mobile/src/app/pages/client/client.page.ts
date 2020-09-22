@@ -52,10 +52,35 @@ export class ClientPage extends BasePage implements OnInit {
     if(token.length===0)//if text of search is deleted
       return this.clients;
     token=token.toLocaleLowerCase();
-    return this.clients.filter(client=>{
-      this.showMenu=false;
-      return client.name.toLocaleLowerCase().includes(token) || client.comercialName.toLocaleLowerCase().includes(token)
+    this.showMenu=false;
+    let ms=[];
+    let pushed=false;
+
+    this.clients.forEach(client=>{
+      if(client.name.toLocaleLowerCase().includes(token)){
+        ms.push(client);
+        pushed=true;
+      }
+        
+      if(!pushed && client.comercialName.toLocaleLowerCase().includes(token)){
+        ms.push(client);
+        pushed=true;
+      }
+        
+      if(!pushed && client.directions){
+        client.directions.forEach(direction=>{
+          if(direction.city.toLocaleLowerCase().includes(token))
+            ms.push(client);
+        })
+      }
+      pushed=false;
     });
+    return ms.sort((a,b)=>{ //sort by name
+      if(a.name>b.name)
+        return 1;
+      return -1;
+    });
+    
   }
   selectClient(client){
     this.cs.selectedClient=client;

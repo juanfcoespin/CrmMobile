@@ -5,16 +5,16 @@ export class Order{
     Comentario: string;
     Lines: OrderItem[];
     total: number;
+    totalWithOutStock:number;
     synchronized: boolean;
     orderDate: string;
     client: string;
     constructor(){
         this.Lines=[];
         this.total=0;
+        this.totalWithOutStock=0;
         this.synchronized=false;
     }
-    
-    
 }
 export class OrderItem{
     CodArticulo: string;

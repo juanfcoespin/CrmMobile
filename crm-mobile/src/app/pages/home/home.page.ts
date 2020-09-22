@@ -12,9 +12,9 @@ import { HeaderServices } from 'src/app/services/headerServices';
 })
 export class HomePage extends BasePage implements OnInit {
   menu:any[]=[
+    {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline'},
     {name: 'Cartera', description: 'Revisión general de cartera', icon:'search'},
-    {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline'},
-    {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline'}
+    {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline'}
   ]
   constructor(ac:AlertController, private route: Router, private headerService: HeaderServices) { 
     super(ac);

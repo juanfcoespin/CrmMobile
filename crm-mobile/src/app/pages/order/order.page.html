@@ -1,7 +1,8 @@
 <ion-content>
   <app-product-info  
      (onProductSelected)="onProductSelected($event)"
-     [clearSelectedProduct]="!editing">
+     [clearSelectedProduct]="!editing"
+     [product]="selectedProduct">
   </app-product-info>
   <ion-list *ngIf="editing">
     <ion-item>
@@ -81,6 +82,9 @@
       <ion-label>
         <div style="text-align: right;">
           Total: USD {{order.total.toFixed(2)}}
+        </div><br>
+        <div *ngIf="order.totalWithOutStock>0" style="text-align: right;color: red;">
+          Total: USD {{order.totalWithOutStock.toFixed(2)}}
         </div>
       </ion-label>
     </ion-item>

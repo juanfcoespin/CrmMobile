@@ -99,8 +99,6 @@ export class OrderServices{
                         orders[idOrder]=order;
                     let call2=this.storageService.onObjSetted().subscribe(()=>{
                         call2.unsubscribe();
-                        console.log('orders after edited');
-                        console.log(orders);
                         this.showOrders(orders,toUpdateLater);
                         this.cacheOrderEdited.next();
                     });
@@ -119,13 +117,12 @@ export class OrderServices{
     }
     private showOrders(orders, toUpdateLater){
         if(toUpdateLater){
-            console.log('ToUpdate');
+            
             this.ordersToUpdateSetted.next(orders);
         }else{
-            console.log('ToSync');
+            
             this.ordersToSyncSetted.next(orders);
         }
-        console.log(orders);
     }
     saveOrderOnCache(order, toUpdateLater){
         this.prepareCacheOrders(order, toUpdateLater);

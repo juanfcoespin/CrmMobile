@@ -25,15 +25,15 @@ export class OrderPage extends BasePage implements OnInit {
   
   orderItem: OrderItem=new OrderItem();
   saveText:string;
+  selectedProduct:any;
 
-  constructor(public a: AlertController, 
+  constructor(public a: AlertController, private catalogService: CatalogServices,
               public cs: ClientServices, private orderService: OrderServices,
               private notificationService: NotificationServices,
               private storageService: StorageServices,
               private route: Router) { 
     super(a);
     this.notificationService.onEditOrder().subscribe(()=>{
-      console.log('entro desde el servicio de notificacion');
       this.initForm();
     });
   }
@@ -146,12 +146,22 @@ export class OrderPage extends BasePage implements OnInit {
     this.calcTotalOrder();
   }
   prepareToEditOrderItem(orderItem, slidingItem){
+    this.editing=true;
+    this.selectedProduct=this.getProductByOrderItem(orderItem);
     slidingItem.close();
     this.orderItem=JSON.parse(JSON.stringify(orderItem))  ;
     this.orderAction=eOrderItemAction.Edit;
     this.setButtonText();
-    this.order.total-=orderItem.subtotal;
-    this.editing=true;
+    if(orderItem.itemCssClass=='')//when has stock
+        this.order.total-=orderItem.subtotal;
+      else
+        this.order.totalWithOutStock-=orderItem.subtotal;
+    
+  }
+  getProductByOrderItem(orderItem){
+    const products=this.catalogService.getCatalogByName('products');
+    let ms= products.filter(p=>p.id==orderItem.CodArticulo).shift();
+    return ms;
   }
   sendOrder(){
     if(this.editingCacheOrder){
@@ -213,7 +223,10 @@ export class OrderPage extends BasePage implements OnInit {
   calcTotalOrder(){
     this.order.total=0;
     this.order.Lines.forEach(line=>{
-      this.order.total+=line.subtotal;
+      if(line.itemCssClass=='')//when has stock
+        this.order.total+=line.subtotal;
+      else
+        this.order.totalWithOutStock+=line.subtotal;
     });
   }
 }

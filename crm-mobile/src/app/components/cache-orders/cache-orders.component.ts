@@ -16,6 +16,7 @@ import { NotificationServices } from 'src/app/services/notificationServices';
 })
 export class CacheOrdersComponent extends BasePage implements OnInit {
   busy:boolean=false;
+  @Input()
   orders: any[]=[];
   
   @Input()
@@ -35,11 +36,6 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
     super(ac);
     
   }
-  setOrders(orders: any[]) {
-    if(!orders)
-        orders=[];
-      this.orders=orders;  
-  }
 
   ngOnInit() {
     this.setOrdersParamsByType();
@@ -51,20 +47,13 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
         this.ordersTitle='Pedidos por Sincronizar';
         this.orderService.onShowMessage().subscribe(msg=>this.show(msg));//only show when orders are sync
         this.orderService.onBusy().subscribe(busy=>this.busy=busy);
-        this.orderService.onOrdersToSyncSetted().subscribe(orders=>{
-          this.setOrders(orders);
-          this.orderService.prepareCacheOrders(null,true);
-        });
-        this.orderService.prepareCacheOrders(null,false);
         break;
       case 'toUpdate':
         this.ordersTitle='Pedidos por Actualizar';
-        this.orderService.onOrdersToUpdateSetted().subscribe(orders=>{
-          this.setOrders(orders);
-        });
         break;
     }
   }
+  
   syncOrders(){
     this.orderService.syncOrders();
   }
@@ -88,7 +77,6 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
     return ms;
   }
   deleteOrder(slidingItem, order){
-    
     this.deleteOrderPressed=true;
     this.presentActionSheet(slidingItem, order);
   }
@@ -117,6 +105,4 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
     });
     await actionSheet.present();
   }
-
-
 }

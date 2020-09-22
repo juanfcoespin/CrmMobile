@@ -17,6 +17,7 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
   @Input()
   clearSelectedProduct:boolean=false;
 
+  @Input()
   product: any;
   
   priceObj: any;
@@ -46,8 +47,13 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
     if(token.length===0)//if text of search is deleted
       return this.products;
     token=token.toLocaleLowerCase();
-    return this.products.filter(product=>{
+    let ms=this.products.filter(product=>{
       return product.name.toLocaleLowerCase().includes(token)
+    });
+    return ms.sort((a,b)=>{ //sort by name
+      if(a.id>b.id)
+        return 1;
+      return -1;
     });
   }
   selectProduct(product){

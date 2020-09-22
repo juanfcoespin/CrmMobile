@@ -1,6 +1,6 @@
 {
   "appId": "mobile.jbp.com.ec",
-  "appName": "crm-mobile",
+  "appName": "JB Mobile",
   "bundledWebRuntime": false,
   "npmClient": "npm",
   "webDir": "www",

@@ -4,6 +4,7 @@ import { ClientServices } from 'src/app/services/clientServices';
 import { BasePage } from '../basePage';
 import { AlertController } from '@ionic/angular';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { StringUtils } from 'src/app/utils/stringUtils';
 
 @Component({
   selector: 'app-cartera',
@@ -26,12 +27,18 @@ export class CarteraPage extends BasePage implements OnInit {
    }
 
   ngOnInit() {
+    
+  }
+  transform(value){
+    return StringUtils.setThousandSeparator(value);
   }
   setCarteraByClient(){
     this.cartera=this.carteraTotal.filter(c=>c.CodSocioNegocio==this.clientService.selectedClient.id)
     this.setTotalSaldoVencido();
     this.mapCartera();  
+    
   }
+  
   mapCartera(){
     let ms=[];
     this.cartera.forEach(c=>{
@@ -97,7 +104,7 @@ export class CarteraPage extends BasePage implements OnInit {
       this.cartera.forEach(doc=>{
         if(doc.TipoDocumento==eDocType.factura)
           this.totalSaldoVencido+=doc.SaldoVencido;
-        if(doc.TipoDocumento==eDocType.notaCredito)
+        if(doc.TipoDocumento==eDocType.notaCredito) //notaCredito comes with - sign
           this.totalSaldoVencido+=doc.TotalDocumento;
       });
     }

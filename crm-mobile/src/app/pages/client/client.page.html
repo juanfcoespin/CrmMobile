@@ -9,6 +9,7 @@
           <h3>{{c.name}}</h3>
         </ion-text>
         <p>{{c.comercialName}}</p>
+        <p *ngFor="let d of c.directions">({{d.city}})</p>
       </ion-label>
     </ion-item>
   </ion-list>

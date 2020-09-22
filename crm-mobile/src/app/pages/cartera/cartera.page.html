@@ -3,7 +3,7 @@
     <app-client-info [client]="clientService.selectedClient"></app-client-info>
   </div>
   <ion-label>
-    <h3 [class]="totalSaldoVencido>0 ? 'totalSaldo' : 'totalSaldo2'">USD {{totalSaldoVencido.toFixed(2)}} </h3>
+    <h3 [class]="totalSaldoVencido>0 ? 'totalSaldo' : 'totalSaldo2'">USD {{transform(totalSaldoVencido.toFixed(2))}} </h3>
     <p class="catalogDate">{{carteraDate}} </p>
   </ion-label>
   <ion-item-group *ngFor="let item of cartera">
@@ -16,7 +16,7 @@
           <tr>
             <td width="100%">
               <ion-label>
-                <h2 class="range">{{r.range}} (USD {{r.totalRange.toFixed(2)}}  -  {{((r.totalRange/totalSaldoVencido)*100).toFixed(2)}} %)</h2>
+                <h2 class="range">{{r.range}} (USD {{transform(r.totalRange.toFixed(2))}}  -  {{((r.totalRange/totalSaldoVencido)*100).toFixed(2)}} %)</h2>
               </ion-label>
             </td>
             <td>
@@ -35,7 +35,7 @@
             </tr>
             <tr>
               <td class="doc">
-                <span class="docEnfasis">USD {{doc.total}}</span> (Saldo: USD {{doc.toPay}})
+                <span class="docEnfasis">USD {{transform(doc.total)}}</span> (Saldo: USD {{transform(doc.toPay)}})
               </td>
             </tr>
           </table>

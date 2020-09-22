@@ -27,12 +27,36 @@
   <ion-icon name="chevron-up-outline"></ion-icon>
 </ion-item>
 <div *ngIf="showDetailInfo" style="padding-bottom: 20px;">
-  <ion-list *ngIf="client.birthDate">
-    <ion-list-header>
-      <ion-label>Fecha Cumpleaños:</ion-label>
-    </ion-list-header>
+  <ion-list>
     <ion-item>
-      <ion-label>{{client.birthDate}}</ion-label>
+      <table>
+        <tr>
+          <td><h4>Fecha Cumpleaños:</h4></td>
+        </tr>
+        <tr>
+          <td>{{client.birthDate}}</td>
+        </tr>
+      </table>
+    </ion-item>
+    <ion-item>
+      <table>
+        <tr>
+          <td><h4>Teléfono:</h4></td>
+        </tr>
+        <tr>
+          <td>{{client.telefono}}</td>
+        </tr>
+      </table>
+    </ion-item>
+    <ion-item>
+      <table>
+        <tr>
+          <td><h4>Celular:</h4></td>
+        </tr>
+        <tr>
+          <td>{{client.celular}}</td>
+        </tr>
+      </table>
     </ion-item>
   </ion-list>
   <ion-list>
@@ -52,7 +76,7 @@
       </table>
     </ion-item>
   </ion-list>
-  <ion-list *ngIf="client.contacts && client.contacts.length>0">
+  <ion-list>
     <ion-list-header>
       <ion-label>Contacto(s):</ion-label>
     </ion-list-header>
