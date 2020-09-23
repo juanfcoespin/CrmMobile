@@ -114,6 +114,8 @@ export class OrderPage extends BasePage implements OnInit {
     this.backToOrder();
   }
   getCantBruta(){
+    if(!this.orderItem.CantBonificacion)
+      this.orderItem.CantBonificacion=0;
     return this.orderItem.CantSolicitada+this.orderItem.CantBonificacion;
   }
   setButtonText(){
@@ -135,10 +137,11 @@ export class OrderPage extends BasePage implements OnInit {
     console.log(this.order);
   }
   existProductOnLines(product){
-    if(this.order.Lines.length==0)
-      return false;
-    let index=this.order.Lines.findIndex(o=>o.CodArticulo==product.id);
-    return index>-1;
+    if(!this.order && this.order.Lines && this.order.Lines.length>0){
+      let index=this.order.Lines.findIndex(o=>o.CodArticulo==product.id);
+      return index>-1;
+    }
+    return false;
   }
   deleteOrderItem(orderItem){
     const indexToRemove=this.order.Lines.findIndex(o=>o.CodArticulo==orderItem.CodArticulo);
@@ -153,9 +156,10 @@ export class OrderPage extends BasePage implements OnInit {
     this.orderAction=eOrderItemAction.Edit;
     this.setButtonText();
     if(orderItem.itemCssClass=='')//when has stock
-        this.order.total-=orderItem.subtotal;
-      else
-        this.order.totalWithOutStock-=orderItem.subtotal;
+        this.order.totalWithStock-=orderItem.subtotal;
+    else
+      this.order.totalWithOutStock-=orderItem.subtotal;
+    this.order.total=this.order.totalWithOutStock+this.order.totalWithStock;
     
   }
   getProductByOrderItem(orderItem){
@@ -165,14 +169,17 @@ export class OrderPage extends BasePage implements OnInit {
   }
   sendOrder(){
     if(this.editingCacheOrder){
+      console.log('sendOrder-editingCacheOrder');
       let call=this.orderService.onCacheOrderEdited().subscribe(()=>{
         call.unsubscribe();
         this.saveOrderOnCache(false);
       });
       this.orderService.removeOrderFromCache(this.order,true);
     }
-    else
+    else{
+      console.log('sendOrder-NO editingCacheOrder');
       this.saveOrderOnCache(false);
+    }
   }
   saveOrder(){
     if(this.editingCacheOrder){
@@ -222,11 +229,14 @@ export class OrderPage extends BasePage implements OnInit {
   }
   calcTotalOrder(){
     this.order.total=0;
+    this.order.totalWithOutStock=0;
+    this.order.totalWithStock=0;
     this.order.Lines.forEach(line=>{
       if(line.itemCssClass=='')//when has stock
-        this.order.total+=line.subtotal;
+        this.order.totalWithStock+=line.subtotal;
       else
         this.order.totalWithOutStock+=line.subtotal;
     });
+    this.order.total=this.order.totalWithOutStock+ this.order.totalWithStock;
   }
 }

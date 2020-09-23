@@ -5,6 +5,7 @@ export class Order{
     Comentario: string;
     Lines: OrderItem[];
     total: number;
+    totalWithStock: number;
     totalWithOutStock:number;
     synchronized: boolean;
     orderDate: string;
@@ -13,6 +14,7 @@ export class Order{
         this.Lines=[];
         this.total=0;
         this.totalWithOutStock=0;
+        this.totalWithStock=0;
         this.synchronized=false;
     }
 }

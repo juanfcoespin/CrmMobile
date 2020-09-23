@@ -58,6 +58,8 @@ export class OrderServices{
     }
     
     prepareCacheOrders(orderToSave=null, toUpdateLater=false){
+        console.log('prepareCacheOrders: to update');
+        console.log(toUpdateLater);
         let cacheName=this.getCacheName(toUpdateLater);
         let call=this.storageService.onValueArrived().subscribe(orders=>{
             call.unsubscribe();
@@ -117,14 +119,14 @@ export class OrderServices{
     }
     private showOrders(orders, toUpdateLater){
         if(toUpdateLater){
-            
             this.ordersToUpdateSetted.next(orders);
         }else{
-            
             this.ordersToSyncSetted.next(orders);
         }
     }
     saveOrderOnCache(order, toUpdateLater){
+        console.log('saveOrderOnCache-toUpdate');
+        console.log(toUpdateLater);
         this.prepareCacheOrders(order, toUpdateLater);
     }
     syncOrders(){
@@ -153,7 +155,11 @@ export class OrderServices{
                 if(orderSynchronized)
                     this.notificationService.pushNotification(-orderSynchronized.length);
                 let ordersToSync=orders.filter(o=> !o.synchronized);
-                if(ordersToSync.length==0){ //all orders are sync
+                console.log('after sync orders to sync');
+                console.log(ordersToSync);
+                console.log(ordersToSync.length);
+                if(ordersToSync==[] || ordersToSync.length==0){ //all orders are sync
+                    console.log('entro');
                     let call3=this.storageService.onObjRemoved().subscribe(()=>{
                         call3.unsubscribe();
                         this.ordersToSyncSetted.next(null);

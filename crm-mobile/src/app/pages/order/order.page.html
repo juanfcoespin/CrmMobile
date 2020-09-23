@@ -78,16 +78,27 @@
         </ion-item-option>
       </ion-item-options>
     </ion-item-sliding>
-    <ion-item>
-      <ion-label>
-        <div style="text-align: right;">
-          Total: USD {{order.total.toFixed(2)}}
-        </div><br>
-        <div *ngIf="order.totalWithOutStock>0" style="text-align: right;color: red;">
-          Total: USD {{order.totalWithOutStock.toFixed(2)}}
-        </div>
-      </ion-label>
-    </ion-item>
+    <div style="padding-top: 15px;">
+      <table align="right">
+        <tr *ngIf="order.totalWithOutStock>0">
+          <td class="subTotalStock">
+            SubTotal con stock: USD {{order.totalWithStock.toFixed(2)}}
+          </td>
+        </tr>
+        <tr *ngIf="order.totalWithOutStock>0" >
+          <td class="subTotalNoStock">
+            SubTotal sin stock: USD {{order.totalWithOutStock.toFixed(2)}}
+          </td>
+        </tr>
+        <tr>
+          <td class="total">
+            <b>Total: USD {{order.total.toFixed(2)}}</b>
+          </td>
+        </tr>
+      </table>
+    </div>
+    
+    
     <ion-item-divider>
       <ion-label>Comentarios del pedido</ion-label>
     </ion-item-divider>
