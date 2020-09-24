@@ -59,6 +59,8 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
     let token = me.detail.value;
     if(token && token!='')
       this.productsResp=this.filter(token);
+    else
+      this.productsResp=this.products;
   }
   filter(token){
     let ms=[];

@@ -49,6 +49,8 @@ export class ClientPage extends BasePage implements OnInit {
     let token = me.detail.value;
     if(token && token!='')
       this.clientsResp=this.filter(token);
+    else
+      this.clientsResp=this.clients;
   }
   filter(token){
     let ms=[];
