@@ -4,6 +4,7 @@ import { BasePage } from '../basePage';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { ClientServices } from 'src/app/services/clientServices';
+import { ArrayUtils } from 'src/app/utils/arrayUtils';
 
 @Component({
   selector: 'app-client',
@@ -43,44 +44,36 @@ export class ClientPage extends BasePage implements OnInit {
     if(!this.clients)
       return;
     this.viewVisit=false;
-    let token = me.detail.value;
-    this.clientsResp=this.filter(token);
-  }
-
-  filter(token: string){
     this.cs.selectedClient=null;
-    if(token.length===0)//if text of search is deleted
-      return this.clients;
-    token=token.toLocaleLowerCase();
     this.showMenu=false;
+    let token = me.detail.value;
+    if(token && token!='')
+      this.clientsResp=this.filter(token);
+  }
+  filter(token){
     let ms=[];
-    let pushed=false;
-
-    this.clients.forEach(client=>{
-      if(client.name.toLocaleLowerCase().includes(token)){
-        ms.push(client);
-        pushed=true;
-      }
-        
-      if(!pushed && client.comercialName.toLocaleLowerCase().includes(token)){
-        ms.push(client);
-        pushed=true;
-      }
-        
-      if(!pushed && client.directions){
+    token = token.toLocaleLowerCase();
+    
+    const matrixToken = token.split(' ');
+    for (let client of this.clients) {
+      let strInToSearch=client.name;
+      if(client.comercialName)
+        strInToSearch+=' '+client.comercialName;
+      if(client.directions){
         client.directions.forEach(direction=>{
-          if(direction.city.toLocaleLowerCase().includes(token))
-            ms.push(client);
+          strInToSearch+=' '+direction.city;
         })
       }
-      pushed=false;
-    });
+      strInToSearch=strInToSearch.toLocaleLowerCase();
+      if (ArrayUtils.contieneTokens(strInToSearch, matrixToken)) {
+        ms.push(client);
+      }
+    }
     return ms.sort((a,b)=>{ //sort by name
       if(a.name>b.name)
         return 1;
       return -1;
     });
-    
   }
   selectClient(client){
     this.cs.selectedClient=client;

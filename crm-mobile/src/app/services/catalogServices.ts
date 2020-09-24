@@ -23,6 +23,7 @@ export class CatalogServices{
     private needSyncAllCatalogs: Subject<any>=new Subject<any>();
     private errorToSyncCatalog: Subject<any>=new Subject<any>();
     private catalogsRemoved: Subject<any>=new Subject<any>();
+    private cacheCatalogUpdated: Subject<string>=new Subject<string>();
     
     constructor(
             private http: HttpClient, 
@@ -31,6 +32,9 @@ export class CatalogServices{
             private vendorService: VendorServices
         ){
             networkService.onNetworkChange().subscribe(online=>this.online=online);
+    }
+    onCacheCatalogUpdated():Observable<string>{
+        return this.cacheCatalogUpdated.asObservable();
     }
     onErrorToSyncCatalog():Observable<any>{
         return this.errorToSyncCatalog.asObservable();
@@ -145,6 +149,7 @@ export class CatalogServices{
             if(c.catalogName==catalogName){
                 c.data=catalog.data;
                 c.date=catalog.date;
+                this.cacheCatalogUpdated.next(catalogName);
             }
         });
     }

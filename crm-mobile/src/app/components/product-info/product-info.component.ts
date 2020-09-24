@@ -4,6 +4,7 @@ import { AlertController } from '@ionic/angular';
 import { ClientServices } from 'src/app/services/clientServices';
 
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { ArrayUtils } from 'src/app/utils/arrayUtils';
 
 @Component({
   selector: 'app-product-info',
@@ -24,6 +25,20 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
   products: any[]=[];
   productsResp: any[]=[];
   showList:boolean=false;
+  private _editing:boolean=false;
+
+  
+
+  @Input()
+  get editing(){
+    return this._editing;
+  }
+
+  @Output() editingChange= new EventEmitter();
+  set editing(me){
+    this._editing=me;
+    this.editingChange.emit(this._editing);
+  }
 
   constructor(a: AlertController, public cs: ClientServices, catalogService: CatalogServices) {
     super(a); 
@@ -38,17 +53,21 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
   }
   searchProduct(me){
     this.showList=true;
+    this.editing=true;
     if(!this.products)
       return;
     let token = me.detail.value;
-    this.productsResp=this.filter(token);
+    if(token && token!='')
+      this.productsResp=this.filter(token);
   }
-  filter(token: string){    
-    if(token.length===0)//if text of search is deleted
-      return this.products;
-    token=token.toLocaleLowerCase();
-    let ms=this.products.filter(product=>{
-      return product.name.toLocaleLowerCase().includes(token)
+  filter(token){
+    let ms=[];
+    token = token.toLocaleLowerCase();
+    const matrixToken = token.split(' ');
+    this.products.forEach(product=>{
+      if (ArrayUtils.contieneTokens(product.name.toLocaleLowerCase(), matrixToken)) {
+        ms.push(product);
+      }
     });
     return ms.sort((a,b)=>{ //sort by name
       if(a.id>b.id)
@@ -56,6 +75,7 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
       return -1;
     });
   }
+
   selectProduct(product){
     this.showList=false;
     this.product=product;
@@ -65,6 +85,7 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
       this.product.priceList=this.priceObj.priceList;
     }
     this.onProductSelected.emit(product);
+    this.editing=false;
   }
   
   setPrice(){

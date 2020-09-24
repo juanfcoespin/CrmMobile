@@ -2,9 +2,10 @@
   <app-product-info  
      (onProductSelected)="onProductSelected($event)"
      [clearSelectedProduct]="!editing"
-     [product]="selectedProduct">
+     [product]="selectedProduct"
+     [(editing)]="searchingProduct">
   </app-product-info>
-  <ion-list *ngIf="editing">
+  <ion-list *ngIf="editing && !searchingProduct">
     <ion-item>
       <ion-label>Cantidad Solicitada:</ion-label>
       <ion-input type="number" min="0" [(ngModel)]="orderItem.CantSolicitada"></ion-input>
@@ -16,7 +17,7 @@
     <ion-button expand="block" fill="clear" (click)="save();">{{saveText}}</ion-button>
     <ion-button expand="block" fill="clear" (click)="backToOrder();">Cancelar</ion-button>
   </ion-list>
-  <ion-item-group *ngIf="order.Lines && order.Lines.length>0 && !editing">
+  <ion-item-group *ngIf="order.Lines && order.Lines.length>0 && !editing && !searchingProduct">
     <ion-item-divider>
       <ion-label>Cliente</ion-label>
     </ion-item-divider>

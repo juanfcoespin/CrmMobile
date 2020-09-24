@@ -21,6 +21,7 @@ export class OrderPage extends BasePage implements OnInit {
   order: Order=new Order();
   orderAction: eOrderItemAction;
   editing: boolean=true;
+  searchingProduct: boolean=false;
   editingCacheOrder: boolean=false;
   
   orderItem: OrderItem=new OrderItem();

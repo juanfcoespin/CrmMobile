@@ -19,18 +19,42 @@ export class CarteraPage extends BasePage implements OnInit {
   constructor(ac:AlertController, private catalogService: CatalogServices,
               private clientService: ClientServices) {
     super(ac);
-    let carteraObj=catalogService.getCatalogObjByName('cartera');
-    this.carteraTotal=carteraObj.data;
-    this.carteraDate=carteraObj.date;
+    this.setCarteraCatalog();
     this.setCarteraByClient();
     this.clientService.onSelectedClient().subscribe(client=>this.setCarteraByClient());
+    catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      console.log('cartera Updated');
+      if(catalogName=='cartera'){
+        this.setCarteraCatalog();
+        this.setCarteraByClient();
+      }
+
+    });
    }
 
   ngOnInit() {
     
   }
+  setCarteraCatalog(){
+    let carteraObj= this.catalogService.getCatalogObjByName('cartera');
+    this.carteraTotal=carteraObj.data;
+    this.carteraDate=carteraObj.date;
+  }
   transform(value){
-    return StringUtils.setThousandSeparator(value);
+    //fx(1094345) -> 10.943.45
+    let me= StringUtils.setThousandSeparator(value);
+    //fx(10.943.45) -> 10.943,45
+    let matrix=me.split('.');
+    let ms='';
+    let i=0;
+    matrix.forEach(item=>{
+      if(i>0)
+        ms+=(item.length==2) ? ',' : '.';
+      ms+=item;
+      i++;
+    });
+    
+    return ms;
   }
   setCarteraByClient(){
     this.cartera=this.carteraTotal.filter(c=>c.CodSocioNegocio==this.clientService.selectedClient.id)
@@ -73,6 +97,11 @@ export class CarteraPage extends BasePage implements OnInit {
               doc.date=c.FechaDocumento;
               doc.dueDate=c.FechaVencimiento;
               obj.docs.push(doc);
+              obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
+                if(a.numDoc>b.numDoc)
+                  return 1;
+                return -1;
+              });
             }
           })
         }
