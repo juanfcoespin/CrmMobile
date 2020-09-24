@@ -39,7 +39,6 @@ export class LoginPage extends BasePage implements OnInit {
     this.storageService.prepareGetObject('vendor');
   }
   setCatalogServiceSubscriptions(){
-    let call=this.catalogService.onShow().subscribe(msg=>this.show(msg));
     let call1=this.catalogService.onSyncMessage().subscribe(msg=>{
       console.log(msg);
       this.catalogMessage=msg;
@@ -59,7 +58,6 @@ export class LoginPage extends BasePage implements OnInit {
       }
     });
     let call4=this.catalogService.onSyncAllCompleate().subscribe(()=>{
-      call.unsubscribe();
       call1.unsubscribe();
       call2.unsubscribe();
       call3.unsubscribe();

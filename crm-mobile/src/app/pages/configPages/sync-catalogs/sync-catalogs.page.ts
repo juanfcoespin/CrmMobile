@@ -15,6 +15,10 @@ export class SyncCatalogsPage extends BasePage implements OnInit {
   }
   ngOnInit() {}
   syncCatalog(catalogName){
+    let call=this.catalogService.onShow().subscribe(msg=>{
+      call.unsubscribe();
+      this.show(msg);
+    });
     this.catalogService.syncCatalog(catalogName);
   }
   
