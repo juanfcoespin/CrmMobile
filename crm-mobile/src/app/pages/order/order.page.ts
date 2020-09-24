@@ -34,19 +34,34 @@ export class OrderPage extends BasePage implements OnInit {
               private storageService: StorageServices,
               private route: Router) { 
     super(a);
-    this.notificationService.onEditOrder().subscribe(()=>{
-      this.initForm();
+    this.orderService.onClearCurrentOrder().subscribe(()=>{
+      this.order=new Order();
+      this.editing=true;
+      this.searchingProduct=true;
+      this.editingCacheOrder=false;
+      this.orderItem=new OrderItem();
     });
+    this.orderService.onSendOrderToEdit().subscribe(orderToEdit=>{
+      this.setOrderToEdit(orderToEdit);
+    })
+    this.initForm();
   }
 
   ngOnInit() {
-    this.initForm();
     //cuando dejan una orden a medias y se regresan al menu de cliente
     this.cs.onSelectedClient().subscribe(client=>this.initForm());
   }
   initForm(){
+    console.log('enter init form');
     let call=this.storageService.onValueArrived().subscribe(orderToEdit=>{
       call.unsubscribe();
+      this.setOrderToEdit(orderToEdit);
+    });
+    console.log('call order to edit')
+    this.storageService.prepareGetObject('orderToEdit');
+  }
+  setOrderToEdit(orderToEdit){
+    console.log(orderToEdit);
       this.editing=false;
       if(!orderToEdit){
         this.order=new Order();
@@ -54,9 +69,9 @@ export class OrderPage extends BasePage implements OnInit {
       }else{
         this.order=JSON.parse(JSON.stringify(orderToEdit));
         this.editingCacheOrder=true;
+        this.editing=false;
+        this.searchingProduct=false;
       }
-    });
-    this.storageService.prepareGetObject('orderToEdit');
   }
   onProductSelected(product){
     if(this.existProductOnLines(product)){

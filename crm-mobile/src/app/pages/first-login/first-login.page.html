@@ -20,6 +20,7 @@
         </tr>
       </table>
     </ion-item>
+    <div style="padding-top: 40px;"></div>
     <ion-button expand="block" fill="clear" (click)="loginOnServer();" [attr.disabled]="busy">
       <ion-spinner *ngIf="busy" name="crescent"></ion-spinner>
       {{busy? 'Ingresando...': 'Ingresar por Primera Vez'}}
@@ -57,6 +58,7 @@
         </tr>
       </table>
     </ion-item>
+    <div style="padding-top: 40px;"></div>
     <ion-button expand="block" fill="clear" (click)="pinRegistration();">
       Registrar Pin
     </ion-button>

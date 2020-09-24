@@ -60,16 +60,26 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   editOrder(slidingItem, order){
     if(!this.deleteOrderPressed){ //for extrange razon when press delete edit is invoked
       slidingItem.close();
-      this.clientService.selectedClient=this.getClientFromOrder(order);
-      let call=this.storageService.onObjSetted().subscribe(()=>{
-        //console.log('order setted');
+      console.log('call to delete')
+      let call=this.storageService.onObjRemoved().subscribe(()=>{
         call.unsubscribe();
-        this.route.navigateByUrl('tabs/order');
-        this.notificationService.notifyEditOrder();
+        console.log('deleted');
+        this.clientService.selectedClient=this.getClientFromOrder(order);
+        let call2=this.storageService.onObjSetted().subscribe(()=>{
+          call2.unsubscribe();
+          console.log('order setted');
+          console.log(order);
+          this.orderService.sendOrderToEdit(order);
+          this.route.navigateByUrl('tabs/order');
+        });
+        this.storageService.setObject('orderToEdit',order);
       });
-      this.storageService.setObject('orderToEdit',order);
+      this.storageService.removeObject('orderToEdit');
     }
     this.deleteOrderPressed=false;
+  }
+  deleteOrderToEdit() {
+    
   }
   getClientFromOrder(order: any): any {
     let clients=this.catalogService.getCatalogByName('clients');

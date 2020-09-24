@@ -5,6 +5,8 @@ import { HeaderServices } from 'src/app/services/headerServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { ClientServices } from 'src/app/services/clientServices';
 import { ArrayUtils } from 'src/app/utils/arrayUtils';
+import { Router } from '@angular/router';
+import { OrderServices } from 'src/app/services/orderServices';
 
 @Component({
   selector: 'app-client',
@@ -23,7 +25,9 @@ export class ClientPage extends BasePage implements OnInit {
   showClientInfo: boolean=true;
   constructor(public ac: AlertController, 
               public cs: ClientServices,
+              private orderService: OrderServices,
               catalogServices: CatalogServices, 
+              private route: Router,
               private headerService: HeaderServices) { 
     super(ac);
     this.clients=catalogServices.getCatalogByName('clients');
@@ -51,6 +55,11 @@ export class ClientPage extends BasePage implements OnInit {
       this.clientsResp=this.filter(token);
     else
       this.clientsResp=this.clients;
+    this.clientsResp= this.clientsResp.sort((a,b)=>{ //sort by name
+      if(a.name>b.name)
+        return 1;
+      return -1;
+    });
   }
   filter(token){
     let ms=[];
@@ -71,11 +80,7 @@ export class ClientPage extends BasePage implements OnInit {
         ms.push(client);
       }
     }
-    return ms.sort((a,b)=>{ //sort by name
-      if(a.name>b.name)
-        return 1;
-      return -1;
-    });
+    return  ms;
   }
   selectClient(client){
     this.cs.selectedClient=client;
@@ -90,5 +95,16 @@ export class ClientPage extends BasePage implements OnInit {
   changeTitle(title){
     this.headerService.changeTitle.next(title);
     this.headerService.showBackToClient.next(true);
+  }
+  goTo(url, pageTitle){
+    this.changeTitle(pageTitle);
+    if(pageTitle=='Pedido'){
+      this.orderService.clearCurrentOrder();
+    }
+    this.route.navigateByUrl(url);
+  }
+  underConstruction(){
+    this.show('En construccion');
+    this.route.navigateByUrl('tabs/client');
   }
 }

@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { NotificationServices } from 'src/app/services/notificationServices';
 import { OrderServices } from 'src/app/services/orderServices';
+import { StorageServices } from 'src/app/services/storageService';
 
 @Component({
   selector: 'app-notification',
@@ -10,13 +12,16 @@ export class NotificationPage implements OnInit {
   ordersToSync:any[]=[];
   ordersToUpdate:any[]=[];
   init: boolean=false;
-  constructor(private orderService:OrderServices) {
+  constructor(
+      private orderService:OrderServices, 
+      private storageService: StorageServices,
+      private notificationService: NotificationServices) {
     this.init=true;
     this.setCacheOrders();
   }
   ngOnInit() {
-    
   }
+  
   setCacheOrders(){
     this.orderService.onOrdersToSyncSetted().subscribe(ordersToSync=>{
       if(!ordersToSync)

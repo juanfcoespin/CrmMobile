@@ -61,6 +61,11 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
       this.productsResp=this.filter(token);
     else
       this.productsResp=this.products;
+    this.productsResp= this.productsResp.sort((a,b)=>{ //sort by product code
+      if(a.id>b.id)
+        return 1;
+      return -1;
+    });
   }
   filter(token){
     let ms=[];
@@ -71,11 +76,7 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
         ms.push(product);
       }
     });
-    return ms.sort((a,b)=>{ //sort by name
-      if(a.id>b.id)
-        return 1;
-      return -1;
-    });
+    return ms;
   }
 
   selectProduct(product){

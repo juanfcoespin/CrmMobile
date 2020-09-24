@@ -19,10 +19,12 @@ export class OrderServices{
     private busy: Subject<boolean>=new Subject<boolean>();
     private ordersToSyncSetted: Subject<any[]>=new Subject<any[]>();
     private ordersToUpdateSetted: Subject<any[]>=new Subject<any[]>();
+    private _clearCurrentOrder: Subject<any[]>=new Subject<any[]>();
 
     private online:boolean=false;
     private _removeOrderToUpdateFromCache:Subject<any>=new Subject<any>();
     private cacheOrderEdited:Subject<any>=new Subject<any>();
+    private _sendOrderToEdit:Subject<any>=new Subject<any>();
     
     constructor(public http: HttpClient, 
                 public networkService: NetworkServices,
@@ -34,6 +36,18 @@ export class OrderServices{
             //     this.syncOrders();
         });
         this.urlWs= ConfigUtils.getUrlFromEndPointName('order');
+    }
+    sendOrderToEdit(orderToEdit){
+        this._sendOrderToEdit.next(orderToEdit);
+    }
+    onSendOrderToEdit():Observable<any>{
+        return this._sendOrderToEdit.asObservable();
+    }
+    onClearCurrentOrder():Observable<any>{
+        return this._clearCurrentOrder.asObservable();
+    }
+    clearCurrentOrder(){
+        this._clearCurrentOrder.next();
     }
     onCacheOrderEdited():Observable<any>{
         return this.cacheOrderEdited.asObservable();
@@ -58,8 +72,6 @@ export class OrderServices{
     }
     
     prepareCacheOrders(orderToSave=null, toUpdateLater=false){
-        console.log('prepareCacheOrders: to update');
-        console.log(toUpdateLater);
         let cacheName=this.getCacheName(toUpdateLater);
         let call=this.storageService.onValueArrived().subscribe(orders=>{
             call.unsubscribe();

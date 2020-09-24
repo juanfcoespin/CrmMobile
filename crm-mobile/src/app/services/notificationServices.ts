@@ -1,23 +1,15 @@
 import { Injectable } from '@angular/core';
 import { StorageServices } from './storageService';
 import { Subject, Observable, Subscribable, Subscription } from 'rxjs';
-import { NetworkServices } from './networkServices';
 
 @Injectable()
 export class NotificationServices{
     
     changeNumNotification: Subject<number>=new Subject<number>();
     numNotifactions: number=0;
-    private editOrder: Subject<any>=new Subject<any>();    
     
     constructor(private storageService: StorageServices){
         
-    }
-    onEditOrder():Observable<any>{
-        return this.editOrder.asObservable();
-    }
-    notifyEditOrder(){
-        this.editOrder.next();
     }
     prepareNotifications(){
         this.setOrdersNotification();    
@@ -47,6 +39,7 @@ export class NotificationServices{
     onNumNofificationChange():Observable<number>{
         return this.changeNumNotification.asObservable();
     }
+    
     
     
     
