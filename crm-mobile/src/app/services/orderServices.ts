@@ -25,6 +25,7 @@ export class OrderServices{
     private _removeOrderToUpdateFromCache:Subject<any>=new Subject<any>();
     private cacheOrderEdited:Subject<any>=new Subject<any>();
     private _sendOrderToEdit:Subject<any>=new Subject<any>();
+    isEditing:boolean=false; //when user press other buton like back or client tab. Used to prevent lost data of current order
     
     constructor(public http: HttpClient, 
                 public networkService: NetworkServices,

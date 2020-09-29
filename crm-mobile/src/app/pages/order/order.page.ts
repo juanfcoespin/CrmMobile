@@ -52,16 +52,13 @@ export class OrderPage extends BasePage implements OnInit {
     this.cs.onSelectedClient().subscribe(client=>this.initForm());
   }
   initForm(){
-    console.log('enter init form');
     let call=this.storageService.onValueArrived().subscribe(orderToEdit=>{
       call.unsubscribe();
       this.setOrderToEdit(orderToEdit);
     });
-    console.log('call order to edit')
     this.storageService.prepareGetObject('orderToEdit');
   }
   setOrderToEdit(orderToEdit){
-    console.log(orderToEdit);
       this.editing=false;
       if(!orderToEdit){
         this.order=new Order();
@@ -114,7 +111,8 @@ export class OrderPage extends BasePage implements OnInit {
       
       if(this.orderItem.stock<this.getCantBruta())
         this.orderItem.itemCssClass='outOfStock';
-      this.saveOrderItem()
+      this.saveOrderItem();
+      this.orderService.isEditing=true; //to prevent lost data of current order
     }
   }
   saveOrderItem(){
@@ -185,15 +183,13 @@ export class OrderPage extends BasePage implements OnInit {
   }
   sendOrder(){
     if(this.editingCacheOrder){
-      console.log('sendOrder-editingCacheOrder');
-      let call=this.orderService.onCacheOrderEdited().subscribe(()=>{
+        let call=this.orderService.onCacheOrderEdited().subscribe(()=>{
         call.unsubscribe();
         this.saveOrderOnCache(false);
       });
       this.orderService.removeOrderFromCache(this.order,true);
     }
     else{
-      console.log('sendOrder-NO editingCacheOrder');
       this.saveOrderOnCache(false);
     }
   }
@@ -216,6 +212,7 @@ export class OrderPage extends BasePage implements OnInit {
       if(!this.editingCacheOrder)
         this.notificationService.pushNotification(1);
       this.show("Pedido Guardado Correctamente");
+      this.orderService.isEditing=false; //allow to change page without risk of lost order data
       if(this.editingCacheOrder){
         this.removeOrderToUpdateFromCache();
       }else
@@ -241,7 +238,6 @@ export class OrderPage extends BasePage implements OnInit {
     this.editing=false;
     this.orderItem=new OrderItem();
     this.calcTotalOrder();
-    
   }
   calcTotalOrder(){
     this.order.total=0;
