@@ -1,5 +1,5 @@
 <ion-searchbar *ngIf="!selectedOrderItem" placeholder="Buscar Producto" animated
-    (ionChange)="searchProduct($event);"></ion-searchbar>
+    (ionChange)="searchProduct($event);" (click)="showResult()"></ion-searchbar>
 <ion-list *ngIf="showList">
   <ion-item *ngFor="let p of productsResp" (click)="selectProduct(p);">
     <ion-label class="ion-text-wrap">
@@ -22,6 +22,25 @@
   </tr>
   <tr>
     <td [class]="product.stock>0?'stockOk':'noStock'">Stock: {{product.stock}}</td>
+  </tr>
+  <tr *ngIf="product.lotes && product.lotes.length>0">
+    <td style="padding-top: 15px; padding-left: 15px;">
+      <table align="center" border="1">
+        <thead>
+          <th>Lote</th>
+          <th>Fecha Fab.</th>
+          <th class="horSpace">Fecha Venc.</th>
+        </thead>
+        <tbody>
+          <tr class="lote" *ngFor="let item of product.lotes">
+            <td class="horSpace">{{item.lote}}</td>
+            <td class="horSpace">{{item.fechaFabricacion}}</td>
+            <td class="horSpace">{{item.fechaVencimiento}}</td>
+          </tr>
+        </tbody>
+        
+      </table>
+    </td>
   </tr>
 </table>
 

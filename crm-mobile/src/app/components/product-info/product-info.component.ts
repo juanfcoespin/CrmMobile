@@ -78,6 +78,10 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
     });
     return ms;
   }
+  showResult(){
+    if(!this.showList)
+      this.showList=true;
+  }
 
   selectProduct(product){
     this.showList=false;
