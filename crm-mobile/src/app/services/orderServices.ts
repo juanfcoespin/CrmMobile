@@ -156,23 +156,30 @@ export class OrderServices{
             let call2=this.http.post<any>(this.urlWs,orders).subscribe(resps=>{
                 call2.unsubscribe();
                 this.busy.next(false);
-                this.showMessage.next('Se han sincronizado los pedidos con el servidor');
+                
                 this.showStatusMessage.next('');
                 let i=0;
+                let msgNotSync='';
                 resps.forEach(resp=>{//always num resps are equal to orders to Sync
                     console.log(resp);
-                    orders[i].synchronized=(resp=='ok');
+                    if(resp=='ok')
+                        orders[i].synchronized=true;
+                    else{
+                        orders[i].synchronized=false;
+                        msgNotSync+=orders[i].CodCliente+' USD '+orders[i].total+ ': '+resp;
+                    }
                     i++;
                 });
                 let orderSynchronized=orders.filter(o=>o.synchronized);
                 if(orderSynchronized)
                     this.notificationService.pushNotification(-orderSynchronized.length);
                 let ordersToSync=orders.filter(o=> !o.synchronized);
-                console.log('after sync orders to sync');
-                console.log(ordersToSync);
-                console.log(ordersToSync.length);
+                if(!ordersToSync || ordersToSync.length==0)
+                    this.showMessage.next('Se han sincronizado todos los pedidos');
+                else{
+                    this.showMessage.next('Al menos una orden no se sincronizó reporte lo siguiente al administrador del sistema: '+msgNotSync);
+                }
                 if(ordersToSync==[] || ordersToSync.length==0){ //all orders are sync
-                    console.log('entro');
                     let call3=this.storageService.onObjRemoved().subscribe(()=>{
                         call3.unsubscribe();
                         this.ordersToSyncSetted.next(null);

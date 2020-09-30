@@ -211,12 +211,17 @@ export class OrderPage extends BasePage implements OnInit {
       this.orderService.saveOrderOnCache(this.order, toUpdateLater);
       if(!this.editingCacheOrder)
         this.notificationService.pushNotification(1);
-      this.show("Pedido Guardado Correctamente");
+      
+      if(toUpdateLater)
+        this.show("Pedido Guardado Correctamente");
+      else
+        this.show("Pedido Enviado Correctamente");
       this.orderService.isEditing=false; //allow to change page without risk of lost order data
       if(this.editingCacheOrder){
         this.removeOrderToUpdateFromCache();
       }else
         this.initForm();
+      
     }
   }
   removeOrderToUpdateFromCache(){
