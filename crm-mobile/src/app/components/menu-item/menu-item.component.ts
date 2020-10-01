@@ -10,6 +10,8 @@ export class MenuItemComponent implements OnInit {
   @Input()
   iconName: string;
   @Input()
+  iconImg: string;
+  @Input()
   name: string;
   @Input()
   subtitle: string;

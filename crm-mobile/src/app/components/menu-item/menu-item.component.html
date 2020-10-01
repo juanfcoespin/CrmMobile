@@ -7,7 +7,10 @@
   <ion-card-content>
     <table>
       <tr>
-        <td align="center"><ion-icon style="zoom:10.0; color:rgb(5, 26, 83)" name="{{iconName}}"></ion-icon></td>
+        <td align="center">
+          <ion-icon *ngIf="iconName" style="zoom:10.0; color:rgb(5, 26, 83)" name="{{iconName}}"></ion-icon>
+          <img *ngIf="iconImg" src="{{iconImg}}" style="width: 150px;">
+        </td>
       </tr>
       <tr>
         <td style="width: 300px; text-align: center;">
