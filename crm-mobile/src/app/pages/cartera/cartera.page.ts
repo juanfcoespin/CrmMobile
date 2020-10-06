@@ -28,7 +28,6 @@ export class CarteraPage extends BasePage implements OnInit {
         this.setCarteraCatalog();
         this.setCarteraByClient();
       }
-
     });
    }
 

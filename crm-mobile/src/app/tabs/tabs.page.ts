@@ -5,6 +5,7 @@ import { HeaderServices } from '../services/headerServices';
 
 import { NotificationServices } from '../services/notificationServices';
 import { OrderServices } from '../services/orderServices';
+import { TabServices } from '../services/tabServices';
 
 @Component({
   selector: 'app-tabs',
@@ -22,7 +23,11 @@ export class TabsPage{
               private notificacionService: NotificationServices,
               private orderService: OrderServices,
               private route: Router,
-              public actionSheetController: ActionSheetController) {
+              public actionSheetController: ActionSheetController,
+              tabsevice: TabServices) {
+    tabsevice.onMarcAsTouched().subscribe(tabTitle=>{
+      this.markAsSelected(tabTitle);
+    });
     this.notificacionService.onNumNofificationChange().subscribe(numNotifications=>{
       this.numNotifications=numNotifications;
     });
@@ -45,37 +50,51 @@ export class TabsPage{
     switch(tabTitle){
       case 'Inicio':
         url='tabs/home';
+        break;
+      case 'Cliente':
+        url='tabs/client';
+        break;
+      case 'Notificaciones':
+        url='tabs/notification';
+        break;
+      case 'Configuraciones':
+        url='tabs/config';
+        break;
+    }
+    this.markAsSelected(tabTitle);
+    if(url){
+      this.route.navigateByUrl(url);
+    }
+  }
+  markAsSelected(tabTitle){
+    switch(tabTitle){
+      case 'Inicio':
         this.homeCss='selected';
         this.clientCss='unselected';
         this.notificationCss='unselected';
         this.configCss='unselected';
         break;
       case 'Cliente':
-        url='tabs/client';
         this.homeCss='unselected';
         this.clientCss='selected';
         this.notificationCss='unselected';
         this.configCss='unselected';
         break;
       case 'Notificaciones':
-        url='tabs/notification';
         this.homeCss='unselected';
         this.clientCss='unselected';
         this.notificationCss='selected';
         this.configCss='unselected';
         break;
       case 'Configuraciones':
-        url='tabs/config';
         this.homeCss='unselected';
         this.clientCss='unselected';
         this.notificationCss='unselected';
         this.configCss='selected';
         break;
     }
-    if(url){
-      this.route.navigateByUrl(url);
-    }
   }
+
   async presentActionSheet(tabTitle) {
     const actionSheet = await this.actionSheetController.create({
       header: 'Si abandona esta página se perderá el pedido. Está seguro de continuar sin guardar?',

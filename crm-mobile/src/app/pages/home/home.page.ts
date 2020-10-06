@@ -4,6 +4,7 @@ import { AlertController } from '@ionic/angular';
 import { NetworkServices } from 'src/app/services/networkServices';
 import { Router } from '@angular/router';
 import { HeaderServices } from 'src/app/services/headerServices';
+import { TabServices } from 'src/app/services/tabServices';
 
 @Component({
   selector: 'app-home',
@@ -16,7 +17,10 @@ export class HomePage extends BasePage implements OnInit {
     {name: 'Cartera', description: 'Revisión general de cartera', icon:'search'},
     {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline'}
   ]
-  constructor(ac:AlertController, private route: Router, private headerService: HeaderServices) { 
+  constructor(ac:AlertController, 
+              private route: Router, 
+              private headerService: HeaderServices,
+              private tabService: TabServices) { 
     super(ac);
   }
 
@@ -27,8 +31,11 @@ export class HomePage extends BasePage implements OnInit {
       this.show('Puede visualizar la cartera por cliente en el menu de cliente','Página en Construcción');
     if(menuItemName=='Productos')
       this.route.navigateByUrl('tabs/product');
-    if(menuItemName=='Cliente')
+    if(menuItemName=='Cliente'){
+      this.tabService.marcAsTouched('Cliente');
       this.route.navigateByUrl('tabs/client');
+    }
+      
   }
 
 }
