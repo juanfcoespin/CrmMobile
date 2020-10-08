@@ -3,11 +3,18 @@ import { Injectable } from '@angular/core';
 
 @Injectable()
 export class ClientServices {
-    public selectedClient: any;
-    public selectClient: Subject<any>;
+    selectedClient: any;
+    selectClient: Subject<any>=new Subject<any>();
+    private _selectMenuItem: Subject<string>=new Subject<string>();
     
     constructor(){
-        this.selectClient=new Subject<any>();
+        
+    }
+    selectMenuItem(menuItemTitle){
+        this._selectMenuItem.next(menuItemTitle);
+    }
+    onSelectMenuItem():Observable<any>{
+        return this._selectMenuItem.asObservable();
     }
     onSelectedClient():Observable<any>{
         return this.selectClient.asObservable();

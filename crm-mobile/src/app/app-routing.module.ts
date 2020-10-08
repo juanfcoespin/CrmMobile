@@ -58,7 +58,11 @@ const routes: Routes = [
   {
     path: 'product',
     loadChildren: () => import('./pages/product/product.module').then( m => m.ProductPageModule)
+  },  {
+    path: 'order-sended',
+    loadChildren: () => import('./pages/order-sended/order-sended.module').then( m => m.OrderSendedPageModule)
   }
+
 ];
 @NgModule({
   imports: [

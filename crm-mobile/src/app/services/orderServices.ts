@@ -171,6 +171,7 @@ export class OrderServices{
                     i++;
                 });
                 let orderSynchronized=orders.filter(o=>o.synchronized);
+                this.saveSyncronizedOrdersOnCache(orderSynchronized)
                 if(orderSynchronized)
                     this.notificationService.pushNotification(-orderSynchronized.length);
                 let ordersToSync=orders.filter(o=> !o.synchronized);
@@ -201,5 +202,21 @@ export class OrderServices{
             );
         })
         this.storageService.prepareGetObject('orders');
+    }
+    saveSyncronizedOrdersOnCache(ordersSynchronized: any) {
+        let call=this.storageService.onValueArrived().subscribe(orders=>{
+            call.unsubscribe();
+            if(!orders)
+                orders=[];
+            ordersSynchronized.forEach(order => {
+                orders.push(order);
+            });
+            let call2=this.storageService.onObjSetted().subscribe(()=>{
+                call2.unsubscribe();
+                console.log("Sync Orders saved on cache");
+            });
+            this.storageService.setObject("syncOrders",orders);
+        });
+        this.storageService.prepareGetObject("syncOrders");
     }
  }

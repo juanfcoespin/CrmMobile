@@ -102,6 +102,7 @@ export class ClientPage extends BasePage implements OnInit {
       this.orderService.clearCurrentOrder();
     }
     this.route.navigateByUrl(url);
+    this.cs.selectMenuItem(pageTitle);
   }
   underConstruction(){
     this.show('En construccion');

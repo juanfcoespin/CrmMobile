@@ -1,9 +1,25 @@
-<ion-item>
-  <ion-label>Notifications</ion-label>
-  <ion-select value="notifications" interface="action-sheet">
-    <ion-select-option value="enable">Enable</ion-select-option>
-    <ion-select-option value="mute">Mute</ion-select-option>
-    <ion-select-option value="mute_week">Mute for a week</ion-select-option>
-    <ion-select-option value="mute_year">Mute for a year</ion-select-option>
-  </ion-select>
-</ion-item>
+<ion-list *ngIf="orders && orders.length>0">
+    <ion-item-group>
+      <ion-item-divider>
+        <ion-label>Pedidos Sincronizados</ion-label>
+      </ion-item-divider>
+      <ion-item-sliding #slidingItem *ngFor="let order of orders">
+        <ion-item >
+          <table>
+            <tbody>
+              <tr>
+                <td>{{order.CodCliente}}<br>{{order.client}}</td>
+                <td>USD {{order.total.toFixed(2)}}</td>
+                <td>{{order.orderDate}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </ion-item>
+        <ion-item-options (click)="viewOrder(slidingItem, order)">
+          <ion-item-option>
+            Ver
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-item-group>
+  </ion-list>
