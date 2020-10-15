@@ -60,7 +60,7 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   editOrder(slidingItem, order){
     if(!this.deleteOrderPressed) //for extrange razon when press delete edit is invoked
       this.orderService.showSelectedOrderOnOrderPage(slidingItem,order,'orderToEdit');
-      this.deleteOrderPressed=false;
+    this.deleteOrderPressed=false;
   }
   // editOrder(slidingItem, order){
   //   if(!this.deleteOrderPressed){ //for extrange razon when press delete edit is invoked
