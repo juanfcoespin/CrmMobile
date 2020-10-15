@@ -8,6 +8,9 @@ import { ConfigUtils } from '../utils/configUtils';
 import { NotificationServices } from './notificationServices';
 import { JsonPipe } from '@angular/common';
 import { eOrderItemAction, Order } from '../msg/orderMsg';
+import { CatalogServices } from './catalogServices';
+import { Router } from '@angular/router';
+import { ClientServices } from './clientServices';
 
 
 @Injectable()
@@ -30,7 +33,10 @@ export class OrderServices{
     constructor(public http: HttpClient, 
                 public networkService: NetworkServices,
                 private notificationService: NotificationServices,
-                public storageService: StorageServices){
+                public storageService: StorageServices,
+                private catalogService: CatalogServices,
+                private route: Router,
+                private clientService: ClientServices){
         this.networkService.onNetworkChange().subscribe(online=>{
             this.online=online;
             // if(online)
@@ -218,5 +224,26 @@ export class OrderServices{
             this.storageService.setObject("syncOrders",orders);
         });
         this.storageService.prepareGetObject("syncOrders");
+    }
+    showSelectedOrderOnOrderPage(slidingItem, order, cacheName){
+        slidingItem.close();
+        console.log('call to delete')
+        let call=this.storageService.onObjRemoved().subscribe(()=>{
+        call.unsubscribe();
+        console.log('deleted');
+        this.clientService.selectedClient=this.getClientFromOrder(order);
+        let call2=this.storageService.onObjSetted().subscribe(()=>{
+            call2.unsubscribe();
+            this.sendOrderToEdit(order);
+            this.route.navigateByUrl('tabs/order');
+        });
+        this.storageService.setObject(cacheName,order);
+        });
+        this.storageService.removeObject(cacheName);
+    }
+    getClientFromOrder(order: any): any {
+        let clients=this.catalogService.getCatalogByName('clients');
+        let ms=clients.filter(c=>c.id==order.CodCliente).shift();
+        return ms;
     }
  }
