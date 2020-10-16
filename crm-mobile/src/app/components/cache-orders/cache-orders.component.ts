@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 import { ClientServices } from 'src/app/services/clientServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { NotificationServices } from 'src/app/services/notificationServices';
+import { eCacheOrderType } from 'src/app/msg/orderMsg';
 
 @Component({
   selector: 'app-cache-orders',
@@ -59,7 +60,7 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   }
   editOrder(slidingItem, order){
     if(!this.deleteOrderPressed) //for extrange razon when press delete edit is invoked
-      this.orderService.showSelectedOrderOnOrderPage(slidingItem,order,'orderToEdit');
+      this.orderService.showSelectedOrderOnOrderPage(slidingItem,order,'orderToEdit', eCacheOrderType.Edit);
     this.deleteOrderPressed=false;
   }
   // editOrder(slidingItem, order){

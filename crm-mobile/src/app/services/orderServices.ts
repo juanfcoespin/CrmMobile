@@ -7,7 +7,7 @@ import { ConfigUtils } from '../utils/configUtils';
 
 import { NotificationServices } from './notificationServices';
 import { JsonPipe } from '@angular/common';
-import { eOrderItemAction, Order } from '../msg/orderMsg';
+import { eCacheOrderType, eOrderItemAction, Order } from '../msg/orderMsg';
 import { CatalogServices } from './catalogServices';
 import { Router } from '@angular/router';
 import { ClientServices } from './clientServices';
@@ -44,8 +44,8 @@ export class OrderServices{
         });
         this.urlWs= ConfigUtils.getUrlFromEndPointName('order');
     }
-    sendOrderToEdit(orderToEdit){
-        this._sendOrderToEdit.next(orderToEdit);
+    sendOrderToView(me){
+        this._sendOrderToEdit.next(me);
     }
     onSendOrderToEdit():Observable<any>{
         return this._sendOrderToEdit.asObservable();
@@ -225,7 +225,7 @@ export class OrderServices{
         });
         this.storageService.prepareGetObject("syncOrders");
     }
-    showSelectedOrderOnOrderPage(slidingItem, order, cacheName){
+    showSelectedOrderOnOrderPage(slidingItem, order, cacheName, cacheType: eCacheOrderType){
         slidingItem.close();
         console.log('call to delete')
         let call=this.storageService.onObjRemoved().subscribe(()=>{
@@ -234,7 +234,10 @@ export class OrderServices{
         this.clientService.selectedClient=this.getClientFromOrder(order);
         let call2=this.storageService.onObjSetted().subscribe(()=>{
             call2.unsubscribe();
-            this.sendOrderToEdit(order);
+            var me: any={};
+            me.order=order;
+            me.cacheType=cacheType;
+            this.sendOrderToView(me);
             this.route.navigateByUrl('tabs/order');
         });
         this.storageService.setObject(cacheName,order);

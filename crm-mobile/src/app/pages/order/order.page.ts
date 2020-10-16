@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { BasePage } from '../basePage';
 import { ClientServices } from 'src/app/services/clientServices';
-import { Order, eOrderItemAction, OrderItem } from 'src/app/msg/orderMsg';
+import { Order, eOrderItemAction, OrderItem, eCacheOrderType } from 'src/app/msg/orderMsg';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { OrderServices } from 'src/app/services/orderServices';
 import { HeaderServices } from 'src/app/services/headerServices';
@@ -23,6 +23,7 @@ export class OrderPage extends BasePage implements OnInit {
   editing: boolean=true;
   searchingProduct: boolean=false;
   editingCacheOrder: boolean=false;
+  viewingOrder: boolean=false;
   
   orderItem: OrderItem=new OrderItem();
   saveText:string;
@@ -41,8 +42,8 @@ export class OrderPage extends BasePage implements OnInit {
       this.editingCacheOrder=false;
       this.orderItem=new OrderItem();
     });
-    this.orderService.onSendOrderToEdit().subscribe(orderToEdit=>{
-      this.setOrderToEdit(orderToEdit);
+    this.orderService.onSendOrderToEdit().subscribe(me=>{
+      this.setOrderFromCache(me.order, me.cacheType);
     })
     this.initForm();
   }
@@ -52,24 +53,47 @@ export class OrderPage extends BasePage implements OnInit {
     this.cs.onSelectedClient().subscribe(client=>this.initForm());
   }
   initForm(){
+    //to view order to edit
     let call=this.storageService.onValueArrived().subscribe(orderToEdit=>{
       call.unsubscribe();
-      this.setOrderToEdit(orderToEdit);
+      this.setOrderFromCache(orderToEdit, eCacheOrderType.Edit);
+      //to view syncroniced Order
+      let call2=this.storageService.onValueArrived().subscribe(orderToView=>{
+        call2.unsubscribe();
+        this.setOrderFromCache(orderToView, eCacheOrderType.View);
+      });
+      this.storageService.prepareGetObject('orderToView');
     });
     this.storageService.prepareGetObject('orderToEdit');
+    
   }
-  setOrderToEdit(orderToEdit){
+ 
+  setOrderFromCache(cacheOrder, cacheOrderType: eCacheOrderType){
+    this.editing=false;
+    if(!cacheOrder){
+      this.order=new Order();
+      this.setCacheOrderState(cacheOrderType, false)
+      
+    }else{
+      this.order=JSON.parse(JSON.stringify(cacheOrder));
+      this.setCacheOrderState(cacheOrderType, true)
       this.editing=false;
-      if(!orderToEdit){
-        this.order=new Order();
-        this.editingCacheOrder=false;
-      }else{
-        this.order=JSON.parse(JSON.stringify(orderToEdit));
-        this.editingCacheOrder=true;
-        this.editing=false;
-        this.searchingProduct=false;
-      }
+      this.searchingProduct=false;
+    }
+    
   }
+  
+  setCacheOrderState(cacheOrderType: eCacheOrderType, state){
+    switch(cacheOrderType){
+      case eCacheOrderType.Edit:
+        this.editingCacheOrder=state;
+        break;
+      case eCacheOrderType.View:
+        this.viewingOrder=state;
+        break;
+    }
+  }
+  
   onProductSelected(product){
     if(this.existProductOnLines(product)){
       this.show('Ya esta registrado este producto!!');
@@ -113,6 +137,7 @@ export class OrderPage extends BasePage implements OnInit {
         this.orderItem.itemCssClass='outOfStock';
       this.saveOrderItem();
       this.orderService.isEditing=true; //to prevent lost data of current order
+      this.viewingOrder=false;
     }
   }
   saveOrderItem(){

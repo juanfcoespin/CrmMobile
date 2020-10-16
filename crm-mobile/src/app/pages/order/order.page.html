@@ -72,7 +72,7 @@
           </table>
         </div>
       </ion-item>
-      <ion-item-options>
+      <ion-item-options *ngIf="!viewingOrder">
         <ion-item-option (click)="prepareToEditOrderItem(l, slidingItem)">
           Editar
         </ion-item-option>
@@ -107,9 +107,9 @@
       <ion-textarea [(ngModel)]="order.Comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
     </ion-item>
     <div style="padding-top: 40px;"></div>
-    <ion-button  expand="block" fill="clear" (click)="sendOrder();">Enviar Pedido</ion-button>
+    <ion-button *ngIf="!viewingOrder" expand="block" fill="clear" (click)="sendOrder();">Enviar Pedido</ion-button>
     <div style="padding-top: 10px;"></div>
-    <ion-button expand="block" fill="clear" (click)="saveOrder();">Guardar Pedido</ion-button>
+    <ion-button *ngIf="!viewingOrder" expand="block" fill="clear" (click)="saveOrder();">Guardar Pedido</ion-button>
     <div style="padding-top: 10px;"></div>
     <ion-button *ngIf="editingCacheOrder" expand="block" fill="clear" (click)="cancel();">Cancelar</ion-button>
   </ion-item-group>

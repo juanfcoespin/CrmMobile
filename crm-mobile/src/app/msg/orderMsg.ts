@@ -35,3 +35,7 @@ export enum eOrderItemAction{
     Delete,
     None
 }
+export enum eCacheOrderType{
+    Edit,
+    View
+}
