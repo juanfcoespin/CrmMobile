@@ -1,7 +1,7 @@
 <ion-app>
   <ion-header>
     <ion-toolbar>
-      <ion-back-button *ngIf="showBackToClient && !this.orderService.isEditing" (click)="onBackClick()" defaultHref="tabs/client" slot="start"></ion-back-button>
+      <ion-back-button *ngIf="showBackToClient && !this.orderService.isEditing" (click)="onBackClick()" [defaultHref]="backPageUrl" slot="start"></ion-back-button>
       <ion-title>
         <table align="center">
           <tr>

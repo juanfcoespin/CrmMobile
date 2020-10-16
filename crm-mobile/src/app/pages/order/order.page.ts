@@ -10,6 +10,8 @@ import { NotificationServices } from 'src/app/services/notificationServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { StorageServices } from 'src/app/services/storageService';
 import { Router } from '@angular/router';
+import { TabServices } from 'src/app/services/tabServices';
+import { eActionPages } from 'src/app/msg/pageMsg';
 
 
 @Component({
@@ -33,7 +35,8 @@ export class OrderPage extends BasePage implements OnInit {
               public cs: ClientServices, private orderService: OrderServices,
               private notificationService: NotificationServices,
               private storageService: StorageServices,
-              private route: Router) { 
+              private route: Router,
+              private tabService: TabServices) { 
     super(a);
     this.orderService.onClearCurrentOrder().subscribe(()=>{
       this.order=new Order();
@@ -75,6 +78,8 @@ export class OrderPage extends BasePage implements OnInit {
       this.setCacheOrderState(cacheOrderType, false)
       
     }else{
+      if(cacheOrderType==eCacheOrderType.View)
+        this.tabService.setCurrentPage(eActionPages.editSyncOrder);
       this.order=JSON.parse(JSON.stringify(cacheOrder));
       this.setCacheOrderState(cacheOrderType, true)
       this.editing=false;

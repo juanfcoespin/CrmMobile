@@ -8,6 +8,8 @@ import { ClientServices } from './services/clientServices';
 import { Router } from '@angular/router';
 import { OrderServices } from './services/orderServices';
 import { NetworkServices } from './services/networkServices';
+import { TabServices } from './services/tabServices';
+import { eActionPages } from './msg/pageMsg';
 
 @Component({
   selector: 'app-root',
@@ -19,13 +21,15 @@ export class AppComponent {
   showBackToClient:boolean;
   online:boolean=false;
   statusMessage:string=null;
+  private backPageUrl='tabs/client';
   constructor(
       private platform: Platform,
       private splashScreen: SplashScreen,
       private statusBar: StatusBar,
       private headerService: HeaderServices,
       private route: Router,
-      private orderService: OrderServices
+      private orderService: OrderServices,
+      private tabService: TabServices
   ) {
     
     this.initializeApp();
@@ -42,9 +46,20 @@ export class AppComponent {
       this.splashScreen.hide();
       this.route.navigateByUrl('first-login');
     });
+    this.tabService.onPageChange().subscribe(actionPage=>{
+      switch(actionPage){
+        case eActionPages.editSyncOrder:
+          this.backPageUrl='tabs/order_report';
+          break;
+        default:
+          this.backPageUrl='tabs/client';
+          break;
+      }
+    });
   }
   onBackClick(){
-    this.showBackToClient=false;
-    this.appTitle='Cliente';
+    // this.showBackToClient=false;
+    // this.route.navigateByUrl(this.backPageUrl);
+    this.backPageUrl='tabs/client'; //By default to next back
   }
 }
