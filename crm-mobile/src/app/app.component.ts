@@ -60,6 +60,6 @@ export class AppComponent {
   onBackClick(){
     // this.showBackToClient=false;
     // this.route.navigateByUrl(this.backPageUrl);
-    this.backPageUrl='tabs/client'; //By default to next back
+    this.backPageUrl='tabs/client'; //By default set next page to client page
   }
 }

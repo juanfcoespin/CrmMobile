@@ -17,23 +17,22 @@
   <div class="menuMobile">
     <ion-slides *ngIf="showMenu" pager="true"  [options]="slideOpts">
       <ion-slide>
-        <app-menu-item iconImg="../../../assets/img/cartera.svg" (click)="goTo('tabs/cartera','Cartera')"  
+        <app-menu-item iconName="search-outline" (click)="goTo('tabs/cartera','Cartera')"  
           name="Cartera" subtitle="Información de cartera"
           description="Vea información detallada de cartera del cliente: Facturas con deuda, Notas de crédito, Cheques Protestados, etc"></app-menu-item>
       </ion-slide>
       <ion-slide>
-        <!-- iconName="cart" -->
-        <app-menu-item iconImg="../../../assets/img/pedido.svg" (click)="goTo('tabs/order','Pedido')"
+        <app-menu-item iconName="cart" (click)="goTo('tabs/order','Pedido')"
           name="Pedido" subtitle="Toma de pedidos del cliente"
           description="Realice los pedidos de productos requeridos por el cliente, registre bonificaciones y valide stock"></app-menu-item>
       </ion-slide>
       <ion-slide>
-        <app-menu-item iconImg="../../../assets/img/pedido.svg" (click)="goTo('tabs/order_report','Buscar Pedido')"
+        <app-menu-item iconName="cart" (click)="goTo('tabs/order_report','Buscar Pedido')"
           name="Buscar Pedido" subtitle="Buscar Pedido sincronizado con planta central"
           description=""></app-menu-item>
       </ion-slide>
       <ion-slide>
-        <app-menu-item iconImg="../../../assets/img/puntos.svg" (click)="underConstruction();"
+        <app-menu-item iconName="gift-outline" (click)="underConstruction();"
           name="Plan Puntos" subtitle="Información del plan puntos"
           description="Revice información del estado de puntos del participante, cuanto le falta para cumplir la meta de compras del mes, etc."></app-menu-item>
       </ion-slide>
