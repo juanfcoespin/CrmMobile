@@ -35,7 +35,6 @@ export class CarteraTotalPage implements OnInit {
     }
     //sort by amount
     this.carteraByAmount=this.carteraByAmount.sort((a,b) => (a.amount<b.amount)?1:-1);
-    console.log(this.carteraByAmount);
   }
   transform(value){
     return CarteraServices.transform(value);
