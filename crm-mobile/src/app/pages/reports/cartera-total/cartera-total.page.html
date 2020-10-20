@@ -1,0 +1,17 @@
+<ion-content>
+  <ion-item-group>
+    <ion-item-divider>
+      <ion-label>Por Monto</ion-label>
+    </ion-item-divider>
+    <div style="padding:10px">
+      <!-- <ion-item >  -->
+        <table>
+          <tr *ngFor="let item of carteraByAmount">
+            <td class="separator">{{item.client.name}}</td>
+            <td width="100px" class="separator2">USD {{transform(item.amount.toFixed(2))}}</td>
+          </tr>
+        </table>
+      <!-- </ion-item> -->
+    </div>
+  </ion-item-group>
+</ion-content>
