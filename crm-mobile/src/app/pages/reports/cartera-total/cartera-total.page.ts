@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CarteraServices } from 'src/app/services/carteraServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { ClientServices } from 'src/app/services/clientServices';
 
 @Component({
   selector: 'app-cartera-total',
@@ -11,8 +13,14 @@ export class CarteraTotalPage implements OnInit {
   cartera: any[]=[];
   carteraByAmount: any[]=[];
   carteraByPeriod: any[]=[];
+  showByAmount:boolean=false;
+  showByDiasVencido:boolean=false;
   clients: any;
-  constructor(private catalogService: CatalogServices) {
+  constructor(
+      private catalogService: CatalogServices,
+      private clientService: ClientServices,
+      private route: Router
+    ) {
     const carteraObj= catalogService.getCatalogObjByName('cartera');
     this.cartera=carteraObj.data;
     this.clients= this.catalogService.getCatalogObjByName('clients');
@@ -20,6 +28,17 @@ export class CarteraTotalPage implements OnInit {
   }
   ngOnInit() {
     this.setCarteraByAmount();
+  }
+  setShowByAmount(){
+    this.showByAmount=!this.showByAmount;
+  }
+  view(slidingItem, item){
+    slidingItem.close();
+    this.clientService.selectClient(item.client);
+    this.route.navigateByUrl('tabs/cartera');
+  }
+  setShowByDiasVencido(){
+    this.showByDiasVencido=!this.showByDiasVencido;
   }
   setCarteraByAmount(){
     this.carteraByAmount=[];

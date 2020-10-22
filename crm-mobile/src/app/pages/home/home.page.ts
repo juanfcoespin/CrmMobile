@@ -14,7 +14,7 @@ import { TabServices } from 'src/app/services/tabServices';
 export class HomePage extends BasePage implements OnInit {
   menu:any[]=[
     {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline'},
-    {name: 'Cartera', description: 'Revisión general de cartera', icon:'search'},
+    {name: 'Cartera Total', description: 'Revisión general de cartera', icon:'search'},
     {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline'}
   ]
   constructor(ac:AlertController, 
@@ -27,8 +27,8 @@ export class HomePage extends BasePage implements OnInit {
   ngOnInit() {}
   goToPage(menuItemName){
     this.headerService.changeTitle.next(menuItemName);
-    if(menuItemName=='Cartera')
-      this.show('Puede visualizar la cartera por cliente en el menu de cliente','Página en Construcción');
+    if(menuItemName=='Cartera Total')
+      this.route.navigateByUrl('tabs/carteraTotal');
     if(menuItemName=='Productos')
       this.route.navigateByUrl('tabs/product');
     if(menuItemName=='Cliente'){

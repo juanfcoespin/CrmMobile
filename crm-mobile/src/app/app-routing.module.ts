@@ -58,7 +58,11 @@ const routes: Routes = [
   {
     path: 'product',
     loadChildren: () => import('./pages/product/product.module').then( m => m.ProductPageModule)
+  },  {
+    path: 'cartera-total',
+    loadChildren: () => import('./pages/reports/cartera-total/cartera-total.module').then( m => m.CarteraTotalPageModule)
   }
+
 
 ];
 @NgModule({

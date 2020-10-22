@@ -84,7 +84,7 @@ export class ClientPage extends BasePage implements OnInit {
   }
   selectClient(client){
     this.cs.selectedClient=client;
-    this.cs.selectClient.next(client);
+    this.cs.selectClient(client);
     this.setSelectedClientView();
   }
   visit(){

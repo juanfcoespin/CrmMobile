@@ -16,6 +16,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/client/client.module').then(m => m.ClientPageModule)
       },
       {
+        path: 'carteraTotal',
+        loadChildren: () => import('../pages/reports/cartera-total/cartera-total.module').then(m => m.CarteraTotalPageModule)
+      },
+      {
         path: 'cartera',
         loadChildren: () => import('../pages/cartera/cartera.module').then(m => m.CarteraPageModule)
       },

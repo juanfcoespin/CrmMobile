@@ -80,6 +80,8 @@ export class OrderPage extends BasePage implements OnInit {
     }else{
       if(cacheOrderType==eCacheOrderType.View)
         this.tabService.setCurrentPage(eActionPages.editSyncOrder);
+      if(cacheOrderType==eCacheOrderType.Edit)
+        this.viewingOrder=false;
       this.order=JSON.parse(JSON.stringify(cacheOrder));
       this.setCacheOrderState(cacheOrderType, true)
       this.editing=false;
