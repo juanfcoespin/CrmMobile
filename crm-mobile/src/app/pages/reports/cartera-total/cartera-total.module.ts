@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { CarteraTotalPageRoutingModule } from './cartera-total-routing.module';
 
 import { CarteraTotalPage } from './cartera-total.page';
+import { ItemCarteraTotalComponent } from 'src/app/components/item-cartera-total/item-cartera-total.component';
 
 @NgModule({
   imports: [
@@ -15,6 +16,6 @@ import { CarteraTotalPage } from './cartera-total.page';
     IonicModule,
     CarteraTotalPageRoutingModule
   ],
-  declarations: [CarteraTotalPage]
+  declarations: [CarteraTotalPage, ItemCarteraTotalComponent]
 })
 export class CarteraTotalPageModule {}

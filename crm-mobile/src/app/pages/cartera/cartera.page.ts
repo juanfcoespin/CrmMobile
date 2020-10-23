@@ -45,7 +45,6 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   
   setCarteraByClient(){
-    console.log(this.clientService.selectedClient);
     this.cartera=CarteraServices.getCarteraByClient(this.carteraTotal,
       this.clientService.selectedClient.id);
     this.totalSaldoVencido= CarteraServices.getTotalSaldoVencido(this.cartera);

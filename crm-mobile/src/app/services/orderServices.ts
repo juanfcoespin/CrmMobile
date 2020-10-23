@@ -227,10 +227,8 @@ export class OrderServices{
     }
     showSelectedOrderOnOrderPage(slidingItem, order, cacheName, cacheType: eCacheOrderType){
         slidingItem.close();
-        console.log('call to delete')
         let call=this.storageService.onObjRemoved().subscribe(()=>{
         call.unsubscribe();
-        console.log('deleted');
         this.clientService.selectedClient=this.getClientFromOrder(order);
         let call2=this.storageService.onObjSetted().subscribe(()=>{
             call2.unsubscribe();

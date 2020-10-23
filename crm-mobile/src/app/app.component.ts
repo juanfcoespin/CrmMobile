@@ -18,7 +18,7 @@ import { eActionPages } from './msg/pageMsg';
 })
 export class AppComponent {
   appTitle: string;
-  showBackToClient:boolean;
+  viewBackButton:boolean;
   online:boolean=false;
   statusMessage:string=null;
   private backPageUrl='tabs/client';
@@ -34,9 +34,9 @@ export class AppComponent {
     
     this.initializeApp();
     this.appTitle='JB - Mobile';
-    this.showBackToClient=false;
+    this.viewBackButton=false;
     this.headerService.onChangeTitle().subscribe(title=>this.appTitle=title);
-    this.headerService.onShowBackToClient().subscribe(show=>this.showBackToClient=show);
+    this.headerService.onShowBackToClient().subscribe(show=>this.viewBackButton=show);
     this.orderService.onShowStatusMessage().subscribe(msg=>this.statusMessage=msg);
   }
 
@@ -47,9 +47,13 @@ export class AppComponent {
       this.route.navigateByUrl('first-login');
     });
     this.tabService.onPageChange().subscribe(actionPage=>{
+      this.viewBackButton=true;
       switch(actionPage){
         case eActionPages.editSyncOrder:
           this.backPageUrl='tabs/order_report';
+          break;
+        case eActionPages.viewCarteraFromTotal:
+          this.backPageUrl='tabs/carteraTotal';
           break;
         default:
           this.backPageUrl='tabs/client';

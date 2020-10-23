@@ -1,0 +1,51 @@
+<ion-item-divider (click)="showCartera();">
+  <table width="100%">
+    <tr>
+      <td width="100%">
+        <ion-label>
+          <h2>{{title}}</h2>
+        </ion-label>
+      </td>
+      <td>
+        <ion-icon [name]="show?'chevron-up-outline':'chevron-down-outline'"></ion-icon>
+      </td>
+    </tr>
+  </table>
+  <div style="padding-top: 5px;"></div>
+</ion-item-divider>
+<div *ngIf="show">
+  <!-- paginator control -->
+  <table align="center">
+    <tr>
+      <td colspan="2" style="padding-top: 10px;"></td>
+    </tr>
+    <tr>
+      <td>
+        <button [disabled]="pageStart < records" (click)="prev()">
+          <ion-icon class="paginator" name="caret-back-outline"></ion-icon>
+        </button>
+      </td>
+      <td>
+        <button [disabled]="pageStart >= cartera.length" (click)="next()">
+          <ion-icon class="paginator" name="caret-forward-outline"></ion-icon>
+        </button>
+      </td>
+    </tr>
+  </table>
+  <ion-item-sliding #slidingItem *ngFor="let item of cartera | slice:pageStart:pageStart+records">
+    <ion-item>
+      <table width="100%">
+        <tr>
+          <td class="separator" width="80%">{{item.clientName}} ({{item.clientRuc}})</td>
+          <td class="separator2" align="right" width="100px">USD {{transform(item.amount.toFixed(2))}}</td>
+        </tr>
+      </table>
+    </ion-item>
+    <ion-item-options  (click)="view(slidingItem,item)">
+      <ion-item-option>
+        Ver
+      </ion-item-option>
+    </ion-item-options>
+  </ion-item-sliding>
+</div> 
+<div style="padding-top: 5px;"></div>
