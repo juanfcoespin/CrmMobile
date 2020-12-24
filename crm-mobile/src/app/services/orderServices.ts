@@ -168,7 +168,7 @@ export class OrderServices{
                 let msgNotSync='';
                 resps.forEach(resp=>{//always num resps are equal to orders to Sync
                     console.log(resp);
-                    if(resp=='ok')
+                    if(resp=='ok' || resp=='Anteriormente ya se procesó esta orden!')
                         orders[i].synchronized=true;
                     else{
                         orders[i].synchronized=false;
