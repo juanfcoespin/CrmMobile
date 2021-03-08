@@ -19,7 +19,8 @@
     <div style="padding-top: 10px;"></div>
     <ion-button expand="block" fill="clear" (click)="backToOrder();">Cancelar</ion-button>
   </ion-list>
-  <ion-item-group *ngIf="order.Lines && order.Lines.length>0 && !editing && !searchingProduct">
+  <ion-item-group>
+  <!--ion-item-group *ngIf="order.Lines && order.Lines.length>0 && !editing && !searchingProduct"-->
     <ion-item-divider>
       <ion-label>Cliente</ion-label>
     </ion-item-divider>
@@ -29,7 +30,7 @@
     <ion-item-divider>
       <ion-label>Detalle</ion-label>
     </ion-item-divider>
-    <ion-item-sliding #slidingItem *ngFor="let l of order.Lines">
+    <ion-item-sliding #slidingItem *ngFor="let l of this.order.Lines">
       <ion-item>
         <div [class]="l.itemCssClass" style="width: 100%;">
           <table width="100%">
@@ -107,8 +108,6 @@
       <ion-textarea [(ngModel)]="order.Comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
     </ion-item>
     <div style="padding-top: 40px;"></div>
-    <ion-button *ngIf="!viewingOrder" expand="block" fill="clear" (click)="sendOrder();">Enviar Pedido</ion-button>
-    <div style="padding-top: 10px;"></div>
     <ion-button *ngIf="!viewingOrder" expand="block" fill="clear" (click)="saveOrder();">Guardar Pedido</ion-button>
     <div style="padding-top: 10px;"></div>
     <ion-button expand="block" fill="clear" (click)="cancel();">Cancelar</ion-button>

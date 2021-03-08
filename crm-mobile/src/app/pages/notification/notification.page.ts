@@ -9,36 +9,23 @@ import { StorageServices } from 'src/app/services/storageService';
   styleUrls: ['./notification.page.scss'],
 })
 export class NotificationPage implements OnInit {
-  ordersToSync:any[]=[];
-  ordersToUpdate:any[]=[];
-  init: boolean=false;
+  orders:any[]=[];
   constructor(
       private orderService:OrderServices, 
       private storageService: StorageServices,
       private notificationService: NotificationServices) {
-    this.init=true;
     this.setCacheOrders();
   }
   ngOnInit() {
   }
   
   setCacheOrders(){
-    this.orderService.onOrdersToSyncSetted().subscribe(ordersToSync=>{
-      if(!ordersToSync)
-        ordersToSync=[];
-      this.ordersToSync=ordersToSync;
-      if(this.init){
-        this.orderService.prepareCacheOrders(null,true);//get orders to update
-        this.init=false;
-      }
+    this.orderService.onOrdersSetted().subscribe(orders=>{
+      if(!orders)
+        orders=[];
+      this.orders=orders;
     });
-    
-    this.orderService.onOrdersToUpdateSetted().subscribe(ordersToUpdate=>{
-      if(!ordersToUpdate)
-        ordersToUpdate=[];
-      this.ordersToUpdate=ordersToUpdate;
-    });  
-    this.orderService.prepareCacheOrders(null,false);//get orders to sync
+    this.orderService.prepareCacheOrders(null);//get orders
   }
   
 }

@@ -15,7 +15,7 @@
           </tbody>
         </table>
       </ion-item>
-      <ion-item-options *ngIf="ordersType=='toUpdate'" (click)="editOrder(slidingItem, order)">
+      <ion-item-options (click)="editOrder(slidingItem, order)">
         <ion-item-option>
           Editar
         </ion-item-option>
@@ -25,7 +25,7 @@
       </ion-item-options>
     </ion-item-sliding>
   </ion-item-group>
-  <ion-button *ngIf="ordersType=='toSync'" expand="block" fill="clear" (click)="syncOrders();" [attr.disabled]="busy">
+  <ion-button expand="block" fill="clear" (click)="syncOrders();" [attr.disabled]="busy">
     <ion-spinner *ngIf="busy" name="crescent"></ion-spinner>
     {{busy ? 'Sincronizado...' : 'Sincronizar'}}
   </ion-button>

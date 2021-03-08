@@ -59,11 +59,13 @@ export class OrderPage extends BasePage implements OnInit {
     //to view order to edit
     let call=this.storageService.onValueArrived().subscribe(orderToEdit=>{
       call.unsubscribe();
-      this.setOrderFromCache(orderToEdit, eCacheOrderType.Edit);
+      if(orderToEdit)
+        this.setOrderFromCache(orderToEdit, eCacheOrderType.Edit);
       //to view syncroniced Order
       let call2=this.storageService.onValueArrived().subscribe(orderToView=>{
         call2.unsubscribe();
-        this.setOrderFromCache(orderToView, eCacheOrderType.View);
+        if(orderToView)
+          this.setOrderFromCache(orderToView, eCacheOrderType.View);
       });
       this.storageService.prepareGetObject('orderToView');
     });
@@ -211,7 +213,7 @@ export class OrderPage extends BasePage implements OnInit {
     let ms= products.filter(p=>p.id==orderItem.CodArticulo).shift();
     return ms;
   }
-  sendOrder(){
+  /*sendOrder(){
     if(this.editingCacheOrder){
         let call=this.orderService.onCacheOrderEdited().subscribe(()=>{
         call.unsubscribe();
@@ -222,30 +224,25 @@ export class OrderPage extends BasePage implements OnInit {
     else{
       this.saveOrderOnCache(false);
     }
-  }
+  }*/
   saveOrder(){
-    if(this.editingCacheOrder){
+    if(this.editingCacheOrder){ //id is a existing order
       this.orderService.updateOrderFromCache(this.order,true);
-      this.show("Pedido Guardado Correctamente");
       this.removeOrderToUpdateFromCache();
     }
     else
-      this.saveOrderOnCache(true);
+      this.saveOrderOnCache();
+    this.show("Pedido Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
   }
-  saveOrderOnCache(toUpdateLater){
+  saveOrderOnCache(){
     if(this.valid()){
       this.order.CodCliente=this.cs.selectedClient.id;
       this.order.client=this.cs.selectedClient.name;
       if(!this.order.orderDate)
         this.order.orderDate=StringUtils.getCurrentDate();//only to new orders
-      this.orderService.saveOrderOnCache(this.order, toUpdateLater);
+      this.orderService.saveOrderOnCache(this.order);
       if(!this.editingCacheOrder)
         this.notificationService.pushNotification(1);
-      
-      if(toUpdateLater)
-        this.show("Pedido Guardado Correctamente");
-      else
-        this.show("Pedido Enviado Correctamente");
       this.orderService.isEditing=false; //allow to change page without risk of lost order data
       if(this.editingCacheOrder){
         this.removeOrderToUpdateFromCache();

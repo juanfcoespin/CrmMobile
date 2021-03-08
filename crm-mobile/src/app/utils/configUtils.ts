@@ -1,4 +1,4 @@
-import conf from '../../assets/config';
+import conf from '../../assets/configProduccion';
 
 
 export class ConfigUtils {

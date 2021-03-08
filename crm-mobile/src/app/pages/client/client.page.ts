@@ -7,6 +7,7 @@ import { ClientServices } from 'src/app/services/clientServices';
 import { ArrayUtils } from 'src/app/utils/arrayUtils';
 import { Router } from '@angular/router';
 import { OrderServices } from 'src/app/services/orderServices';
+import { StorageServices } from 'src/app/services/storageService';
 
 @Component({
   selector: 'app-client',
@@ -28,6 +29,7 @@ export class ClientPage extends BasePage implements OnInit {
               private orderService: OrderServices,
               catalogServices: CatalogServices, 
               private route: Router,
+              public storageService: StorageServices,
               private headerService: HeaderServices) { 
     super(ac);
     this.clients=catalogServices.getCatalogByName('clients');
@@ -83,9 +85,20 @@ export class ClientPage extends BasePage implements OnInit {
     return  ms;
   }
   selectClient(client){
+    this.clearClientValues();
     this.cs.selectedClient=client;
     this.cs.selectClient(client);
     this.setSelectedClientView();
+  }
+  clearClientValues(){
+    this.clearCacheOrders('orderToView');
+    this.clearCacheOrders('orderToEdit');
+  }
+  clearCacheOrders(orderObj){
+    let call=this.storageService.onObjRemoved().subscribe(()=>{//to prevent to load a updated order after do save action
+      call.unsubscribe();
+    });
+    this.storageService.removeObject(orderObj);
   }
   visit(){
     this.showMenu=true;

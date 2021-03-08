@@ -20,9 +20,6 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   @Input()
   orders: any[]=[];
   
-  @Input()
-  ordersType: string; //toSync or toUpdate
-
   ordersTitle: string;
   deleteOrderPressed:boolean=false;
 
@@ -43,16 +40,9 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   }
   
   setOrdersParamsByType() {
-    switch(this.ordersType){
-      case 'toSync':
-        this.ordersTitle='Pedidos por Sincronizar';
-        this.orderService.onShowMessage().subscribe(msg=>this.show(msg));//only show when orders are sync
-        this.orderService.onBusy().subscribe(busy=>this.busy=busy);
-        break;
-      case 'toUpdate':
-        this.ordersTitle='Pedidos por Actualizar';
-        break;
-    }
+    this.ordersTitle='Pedidos por Sincronizar';
+    this.orderService.onShowMessage().subscribe(msg=>this.show(msg));//only show when orders are sync
+    this.orderService.onBusy().subscribe(busy=>this.busy=busy);
   }
   
   syncOrders(){
