@@ -4,23 +4,23 @@ const conf=[
         "value":[
             {
                 "endPointName": "cartera",
-                "url": "http://test.jbp.com.ec/api/vendor/getCarteraByCodVendedor"
+                "url": "http://services.jbp.com.ec/api/vendor/getCarteraByCodVendedor"
             },
             {
                 "endPointName": "login",
-                "url": "http://test.jbp.com.ec/api/vendor/login"
+                "url": "http://services.jbp.com.ec/api/vendor/login"
             },
             {
                 "endPointName": "clients",
-                "url": "http://test.jbp.com.ec/api/socioNegocio/getBycodVendedor"
+                "url": "http://services.jbp.com.ec/api/socioNegocio/getBycodVendedor"
             },
             {
                 "endPointName": "products",
-                "url": "http://test.jbp.com.ec/api/product/getSellProducts"
+                "url": "http://services.jbp.com.ec/api/product/getSellProducts"
             },
             {
                 "endPointName": "order",
-                "url": "http://test.jbp.com.ec/api/orden"
+                "url": "http://services.jbp.com.ec/api/orden"
             }
         ]
     }
