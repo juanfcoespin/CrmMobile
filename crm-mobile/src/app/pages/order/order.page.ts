@@ -22,7 +22,7 @@ import { eActionPages } from 'src/app/msg/pageMsg';
 export class OrderPage extends BasePage implements OnInit {
   order: Order=new Order();
   orderAction: eOrderItemAction;
-  editing: boolean=true;
+  editing: boolean=false;
   searchingProduct: boolean=false;
   editingCacheOrder: boolean=false;
   viewingOrder: boolean=false;
@@ -135,7 +135,7 @@ export class OrderPage extends BasePage implements OnInit {
     }
     return true;
   }
-  save(){
+  saveOrderLine(){
     if(this.validOrderItem()){
       this.orderItem.itemCssClass='';
       this.orderItem.subtotal=this.orderItem.price*this.orderItem.CantSolicitada;
@@ -145,6 +145,16 @@ export class OrderPage extends BasePage implements OnInit {
       this.saveOrderItem();
       this.orderService.isEditing=true; //to prevent lost data of current order
       this.viewingOrder=false;
+      this.saveOrder(true); //to prevent accidentally exit order form from user
+    }
+  }
+  saveOrder(invokedFromOrderLine=false){
+    if(!this.order.key)
+      this.order.setUniqueKey()
+    this.saveOrderOnCache(invokedFromOrderLine);
+    if(!invokedFromOrderLine){
+      this.show("Pedido Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
+      this.goToClientMenu();
     }
   }
   saveOrderItem(){
@@ -213,42 +223,22 @@ export class OrderPage extends BasePage implements OnInit {
     let ms= products.filter(p=>p.id==orderItem.CodArticulo).shift();
     return ms;
   }
-  /*sendOrder(){
-    if(this.editingCacheOrder){
-        let call=this.orderService.onCacheOrderEdited().subscribe(()=>{
-        call.unsubscribe();
-        this.saveOrderOnCache(false);
-      });
-      this.orderService.removeOrderFromCache(this.order,true);
-    }
-    else{
-      this.saveOrderOnCache(false);
-    }
-  }*/
-  saveOrder(){
-    if(this.editingCacheOrder){ //id is a existing order
-      this.orderService.updateOrderFromCache(this.order,true);
-      this.removeOrderToUpdateFromCache();
-    }
-    else
-      this.saveOrderOnCache();
-    this.show("Pedido Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
-  }
-  saveOrderOnCache(){
+
+  
+  saveOrderOnCache(invokedFromOrderLine){
     if(this.valid()){
       this.order.CodCliente=this.cs.selectedClient.id;
       this.order.client=this.cs.selectedClient.name;
       if(!this.order.orderDate)
         this.order.orderDate=StringUtils.getCurrentDate();//only to new orders
       this.orderService.saveOrderOnCache(this.order);
-      if(!this.editingCacheOrder)
-        this.notificationService.pushNotification(1);
       this.orderService.isEditing=false; //allow to change page without risk of lost order data
       if(this.editingCacheOrder){
         this.removeOrderToUpdateFromCache();
-      }else
-        this.initForm();
-      
+      }else{
+        if(!invokedFromOrderLine)
+          this.initForm();
+      }
     }
   }
   removeOrderToUpdateFromCache(){
@@ -258,7 +248,7 @@ export class OrderPage extends BasePage implements OnInit {
     });
     this.orderService.removeOrderToUpdateFromCache();
   }
-  cancel(){
+  goToClientMenu(){
     let call=this.orderService.onRemoveOrderToUpdateFromCache().subscribe(()=>{
       call.unsubscribe();
       this.initForm();

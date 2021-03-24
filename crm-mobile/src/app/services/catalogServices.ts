@@ -126,7 +126,7 @@ export class CatalogServices{
             else
                 this.evaluateIfNeedSyncAllCatalogs();
         });
-        console.log(catalogName+' from cache');
+        //console.log(catalogName+' from cache');
         this.storageService.prepareGetObject(catalogName);
     }
     evaluateIfNeedSyncAllCatalogs(){

@@ -25,7 +25,7 @@ export class NotificationPage implements OnInit {
         orders=[];
       this.orders=orders;
     });
-    this.orderService.prepareCacheOrders(null);//get orders
+    this.orderService.prepareCacheOrders();//get orders
   }
   
 }

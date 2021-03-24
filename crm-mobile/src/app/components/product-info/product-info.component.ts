@@ -5,6 +5,7 @@ import { ClientServices } from 'src/app/services/clientServices';
 
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { ArrayUtils } from 'src/app/utils/arrayUtils';
+import { OrderServices } from 'src/app/services/orderServices';
 
 @Component({
   selector: 'app-product-info',
@@ -40,7 +41,8 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
     this.editingChange.emit(this._editing);
   }
 
-  constructor(a: AlertController, public cs: ClientServices, catalogService: CatalogServices) {
+  constructor(a: AlertController, public cs: ClientServices, 
+      catalogService: CatalogServices, orderService: OrderServices) {
     super(a); 
     this.products=catalogService.getCatalogByName('products');
     catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
@@ -49,8 +51,11 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
         this.products=catalogService.getCatalogByName('products');
       }
     });
+    this.showList=true;
+    orderService.onSendOrderToEdit().subscribe(me=>{
+      this.showList=false;
+    })
   }
-
   ngOnInit() {
     if(!this.product){
       return;
@@ -78,15 +83,23 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
     token = token.toLocaleLowerCase();
     const matrixToken = token.split(' ');
     this.products.forEach(product=>{
-      if (ArrayUtils.contieneTokens(product.name.toLocaleLowerCase(), matrixToken)) {
+      var productName=product.name.toLocaleLowerCase();
+      productName=productName.replace('-','');
+      productName=productName.replace('+','');
+      if (ArrayUtils.contieneTokens(productName, matrixToken)) {
         ms.push(product);
       }
     });
     return ms;
   }
   showResult(){
-    if(!this.showList)
+    console.log('clicked');
+    if(!this.productsResp || this.productsResp.length == 0)
+        this.productsResp = this.products; 
+    if(!this.showList){
       this.showList=true;
+    }
+      
   }
 
   selectProduct(product){

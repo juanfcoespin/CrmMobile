@@ -38,8 +38,6 @@ export class OrderServices{
                 private clientService: ClientServices){
         this.networkService.onNetworkChange().subscribe(online=>{
             this.online=online;
-            // if(online)
-            //     this.syncOrders();
         });
         this.urlWs= ConfigUtils.getUrlFromEndPointName('order');
     }
@@ -73,32 +71,37 @@ export class OrderServices{
     onShowStatusMessage():Observable<string>{
         return this.showStatusMessage.asObservable();
     }
-    removeOrderFromCache(order, toUpdateLater){
-        this.editOrderFromCache(order,toUpdateLater,eOrderItemAction.Delete);
+    removeOrderFromCache(order){
+        this.saveOrderOnCache(order,true);
     }
-    updateOrderFromCache(order, toUpdateLater){
-        this.editOrderFromCache(order,toUpdateLater,eOrderItemAction.Edit);
-    }
-    private editOrderFromCache(order: Order, toUpdateLater: boolean, crudAction: eOrderItemAction) {
-        const cacheName='orders'
+    saveOrderOnCache(order, deleteRequest=false){//update or insert order
+        if(!order)
+            return;
+        const cacheName='orders';
         let call=this.storageService.onValueArrived().subscribe(orders=>{
             call.unsubscribe();
-            if(orders){
-                let idOrder=orders.findIndex(o=> 
-                    o.orderDate==order.orderDate && o.CodCliente==order.CodCliente);
-                if(idOrder>=0){
-                    if(crudAction==eOrderItemAction.Delete)
-                        orders.splice(idOrder,1);
-                    if(crudAction==eOrderItemAction.Edit)
-                        orders[idOrder]=order;
-                    let call2=this.storageService.onObjSetted().subscribe(()=>{
-                        call2.unsubscribe();
-                        this.showOrders(orders);
-                        this.cacheOrderEdited.next();
-                    });
-                    this.storageService.setObject(cacheName,orders);
-                }
-            }
+            if(!orders)
+                orders=[];
+            console.log("curren order");
+            console.log(order.key);
+            console.log("--------antes guardar");
+            console.log(orders);
+            let idOrder=orders.findIndex(o=> 
+                o.key==order.key);
+            if(idOrder>=0){
+                if(deleteRequest) //delete
+                    orders.splice(idOrder,1);
+                else //edit
+                    orders[idOrder]=order;
+            } 
+            else //insert
+                orders.push(order);
+            let call2=this.storageService.onObjSetted().subscribe(()=>{
+                call2.unsubscribe();
+                
+                this.showOrders(orders);
+            });
+            this.storageService.setObject(cacheName,orders);
         });
         this.storageService.prepareGetObject(cacheName);
     }
@@ -110,30 +113,16 @@ export class OrderServices{
         this.storageService.removeObject('orderToEdit');
     }
     private showOrders(orders){
+        console.log(orders);
+        this.notificationService.pushNotification(orders.length);
         this.ordersSetted.next(orders);
     }
-    saveOrderOnCache(order){
-        this.prepareCacheOrders(order);
-    }
-    prepareCacheOrders(orderToSave=null){
-        const cacheName='orders';
+    prepareCacheOrders(){
         let call=this.storageService.onValueArrived().subscribe(orders=>{
-            console.log(orders);
             call.unsubscribe();
-            if(orderToSave){
-                if(!orders)
-                    orders=[];
-                orders.push(orderToSave);
-                let call2=this.storageService.onObjSetted().subscribe(()=>{
-                    call2.unsubscribe();
-                    this.showOrders(orders);
-                });
-                this.storageService.setObject(cacheName,orders);
-            }else{
-                this.showOrders(orders);
-            }
+            this.showOrders(orders);
         });
-        this.storageService.prepareGetObject(cacheName);
+        this.storageService.prepareGetObject('orders');
     }
     syncOrders(){
         if(!this.online){

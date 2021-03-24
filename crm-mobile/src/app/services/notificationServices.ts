@@ -33,7 +33,7 @@ export class NotificationServices{
         this.storageService.prepareGetObject('orders'); //each order is a notification
     }
     pushNotification(numNotification){
-        this.numNotifactions+=numNotification;
+        this.numNotifactions=numNotification;
         this.changeNumNotification.next(this.numNotifactions);
     }
     onNumNofificationChange():Observable<number>{

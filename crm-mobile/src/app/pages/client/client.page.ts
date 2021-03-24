@@ -32,7 +32,9 @@ export class ClientPage extends BasePage implements OnInit {
               public storageService: StorageServices,
               private headerService: HeaderServices) { 
     super(ac);
-    this.clients=catalogServices.getCatalogByName('clients');
+    var catalogClients=catalogServices.getCatalogByName('clients');
+    this.clients=catalogClients;
+    this.clientsResp=catalogClients;
   }
 
   ngOnInit() {
@@ -45,7 +47,10 @@ export class ClientPage extends BasePage implements OnInit {
     this.showMenu=false;
     this.viewVisit=true;
   }
-
+  showResult(){
+    if(!this.clientsResp || this.clientsResp.length == 0)
+        this.clientsResp = this.clients; 
+  }
   searchClient(me){
     if(!this.clients)
       return;

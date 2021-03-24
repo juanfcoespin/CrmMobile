@@ -1,5 +1,6 @@
+import { BaseTxObj } from "./baseTxObj";
 
-export class Order{
+export class Order extends BaseTxObj{
     Id: number;
     CodCliente: string;
     Comentario: string;
@@ -10,13 +11,16 @@ export class Order{
     synchronized: boolean;
     orderDate: string;
     client: string;
+    toSync: boolean=false; // used on notification tab for send to bdd
     constructor(){
+        super();
         this.Lines=[];
         this.total=0;
         this.totalWithOutStock=0;
         this.totalWithStock=0;
         this.synchronized=false;
     }
+    
 }
 export class OrderItem{
     CodArticulo: string;
