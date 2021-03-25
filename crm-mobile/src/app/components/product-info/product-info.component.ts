@@ -46,7 +46,6 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
     super(a); 
     this.products=catalogService.getCatalogByName('products');
     catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
-      console.log('products Updated');
       if(catalogName=='products'){
         this.products=catalogService.getCatalogByName('products');
       }

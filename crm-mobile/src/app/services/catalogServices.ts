@@ -13,9 +13,11 @@ export class CatalogServices{
     catalogs: any[]=[
         {name: "Cartera", catalogName: 'cartera', busy: false, data:null, date: null, requireVendor:true},
         {name: "Clientes", catalogName: 'clients', busy: false, data:null, date: null, requireVendor:true},
-        {name: "Productos", catalogName: 'products', busy: false, data:null, date: null, requireVendor:false}
+        {name: "Productos", catalogName: 'products', busy: false, data:null, date: null, requireVendor:false},
+        {name: "Pedidos", catalogName: 'syncOrders', busy: false, data:null, date: null, requireVendor:true}
       ];
     online: boolean=false;
+    //syncOrders
     private catalogsToProcess: any[]=[];
     private show: Subject<string>=new Subject<string>();
     private syncMessage: Subject<string>=new Subject<string>();
@@ -81,6 +83,7 @@ export class CatalogServices{
             url+='/'+this.vendorService.currentVendor.IdVendor;
         console.log(url);
         let call=this.http.get<any>(url).subscribe(catalog=>{
+            
           call.unsubscribe();
           let call2=this.storageService.onObjSetted().subscribe(()=>{
             call2.unsubscribe();

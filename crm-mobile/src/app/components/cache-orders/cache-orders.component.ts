@@ -19,8 +19,6 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   busy:boolean=false;
   @Input()
   orders: any[]=[];
-  
-  ordersTitle: string;
   deleteOrderPressed:boolean=false;
 
   constructor(public ac: AlertController, 
@@ -40,13 +38,16 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
   }
   
   setOrdersParamsByType() {
-    this.ordersTitle='Pedidos por Sincronizar';
     this.orderService.onShowMessage().subscribe(msg=>this.show(msg));//only show when orders are sync
     this.orderService.onBusy().subscribe(busy=>this.busy=busy);
   }
-  
+  selectAll(checked){
+    this.orders.forEach(order => {
+      order.toSync=checked;
+    });
+  }
   syncOrders(){
-    this.orderService.syncOrders();
+    this.orderService.syncOrders(this.orders);
   }
   editOrder(slidingItem, order){
     if(!this.deleteOrderPressed) //for extrange razon when press delete edit is invoked

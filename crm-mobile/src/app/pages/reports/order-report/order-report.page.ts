@@ -1,3 +1,4 @@
+import { ThrowStmt } from '@angular/compiler';
 import { Component, OnInit } from '@angular/core';
 import { eCacheOrderType, Order } from 'src/app/msg/orderMsg';
 import { eActionPages } from 'src/app/msg/pageMsg';
@@ -30,7 +31,7 @@ export class OrderReportPage implements OnInit {
     this.orders=[];
     let call=this.storageService.onValueArrived().subscribe(orders=>{
       call.unsubscribe();
-      this.orders=orders;
+      this.orders=orders.data;
     });
   this.storageService.prepareGetObject("syncOrders");
   }

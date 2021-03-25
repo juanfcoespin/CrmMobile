@@ -35,6 +35,13 @@ export class ClientPage extends BasePage implements OnInit {
     var catalogClients=catalogServices.getCatalogByName('clients');
     this.clients=catalogClients;
     this.clientsResp=catalogClients;
+    catalogServices.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='clients'){
+        var catalogClients=catalogServices.getCatalogByName('clients');
+        this.clients=catalogClients;
+        this.clientsResp=catalogClients;
+      }
+    });
   }
 
   ngOnInit() {

@@ -1,15 +1,22 @@
 <ion-list *ngIf="orders && orders.length>0">
   <ion-item-group>
     <ion-item-divider>
-      <ion-label>{{ordersTitle}}</ion-label>
+      <ion-label>
+        Seleccione los Pedidos por Sincronizar
+      </ion-label>
     </ion-item-divider>
+    <ion-item>
+      <ion-checkbox (ionChange)="selectAll($event.detail.checked)"></ion-checkbox>
+      <b>Seleccionar todos</b>
+    </ion-item>
     <ion-item-sliding #slidingItem *ngFor="let order of orders">
       <ion-item >
         <table>
           <tbody>
             <tr>
               <td>
-                <ion-checkbox checked="{{order.toSync}}"></ion-checkbox>
+                <!--checked-->
+                <ion-checkbox [(ngModel)] ="order.toSync"></ion-checkbox>
               </td>
               <td>{{order.CodCliente}}<br>{{order.client}}</td>
               <td>USD {{order.total.toFixed(2)}}</td>

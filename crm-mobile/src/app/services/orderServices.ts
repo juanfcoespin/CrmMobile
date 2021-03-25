@@ -113,7 +113,6 @@ export class OrderServices{
         this.storageService.removeObject('orderToEdit');
     }
     private showOrders(orders){
-        console.log(orders);
         this.notificationService.pushNotification(orders.length);
         this.ordersSetted.next(orders);
     }
@@ -124,74 +123,74 @@ export class OrderServices{
         });
         this.storageService.prepareGetObject('orders');
     }
-    syncOrders(){
+    syncOrders(orders){
         if(!this.online){
             this.showMessage.next('Necesita estar conectado a internet para enviar los pedidos!!');
             return;
         }
+        const ordersToSync=orders.filter(o=>o.toSync);
+        console.log(ordersToSync);
+        return;
+        if(!ordersToSync || ordersToSync.length===0)
+            return;
         this.busy.next(true);
         this.showStatusMessage.next('Sincronizando pedidos...');      
         console.log(this.urlWs);
-        //get orders from cache
-        let call=this.storageService.onValueArrived().subscribe(orders=>{
+        let call=this.http.post<any>(this.urlWs,ordersToSync).subscribe(resps=>{
             call.unsubscribe();
-            let call2=this.http.post<any>(this.urlWs,orders).subscribe(resps=>{
-                call2.unsubscribe();
-                this.busy.next(false);
-                
-                this.showStatusMessage.next('');
-                let i=0;
-                let msgNotSync='';
-                resps.forEach(resp=>{//always num resps are equal to orders to Sync
-                    console.log(resp);
-                    if(resp=='ok' || resp=='Anteriormente ya se procesó esta orden!')
-                        orders[i].synchronized=true;
-                    else{
-                        orders[i].synchronized=false;
-                        msgNotSync+=orders[i].CodCliente+' USD '+orders[i].total+ ': '+resp;
-                    }
-                    i++;
-                });
-                let orderSynchronized=orders.filter(o=>o.synchronized);
-                this.saveSyncronizedOrdersOnCache(orderSynchronized)
-                if(orderSynchronized)
-                    this.notificationService.pushNotification(-orderSynchronized.length);
-                let ordersToSync=orders.filter(o=> !o.synchronized);
-                if(!ordersToSync || ordersToSync.length==0)
-                    this.showMessage.next('Se han sincronizado todos los pedidos');
+            this.busy.next(false);
+            this.showStatusMessage.next('');
+            let i=0;
+            let msgNotSync='';
+            resps.forEach(resp=>{//always num resps are equal to orders to Sync
+                console.log(resp);
+                if(resp=='ok' || resp=='Anteriormente ya se procesó esta orden!')
+                    ordersToSync[i].synchronized=true;
                 else{
-                    this.showMessage.next('Al menos una orden no se sincronizó reporte lo siguiente al administrador del sistema: '+msgNotSync);
+                    ordersToSync[i].synchronized=false;
+                    msgNotSync+=ordersToSync[i].CodCliente+' USD '+orders[i].total+ ': '+resp;
                 }
-                if(ordersToSync==[] || ordersToSync.length==0){ //all orders are sync
-                    let call3=this.storageService.onObjRemoved().subscribe(()=>{
-                        call3.unsubscribe();
-                        this.ordersSetted.next(null);
-                    });
-                    this.storageService.removeObject('orders');
-                }else{
-                    let call4=this.storageService.onObjSetted().subscribe(()=>{
-                        call4.unsubscribe();
-                        this.ordersSetted.next(ordersToSync)
-                    });
-                    this.storageService.setObject('orders',ordersToSync);
-                }
-            },
-                error=>{
-                    console.log(error);
-                    this.busy.next(false);
-                    this.showMessage.next('Error de comunicación, intente mas tarde!');
-                }
-            );
-        })
-        this.storageService.prepareGetObject('orders');
+                i++;
+            });
+            let orderSynchronized=ordersToSync.filter(o=>o.synchronized);
+            this.saveSyncronizedOrdersOnCache(orderSynchronized)
+            //store orders pending to sync
+            orders=orders.filter(o=> !o.toSync);
+            let ordersNotSync=ordersToSync.filter(o=> !o.synchronized);
+            if(!ordersNotSync || ordersNotSync.length==0)
+                this.showMessage.next('Se han sincronizado los pedidos seleccionados');
+            else{
+                this.showMessage.next('Al menos una orden no se sincronizó reporte lo siguiente al administrador del sistema: '+msgNotSync);
+                //add orders not syncroniced
+                ordersNotSync.forEach(o => orders.push(o));
+            }
+            console.log('sefe on cache');
+            console.log(orders);
+            //safe on cache
+            let call2=this.storageService.onObjSetted().subscribe(()=>{
+                call2.unsubscribe();
+                this.showOrders(orders)
+            });
+            this.storageService.setObject('orders',orders);
+        },
+            error=>{
+                console.log(error);
+                this.busy.next(false);
+                this.showMessage.next('Error de comunicación, intente mas tarde!');
+            }
+        );
+        
     }
     saveSyncronizedOrdersOnCache(ordersSynchronized: any) {
         let call=this.storageService.onValueArrived().subscribe(orders=>{
             call.unsubscribe();
-            if(!orders)
-                orders=[];
+            if(!orders){
+                orders={};
+                if(!orders.data)
+                    orders.data=[];
+            }
             ordersSynchronized.forEach(order => {
-                orders.push(order);
+                orders.data.push(order);
             });
             let call2=this.storageService.onObjSetted().subscribe(()=>{
                 call2.unsubscribe();
