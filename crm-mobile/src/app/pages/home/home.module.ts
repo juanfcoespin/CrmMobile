@@ -7,7 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { HomePageRoutingModule } from './home-routing.module';
 
 import { HomePage } from './home.page';
-import { ShowMoreComponent } from 'src/app/components/show-more/show-more.component';
+
 
 @NgModule({
   imports: [
@@ -16,6 +16,6 @@ import { ShowMoreComponent } from 'src/app/components/show-more/show-more.compon
     IonicModule,
     HomePageRoutingModule
   ],
-  declarations: [HomePage, ShowMoreComponent]
+  declarations: [HomePage]
 })
 export class HomePageModule {}

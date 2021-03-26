@@ -92,7 +92,6 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
     return ms;
   }
   showResult(){
-    console.log('clicked');
     if(!this.productsResp || this.productsResp.length == 0)
         this.productsResp = this.products; 
     if(!this.showList){

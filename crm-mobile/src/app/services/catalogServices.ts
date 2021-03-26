@@ -56,6 +56,7 @@ export class CatalogServices{
     onSyncAllCompleate():Observable<any>{
         return this.syncAllCompleate.asObservable();
     }
+    //se cargan todos los catálogos al iniciarse el sistema
     prepareCacheCatalogs(){
         this.catalogsToProcess=[];
         this.catalogs.forEach(c=>{
@@ -63,7 +64,9 @@ export class CatalogServices{
         });
         this.setCacheCatalog(this.catalogsToProcess[0]);
     }
+   
     prepareSyncCatalogs(){
+        console.log('enter');
         this.catalogsToProcess=[];
         this.catalogs.forEach(c=>{
             this.catalogsToProcess.push(c.catalogName);
@@ -83,7 +86,8 @@ export class CatalogServices{
             url+='/'+this.vendorService.currentVendor.IdVendor;
         console.log(url);
         let call=this.http.get<any>(url).subscribe(catalog=>{
-            
+          //console.log(catalogName);
+          //console.log(catalog);
           call.unsubscribe();
           let call2=this.storageService.onObjSetted().subscribe(()=>{
             call2.unsubscribe();
@@ -97,7 +101,6 @@ export class CatalogServices{
                     this.syncCatalog(this.catalogsToProcess[0],false,true);
                 else
                     this.syncAllCompleate.next();
-                
             }
           });
           let cacheItem={
@@ -113,9 +116,12 @@ export class CatalogServices{
         });
     }
     setCacheCatalog(catalogName){
+        
         let call=this.storageService.onValueArrived().subscribe(catalog=>{
             call.unsubscribe();
             if(catalog){
+                //console.log('setCacheCatalog');
+                //console.log(catalogName);
                 this.catalogs.forEach(c=>{
                     if(c.catalogName==catalogName){
                         c.date=catalog.date;

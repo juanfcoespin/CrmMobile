@@ -10,7 +10,6 @@ import { OrderPage } from './order.page';
 import { ProductInfoComponent } from 'src/app/components/product-info/product-info.component';
 import { LoadingComponent } from 'src/app/components/loading/loading.component';
 import { ClientInfoComponent } from 'src/app/components/client-info/client-info.component';
-import { ShowMoreComponent } from 'src/app/components/show-more/show-more.component';
 
 @NgModule({
   imports: [
@@ -19,6 +18,6 @@ import { ShowMoreComponent } from 'src/app/components/show-more/show-more.compon
     IonicModule,
     OrderPageRoutingModule
   ],
-  declarations: [OrderPage, ProductInfoComponent, LoadingComponent, ClientInfoComponent, ShowMoreComponent]
+  declarations: [OrderPage, ProductInfoComponent, LoadingComponent, ClientInfoComponent]
 })
 export class OrderPageModule {}

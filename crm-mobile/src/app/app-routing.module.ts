@@ -61,6 +61,10 @@ const routes: Routes = [
   },  {
     path: 'cartera-total',
     loadChildren: () => import('./pages/reports/cartera-total/cartera-total.module').then( m => m.CarteraTotalPageModule)
+  },
+  {
+    path: 'search-client',
+    loadChildren: () => import('./components/search-client/search-client.module').then( m => m.SearchClientPageModule)
   }
 
 

@@ -1,19 +1,19 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { ShowMoreComponent } from './show-more.component';
+import { SearchClientPage } from './search-client.page';
 
-describe('ShowMoreComponent', () => {
-  let component: ShowMoreComponent;
-  let fixture: ComponentFixture<ShowMoreComponent>;
+describe('SearchClientPage', () => {
+  let component: SearchClientPage;
+  let fixture: ComponentFixture<SearchClientPage>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ShowMoreComponent ],
+      declarations: [ SearchClientPage ],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ShowMoreComponent);
+    fixture = TestBed.createComponent(SearchClientPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

@@ -129,10 +129,10 @@ export class OrderServices{
             return;
         }
         const ordersToSync=orders.filter(o=>o.toSync);
-        console.log(ordersToSync);
-        return;
-        if(!ordersToSync || ordersToSync.length===0)
+        if(!ordersToSync || ordersToSync.length===0){
+            this.showMessage.next('Debe seleccionar al menos un pedido para sincronizar!!');
             return;
+        }
         this.busy.next(true);
         this.showStatusMessage.next('Sincronizando pedidos...');      
         console.log(this.urlWs);
@@ -181,7 +181,8 @@ export class OrderServices{
         );
         
     }
-    saveSyncronizedOrdersOnCache(ordersSynchronized: any) {
+    saveSyncronizedOrdersOnCache(syncronizedOrders: any) {
+        const catalogName='syncOrders';
         let call=this.storageService.onValueArrived().subscribe(orders=>{
             call.unsubscribe();
             if(!orders){
@@ -189,16 +190,22 @@ export class OrderServices{
                 if(!orders.data)
                     orders.data=[];
             }
-            ordersSynchronized.forEach(order => {
-                orders.data.push(order);
+            syncronizedOrders.forEach(order => {
+                //si no existe
+                let duplicateOrder=orders.find(o=>o.key==order.key);
+                if(!duplicateOrder)
+                    orders.data.unshift(order);
             });
             let call2=this.storageService.onObjSetted().subscribe(()=>{
                 call2.unsubscribe();
                 console.log("Sync Orders saved on cache");
+                let obj:any={};
+                obj.data=orders;
+                this.catalogService.updateCacheCatalog(catalogName,orders);
             });
-            this.storageService.setObject("syncOrders",orders);
+            this.storageService.setObject(catalogName,orders);
         });
-        this.storageService.prepareGetObject("syncOrders");
+        this.storageService.prepareGetObject(catalogName);
     }
     showSelectedOrderOnOrderPage(slidingItem, order, cacheName, cacheType: eCacheOrderType){
         slidingItem.close();

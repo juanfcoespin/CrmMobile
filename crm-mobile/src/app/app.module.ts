@@ -23,11 +23,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { VendorServices } from './services/vendorServices';
 import { CatalogServices } from './services/catalogServices';
 import { LoadingComponent } from './components/loading/loading.component';
-import { ShowMoreComponent } from './components/show-more/show-more.component';
 import { TabServices } from './services/tabServices';
 
 @NgModule({
-  declarations: [AppComponent, HeaderComponent, LoadingComponent, ShowMoreComponent],
+  declarations: [AppComponent, HeaderComponent, LoadingComponent],
   entryComponents: [],
   imports: [
     BrowserModule, 

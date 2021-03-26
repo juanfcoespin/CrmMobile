@@ -1,5 +1,4 @@
 <ion-content>
-  <!-- <app-loading [show]="busy" text="Cargando Clientes..."></app-loading> -->
   <ion-searchbar *ngIf="this.clients.length>0" (click)="showResult()"  placeholder="Buscar Cliente" animated
     (ionChange)="searchClient($event);"></ion-searchbar>
   <ion-list>
