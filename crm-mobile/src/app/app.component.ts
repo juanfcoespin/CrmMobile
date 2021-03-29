@@ -59,7 +59,6 @@ export class AppComponent {
     });
   }
   changePageTitle(pageUrl){
-    console.log(pageUrl);
     switch(pageUrl){
       case '/tabs/cartera':
         this.appTitle="Cartera";
