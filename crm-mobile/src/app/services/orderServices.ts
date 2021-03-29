@@ -82,10 +82,6 @@ export class OrderServices{
             call.unsubscribe();
             if(!orders)
                 orders=[];
-            console.log("curren order");
-            console.log(order.key);
-            console.log("--------antes guardar");
-            console.log(orders);
             let idOrder=orders.findIndex(o=> 
                 o.key==order.key);
             if(idOrder>=0){
@@ -143,6 +139,7 @@ export class OrderServices{
             let i=0;
             let msgNotSync='';
             resps.forEach(resp=>{//always num resps are equal to orders to Sync
+                console.log('resp SAP:')
                 console.log(resp);
                 if(resp=='ok' || resp=='Anteriormente ya se procesó esta orden!')
                     ordersToSync[i].synchronized=true;
@@ -152,8 +149,10 @@ export class OrderServices{
                 }
                 i++;
             });
-            let orderSynchronized=ordersToSync.filter(o=>o.synchronized);
-            this.saveSyncronizedOrdersOnCache(orderSynchronized)
+            let sycronizedOrders=ordersToSync.filter(o=>o.synchronized);
+            console.log('Ordenes sincronizadas:');
+            console.log(sycronizedOrders);
+            this.saveSyncronizedOrdersOnCache(sycronizedOrders)
             //store orders pending to sync
             orders=orders.filter(o=> !o.toSync);
             let ordersNotSync=ordersToSync.filter(o=> !o.synchronized);
@@ -164,8 +163,6 @@ export class OrderServices{
                 //add orders not syncroniced
                 ordersNotSync.forEach(o => orders.push(o));
             }
-            console.log('sefe on cache');
-            console.log(orders);
             //safe on cache
             let call2=this.storageService.onObjSetted().subscribe(()=>{
                 call2.unsubscribe();
@@ -192,13 +189,12 @@ export class OrderServices{
             }
             syncronizedOrders.forEach(order => {
                 //si no existe
-                let duplicateOrder=orders.find(o=>o.key==order.key);
+                let duplicateOrder=orders.data.find(o=>o.key==order.key);
                 if(!duplicateOrder)
                     orders.data.unshift(order);
             });
             let call2=this.storageService.onObjSetted().subscribe(()=>{
                 call2.unsubscribe();
-                console.log("Sync Orders saved on cache");
                 let obj:any={};
                 obj.data=orders;
                 this.catalogService.updateCacheCatalog(catalogName,orders);

@@ -5,16 +5,8 @@ import {eActionPages} from '../msg/pageMsg';
 @Injectable()
 export class TabServices{
     _marcAsTouched: Subject<string>=new Subject<string>();
-    _setCurrentPage: Subject<eActionPages>=new Subject<eActionPages>();
     
     constructor(){}
-
-    setCurrentPage(page: eActionPages){
-        this._setCurrentPage.next(page);
-    }
-    onPageChange():Observable<eActionPages>{
-        return this._setCurrentPage.asObservable();
-    }
 
     marcAsTouched(tabTitle){
         this._marcAsTouched.next(tabTitle);

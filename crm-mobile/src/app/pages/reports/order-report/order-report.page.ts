@@ -16,20 +16,31 @@ import { TabServices } from 'src/app/services/tabServices';
 export class OrderReportPage implements OnInit {
   clientOrders: any[]=[];
   orders: any[]=[];
+  selectedClient:any;
   constructor(private clientService: ClientServices, 
               private orderService: OrderServices,
               public catalogServices: CatalogServices,
               private tabService: TabServices) {
+    catalogServices.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='syncOrders'){
+        this.viewOrders();
+      }
+    });
     
   }
   ngOnInit() {
+    this.viewOrders();
+  }
+  viewOrders(){
     this.orders=this.catalogServices.getCatalogByName('syncOrders');
+    if(this.selectedClient)
+          this.loadOrdersByClient(this.selectedClient)
   }
   viewOrder(slidingItem, order){
     this.orderService.showSelectedOrderOnOrderPage(slidingItem,order,'orderToView', eCacheOrderType.View);
-    this.tabService.setCurrentPage(eActionPages.editSyncOrder);
   }
   onClientSelected(client){
+    this.selectedClient=client;
     this.loadOrdersByClient(client);
   }
   loadOrdersByClient(client){

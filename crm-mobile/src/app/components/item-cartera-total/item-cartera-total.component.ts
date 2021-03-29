@@ -39,7 +39,6 @@ export class ItemCarteraTotalComponent implements OnInit {
     slidingItem.close();
     this.clientService.selectClientById(item.clientRuc);
     this.route.navigateByUrl('tabs/cartera');
-    this.tabService.setCurrentPage(eActionPages.viewCarteraFromTotal);
   }
   next() {
     this.pageStart += this.records;
