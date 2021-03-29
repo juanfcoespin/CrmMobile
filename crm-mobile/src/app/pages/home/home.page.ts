@@ -27,7 +27,6 @@ export class HomePage extends BasePage implements OnInit {
 
   ngOnInit() {}
   goToPage(menuItemName){
-    this.headerService.changeTitle.next(menuItemName);
     if(menuItemName=='Cliente'){
       this.tabService.marcAsTouched('Cliente');
       this.route.navigateByUrl('tabs/client');

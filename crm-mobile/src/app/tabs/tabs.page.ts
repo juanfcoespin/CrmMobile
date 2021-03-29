@@ -33,13 +33,8 @@ export class TabsPage{
     });
     notificacionService.prepareNotifications();
   }
-  changeTitle(title){
-    this.headerServices.changeTitle.next(title);
-    this.headerServices.showBackToClient.next(false);
-  }
   selectTab(tabTitle){
     if(!this.orderService.isEditing){
-      this.changeTitle(tabTitle);
       this.goTo(tabTitle);
     }else{
       this.presentActionSheet(tabTitle);

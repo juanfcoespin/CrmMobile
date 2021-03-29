@@ -117,12 +117,7 @@ export class ClientPage extends BasePage implements OnInit {
     this.viewVisit=false;
     this.showClientInfo=false;
   }
-  changeTitle(title){
-    this.headerService.changeTitle.next(title);
-    this.headerService.showBackToClient.next(true);
-  }
   goTo(url, pageTitle){
-    this.changeTitle(pageTitle);
     if(pageTitle=='Pedido'){
       this.orderService.clearCurrentOrder();
     }

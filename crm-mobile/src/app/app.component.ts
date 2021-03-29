@@ -37,7 +37,6 @@ export class AppComponent {
     this.appTitle='JB - Mobile';
     this.viewBackButton=false;
     //this.headerService.onChangeTitle().subscribe(title=>this.appTitle=title);
-    this.headerService.onShowBackToClient().subscribe(show=>this.viewBackButton=show);
     this.orderService.onShowStatusMessage().subscribe(msg=>this.statusMessage=msg);
     this.showBackButton();
   }
@@ -76,6 +75,9 @@ export class AppComponent {
         break;
       case '/tabs/client':
         this.appTitle="Menú Cliente";
+        break;
+      case '/tabs/config':
+        this.appTitle="Configuraciones";
         break;
       default:
         this.appTitle="JB - Mobile";
