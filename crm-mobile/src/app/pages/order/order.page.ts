@@ -26,6 +26,7 @@ export class OrderPage extends BasePage implements OnInit {
   searchingProduct: boolean=false;
   editingCacheOrder: boolean=false;
   viewingOrder: boolean=false;
+  viewProduct: boolean=true;
   
   orderItem: OrderItem=new OrderItem();
   saveText:string;
@@ -48,6 +49,9 @@ export class OrderPage extends BasePage implements OnInit {
     this.orderService.onSendOrderToEdit().subscribe(me=>{
       this.setOrderFromCache(me.order, me.cacheType);
     })
+    this.cs.onSelectMenuItem().subscribe(menuItemTitle=>{
+      this.viewProduct=true;
+    });
     this.initForm();
   }
 
@@ -72,14 +76,18 @@ export class OrderPage extends BasePage implements OnInit {
     this.storageService.prepareGetObject('orderToEdit');
     
   }
- 
+  
   setOrderFromCache(cacheOrder, cacheOrderType: eCacheOrderType){
+    this.viewProduct=true;
     this.editing=false;
     if(!cacheOrder){
       this.order=new Order();
       this.setCacheOrderState(cacheOrderType, false)
-      
     }else{
+      //cuando la orden está en modo lectura no es viable
+      //agregar mas productos
+      if(cacheOrderType== eCacheOrderType.View)
+        this.viewProduct=false;
       if(cacheOrderType==eCacheOrderType.Edit)
         this.viewingOrder=false;
       this.order=JSON.parse(JSON.stringify(cacheOrder));

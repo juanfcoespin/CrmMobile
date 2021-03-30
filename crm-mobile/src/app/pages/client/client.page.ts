@@ -44,63 +44,12 @@ export class ClientPage extends BasePage implements OnInit {
     });
   }
 
-  ngOnInit() {
-    if(this.cs.selectedClient)
-      this.setSelectedClientView();
-  }
-  setSelectedClientView() {
-    this.showClientInfo=true;
-    this.clientsResp=[];
+  ngOnInit() {}
+  
+  onClientSelected(client){
+    this.clearClientValues();
     this.showMenu=false;
     this.viewVisit=true;
-  }
-  showResult(){
-    if(!this.clientsResp || this.clientsResp.length == 0)
-        this.clientsResp = this.clients; 
-  }
-  searchClient(me){
-    if(!this.clients)
-      return;
-    this.viewVisit=false;
-    this.cs.selectedClient=null;
-    this.showMenu=false;
-    let token = me.detail.value;
-    if(token && token!='')
-      this.clientsResp=this.filter(token);
-    else
-      this.clientsResp=this.clients;
-    this.clientsResp= this.clientsResp.sort((a,b)=>{ //sort by name
-      if(a.name>b.name)
-        return 1;
-      return -1;
-    });
-  }
-  filter(token){
-    let ms=[];
-    token = token.toLocaleLowerCase();
-    
-    const matrixToken = token.split(' ');
-    for (let client of this.clients) {
-      let strInToSearch=client.name;
-      if(client.comercialName)
-        strInToSearch+=' '+client.comercialName;
-      if(client.directions){
-        client.directions.forEach(direction=>{
-          strInToSearch+=' '+direction.city;
-        })
-      }
-      strInToSearch=strInToSearch.toLocaleLowerCase();
-      if (ArrayUtils.contieneTokens(strInToSearch, matrixToken)) {
-        ms.push(client);
-      }
-    }
-    return  ms;
-  }
-  selectClient(client){
-    this.clearClientValues();
-    this.cs.selectedClient=client;
-    this.cs.selectClient(client);
-    this.setSelectedClientView();
   }
   clearClientValues(){
     this.clearCacheOrders('orderToView');

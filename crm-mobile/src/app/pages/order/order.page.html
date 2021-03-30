@@ -1,5 +1,6 @@
 <ion-content>
   <app-product-info  
+     *ngIf="viewProduct"
      (onProductSelected)="onProductSelected($event)"
      [clearSelectedProduct]="!editing"
      [product]="selectedProduct"

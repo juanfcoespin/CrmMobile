@@ -3,14 +3,13 @@ import { Component } from '@angular/core';
 import { Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
-import { HeaderServices } from './services/headerServices';
 import { ClientServices } from './services/clientServices';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { OrderServices } from './services/orderServices';
 import { NetworkServices } from './services/networkServices';
 import { TabServices } from './services/tabServices';
-import { eActionPages } from './msg/pageMsg';
-import { Location } from '@angular/common';
+import { filter } from 'rxjs/operators';
+
 
 @Component({
   selector: 'app-root',
@@ -23,22 +22,43 @@ export class AppComponent {
   online:boolean=false;
   statusMessage:string=null;
   pagesToHideBackButton:any[];
+  private _previousUrl: string;
+  private _currentUrl: string;
+  private _routeHistory: string[];
   constructor(
       private platform: Platform,
       private splashScreen: SplashScreen,
       private statusBar: StatusBar,
-      private headerService: HeaderServices,
-      private route: Router,
-      private orderService: OrderServices,
-      public location: Location
+      public router: Router,
+      private orderService: OrderServices
   ) {
     
     this.initializeApp();
+    this.initNavigation();
     this.appTitle='JB - Mobile';
     this.viewBackButton=false;
-    //this.headerService.onChangeTitle().subscribe(title=>this.appTitle=title);
     this.orderService.onShowStatusMessage().subscribe(msg=>this.statusMessage=msg);
     this.showBackButton();
+  }
+  initNavigation(){
+    this._routeHistory = [];
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        this._setURLs(event);
+      });
+  }
+  //se dispara cada que se cambia de página
+  // se oculta el botón de 'atras' cuando la página está en el arreglo pagesToHideBackButton
+  private _setURLs(event: NavigationEnd): void {
+    const tempUrl = this._currentUrl;
+    this._previousUrl = tempUrl;
+    this._currentUrl = event.urlAfterRedirects;
+    this._routeHistory.push(event.urlAfterRedirects);
+    this.changePageTitle(this._currentUrl);
+    let pageName=this.getPageName(this._currentUrl);
+    let bloquedPage= (this.pagesToHideBackButton.find(u=>u==pageName));
+    this.viewBackButton=(!bloquedPage);
   }
   showBackButton(){
     this.pagesToHideBackButton=[
@@ -46,17 +66,6 @@ export class AppComponent {
       'login',
       'first-login'
     ];
-    //se dispara cada que se cambia de página
-    // se oculta el botón de 'atras' cuando la página está en el arreglo pagesToHideBackButton
-    this.location.onUrlChange(url=>{
-      //url ex: /tabs/home
-      if(url){
-        this.changePageTitle(url);
-        let pageName=this.getPageName(url);
-        let bloquedPage= (this.pagesToHideBackButton.find(u=>u==pageName));
-        this.viewBackButton=(!bloquedPage);
-      }
-    });
   }
   changePageTitle(pageUrl){
     switch(pageUrl){
@@ -95,10 +104,10 @@ export class AppComponent {
     this.platform.ready().then(() => {
       this.statusBar.styleDefault();
       this.splashScreen.hide();
-      this.route.navigateByUrl('first-login');
+      this.router.navigateByUrl('first-login');
     });
   }
   myGoBack(){
-    this.location.back();
+    this.router.navigateByUrl(this._previousUrl);
   }
 }
