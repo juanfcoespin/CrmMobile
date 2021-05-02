@@ -35,7 +35,9 @@ export class CarteraServices {
                 r.totalRange=0;
                 r.docs=[];
                 r.showDocs=(c.TipoDocumento=='Nota Credito');
+                
                 item.ranges.push(r);
+                
               }
               item.ranges.forEach(obj=>{
                 if(obj.range==c.RangoDiasVencido){
@@ -51,27 +53,36 @@ export class CarteraServices {
                   doc.numDoc=c.NumFolio;
                   doc.date=c.FechaDocumento;
                   doc.dueDate=c.FechaVencimiento;
+                  doc.selected=false;
+                  doc.habilitado=false;
                   obj.docs.push(doc);
+                  
                   obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
                     if(a.numDoc>b.numDoc)
                       return 1;
                     return -1;
                   });
+                  
                 }
               })
             }
           });
         });
+        //obj.docs[0].habilitado=true; //se habilita el primer registro para poder seleccionarlo para el pago
+        if(ms && ms.length>0 && ms[0].docType=='Factura' && ms[0].ranges){
+          ms[0].ranges[0].docs[0].habilitado=true;
+        }
+        console.log(ms);
         return ms;
       }
     private static existDocType(docType, matrix: any[]) {
-    if(matrix.length==0)
-        return false;
-    for(let item of matrix){
-        if(item.docType==docType)
-        return true;
-    }
-    return false;
+      if(matrix.length==0)
+          return false;
+      for(let item of matrix){
+          if(item.docType==docType)
+          return true;
+      }
+      return false;
     }
     private static existRange(range, matrix: any[]) {
         if(matrix.length==0)

@@ -8,7 +8,10 @@
   </ion-label>
   <ion-item-group *ngFor="let item of cartera">
     <ion-label>
-      <h1 class="docType">{{item.docType}}</h1>
+      <h1 class="docType">
+        <span>{{item.docType}}</span>
+        <span *ngIf="item.docType=='Factura'"><br><h2>Seleccione las facturas a pagar:</h2></span>
+      </h1>
     </ion-label>
     <ion-item-group *ngFor="let r of item.ranges">
       <ion-item-divider *ngIf="item.docType=='Factura'" class="rangeDivider" (click)="showDocs(r)">
@@ -26,19 +29,32 @@
         </table>
       </ion-item-divider>
       <div *ngIf="r.showDocs">
-        <ion-item *ngFor="let doc of r.docs">
+        <ion-item *ngFor="let doc of r.docs ; let i = index" [attr.data-index]="i">
           <table>
             <tr>
-              <td align="right" class="doc">
-                <span class="docEnfasis">{{doc.numDoc}}</span> ({{doc.date}} / {{doc.dueDate}})
+              <td>
+                <ion-checkbox [(ngModel)] ="doc.selected" disabled="{{!doc.habilitado}}"></ion-checkbox>
               </td>
-            </tr>
-            <tr>
-              <td class="doc">
-                <span class="docEnfasis">USD {{transform(doc.total.toFixed(2))}}</span> (Saldo: USD {{transform(doc.toPay.toFixed(2))}})
+              <td>
+                <ion-label>
+                  <table>
+                    <tr>
+                      <td class="doc">
+                        <span class="docEnfasis">{{doc.numDoc}}</span> ({{doc.date}} / {{doc.dueDate}})
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="doc">
+                        <span class="docEnfasis">USD {{transform(doc.total.toFixed(2))}}</span> (Saldo: USD {{transform(doc.toPay.toFixed(2))}})
+                      </td>
+                    </tr>
+                  </table>
+                </ion-label>
+                
               </td>
             </tr>
           </table>
+          
         </ion-item>
       </div>
       
