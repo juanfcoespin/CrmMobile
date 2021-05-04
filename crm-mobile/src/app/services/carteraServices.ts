@@ -55,6 +55,7 @@ export class CarteraServices {
                   doc.dueDate=c.FechaVencimiento;
                   doc.selected=false;
                   doc.habilitado=false;
+                  doc.tipoDocumento=c.TipoDocumento;
                   obj.docs.push(doc);
                   
                   obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
@@ -72,7 +73,6 @@ export class CarteraServices {
         if(ms && ms.length>0 && ms[0].docType=='Factura' && ms[0].ranges){
           ms[0].ranges[0].docs[0].habilitado=true;
         }
-        console.log(ms);
         return ms;
       }
     private static existDocType(docType, matrix: any[]) {

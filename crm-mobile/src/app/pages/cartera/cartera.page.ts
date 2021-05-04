@@ -17,6 +17,8 @@ export class CarteraPage extends BasePage implements OnInit {
   carteraTotal: any[];
   carteraDate: string;
   totalSaldoVencido: number=0;
+  totalAPagar: number=0;
+  facturasAPagar: any[]=[];
   constructor(ac:AlertController, private catalogService: CatalogServices,
               private clientService: ClientServices) {
     super(ac);
@@ -57,21 +59,39 @@ export class CarteraPage extends BasePage implements OnInit {
     return CarteraServices.transform(value);
   }
   facturaChecked(ranges, rangeIndex, docIndex){
-    if(ranges[rangeIndex].docs[docIndex].selected){
-      // si hay mas facturas en este rango
-      if(ranges[rangeIndex].docs.length>docIndex +1)
-        ranges[rangeIndex].docs[docIndex+1].habilitado=true;
-      else{
-        //si hay otro rango
-        if(ranges.length>rangeIndex + 1){
-          ranges[rangeIndex+1].docs[0].habilitado=true;
-        }
-
+    // para chequear o deschequear el siguiente documento
+    const documentSelected = ranges[rangeIndex].docs[docIndex].selected;
+    
+    // si hay mas facturas en este rango
+    if(ranges[rangeIndex].docs.length>docIndex +1){
+      let document=ranges[rangeIndex].docs[docIndex];
+      let nextDocument=ranges[rangeIndex].docs[docIndex+1];
+      this.processPayDocument(document, nextDocument, documentSelected);
+    }
+    else{
+      //si hay otro rango
+      if(ranges.length>rangeIndex + 1){
+        let document=ranges[rangeIndex].docs[0];
+        let nextDocument=ranges[rangeIndex+1].docs[0];
+        this.processPayDocument(document, nextDocument, documentSelected);
       }
     }
   }
+
+  processPayDocument(document, nextDocument, selected){
+    nextDocument.habilitado = selected;
+    if(document.tipoDocumento== "Factura"){
+      if(selected){
+        this.facturasAPagar.push(document);
+        this.totalAPagar+=document.toPay;
+      }else{
+        this.facturasAPagar=this.facturasAPagar.filter(doc=>doc!=document);
+        this.totalAPagar-=document.toPay;
+      }
+      if(this.totalAPagar<0)
+        this.totalAPagar=0;
+      console.log(this.facturasAPagar);
+    }
+  }
 }
-// enum eDocType{
-//   factura="Factura",
-//   notaCredito="Nota Credito",
-// }
+
