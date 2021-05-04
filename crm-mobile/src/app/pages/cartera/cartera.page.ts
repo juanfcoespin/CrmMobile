@@ -56,6 +56,20 @@ export class CarteraPage extends BasePage implements OnInit {
   transform(value){
     return CarteraServices.transform(value);
   }
+  facturaChecked(ranges, rangeIndex, docIndex){
+    if(ranges[rangeIndex].docs[docIndex].selected){
+      // si hay mas facturas en este rango
+      if(ranges[rangeIndex].docs.length>docIndex +1)
+        ranges[rangeIndex].docs[docIndex+1].habilitado=true;
+      else{
+        //si hay otro rango
+        if(ranges.length>rangeIndex + 1){
+          ranges[rangeIndex+1].docs[0].habilitado=true;
+        }
+
+      }
+    }
+  }
 }
 // enum eDocType{
 //   factura="Factura",
