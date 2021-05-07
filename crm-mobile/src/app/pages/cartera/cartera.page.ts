@@ -19,12 +19,17 @@ export class CarteraPage extends BasePage implements OnInit {
   totalSaldoVencido: number=0;
   totalAPagar: number=0;
   facturasAPagar: any[]=[];
+  rangeClicked: boolean=false;
+
   constructor(ac:AlertController, private catalogService: CatalogServices,
               private clientService: ClientServices) {
     super(ac);
     this.setCarteraCatalog();
     this.setCarteraByClient();
-    this.clientService.onSelectedClient().subscribe(client=>this.setCarteraByClient());
+    this.clientService.onSelectedClient().subscribe(client=>{
+      this.setCarteraByClient();
+      this.totalAPagar=0;
+    });
     catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       console.log('cartera Updated');
       if(catalogName=='cartera'){
@@ -38,7 +43,7 @@ export class CarteraPage extends BasePage implements OnInit {
    }
 
   ngOnInit() {
-    
+    console.log('initCartera');
   }
   setCarteraCatalog(){
     let carteraObj= this.catalogService.getCatalogObjByName('cartera');
@@ -54,11 +59,15 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   showDocs(range){
     range.showDocs=!range.showDocs
+    this.rangeClicked=true;
   }
   transform(value){
     return CarteraServices.transform(value);
   }
   facturaChecked(ranges, rangeIndex, docIndex){
+    // por alguna extraña razón cuando se da click en el rango de cartera entra a esta función
+    //if(this.rangeClicked)
+    //  return;
     // para chequear o deschequear el siguiente documento
     const documentSelected = ranges[rangeIndex].docs[docIndex].selected;
     
