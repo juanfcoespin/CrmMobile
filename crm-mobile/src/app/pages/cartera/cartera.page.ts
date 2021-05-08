@@ -64,13 +64,14 @@ export class CarteraPage extends BasePage implements OnInit {
     return CarteraServices.transform(value);
   }
   docChek(){
+    //para que facturaChecked solo se dispare con el checkbox no al dar click en range
     this.docChecked=true;
   }
   facturaChecked(event, ranges, rangeIndex, docIndex){
     if(!this.docChecked)
       return;
     this.docChecked=false;
-    
+
     let document=ranges[rangeIndex].docs[docIndex];
     // si hay mas facturas en este rango
     if(ranges[rangeIndex].docs.length>docIndex +1){
