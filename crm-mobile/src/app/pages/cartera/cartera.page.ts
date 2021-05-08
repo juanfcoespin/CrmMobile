@@ -19,7 +19,7 @@ export class CarteraPage extends BasePage implements OnInit {
   totalSaldoVencido: number=0;
   totalAPagar: number=0;
   facturasAPagar: any[]=[];
-  rangeClicked: boolean=false;
+  docChecked: boolean=false;
 
   constructor(ac:AlertController, private catalogService: CatalogServices,
               private clientService: ClientServices) {
@@ -59,35 +59,35 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   showDocs(range){
     range.showDocs=!range.showDocs
-    this.rangeClicked=true;
   }
   transform(value){
     return CarteraServices.transform(value);
   }
-  facturaChecked(ranges, rangeIndex, docIndex){
-    // por alguna extraña razón cuando se da click en el rango de cartera entra a esta función
-    //if(this.rangeClicked)
-    //  return;
-    // para chequear o deschequear el siguiente documento
-    const documentSelected = ranges[rangeIndex].docs[docIndex].selected;
+  docChek(){
+    this.docChecked=true;
+  }
+  facturaChecked(event, ranges, rangeIndex, docIndex){
+    if(!this.docChecked)
+      return;
+    this.docChecked=false;
     
+    let document=ranges[rangeIndex].docs[docIndex];
     // si hay mas facturas en este rango
     if(ranges[rangeIndex].docs.length>docIndex +1){
-      let document=ranges[rangeIndex].docs[docIndex];
       let nextDocument=ranges[rangeIndex].docs[docIndex+1];
-      this.processPayDocument(document, nextDocument, documentSelected);
+      this.processPayDocument(document, nextDocument, document.selected);
     }
     else{
       //si hay otro rango
       if(ranges.length>rangeIndex + 1){
-        let document=ranges[rangeIndex].docs[0];
         let nextDocument=ranges[rangeIndex+1].docs[0];
-        this.processPayDocument(document, nextDocument, documentSelected);
+        this.processPayDocument(document, nextDocument, document.selected);
       }
     }
   }
 
   processPayDocument(document, nextDocument, selected){
+    // para chequear o deschequear el siguiente documento
     nextDocument.habilitado = selected;
     if(document.tipoDocumento== "Factura"){
       if(selected){

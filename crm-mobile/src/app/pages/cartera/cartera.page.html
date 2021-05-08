@@ -35,7 +35,7 @@
           <table>
             <tr>
               <td *ngIf="item.docType=='Factura'">
-                <ion-checkbox [(ngModel)] ="doc.selected" disabled="{{!doc.habilitado}}" (ionChange)="facturaChecked(item.ranges, rangeIndex, docIndex)"></ion-checkbox>
+                <ion-checkbox [(ngModel)] ="doc.selected" disabled="{{!doc.habilitado}}" (click)="docChek()" (ionChange)="facturaChecked($event,item.ranges, rangeIndex, docIndex)"></ion-checkbox>
               </td>
               <td>
                 <ion-label>
