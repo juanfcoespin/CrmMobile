@@ -72,6 +72,9 @@ export class AppComponent {
       case '/tabs/cartera':
         this.appTitle="Cartera";
         break;
+      case '/pago':
+        this.appTitle="Registrar Pago";
+        break;
       case '/tabs/order':
         this.appTitle="Pedido";
         break;

@@ -96,21 +96,4 @@ export class CarteraServices {
     static getCarteraByClient(cartera, idClient){
         return cartera.filter(c=>c.CodSocioNegocio==idClient);
     }
-    static transform(value){
-        //fx(1094345) -> 10.943.45
-        let me= StringUtils.setThousandSeparator(value);
-        //fx(10.943.45) -> 10.943,45
-        let matrix=me.split('.');
-        let ms='';
-        let i=0;
-        matrix.forEach(item=>{
-          if(i>0)
-            ms+=(item.length==2) ? ',' : '.';
-          ms+=item;
-          i++;
-        });
-        
-        return ms;
-      }
-      
 }

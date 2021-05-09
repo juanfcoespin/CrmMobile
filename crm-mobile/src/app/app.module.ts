@@ -17,6 +17,7 @@ import { ClientServices } from './services/clientServices';
 import { StorageServices } from './services/storageService';
 import { OrderServices } from './services/orderServices';
 import { StringUtils } from './utils/stringUtils';
+import { NumberUtils } from './utils/numberUtils';
 import { HeaderServices } from './services/headerServices';
 import { NotificationServices } from './services/notificationServices';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -24,6 +25,9 @@ import { VendorServices } from './services/vendorServices';
 import { CatalogServices } from './services/catalogServices';
 import { LoadingComponent } from './components/loading/loading.component';
 import { TabServices } from './services/tabServices';
+import { PagoServices } from './services/pagoServices';
+
+
 
 @NgModule({
   declarations: [AppComponent, HeaderComponent, LoadingComponent],
@@ -50,7 +54,9 @@ import { TabServices } from './services/tabServices';
     NotificationServices,    
     VendorServices,
     CatalogServices,
-    TabServices
+    TabServices,
+    PagoServices,
+    NumberUtils
   ],
   bootstrap: [AppComponent]
 })

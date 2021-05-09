@@ -65,6 +65,10 @@ const routes: Routes = [
   {
     path: 'search-client',
     loadChildren: () => import('./components/search-client/search-client.module').then( m => m.SearchClientPageModule)
+  },
+  {
+    path: 'pago',
+    loadChildren: () => import('./pages/pago/pago.module').then( m => m.PagoPageModule)
   }
 
 

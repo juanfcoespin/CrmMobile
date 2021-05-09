@@ -6,6 +6,10 @@ import { AlertController } from '@ionic/angular';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { CarteraServices } from 'src/app/services/carteraServices';
+import { PagoServices } from 'src/app/services/pagoServices';
+import { Router } from '@angular/router';
+import { NumberUtils } from 'src/app/utils/numberUtils';
+
 
 @Component({
   selector: 'app-cartera',
@@ -17,18 +21,19 @@ export class CarteraPage extends BasePage implements OnInit {
   carteraTotal: any[];
   carteraDate: string;
   totalSaldoVencido: number=0;
-  totalAPagar: number=0;
-  facturasAPagar: any[]=[];
+  
+  
   docChecked: boolean=false;
 
   constructor(ac:AlertController, private catalogService: CatalogServices,
-              private clientService: ClientServices) {
+              private clientService: ClientServices, private pagoServices: PagoServices,
+              private route: Router) {
     super(ac);
     this.setCarteraCatalog();
     this.setCarteraByClient();
     this.clientService.onSelectedClient().subscribe(client=>{
       this.setCarteraByClient();
-      this.totalAPagar=0;
+      this.pagoServices.pago.clear();
     });
     catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       console.log('cartera Updated');
@@ -43,7 +48,7 @@ export class CarteraPage extends BasePage implements OnInit {
    }
 
   ngOnInit() {
-    console.log('initCartera');
+    
   }
   setCarteraCatalog(){
     let carteraObj= this.catalogService.getCatalogObjByName('cartera');
@@ -61,7 +66,7 @@ export class CarteraPage extends BasePage implements OnInit {
     range.showDocs=!range.showDocs
   }
   transform(value){
-    return CarteraServices.transform(value);
+    return NumberUtils.transform(value);
   }
   docChek(){
     //para que facturaChecked solo se dispare con el checkbox no al dar click en range
@@ -92,16 +97,19 @@ export class CarteraPage extends BasePage implements OnInit {
     nextDocument.habilitado = selected;
     if(document.tipoDocumento== "Factura"){
       if(selected){
-        this.facturasAPagar.push(document);
-        this.totalAPagar+=document.toPay;
+        this.pagoServices.pago.facturasAPagar.push(document);
+        this.pagoServices.pago.totalAPagar+=document.toPay;
       }else{
-        this.facturasAPagar=this.facturasAPagar.filter(doc=>doc!=document);
-        this.totalAPagar-=document.toPay;
+        this.pagoServices.pago.facturasAPagar=this.pagoServices.pago.facturasAPagar.filter(doc=>doc!=document);
+        this.pagoServices.pago.totalAPagar-=document.toPay;
       }
-      if(this.totalAPagar<0)
-        this.totalAPagar=0;
-      console.log(this.facturasAPagar);
+      if(this.pagoServices.pago.totalAPagar<0)
+        this.pagoServices.pago.totalAPagar=0;
     }
+  }
+  registrarPago(){
+    this.pagoServices.pago.totalPagado=this.pagoServices.pago.totalAPagar;
+    this.route.navigateByUrl('pago');
   }
 }
 

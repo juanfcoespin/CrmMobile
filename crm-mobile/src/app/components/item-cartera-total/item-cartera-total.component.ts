@@ -1,9 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { eActionPages } from 'src/app/msg/pageMsg';
-import { CarteraServices } from 'src/app/services/carteraServices';
 import { ClientServices } from 'src/app/services/clientServices';
 import { TabServices } from 'src/app/services/tabServices';
+import { NumberUtils } from 'src/app/utils/numberUtils';
+
 
 @Component({
   selector: 'app-item-cartera-total',
@@ -33,7 +34,7 @@ export class ItemCarteraTotalComponent implements OnInit {
     this.show=!this.show;
   }
   transform(value){
-    return CarteraServices.transform(value);
+    return NumberUtils.transform(value);
   }
   view(slidingItem, item){
     slidingItem.close();

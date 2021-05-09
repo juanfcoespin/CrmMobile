@@ -24,6 +24,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/cartera/cartera.module').then(m => m.CarteraPageModule)
       },
       {
+        path: 'pago',
+        loadChildren: () => import('../pages/pago/pago.module').then(m => m.PagoPageModule)
+      },
+      {
         path: 'order',
         loadChildren: () => import('../pages/order/order.module').then(m => m.OrderPageModule)
       },
