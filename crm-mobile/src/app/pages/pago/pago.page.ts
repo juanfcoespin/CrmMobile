@@ -18,7 +18,7 @@ export class PagoPage extends BasePage implements OnInit {
   }
 
   ngOnInit() {
-    console.log(this.pagoServices.pago.facturasAPagar)
+    this.checkButtonCamara();
   }
   checkButtonCamara(){
     let tipoPago=this.pagoServices.pago.tipoPago;
@@ -31,7 +31,6 @@ export class PagoPage extends BasePage implements OnInit {
         this.viewButtonCamara=true;
         break;
     }
-    console.log(tipoPago);
   }
   tomarFoto(){
     this.photoService.addNewToGallery();
@@ -42,6 +41,7 @@ export class PagoPage extends BasePage implements OnInit {
   registrarPago(){
     if(!this.valid())
       return;
+    console.log(this.pagoServices.pago);
   }
   valid(){
     if(this.pagoServices.pago.totalPagado==0){
@@ -54,6 +54,14 @@ export class PagoPage extends BasePage implements OnInit {
     }
     if(this.pagoServices.pago.totalPagado>this.pagoServices.pago.totalAPagar){
       this.show("El valor pagado no puede ser mayor a la suma de las facturas a pagar",'Advertencia');
+      return false;
+    }
+    //que cubra algo de la última factura seleccionada
+    const idexUltimaFactura=this.pagoServices.pago.facturasAPagar.length-1;
+    let valorUltimaFactura = this.pagoServices.pago.facturasAPagar[idexUltimaFactura].total;
+    let valorMenosUltimaFactura = this.pagoServices.pago.totalAPagar-valorUltimaFactura;
+    if(this.pagoServices.pago.totalPagado<valorMenosUltimaFactura){
+      this.show("Debe Abonar algo a la última factura seleccionada, caso contrario desmárquela del apartado anterior!!",'Advertencia');
       return false;
     }
     
