@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { BasePage } from '../basePage';
-import { HeaderServices } from 'src/app/services/headerServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { ClientServices } from 'src/app/services/clientServices';
-import { ArrayUtils } from 'src/app/utils/arrayUtils';
 import { Router } from '@angular/router';
 import { OrderServices } from 'src/app/services/orderServices';
 import { StorageServices } from 'src/app/services/storageService';
+import { Plugins } from '@capacitor/core';
+
+const { Geolocation } = Plugins;
 
 @Component({
   selector: 'app-client',
@@ -15,6 +16,8 @@ import { StorageServices } from 'src/app/services/storageService';
   styleUrls: ['./client.page.scss'],
 })
 export class ClientPage extends BasePage implements OnInit {
+  lat: any;
+  lon: any;
   clients: any[]=[];
   clientsResp: any[]=[];
   showMenu: boolean;
@@ -29,8 +32,8 @@ export class ClientPage extends BasePage implements OnInit {
               private orderService: OrderServices,
               catalogServices: CatalogServices, 
               private route: Router,
-              public storageService: StorageServices,
-              private headerService: HeaderServices) { 
+              public storageService: StorageServices
+              ) { 
     super(ac);
     var catalogClients=catalogServices.getCatalogByName('clients');
     this.clients=catalogClients;
@@ -65,7 +68,20 @@ export class ClientPage extends BasePage implements OnInit {
     this.showMenu=true;
     this.viewVisit=false;
     this.showClientInfo=false;
+    this.sendLocation();
   }
+  sendLocation(){
+    this.getCurrentPosition()  
+  }
+  async getCurrentPosition() {
+    const coordinates = await Geolocation.getCurrentPosition();
+    if(coordinates && coordinates.coords){
+      this.lat = coordinates.coords.latitude;
+      this.lon = coordinates.coords.longitude;
+    }
+    console.log('Current', coordinates);
+  }
+
   goTo(url, pageTitle){
     if(pageTitle=='Pedido'){
       this.orderService.clearCurrentOrder();

@@ -29,6 +29,7 @@ import { PagoServices } from './services/pagoServices';
 
 
 
+
 @NgModule({
   declarations: [AppComponent, HeaderComponent, LoadingComponent],
   entryComponents: [],
