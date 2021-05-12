@@ -21,7 +21,7 @@ export class PhotoService {
     const capturedPhoto = await Camera.getPhoto({
       resultType: CameraResultType.Base64, 
       source: CameraSource.Camera, 
-      quality: 100 
+      quality: 25 
     });
     this.urlPhoto=capturedPhoto.webPath;
     this.photoData=capturedPhoto.base64String;

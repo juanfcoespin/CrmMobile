@@ -6,6 +6,7 @@ export class PagoMsg extends BaseTxObj{
     facturasAPagar: any[]; 
     tipoPago: string;
     photoComprobanteData: string;
+    codCliente: string;
     constructor(){
         super();
         this.clear();
@@ -15,5 +16,7 @@ export class PagoMsg extends BaseTxObj{
         this.totalPagado=0;
         this.facturasAPagar=[]; 
         this.tipoPago='';
+        this.photoComprobanteData=null;
+        this.codCliente=null;
     }
 }

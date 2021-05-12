@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
+import { ClientServices } from 'src/app/services/clientServices';
 import { PagoServices } from 'src/app/services/pagoServices';
 import { PhotoService } from 'src/app/services/photo.service';
 import { NumberUtils } from 'src/app/utils/numberUtils';
@@ -13,7 +15,8 @@ import { BasePage } from '../basePage';
 export class PagoPage extends BasePage implements OnInit {
 
   viewButtonCamara: boolean=false;
-  constructor(public a: AlertController, private pagoServices: PagoServices, public photoService: PhotoService) {
+  constructor(public a: AlertController, private pagoServices: PagoServices,
+     public photoService: PhotoService, private route: Router, private cs: ClientServices) {
     super(a);
     this.photoService.onPhotoTaked().subscribe(photoData=>{
       this.pagoServices.pago.photoComprobanteData=photoData;
@@ -41,11 +44,7 @@ export class PagoPage extends BasePage implements OnInit {
   transform(value){
     return NumberUtils.transform(value);
   }
-  registrarPago(){
-    if(!this.valid())
-      return;
-    console.log(this.pagoServices.pago);
-  }
+  
   valid(){
     if(this.pagoServices.pago.totalPagado==0){
       this.show("Debe registrar el valor pagado!!",'Advertencia');
@@ -61,13 +60,27 @@ export class PagoPage extends BasePage implements OnInit {
     }
     //que cubra algo de la última factura seleccionada
     const idexUltimaFactura=this.pagoServices.pago.facturasAPagar.length-1;
-    let valorUltimaFactura = this.pagoServices.pago.facturasAPagar[idexUltimaFactura].total;
-    let valorMenosUltimaFactura = this.pagoServices.pago.totalAPagar-valorUltimaFactura;
-    if(this.pagoServices.pago.totalPagado<valorMenosUltimaFactura){
-      this.show("Debe Abonar algo a la última factura seleccionada, caso contrario desmárquela del apartado anterior!!",'Advertencia');
+    let saldoUltimaFactura = this.pagoServices.pago.facturasAPagar[idexUltimaFactura].toPay;
+    let valorMenosUltimaFactura = this.pagoServices.pago.totalAPagar-saldoUltimaFactura;
+    if(this.pagoServices.pago.totalPagado<=valorMenosUltimaFactura){
+      this.show("Debe Abonar algo a la última factura seleccionada, caso contrario desmárquela en el apartado anterior!!",'Advertencia');
       return false;
     }
-    
+    if(this.pagoServices.pago.tipoPago!='Efectivo' && !this.pagoServices.pago.photoComprobanteData){
+      this.show("Debe tomar una foto al comprobante de pago!!");
+      return false;
+    }
     return true;
+  }
+  registrarPago(){
+    if(!this.valid())
+      return;
+    if(!this.pagoServices.pago.key)
+      this.pagoServices.pago.setUniqueKey()
+    this.pagoServices.pago.codCliente=this.cs.selectedClient.id;
+    this.pagoServices.savePagoOnCache();
+    this.show("Pedido Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
+    this.route.navigateByUrl('tabs/client');
+    
   }
 }
