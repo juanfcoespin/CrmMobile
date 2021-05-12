@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Plugins, CameraResultType, Capacitor, FilesystemDirectory, 
-  CameraPhoto, CameraSource } from '@capacitor/core';
+  CameraPhoto, CameraSource, CameraOptions } from '@capacitor/core';
+import { Observable, Subject } from 'rxjs';
 
 const { Camera, Filesystem, Storage } = Plugins;
 
@@ -10,16 +11,24 @@ const { Camera, Filesystem, Storage } = Plugins;
 export class PhotoService {
 
   urlPhoto: string;
+  photo: any;
+  photoData:any;
+  private _photoTaked: Subject<any>=new Subject<any>();
   constructor() { }
 
-  public async addNewToGallery() {
+  public async takePhoto() {
     // Take a photo
     const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, 
+      resultType: CameraResultType.Base64, 
       source: CameraSource.Camera, 
       quality: 100 
     });
     this.urlPhoto=capturedPhoto.webPath;
-    console.log(this.urlPhoto);
+    this.photoData=capturedPhoto.base64String;
+    this._photoTaked.next(this.photoData);
+    this.photo='data:image/jpeg;base64,' + this.photoData;
   }
+  onPhotoTaked():Observable<any>{
+    return this._photoTaked.asObservable();
+}
 }

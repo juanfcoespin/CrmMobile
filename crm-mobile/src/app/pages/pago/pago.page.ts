@@ -15,6 +15,9 @@ export class PagoPage extends BasePage implements OnInit {
   viewButtonCamara: boolean=false;
   constructor(public a: AlertController, private pagoServices: PagoServices, public photoService: PhotoService) {
     super(a);
+    this.photoService.onPhotoTaked().subscribe(photoData=>{
+      this.pagoServices.pago.photoComprobanteData=photoData;
+    });
   }
 
   ngOnInit() {
@@ -33,7 +36,7 @@ export class PagoPage extends BasePage implements OnInit {
     }
   }
   tomarFoto(){
-    this.photoService.addNewToGallery();
+    this.photoService.takePhoto();
   }
   transform(value){
     return NumberUtils.transform(value);
