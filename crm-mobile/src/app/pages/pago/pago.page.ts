@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
 import { ClientServices } from 'src/app/services/clientServices';
+import { NotificationServices } from 'src/app/services/notificationServices';
 import { PagoServices } from 'src/app/services/pagoServices';
 import { PhotoService } from 'src/app/services/photo.service';
 import { NumberUtils } from 'src/app/utils/numberUtils';
@@ -16,6 +17,7 @@ export class PagoPage extends BasePage implements OnInit {
 
   viewButtonCamara: boolean=false;
   constructor(public a: AlertController, private pagoServices: PagoServices,
+     public notificatioService: NotificationServices,
      public photoService: PhotoService, private route: Router, private cs: ClientServices) {
     super(a);
     this.photoService.onPhotoTaked().subscribe(photoData=>{
@@ -63,7 +65,7 @@ export class PagoPage extends BasePage implements OnInit {
     let saldoUltimaFactura = this.pagoServices.pago.facturasAPagar[idexUltimaFactura].toPay;
     let valorMenosUltimaFactura = this.pagoServices.pago.totalAPagar-saldoUltimaFactura;
     if(this.pagoServices.pago.totalPagado<=valorMenosUltimaFactura){
-      this.show("Debe Abonar algo a la última factura seleccionada, caso contrario desmárquela en el apartado anterior!!",'Advertencia');
+      this.show("El monto registrado como pagado no cubre las facturas con deuda seleccionadas!!",'Advertencia');
       return false;
     }
     if(this.pagoServices.pago.tipoPago!='Efectivo' && !this.pagoServices.pago.photoComprobanteData){
@@ -78,9 +80,8 @@ export class PagoPage extends BasePage implements OnInit {
     if(!this.pagoServices.pago.key)
       this.pagoServices.pago.setUniqueKey()
     this.pagoServices.pago.codCliente=this.cs.selectedClient.id;
-    this.pagoServices.savePagoOnCache();
-    this.show("Pedido Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
+    this.notificatioService.saveItemOnCache(this.pagoServices.pago, 'pago');
+    this.show("Pago Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
     this.route.navigateByUrl('tabs/client');
-    
   }
 }
