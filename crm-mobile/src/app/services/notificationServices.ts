@@ -11,9 +11,18 @@ export class NotificationServices{
     changeNumNotification: Subject<number>=new Subject<number>();
     numNotifactions: number=0;
     private itemsSetted: Subject<any>=new Subject<any>();
+    private showMessage: Subject<string>=new Subject<string>();
+    private busy: Subject<boolean>=new Subject<boolean>();
     onItemssSetted():Observable<any>{
         return this.itemsSetted.asObservable();
     }
+    onBusy():Observable<boolean>{
+        return this.busy.asObservable();
+    }
+    onShowMessage():Observable<string>{
+        return this.showMessage.asObservable();
+    }
+    
     constructor(private storageService: StorageServices){
         
     }
