@@ -72,52 +72,15 @@ export class OrderServices{
         return this.showStatusMessage.asObservable();
     }
     removeOrderFromCache(order){
-        this.saveOrderOnCache(order,true);
+        this.notificationService.saveItemOnCache(order,'orders',true);
     }
-    saveOrderOnCache(order, deleteRequest=false){//update or insert order
-        if(!order)
-            return;
-        const cacheName='orders';
-        let call=this.storageService.onValueArrived().subscribe(orders=>{
-            call.unsubscribe();
-            if(!orders)
-                orders=[];
-            let idOrder=orders.findIndex(o=> 
-                o.key==order.key);
-            if(idOrder>=0){
-                if(deleteRequest) //delete
-                    orders.splice(idOrder,1);
-                else //edit
-                    orders[idOrder]=order;
-            } 
-            else //insert
-                orders.push(order);
-            let call2=this.storageService.onObjSetted().subscribe(()=>{
-                call2.unsubscribe();
-                
-                this.showOrders(orders);
-            });
-            this.storageService.setObject(cacheName,orders);
-        });
-        this.storageService.prepareGetObject(cacheName);
-    }
+    
     removeOrderToUpdateFromCache(){
         let call=this.storageService.onObjRemoved().subscribe(()=>{//to prevent to load a updated order after do save action
           call.unsubscribe();
           this._removeOrderToUpdateFromCache.next();
         });
         this.storageService.removeObject('orderToEdit');
-    }
-    private showOrders(orders){
-        this.notificationService.pushNotification(orders.length);
-        this.ordersSetted.next(orders);
-    }
-    prepareCacheOrders(){
-        let call=this.storageService.onValueArrived().subscribe(orders=>{
-            call.unsubscribe();
-            this.showOrders(orders);
-        });
-        this.storageService.prepareGetObject('orders');
     }
     syncOrders(orders){
         if(!this.online){
@@ -164,11 +127,7 @@ export class OrderServices{
                 ordersNotSync.forEach(o => orders.push(o));
             }
             //safe on cache
-            let call2=this.storageService.onObjSetted().subscribe(()=>{
-                call2.unsubscribe();
-                this.showOrders(orders)
-            });
-            this.storageService.setObject('orders',orders);
+            this.notificationService.saveItemsOnCache(orders,'orders');
         },
             error=>{
                 console.log(error);

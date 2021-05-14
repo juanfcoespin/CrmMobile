@@ -4,34 +4,37 @@ import { Subject, Observable, Subscribable, Subscription } from 'rxjs';
 
 @Injectable()
 export class NotificationServices{
-    
+    //list of items
+    orders: any[]=[];
+    pagos:  any[]=[];
+
     changeNumNotification: Subject<number>=new Subject<number>();
     numNotifactions: number=0;
-    
+    private itemsSetted: Subject<any>=new Subject<any>();
+    onItemssSetted():Observable<any>{
+        return this.itemsSetted.asObservable();
+    }
     constructor(private storageService: StorageServices){
         
     }
     prepareNotifications(){
-        this.setOrdersNotification();    
-    }
-    setOrdersNotification(){
-        let call=this.storageService.onValueArrived().subscribe(orders=>{
+        let call=this.storageService.onValueArrived().subscribe(items=>{
             call.unsubscribe();
-            if(orders){
-                orders=orders.filter(o=>o.synchronized==false);
-                if(orders)
-                    this.pushNotification(orders.length);
+            if(items){
+                this.showItems(items, 'orders');
+                //pagos
+                let call=this.storageService.onValueArrived().subscribe(items2=>{
+                    call.unsubscribe();
+                    if(items2){
+                        this.showItems(items2, 'pagos');
+                    }
+                });
+                this.storageService.prepareGetObject('pagos');
             }
-            let call2=this.storageService.onValueArrived().subscribe(orders2=>{
-                call2.unsubscribe();
-                if(orders2){
-                    this.pushNotification(orders2.length);
-                }
-            });
-            this.storageService.prepareGetObject('ordersToUpdate'); //each order is a notification
         });
-        this.storageService.prepareGetObject('orders'); //each order is a notification
+        this.storageService.prepareGetObject('orders');   
     }
+    
     pushNotification(numNotification){
         this.numNotifactions=numNotification;
         this.changeNumNotification.next(this.numNotifactions);
@@ -60,16 +63,31 @@ export class NotificationServices{
                 items.push(item);
             let call2=this.storageService.onObjSetted().subscribe(()=>{
                 call2.unsubscribe();
-                this.showItems(items);
+                this.showItems(items, cacheName);
             });
             this.storageService.setObject(cacheName,items);
         });
         this.storageService.prepareGetObject(cacheName);
-      }
-      private showItems(items){
-        this.pushNotification(items.length);
-        //this.ordersSetted.next(orders);
-      }
+    }
+    saveItemsOnCache(items, cacheName){
+        let call=this.storageService.onObjSetted().subscribe(()=>{
+            call.unsubscribe();
+            this.showItems(items,cacheName);
+        });
+        this.storageService.setObject(cacheName,items);
+    }
+    private showItems(items, cacheName){
+        switch(cacheName){
+            case 'orders':
+                this.orders=items;
+                break;
+            case 'pagos':
+                this.pagos=items;
+                break;
+        }
+        let numNotifactions=this.orders.length + this.pagos.length;
+        this.pushNotification(numNotifactions);
+    }
     
     
     

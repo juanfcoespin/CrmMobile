@@ -66,7 +66,6 @@ export class CatalogServices{
     }
    
     prepareSyncCatalogs(){
-        console.log('enter');
         this.catalogsToProcess=[];
         this.catalogs.forEach(c=>{
             this.catalogsToProcess.push(c.catalogName);

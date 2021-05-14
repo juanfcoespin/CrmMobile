@@ -121,6 +121,7 @@ export class OrderPage extends BasePage implements OnInit {
   }
   initOrderItemBySelectedProduct(product){
     this.orderItem.CodArticulo=product.id;
+    console.log('antes del error');
     this.orderItem.productName=product.name;
     this.orderItem.price=product.price;
     this.orderItem.stock=product.stock;
@@ -239,7 +240,7 @@ export class OrderPage extends BasePage implements OnInit {
       this.order.client=this.cs.selectedClient.name;
       if(!this.order.orderDate)
         this.order.orderDate=StringUtils.getCurrentDate();//only to new orders
-      this.orderService.saveOrderOnCache(this.order);
+      this.notificationService.saveItemOnCache(this.order,'orders');
       this.orderService.isEditing=false; //allow to change page without risk of lost order data
       if(this.editingCacheOrder){
         this.removeOrderToUpdateFromCache();
