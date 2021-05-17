@@ -1,3 +1,7 @@
 <ion-content>
     <app-cache-orders [orders]="this.notificationService.orders"></app-cache-orders>
+    <app-cache-items 
+        [items]="this.notificationService.pagos"
+        cacheName="pagos"
+        cacheTitle="Seleccione los pagos a sincronizar"></app-cache-items>
 </ion-content>

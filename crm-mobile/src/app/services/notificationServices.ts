@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { StorageServices } from './storageService';
 import { Subject, Observable, Subscribable, Subscription } from 'rxjs';
+import { CacheItemEdited } from '../msg/NotificationMsg';
+
 
 @Injectable()
 export class NotificationServices{
@@ -13,6 +15,10 @@ export class NotificationServices{
     private itemsSetted: Subject<any>=new Subject<any>();
     private showMessage: Subject<string>=new Subject<string>();
     private busy: Subject<boolean>=new Subject<boolean>();
+    private cacheItemEdited: Subject<CacheItemEdited>=new Subject<CacheItemEdited>();
+    onCacheItemEdited():Observable<any>{
+        return this.cacheItemEdited.asObservable();
+    }
     onItemssSetted():Observable<any>{
         return this.itemsSetted.asObservable();
     }
@@ -25,6 +31,9 @@ export class NotificationServices{
     
     constructor(private storageService: StorageServices){
         
+    }
+    setCacheItemEdited(cacheItemToEdit){
+        this.cacheItemEdited.next(cacheItemToEdit);
     }
     prepareNotifications(){
         let call=this.storageService.onValueArrived().subscribe(items=>{

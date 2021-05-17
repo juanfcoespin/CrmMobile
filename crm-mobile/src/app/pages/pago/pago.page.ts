@@ -79,7 +79,8 @@ export class PagoPage extends BasePage implements OnInit {
       return;
     if(!this.pagoServices.pago.key)
       this.pagoServices.pago.setUniqueKey()
-    this.pagoServices.pago.codCliente=this.cs.selectedClient.id;
+    this.pagoServices.pago.CodCliente=this.cs.selectedClient.id;
+    this.pagoServices.pago.client=this.cs.selectedClient.name;
     this.notificatioService.saveItemOnCache(this.pagoServices.pago, 'pagos');
     this.show("Pago Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
     this.route.navigateByUrl('tabs/client');
