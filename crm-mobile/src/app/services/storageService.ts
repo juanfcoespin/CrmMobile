@@ -49,4 +49,18 @@ export class StorageServices{
             console.log(this.error);
         }
     }
+    async prepareGetObject2(key: string) {
+        let ms=null;
+        try {
+            let result = await this.storage.get(key);
+            if (result != null) {
+                ms=JSON.parse(result);
+            }
+            return ms;
+        }catch (reason) {
+            this.error=reason;
+            console.log('error from storage services');
+            console.log(this.error);
+        }
+    }
  }

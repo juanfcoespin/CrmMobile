@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { StorageServices } from './storageService';
 import { Subject, Observable, Subscribable, Subscription } from 'rxjs';
 import { CacheItemEdited } from '../msg/NotificationMsg';
+import { PagoServices } from './pagoServices';
+import { Router } from '@angular/router';
 
 
 @Injectable()
@@ -15,10 +17,7 @@ export class NotificationServices{
     private itemsSetted: Subject<any>=new Subject<any>();
     private showMessage: Subject<string>=new Subject<string>();
     private busy: Subject<boolean>=new Subject<boolean>();
-    private cacheItemEdited: Subject<CacheItemEdited>=new Subject<CacheItemEdited>();
-    onCacheItemEdited():Observable<any>{
-        return this.cacheItemEdited.asObservable();
-    }
+    
     onItemssSetted():Observable<any>{
         return this.itemsSetted.asObservable();
     }
@@ -29,13 +28,26 @@ export class NotificationServices{
         return this.showMessage.asObservable();
     }
     
-    constructor(private storageService: StorageServices){
+    constructor(private storageService: StorageServices, public pagoService: PagoServices, public route: Router){
         
     }
     setCacheItemEdited(cacheItemToEdit){
-        this.cacheItemEdited.next(cacheItemToEdit);
+        switch(cacheItemToEdit.cacheName){
+            case 'pagos':
+                this.pagoService.pago=cacheItemToEdit.cacheItem;
+                this.route.navigateByUrl('tabs/pago');
+                break;
+        }
     }
     prepareNotifications(){
+        this.prepareNotification('orders');
+        this.prepareNotification('pagos');
+    }
+    async prepareNotification(cacheName){
+        let items= await this.storageService.prepareGetObject2(cacheName);
+        this.showItems(items, cacheName);
+    }
+    prepareNotifications2(){
         let call=this.storageService.onValueArrived().subscribe(items=>{
             call.unsubscribe();
             if(items){

@@ -11,7 +11,10 @@ const { Camera, Filesystem, Storage } = Plugins;
 export class PhotoService {
 
   urlPhoto: string;
-  photo: any;
+  
+  getPhoto(data): string {
+    return 'data:image/jpeg;base64,' + data;
+  }
   photoData:any;
   private _photoTaked: Subject<any>=new Subject<any>();
   constructor() { }
@@ -26,7 +29,6 @@ export class PhotoService {
     this.urlPhoto=capturedPhoto.webPath;
     this.photoData=capturedPhoto.base64String;
     this._photoTaked.next(this.photoData);
-    this.photo='data:image/jpeg;base64,' + this.photoData;
   }
   onPhotoTaked():Observable<any>{
     return this._photoTaked.asObservable();

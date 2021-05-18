@@ -34,18 +34,19 @@ export class CacheItemsComponent extends BasePage implements OnInit {
     this.setColsInfo();
   }
   setColsInfo(){
-    console.log('cacheItem');
-    console.log(this.cacheName);
     if(!this.cacheName)
       return;
-    if(this.cacheName=='pagos')
-      this.items.forEach(item=>{
-        item.col1= 'USD '+ item.totalPagado.toFixed(2);
-        item.col2= item.tipoPago;
-      });
-    console.log(this.items);
+    switch(this.cacheName){
+      case 'pagos':
+        this.items.forEach(item=>{
+          item.col1= 'USD '+ item.totalPagado.toFixed(2);
+          item.col2= item.tipoPago;
+        });
+        break;
+    }
   }
   editItem(slidingItem, item){
+    slidingItem.close();
     if(!this.cacheName)
       return;
     if(!this.deleteItemPressed){//for extrange razon when press delete edit is invoked

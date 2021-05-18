@@ -9,6 +9,7 @@ import { CarteraServices } from 'src/app/services/carteraServices';
 import { PagoServices } from 'src/app/services/pagoServices';
 import { Router } from '@angular/router';
 import { NumberUtils } from 'src/app/utils/numberUtils';
+import { PagoMsg } from 'src/app/msg/PagoMsg';
 
 
 @Component({
@@ -48,7 +49,7 @@ export class CarteraPage extends BasePage implements OnInit {
    }
 
   ngOnInit() {
-    
+    this.pagoServices.pago=new PagoMsg();
   }
   setCarteraCatalog(){
     let carteraObj= this.catalogService.getCatalogObjByName('cartera');
@@ -109,7 +110,7 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   registrarPago(){
     this.pagoServices.pago.totalPagado=this.pagoServices.pago.totalAPagar;
-    this.route.navigateByUrl('pago');
+    this.route.navigateByUrl('tabs/pago');
   }
 }
 

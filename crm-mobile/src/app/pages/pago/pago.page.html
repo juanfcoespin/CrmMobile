@@ -28,7 +28,7 @@
       </tr>
     </table>
   </ion-item>
-  <ion-img [src]="photoService.photo"></ion-img>
+  <ion-img *ngIf="pagoServices.pago.photoComprobanteData" [src]="photoService.getPhoto(pagoServices.pago.photoComprobanteData)"></ion-img>
   <ion-fab *ngIf="viewButtonCamara" horizontal="end">
     <ion-fab-button (click)="tomarFoto()">
       <ion-icon name="camera"></ion-icon>

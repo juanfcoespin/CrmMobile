@@ -6,8 +6,10 @@ export class PagoMsg extends BaseTxObj{
     facturasAPagar: any[]; 
     tipoPago: string;
     photoComprobanteData: string;
+
     CodCliente: string;
     client: string;
+    
     constructor(){
         super();
         this.clear();
