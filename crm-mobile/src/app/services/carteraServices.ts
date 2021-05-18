@@ -1,81 +1,99 @@
 import { Observable, Subject } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { StringUtils } from '../utils/stringUtils';
+import { DocCarteraMsg } from '../msg/carteraMsg';
+import { NotificationServices } from './notificationServices';
 
 enum eDocType{
     factura="Factura",
     notaCredito="Nota Credito",
 }
+@Injectable()
 export class CarteraServices {
-   
-    static getTotalSaldoVencido(cartera){
-        let totalSaldoVencido=0;
-        if(cartera){
-          //notaCredito comes with - sign
-          cartera.forEach(doc=>{
-            totalSaldoVencido+=doc.SaldoVencido;
-          });
+  constructor(
+    private notificationService:NotificationServices,
+  ){
+
+  }
+  getTotalSaldoVencido(cartera){
+    let totalSaldoVencido=0;
+    if(cartera){
+      //las notas de credito llegan con signo negativo
+      cartera.forEach(doc=>{
+        totalSaldoVencido+=doc.SaldoVencido;
+      });
+    }
+    return totalSaldoVencido;
+  }
+    mapCartera(cartera){
+      let ms=[];
+      cartera.forEach(c=>{
+        if(!this.existDocType(c.TipoDocumento,ms)){
+          let item:any={};
+          item.docType=c.TipoDocumento;
+          item.ranges=[];
+          ms.push(item);
         }
-        return totalSaldoVencido;
-      }
-    static mapCartera(cartera){
-        let ms=[];
-        cartera.forEach(c=>{
-          if(!this.existDocType(c.TipoDocumento,ms)){
-            let item:any={};
-            item.docType=c.TipoDocumento;
-            item.ranges=[];
-            ms.push(item);
-          }
-          ms.forEach(item=>{
-            if(item.docType==c.TipoDocumento){
-              if(!this.existRange(c.RangoDiasVencido, item.ranges)){
-                let r:any={};
-                r.range=c.RangoDiasVencido;
-                r.totalRange=0;
-                r.docs=[];
-                r.showDocs=(c.TipoDocumento=='Nota Credito');
+        ms.forEach(item=>{
+          if(item.docType==c.TipoDocumento){
+            if(!this.existRange(c.RangoDiasVencido, item.ranges)){
+              let r:any={};
+              r.range=c.RangoDiasVencido;
+              r.totalRange=0;
+              r.docs=[];
+              r.showDocs=(c.TipoDocumento=='Nota Credito');
+              
+              item.ranges.push(r);
+              
+            }
+            item.ranges.forEach(obj=>{
+              if(obj.range==c.RangoDiasVencido){
+                let doc:DocCarteraMsg= new DocCarteraMsg();
+                if(c.TipoDocumento==eDocType.factura){
+                  obj.totalRange+=c.SaldoVencido
+                }
+                if(c.TipoDocumento==eDocType.notaCredito){
+                  obj.totalRange+=c.TotalDocumento
+                }
+                doc.total=c.TotalDocumento;
+                doc.toPay=c.SaldoVencido;
+                doc.numDoc=c.NumFolio;
+                doc.date=c.FechaDocumento;
+                doc.dueDate=c.FechaVencimiento;
+                doc.tipoDocumento=c.TipoDocumento;
+                doc = this.getCacheDocState(doc);
+                obj.docs.push(doc);
                 
-                item.ranges.push(r);
+                obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
+                  if(a.numDoc>b.numDoc)
+                    return 1;
+                  return -1;
+                });
                 
               }
-              item.ranges.forEach(obj=>{
-                if(obj.range==c.RangoDiasVencido){
-                  let doc:any ={};
-                  if(c.TipoDocumento==eDocType.factura){
-                    obj.totalRange+=c.SaldoVencido
-                  }
-                  if(c.TipoDocumento==eDocType.notaCredito){
-                    obj.totalRange+=c.TotalDocumento
-                  }
-                  doc.total=c.TotalDocumento;
-                  doc.toPay=c.SaldoVencido;
-                  doc.numDoc=c.NumFolio;
-                  doc.date=c.FechaDocumento;
-                  doc.dueDate=c.FechaVencimiento;
-                  doc.selected=false;
-                  doc.habilitado=false;
-                  doc.tipoDocumento=c.TipoDocumento;
-                  obj.docs.push(doc);
-                  
-                  obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
-                    if(a.numDoc>b.numDoc)
-                      return 1;
-                    return -1;
-                  });
-                  
-                }
-              })
-            }
-          });
+            })
+          }
         });
-        //obj.docs[0].habilitado=true; //se habilita el primer registro para poder seleccionarlo para el pago
-        if(ms && ms.length>0 && ms[0].docType=='Factura' && ms[0].ranges){
-          ms[0].ranges[0].docs[0].habilitado=true;
-        }
-        return ms;
+      });
+      //obj.docs[0].habilitado=true; //se habilita el primer registro para poder seleccionarlo para el pago
+      if(ms && ms.length>0 && ms[0].docType=='Factura' && ms[0].ranges){
+        ms[0].ranges[0].docs[0].habilitado=true;
       }
-    private static existDocType(docType, matrix: any[]) {
+      return ms;
+    }
+    getCacheDocState(doc){
+      if(this.notificationService.pagos){
+        for(let pago of this.notificationService.pagos){
+          for(let cacheDoc of pago.facturasAPagar){
+            if(doc.numDoc==cacheDoc.numDoc){
+              return cacheDoc;
+            }
+          }
+        } 
+      }
+      return doc;
+    }
+    private existDocType(docType, matrix: any[]) {
       if(matrix.length==0)
           return false;
       for(let item of matrix){
@@ -84,7 +102,7 @@ export class CarteraServices {
       }
       return false;
     }
-    private static existRange(range, matrix: any[]) {
+    private existRange(range, matrix: any[]) {
         if(matrix.length==0)
             return false;
         for(let obj of matrix){
@@ -93,7 +111,7 @@ export class CarteraServices {
         }
         return false;
     }
-    static getCarteraByClient(cartera, idClient){
+    getCarteraByClient(cartera, idClient){
         return cartera.filter(c=>c.CodSocioNegocio==idClient);
     }
 }

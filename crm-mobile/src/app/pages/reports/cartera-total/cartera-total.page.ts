@@ -19,7 +19,10 @@ export class CarteraTotalPage implements OnInit {
   clients: any;
   
   
-  constructor(private catalogService: CatalogServices) {
+  constructor(
+      private catalogService: CatalogServices,
+      private carteraService: CarteraServices
+    ) {
     this.cartera=catalogService.getCatalogObjByName('cartera').data;
     this.clients= this.catalogService.getCatalogObjByName('clients');
     catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
@@ -76,11 +79,11 @@ export class CarteraTotalPage implements OnInit {
     this.carteraByAmount=[];
     if(this.clients){
       this.clients.data.forEach(client => {
-        let carteraByClient=CarteraServices.getCarteraByClient(this.cartera,client.id);
+        let carteraByClient=this.carteraService.getCarteraByClient(this.cartera,client.id);
         let item:any={};
         item.clientName=client.name;
         item.clientRuc=client.id;
-        item.amount=CarteraServices.getTotalSaldoVencido(carteraByClient);
+        item.amount=this.carteraService.getTotalSaldoVencido(carteraByClient);
         if(item.amount>0)
           this.carteraByAmount.push(item);
       });

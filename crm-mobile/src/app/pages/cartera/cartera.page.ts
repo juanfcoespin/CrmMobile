@@ -10,6 +10,7 @@ import { PagoServices } from 'src/app/services/pagoServices';
 import { Router } from '@angular/router';
 import { NumberUtils } from 'src/app/utils/numberUtils';
 import { PagoMsg } from 'src/app/msg/PagoMsg';
+import { NotificationServices } from 'src/app/services/notificationServices';
 
 
 @Component({
@@ -27,8 +28,9 @@ export class CarteraPage extends BasePage implements OnInit {
   docChecked: boolean=false;
 
   constructor(ac:AlertController, private catalogService: CatalogServices,
+              public carteraService: CarteraServices,
               private clientService: ClientServices, private pagoServices: PagoServices,
-              private route: Router) {
+              public notificationService:NotificationServices, private route: Router) {
     super(ac);
     this.setCarteraCatalog();
     this.setCarteraByClient();
@@ -46,10 +48,14 @@ export class CarteraPage extends BasePage implements OnInit {
     clientService.onSelectedClient().subscribe(client=>{
       this.setCarteraByClient();
     });
+    notificationService.onItemCacheDeleted().subscribe(()=>{
+      this.mapCartera();
+    })
    }
 
   ngOnInit() {
     this.pagoServices.pago=new PagoMsg();
+    console.log(this.cartera);
   }
   setCarteraCatalog(){
     let carteraObj= this.catalogService.getCatalogObjByName('cartera');
@@ -58,10 +64,12 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   
   setCarteraByClient(){
-    this.cartera=CarteraServices.getCarteraByClient(this.carteraTotal,
-      this.clientService.selectedClient.id);
-    this.totalSaldoVencido= CarteraServices.getTotalSaldoVencido(this.cartera);
-    this.cartera=CarteraServices.mapCartera(this.cartera);
+    this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
+    this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
+    this.mapCartera();
+  }
+  mapCartera(){
+    this.cartera=this.carteraService.mapCartera(this.cartera);
   }
   showDocs(range){
     range.showDocs=!range.showDocs
@@ -73,6 +81,7 @@ export class CarteraPage extends BasePage implements OnInit {
     //para que facturaChecked solo se dispare con el checkbox no al dar click en range
     this.docChecked=true;
   }
+ 
   facturaChecked(event, ranges, rangeIndex, docIndex){
     if(!this.docChecked)
       return;
@@ -101,6 +110,7 @@ export class CarteraPage extends BasePage implements OnInit {
         this.pagoServices.pago.facturasAPagar.push(document);
         this.pagoServices.pago.totalAPagar+=document.toPay;
       }else{
+        //quito la factura
         this.pagoServices.pago.facturasAPagar=this.pagoServices.pago.facturasAPagar.filter(doc=>doc!=document);
         this.pagoServices.pago.totalAPagar-=document.toPay;
       }
@@ -110,6 +120,7 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   registrarPago(){
     this.pagoServices.pago.totalPagado=this.pagoServices.pago.totalAPagar;
+    this.mapCartera(); //para que se actualice con los pagos en cache
     this.route.navigateByUrl('tabs/pago');
   }
 }

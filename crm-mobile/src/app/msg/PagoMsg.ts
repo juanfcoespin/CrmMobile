@@ -1,9 +1,10 @@
 import { BaseTxObj } from "./baseTxObj";
+import { DocCarteraMsg } from "./carteraMsg";
 
 export class PagoMsg extends BaseTxObj{
     totalAPagar: number;
     totalPagado: number;
-    facturasAPagar: any[]; 
+    facturasAPagar: DocCarteraMsg[]; 
     tipoPago: string;
     photoComprobanteData: string;
 

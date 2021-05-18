@@ -74,13 +74,30 @@ export class PagoPage extends BasePage implements OnInit {
     }
     return true;
   }
+  modificarFacturasAPagar(){
+    /*
+      La facturas se modifican desde cartera
+
+      - cada documento tiene los campos
+        - inCache
+        - editedFromCache
+        - selected (cuando se selecciona el documento para pago)
+        - habilitado (para selecciona los documentos en orden de vencimiento)
+      - En carta los documentos se muestran si cumplen las siguientes condiciones
+        !inCache or editedFromCache
+      - 
+    */
+  }
   registrarPago(){
     if(!this.valid())
       return;
     if(!this.pagoServices.pago.key)
       this.pagoServices.pago.setUniqueKey()
-    this.pagoServices.pago.CodCliente=this.cs.selectedClient.id;
-    this.pagoServices.pago.client=this.cs.selectedClient.name;
+    if(!this.notificatioService.editedPago){// solo se setea el cliente cuando es un pago nuevo 
+      this.pagoServices.pago.CodCliente=this.cs.selectedClient.id;
+      this.pagoServices.pago.client=this.cs.selectedClient.name;
+    }
+    this.notificatioService.editedPago=false;
     this.notificatioService.saveItemOnCache(this.pagoServices.pago, 'pagos');
     this.show("Pago Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
     this.route.navigateByUrl('tabs/client');

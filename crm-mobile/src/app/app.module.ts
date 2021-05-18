@@ -26,6 +26,7 @@ import { CatalogServices } from './services/catalogServices';
 import { LoadingComponent } from './components/loading/loading.component';
 import { TabServices } from './services/tabServices';
 import { PagoServices } from './services/pagoServices';
+import { CarteraServices } from './services/carteraServices';
 
 
 
@@ -57,7 +58,8 @@ import { PagoServices } from './services/pagoServices';
     CatalogServices,
     TabServices,
     PagoServices,
-    NumberUtils
+    NumberUtils,
+    CarteraServices
   ],
   bootstrap: [AppComponent]
 })

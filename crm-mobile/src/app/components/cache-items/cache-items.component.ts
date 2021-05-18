@@ -30,21 +30,8 @@ export class CacheItemsComponent extends BasePage implements OnInit {
       this.notificationService.onBusy().subscribe(busy=>this.busy=busy);
     }
 
-  ngOnInit() {
-    this.setColsInfo();
-  }
-  setColsInfo(){
-    if(!this.cacheName)
-      return;
-    switch(this.cacheName){
-      case 'pagos':
-        this.items.forEach(item=>{
-          item.col1= 'USD '+ item.totalPagado.toFixed(2);
-          item.col2= item.tipoPago;
-        });
-        break;
-    }
-  }
+  ngOnInit() {}
+  
   editItem(slidingItem, item){
     slidingItem.close();
     if(!this.cacheName)

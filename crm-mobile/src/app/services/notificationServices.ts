@@ -1,23 +1,28 @@
 import { Injectable } from '@angular/core';
 import { StorageServices } from './storageService';
-import { Subject, Observable, Subscribable, Subscription } from 'rxjs';
-import { CacheItemEdited } from '../msg/NotificationMsg';
+import { Subject, Observable} from 'rxjs';
 import { PagoServices } from './pagoServices';
 import { Router } from '@angular/router';
+import { PagoMsg } from '../msg/PagoMsg';
 
 
 @Injectable()
 export class NotificationServices{
     //list of items
     orders: any[]=[];
-    pagos:  any[]=[];
+    pagos:  PagoMsg[]=[];
+    editedPago:boolean=false;
 
     changeNumNotification: Subject<number>=new Subject<number>();
     numNotifactions: number=0;
     private itemsSetted: Subject<any>=new Subject<any>();
     private showMessage: Subject<string>=new Subject<string>();
     private busy: Subject<boolean>=new Subject<boolean>();
+    private itemCacheDeleted:Subject<any>=new Subject<any>();
     
+    onItemCacheDeleted():Observable<any>{
+        return this.itemCacheDeleted.asObservable();
+    }
     onItemssSetted():Observable<any>{
         return this.itemsSetted.asObservable();
     }
@@ -28,13 +33,17 @@ export class NotificationServices{
         return this.showMessage.asObservable();
     }
     
-    constructor(private storageService: StorageServices, public pagoService: PagoServices, public route: Router){
+    constructor(
+        private storageService: StorageServices,
+        public pagoService: PagoServices,
+        public route: Router){
         
     }
     setCacheItemEdited(cacheItemToEdit){
         switch(cacheItemToEdit.cacheName){
             case 'pagos':
                 this.pagoService.pago=cacheItemToEdit.cacheItem;
+                this.editedPago=true;
                 this.route.navigateByUrl('tabs/pago');
                 break;
         }
@@ -47,24 +56,6 @@ export class NotificationServices{
         let items= await this.storageService.prepareGetObject2(cacheName);
         this.showItems(items, cacheName);
     }
-    prepareNotifications2(){
-        let call=this.storageService.onValueArrived().subscribe(items=>{
-            call.unsubscribe();
-            if(items){
-                this.showItems(items, 'orders');
-                //pagos
-                let call=this.storageService.onValueArrived().subscribe(items2=>{
-                    call.unsubscribe();
-                    if(items2){
-                        this.showItems(items2, 'pagos');
-                    }
-                });
-                this.storageService.prepareGetObject('pagos');
-            }
-        });
-        this.storageService.prepareGetObject('orders');   
-    }
-    
     pushNotification(numNotification){
         this.numNotifactions=numNotification;
         this.changeNumNotification.next(this.numNotifactions);
@@ -72,9 +63,33 @@ export class NotificationServices{
     onNumNofificationChange():Observable<number>{
         return this.changeNumNotification.asObservable();
     }
-    // puede se pagos, pedidos o cualquier objeto suceptible de estar
+    // puede ser pagos, pedidos o cualquier objeto suceptible de estar
     // en el area de notificaciones
-    saveItemOnCache(item, cacheName, deleteRequest=false){//update or insert order
+    async saveItemOnCache(item, cacheName, deleteRequest=false){//update or insert order
+        if(!item)
+            return;
+        let items= await this.storageService.prepareGetObject2(cacheName);
+        if(!items)
+            items=[];
+        let idItem=items.findIndex(p=> 
+            p.key==item.key);
+        if(idItem>=0){
+            if(deleteRequest){//delete
+                items.splice(idItem,1);
+                this.itemCacheDeleted.next();
+            }else //edit
+                items[idItem]=item;
+        } 
+        else //insert
+            items.push(item);
+        let call2=this.storageService.onObjSetted().subscribe(()=>{
+            call2.unsubscribe();
+            this.showItems(items, cacheName);
+        });
+        this.setColsInfo(cacheName,items);
+        this.storageService.setObject(cacheName,items);
+    }
+    /*saveItemOnCache(item, cacheName, deleteRequest=false){//update or insert order
         if(!item)
             return;
         let call=this.storageService.onValueArrived().subscribe(items=>{
@@ -95,9 +110,20 @@ export class NotificationServices{
                 call2.unsubscribe();
                 this.showItems(items, cacheName);
             });
+            this.setColsInfo(cacheName,items);
             this.storageService.setObject(cacheName,items);
         });
         this.storageService.prepareGetObject(cacheName);
+    }*/
+    setColsInfo(cacheName, items){
+        switch(cacheName){
+          case 'pagos':
+            items.forEach(item=>{
+              item.col1= 'USD '+ item.totalPagado.toFixed(2);
+              item.col2= item.tipoPago;
+            });
+            break;
+        }
     }
     saveItemsOnCache(items, cacheName){
         let call=this.storageService.onObjSetted().subscribe(()=>{

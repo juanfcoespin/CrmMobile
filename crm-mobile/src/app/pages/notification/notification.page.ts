@@ -11,6 +11,8 @@ import { StorageServices } from 'src/app/services/storageService';
 export class NotificationPage implements OnInit {
  
   constructor(public notificationService: NotificationServices) {}
-  ngOnInit() {}
+  ngOnInit() {
+    console.log(this.notificationService.pagos);
+  }
 
 }
