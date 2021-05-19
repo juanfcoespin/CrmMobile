@@ -36,7 +36,8 @@ export class CarteraPage extends BasePage implements OnInit {
     this.setCarteraByClient();
     this.clientService.onSelectedClient().subscribe(client=>{
       this.setCarteraByClient();
-      this.pagoServices.pago.clear();
+      if(this.pagoServices.pago)
+        this.pagoServices.pago.clear();
     });
     catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       console.log('cartera Updated');
@@ -45,15 +46,14 @@ export class CarteraPage extends BasePage implements OnInit {
         this.setCarteraByClient();
       }
     });
-    clientService.onSelectedClient().subscribe(client=>{
-      this.setCarteraByClient();
-    });
     notificationService.onItemCacheDeleted().subscribe(()=>{
+      console.log('entro a map cartera por ns');
       this.mapCartera();
     })
    }
 
   ngOnInit() {
+    console.log('entro a cartera');
     this.pagoServices.pago=new PagoMsg();
     console.log(this.cartera);
   }
@@ -66,6 +66,7 @@ export class CarteraPage extends BasePage implements OnInit {
   setCarteraByClient(){
     this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
     this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
+    console.log('entro a map cartera por set cartera by client');
     this.mapCartera();
   }
   mapCartera(){
@@ -120,6 +121,7 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   registrarPago(){
     this.pagoServices.pago.totalPagado=this.pagoServices.pago.totalAPagar;
+    console.log('entro a map cartera por registrar pago');
     this.mapCartera(); //para que se actualice con los pagos en cache
     this.route.navigateByUrl('tabs/pago');
   }

@@ -25,62 +25,61 @@ export class CarteraServices {
     }
     return totalSaldoVencido;
   }
-    mapCartera(cartera){
-      let ms=[];
-      cartera.forEach(c=>{
-        if(!this.existDocType(c.TipoDocumento,ms)){
-          let item:any={};
-          item.docType=c.TipoDocumento;
-          item.ranges=[];
-          ms.push(item);
-        }
-        ms.forEach(item=>{
-          if(item.docType==c.TipoDocumento){
-            if(!this.existRange(c.RangoDiasVencido, item.ranges)){
-              let r:any={};
-              r.range=c.RangoDiasVencido;
-              r.totalRange=0;
-              r.docs=[];
-              r.showDocs=(c.TipoDocumento=='Nota Credito');
+  mapCartera(cartera){
+    let ms=[];
+    cartera.forEach(c=>{
+      if(!this.existDocType(c.TipoDocumento,ms)){
+        let item:any={};
+        item.docType=c.TipoDocumento;
+        item.ranges=[];
+        ms.push(item);
+      }
+      ms.forEach(item=>{
+        if(item.docType==c.TipoDocumento){
+          if(!this.existRange(c.RangoDiasVencido, item.ranges)){
+            let r:any={};
+            r.range=c.RangoDiasVencido;
+            r.totalRange=0;
+            r.docs=[];
+            r.showDocs=(c.TipoDocumento=='Nota Credito');
+            
+            item.ranges.push(r);
+            
+          }
+          item.ranges.forEach(obj=>{
+            if(obj.range==c.RangoDiasVencido){
+              let doc:DocCarteraMsg= new DocCarteraMsg();
+              if(c.TipoDocumento==eDocType.factura){
+                obj.totalRange+=c.SaldoVencido
+              }
+              if(c.TipoDocumento==eDocType.notaCredito){
+                obj.totalRange+=c.TotalDocumento
+              }
+              doc.total=c.TotalDocumento;
+              doc.toPay=c.SaldoVencido;
+              doc.numDoc=c.NumFolio;
+              doc.date=c.FechaDocumento;
+              doc.dueDate=c.FechaVencimiento;
+              doc.tipoDocumento=c.TipoDocumento;
+              doc = this.getCacheDocState(doc);
+              obj.docs.push(doc);
               
-              item.ranges.push(r);
+              obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
+                if(a.numDoc>b.numDoc)
+                  return 1;
+                return -1;
+              });
               
             }
-            item.ranges.forEach(obj=>{
-              if(obj.range==c.RangoDiasVencido){
-                let doc:DocCarteraMsg= new DocCarteraMsg();
-                if(c.TipoDocumento==eDocType.factura){
-                  obj.totalRange+=c.SaldoVencido
-                }
-                if(c.TipoDocumento==eDocType.notaCredito){
-                  obj.totalRange+=c.TotalDocumento
-                }
-                doc.total=c.TotalDocumento;
-                doc.toPay=c.SaldoVencido;
-                doc.numDoc=c.NumFolio;
-                doc.date=c.FechaDocumento;
-                doc.dueDate=c.FechaVencimiento;
-                doc.tipoDocumento=c.TipoDocumento;
-                doc = this.getCacheDocState(doc);
-                obj.docs.push(doc);
-                
-                obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
-                  if(a.numDoc>b.numDoc)
-                    return 1;
-                  return -1;
-                });
-                
-              }
-            })
-          }
-        });
+          })
+        }
       });
-      //obj.docs[0].habilitado=true; //se habilita el primer registro para poder seleccionarlo para el pago
-      if(ms && ms.length>0 && ms[0].docType=='Factura' && ms[0].ranges){
-        ms[0].ranges[0].docs[0].habilitado=true;
-      }
-      return ms;
+    });
+    if(ms && ms.length>0 && ms[0].docType=='Factura' && ms[0].ranges){
+      ms[0].ranges[0].docs[0].habilitado=true;
     }
+    return ms;
+  }
     getCacheDocState(doc){
       if(this.notificationService.pagos){
         for(let pago of this.notificationService.pagos){
