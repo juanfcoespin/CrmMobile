@@ -1,21 +1,17 @@
-import { BaseTxObj } from "./baseTxObj";
+import { CacheItemMsg } from "./CacheItemMsg";
 import { DocCarteraMsg } from "./carteraMsg";
 
-export class PagoMsg extends BaseTxObj{
+export class PagoMsg extends CacheItemMsg{
     totalAPagar: number;
     totalPagado: number;
     facturasAPagar: DocCarteraMsg[]; 
     tipoPago: string;
+    nextDocNum: string; //para poder habilitar el siguiente documento en caso de una edicion
     photoComprobanteData: string;
-
-    CodCliente: string;
-    client: string;
-    
+    comment: string;
+    CodigoCuentaJB: string;
     constructor(){
         super();
-        this.clear();
-    }
-    clear(){
         this.totalAPagar=0;
         this.totalPagado=0;
         this.facturasAPagar=[]; 

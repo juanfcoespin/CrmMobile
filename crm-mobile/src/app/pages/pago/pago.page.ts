@@ -72,6 +72,12 @@ export class PagoPage extends BasePage implements OnInit {
       this.show("Debe tomar una foto al comprobante de pago!!");
       return false;
     }
+    if(this.pagoServices.pago.tipoPago=='Transferencia'){
+      if(!this.pagoServices.pago.CodigoCuentaJB){
+        this.show("Debe registrar la cuenta de la transferencia!!");
+        return false;
+      }
+    }
     return true;
   }
   modificarFacturasAPagar(){
@@ -87,17 +93,16 @@ export class PagoPage extends BasePage implements OnInit {
         !inCache or editedFromCache
       - 
     */
+    this.route.navigateByUrl('tabs/cartera');
   }
   registrarPago(){
     if(!this.valid())
       return;
-    if(!this.pagoServices.pago.key)
-      this.pagoServices.pago.setUniqueKey()
-    if(!this.notificatioService.editedPago){// solo se setea el cliente cuando es un pago nuevo 
+    if(!this.pagoServices.pago.key){
+      this.pagoServices.pago.setUniqueKey();
       this.pagoServices.pago.CodCliente=this.cs.selectedClient.id;
       this.pagoServices.pago.client=this.cs.selectedClient.name;
-    }
-    this.notificatioService.editedPago=false;
+    }  
     this.notificatioService.saveItemOnCache(this.pagoServices.pago, 'pagos');
     this.show("Pago Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
     this.route.navigateByUrl('tabs/client');

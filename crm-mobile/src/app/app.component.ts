@@ -9,6 +9,7 @@ import { OrderServices } from './services/orderServices';
 import { NetworkServices } from './services/networkServices';
 import { TabServices } from './services/tabServices';
 import { filter } from 'rxjs/operators';
+import { HeaderServices } from './services/headerServices';
 
 
 @Component({
@@ -30,7 +31,8 @@ export class AppComponent {
       private splashScreen: SplashScreen,
       private statusBar: StatusBar,
       public router: Router,
-      private orderService: OrderServices
+      private orderService: OrderServices,
+      private headerServices: HeaderServices
   ) {
     
     this.initializeApp();
@@ -68,32 +70,8 @@ export class AppComponent {
     ];
   }
   changePageTitle(pageUrl){
-    switch(pageUrl){
-      case '/tabs/cartera':
-        this.appTitle="Cartera";
-        break;
-      case '/pago':
-        this.appTitle="Registrar Pago";
-        break;
-      case '/tabs/order':
-        this.appTitle="Pedido";
-        break;
-      case '/tabs/order_report':
-        this.appTitle="Pedidos Sincronizados";
-        break;
-      case '/tabs/notification':
-        this.appTitle="Notificaciones";
-        break;
-      case '/tabs/client':
-        this.appTitle="Menú Cliente";
-        break;
-      case '/tabs/config':
-        this.appTitle="Configuraciones";
-        break;
-      default:
-        this.appTitle="JB - Mobile";
-        break;
-    }
+    this.appTitle=this.headerServices.getPageTitle(pageUrl)
+    
   }
   getPageName(url){
     if(url){

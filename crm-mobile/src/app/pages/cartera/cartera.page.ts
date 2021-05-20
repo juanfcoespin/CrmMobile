@@ -36,8 +36,8 @@ export class CarteraPage extends BasePage implements OnInit {
     this.setCarteraByClient();
     this.clientService.onSelectedClient().subscribe(client=>{
       this.setCarteraByClient();
-      if(this.pagoServices.pago)
-        this.pagoServices.pago.clear();
+      if(this.pagoServices.pago && this.pagoServices.pago.CodCliente!=client.id)
+        this.pagoServices.clearPago();
     });
     catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       console.log('cartera Updated');
@@ -46,16 +46,15 @@ export class CarteraPage extends BasePage implements OnInit {
         this.setCarteraByClient();
       }
     });
-    notificationService.onItemCacheDeleted().subscribe(()=>{
+    notificationService.onItemCacheSaved().subscribe(()=>{
       console.log('entro a map cartera por ns');
-      this.mapCartera();
+      this.setCarteraByClient();
     })
    }
 
   ngOnInit() {
-    console.log('entro a cartera');
-    this.pagoServices.pago=new PagoMsg();
-    console.log(this.cartera);
+    if(!this.pagoServices.pago)
+      this.pagoServices.pago=new PagoMsg();
   }
   setCarteraCatalog(){
     let carteraObj= this.catalogService.getCatalogObjByName('cartera');
@@ -105,6 +104,7 @@ export class CarteraPage extends BasePage implements OnInit {
 
   processPayDocument(document, nextDocument, selected){
     // para chequear o deschequear el siguiente documento
+    this.pagoServices.pago.nextDocNum=nextDocument.numDoc;
     nextDocument.habilitado = selected;
     if(document.tipoDocumento== "Factura"){
       if(selected){

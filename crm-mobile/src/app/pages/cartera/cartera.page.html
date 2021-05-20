@@ -8,7 +8,7 @@
     <br>
     <h3 class="totalSaldo2">A pagar: USD {{transform(pagoServices.pago.totalAPagar.toFixed(2))}} </h3>
   </ion-label>
-  <ion-button *ngIf="pagoServices.pago.totalAPagar>0" expand="block" fill="clear" (click)="registrarPago();">Registrar Pago</ion-button>
+  
   <ion-item-group *ngFor="let item of cartera">
     <ion-label>
       <h1 class="docType">
@@ -31,6 +31,7 @@
           </tr>
         </table>
       </ion-item-divider>
+      <!-- para poder ocultar los documentos por rango -->
       <div *ngIf="r.showDocs">
         <ion-item *ngFor="let doc of r.docs ; let docIndex = index" [attr.data-index]="docIndex">
           <table>
@@ -60,7 +61,9 @@
           
         </ion-item>
       </div>
-      
     </ion-item-group>
   </ion-item-group>
+  <ion-button *ngIf="pagoServices.pago.totalAPagar>0"
+     expand="block" fill="clear"
+      (click)="registrarPago();">Registrar Pago</ion-button>
 </ion-content>

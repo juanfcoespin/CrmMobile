@@ -40,7 +40,7 @@ export class CacheItemsComponent extends BasePage implements OnInit {
       let cacheItemToEdit=new CacheItemEdited();
       cacheItemToEdit.cacheName=this.cacheName;
       cacheItemToEdit.cacheItem=item;
-      this.notificationService.setCacheItemEdited(cacheItemToEdit);
+      this.notificationService.editCacheItem(cacheItemToEdit);
     } 
       
     this.deleteItemPressed=false;
@@ -75,7 +75,17 @@ export class CacheItemsComponent extends BasePage implements OnInit {
     });
     await actionSheet.present();
   }
+  selectAll(checked){
+    this.items.forEach(item => {
+      item.toSync=checked;
+    });
+  }
   syncItems(){
-
+    const itemsToSync=this.items.filter(o=>o.toSync);
+        if(!itemsToSync || itemsToSync.length===0){
+            this.show('Debe seleccionar al menos un item para sincronizar!!');
+            return;
+        }
+    this.notificationService.syncItems(itemsToSync, this.cacheName);
   }
 }

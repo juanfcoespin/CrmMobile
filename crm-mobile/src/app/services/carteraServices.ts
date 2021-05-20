@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { StringUtils } from '../utils/stringUtils';
 import { DocCarteraMsg } from '../msg/carteraMsg';
 import { NotificationServices } from './notificationServices';
+import { PagoMsg } from '../msg/PagoMsg';
 
 enum eDocType{
     factura="Factura",
@@ -42,9 +43,7 @@ export class CarteraServices {
             r.totalRange=0;
             r.docs=[];
             r.showDocs=(c.TipoDocumento=='Nota Credito');
-            
             item.ranges.push(r);
-            
           }
           item.ranges.forEach(obj=>{
             if(obj.range==c.RangoDiasVencido){
@@ -80,37 +79,41 @@ export class CarteraServices {
     }
     return ms;
   }
-    getCacheDocState(doc){
-      if(this.notificationService.pagos){
-        for(let pago of this.notificationService.pagos){
-          for(let cacheDoc of pago.facturasAPagar){
-            if(doc.numDoc==cacheDoc.numDoc){
-              return cacheDoc;
-            }
+  getCacheDocState(doc: DocCarteraMsg){
+    if(this.notificationService.pagos){
+      for(let pago of this.notificationService.pagos){
+        //enableNexDocument
+        if(pago.nextDocNum==doc.numDoc)
+          doc.habilitado=true;
+        for(let cacheDoc of pago.facturasAPagar){
+          if(doc.numDoc==cacheDoc.numDoc){
+            return cacheDoc;
           }
-        } 
-      }
-      return doc;
+        }
+      } 
     }
-    private existDocType(docType, matrix: any[]) {
+    return doc;
+  }
+  
+  private existDocType(docType, matrix: any[]) {
+    if(matrix.length==0)
+        return false;
+    for(let item of matrix){
+        if(item.docType==docType)
+        return true;
+    }
+    return false;
+  }
+  private existRange(range, matrix: any[]) {
       if(matrix.length==0)
           return false;
-      for(let item of matrix){
-          if(item.docType==docType)
+      for(let obj of matrix){
+          if(obj.range==range)
           return true;
       }
       return false;
-    }
-    private existRange(range, matrix: any[]) {
-        if(matrix.length==0)
-            return false;
-        for(let obj of matrix){
-            if(obj.range==range)
-            return true;
-        }
-        return false;
-    }
-    getCarteraByClient(cartera, idClient){
-        return cartera.filter(c=>c.CodSocioNegocio==idClient);
-    }
+  }
+  getCarteraByClient(cartera, idClient){
+      return cartera.filter(c=>c.CodSocioNegocio==idClient);
+  }
 }

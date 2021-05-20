@@ -12,7 +12,7 @@ export class NotificationPage implements OnInit {
  
   constructor(public notificationService: NotificationServices) {}
   ngOnInit() {
-    console.log(this.notificationService.pagos);
+    //console.log(this.notificationService.pagos);
   }
 
 }

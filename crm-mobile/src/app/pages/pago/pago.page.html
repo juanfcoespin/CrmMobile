@@ -1,5 +1,33 @@
 <ion-content>
   <h3 class="totalSaldo2">A pagar: USD {{transform(pagoServices.pago.totalAPagar.toFixed(2))}} </h3>
+  
+  
+  <ion-item-divider>
+    <table width="100%">
+      <tr>
+        <td>Facturas a Pagar</td>
+        <td align="right">
+          <ion-fab-button (click)="modificarFacturasAPagar()">
+            <ion-icon name="pencil-outline"></ion-icon>
+          </ion-fab-button>
+        </td>
+      </tr>
+    </table>
+  </ion-item-divider>
+  <ion-item *ngFor="let doc of pagoServices.pago.facturasAPagar">
+    <table>
+      <tr>
+        <td class="doc">
+          <span class="docEnfasis">{{doc.numDoc}}</span> ({{doc.date}} / {{doc.dueDate}})
+        </td>
+      </tr>
+      <tr>
+        <td class="doc">
+          <span class="docEnfasis">USD {{transform(doc.total.toFixed(2))}}</span> (Saldo: USD {{transform(doc.toPay.toFixed(2))}})
+        </td>
+      </tr>
+    </table>
+  </ion-item>
   <ion-item>
     <ion-label>Pagado:</ion-label>
     <ion-input type="number" min="0" [(ngModel)]="pagoServices.pago.totalPagado"></ion-input>
@@ -23,23 +51,20 @@
       </tr>
     </table>
   </ion-item>
-  
-  <ion-item-divider>Facturas a Pagar</ion-item-divider>
-  <ion-item *ngFor="let doc of pagoServices.pago.facturasAPagar">
-    <table>
-      <tr>
-        <td class="doc">
-          <span class="docEnfasis">{{doc.numDoc}}</span> ({{doc.date}} / {{doc.dueDate}})
-        </td>
-      </tr>
-      <tr>
-        <td class="doc">
-          <span class="docEnfasis">USD {{transform(doc.total.toFixed(2))}}</span> (Saldo: USD {{transform(doc.toPay.toFixed(2))}})
-        </td>
-      </tr>
-    </table>
+  <ion-item *ngIf="pagoServices.pago.tipoPago=='Transferencia'">
+    <ion-label>Cuenta Banco JB:</ion-label>
+    <ion-select [(ngModel)]="pagoServices.pago.CodigoCuentaJB" okText="Aceptar" cancelText="Cancelar" (ionChange)="checkButtonCamara()">
+      <ion-select-option value="_SYS00000000689">Pichincha Cta Cte 3020975604</ion-select-option>
+      <ion-select-option value="_SYS00000000690">Produbanco Cta Cte 02005133846</ion-select-option>
+      <ion-select-option value="_SYS00000000691">Internacional Cta Cte 0500601729</ion-select-option>
+    </ion-select>
   </ion-item>
-  <ion-button expand="block" fill="clear" (click)="modificarFacturasAPagar();">Modificar</ion-button>
   <ion-img *ngIf="pagoServices.pago.photoComprobanteData" [src]="photoService.getPhoto(pagoServices.pago.photoComprobanteData)"></ion-img>
+  <ion-item-divider>
+    <ion-label>Comentarios del pago</ion-label>
+  </ion-item-divider>
+  <ion-item>
+    <ion-textarea [(ngModel)]="pagoServices.pago.comment" placeholder="Ingrese aquí su comentario..."></ion-textarea>
+  </ion-item>
   <ion-button expand="block" fill="clear" (click)="registrarPago();">Guardar Pago</ion-button>
 </ion-content>

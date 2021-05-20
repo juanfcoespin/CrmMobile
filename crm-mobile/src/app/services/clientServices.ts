@@ -20,7 +20,6 @@ export class ClientServices {
         if(!ClientServices.clients)
             this.setClientsCatalog();
         let client=ClientServices.clients.filter(c=>c.id==id).shift();
-        console.log(client);
         this.selectClient(client);
     }
     setClientsCatalog() {

@@ -8,12 +8,15 @@ import { NotificationServices } from './notificationServices';
 import { StorageServices } from './storageService';
 import { ConfigUtils } from '../utils/configUtils';
 
-
-export class PagoServices {
-  pago: PagoMsg=new PagoMsg();
-  online: boolean;
-  urlWs: string;
-  constructor(){}
+export class PagoServices{
+  pago: PagoMsg;
+  constructor(){
+    this.clearPago();
+  }
+  clearPago(){
+    console.log('pago services deleted');
+    this.pago=new PagoMsg();
+  }
 }
 
 

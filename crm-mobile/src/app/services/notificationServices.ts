@@ -4,6 +4,10 @@ import { Subject, Observable} from 'rxjs';
 import { PagoServices } from './pagoServices';
 import { Router } from '@angular/router';
 import { PagoMsg } from '../msg/PagoMsg';
+import { ClientServices } from './clientServices';
+import { NetworkServices } from './networkServices';
+import { HttpClient } from '@angular/common/http';
+import { ConfigUtils } from '../utils/configUtils';
 
 
 @Injectable()
@@ -11,17 +15,17 @@ export class NotificationServices{
     //list of items
     orders: any[]=[];
     pagos:  PagoMsg[]=[];
-    editedPago:boolean=false;
-
     changeNumNotification: Subject<number>=new Subject<number>();
     numNotifactions: number=0;
+    online: boolean;
     private itemsSetted: Subject<any>=new Subject<any>();
     private showMessage: Subject<string>=new Subject<string>();
+    private showStatusMessage: Subject<string>=new Subject<string>();
     private busy: Subject<boolean>=new Subject<boolean>();
-    private itemCacheDeleted:Subject<any>=new Subject<any>();
+    private itemCacheSaved:Subject<any>=new Subject<any>();
     
-    onItemCacheDeleted():Observable<any>{
-        return this.itemCacheDeleted.asObservable();
+    onItemCacheSaved():Observable<any>{
+        return this.itemCacheSaved.asObservable();
     }
     onItemssSetted():Observable<any>{
         return this.itemsSetted.asObservable();
@@ -32,22 +36,31 @@ export class NotificationServices{
     onShowMessage():Observable<string>{
         return this.showMessage.asObservable();
     }
+    onShowStatusMessage():Observable<string>{
+        return this.showStatusMessage.asObservable();
+    }
     
     constructor(
         private storageService: StorageServices,
         public pagoService: PagoServices,
-        public route: Router){
-        
+        public route: Router,
+        public http: HttpClient,
+        public networkService: NetworkServices,
+        private clientService: ClientServices){
+            this.networkService.onNetworkChange().subscribe(online=>{
+                this.online=online;
+            });
     }
-    setCacheItemEdited(cacheItemToEdit){
+    editCacheItem(cacheItemToEdit){
         switch(cacheItemToEdit.cacheName){
             case 'pagos':
                 this.pagoService.pago=cacheItemToEdit.cacheItem;
-                this.editedPago=true;
+                this.clientService.selectClientById(this.pagoService.pago.CodCliente);
                 this.route.navigateByUrl('tabs/pago');
                 break;
         }
     }
+   
     prepareNotifications(){
         this.prepareNotification('orders');
         this.prepareNotification('pagos');
@@ -74,47 +87,20 @@ export class NotificationServices{
         let idItem=items.findIndex(p=> 
             p.key==item.key);
         if(idItem>=0){
-            if(deleteRequest){//delete
+            if(deleteRequest){ //delete
+                console.log('after delete');
+                console.log(items);
                 items.splice(idItem,1);
-                this.itemCacheDeleted.next();
+                
             }else //edit
                 items[idItem]=item;
         } 
         else //insert
             items.push(item);
-        let call2=this.storageService.onObjSetted().subscribe(()=>{
-            call2.unsubscribe();
-            this.showItems(items, cacheName);
-        });
         this.setColsInfo(cacheName,items);
-        this.storageService.setObject(cacheName,items);
+        this.saveItemsOnCache(items,cacheName);
     }
-    /*saveItemOnCache(item, cacheName, deleteRequest=false){//update or insert order
-        if(!item)
-            return;
-        let call=this.storageService.onValueArrived().subscribe(items=>{
-            call.unsubscribe();
-            if(!items)
-                items=[];
-            let idItem=items.findIndex(p=> 
-                p.key==item.key);
-            if(idItem>=0){
-                if(deleteRequest) //delete
-                    items.splice(idItem,1);
-                else //edit
-                    items[idItem]=item;
-            } 
-            else //insert
-                items.push(item);
-            let call2=this.storageService.onObjSetted().subscribe(()=>{
-                call2.unsubscribe();
-                this.showItems(items, cacheName);
-            });
-            this.setColsInfo(cacheName,items);
-            this.storageService.setObject(cacheName,items);
-        });
-        this.storageService.prepareGetObject(cacheName);
-    }*/
+    
     setColsInfo(cacheName, items){
         switch(cacheName){
           case 'pagos':
@@ -129,10 +115,13 @@ export class NotificationServices{
         let call=this.storageService.onObjSetted().subscribe(()=>{
             call.unsubscribe();
             this.showItems(items,cacheName);
+            this.itemCacheSaved.next();
         });
         this.storageService.setObject(cacheName,items);
     }
     private showItems(items, cacheName){
+        console.log('showItems');
+        console.log(items);
         switch(cacheName){
             case 'orders':
                 this.orders=items;
@@ -144,7 +133,100 @@ export class NotificationServices{
         let numNotifactions=this.orders.length + this.pagos.length;
         this.pushNotification(numNotifactions);
     }
-    
-    
+    getUrlWs(cacheName){
+        let endPointName;
+        switch(cacheName){
+            case 'orders':
+                endPointName='order';
+                break;
+            case 'pagos':
+                endPointName='pago';
+                break;
+        }
+        if(!endPointName)
+            return null;
+        return ConfigUtils.getUrlFromEndPointName(endPointName);
+    }
+    getTitulo(cacheName){
+        switch(cacheName){
+            case 'orders':
+                return 'pedidos';
+            case 'pagos':
+                return 'pagos';
+        }
+        return 'items';
+    }
+    syncItems(items, cacheName){
+        let titulo=this.getTitulo(cacheName);
+        if(!this.online){
+            this.showMessage.next('Necesita estar conectado a internet para enviar los '+titulo+'!!');
+            return;
+        }
+        let urlWs=this.getUrlWs(cacheName);
+        if(!urlWs){
+            this.showMessage.next('No se ha configurado la url del servicio web para: '+cacheName);
+            return;
+        }
+        this.busy.next(true);
+        this.showStatusMessage.next('Sincronizando '+titulo+'...');      
+        console.log(urlWs);
+        let call=this.http.post<any>(urlWs,items).subscribe(resps=>{
+            call.unsubscribe();
+            this.busy.next(false);
+            this.showStatusMessage.next('');
+            console.log(resps);
+            let i=0;
+            let msgNotSync='';
+            resps.forEach(resp=>{//always num resps are equal to items to Sync
+                console.log('resp SAP:')
+                console.log(resp);
+                if(resp=='ok' || resp=='Anteriormente ya se procesó este item!')
+                    items[i].synchronized=true;
+                else{
+                    items[i].synchronized=false;
+                    msgNotSync+=items[i].CodCliente+items[i].col1+ ': '+resp;
+                }
+                i++;
+            });
+            let sycronizedItems=items.filter(o=>o.synchronized);
+            console.log('Ordenes sincronizadas:');
+            console.log(sycronizedItems);
+            //TO DO: guardar pagos sincronizados en la app
+            //this.saveSyncronizedOrdersOnCache(sycronizedOrders)
+            this.removeSyncronizedItemFromCache(sycronizedItems, cacheName);
+            
+            if(sycronizedItems.length==items.length)
+                this.showMessage.next('Se han sincronizado los items seleccionados');
+            else{
+                this.showMessage.next('Al menos un item no se sincronizó reporte lo siguiente al administrador del sistema: '+msgNotSync);
+            }
+            
+        },
+            error=>{
+                console.log(error);
+                this.busy.next(false);
+                this.showMessage.next('Error de comunicación, intente mas tarde!');
+            }
+        );
+        
+    }
+    removeSyncronizedItemFromCache(sycronizedItems, cacheName){
+        switch(cacheName){
+            case 'pagos':
+                this.removeSyncronizedItemFromCacheItemsGiven(this.pagos, sycronizedItems, cacheName)
+                break;
+            case 'orders':
+                this.removeSyncronizedItemFromCacheItemsGiven(this.orders, sycronizedItems, cacheName)
+                break;
+        }
+    }
+    removeSyncronizedItemFromCacheItemsGiven(items, sycronizedItems, cacheName){
+        sycronizedItems.forEach(syncItem => {
+            let idItem=items.findIndex(p=> p.key==syncItem.key);
+            items.splice(idItem,1);
+        });
+        //safe on cache
+        this.saveItemsOnCache(items,cacheName);
+    }
     
 }

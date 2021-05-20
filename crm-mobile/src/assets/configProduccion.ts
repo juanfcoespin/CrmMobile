@@ -23,6 +23,10 @@ const conf=[
                 "url": "http://services.jbp.com.ec/api/orden"
             },
             {
+                "endPointName": "pago",
+                "url": "http://services.jbp.com.ec/api/pago"
+            },
+            {
                 "endPointName": "syncOrders",
                 "url": "http://services.jbp.com.ec/api/orden/getOrdersByVendor"
             }
