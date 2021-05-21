@@ -86,8 +86,14 @@ export class CarteraPage extends BasePage implements OnInit {
     if(!this.docChecked) //cuando se da click en el rango por alguna rara razón entra a esta función
       return;
     this.docChecked=false;
-    let antDocument=this.getAntDocument(ranges, rangeIndex, docIndex);
+    
     let document=ranges[rangeIndex].docs[docIndex];
+    if(ranges.length==1 && ranges[0].docs.length==1){ //si solo hay un documento y un solo rango
+      this.processPayDocument(document,null, null, document.selected);
+      return;
+    }
+    let antDocument=this.getAntDocument(ranges, rangeIndex, docIndex);
+    
     
     // si hay mas facturas en este rango (depende del docIndex)
     if(ranges[rangeIndex].docs.length>docIndex +1){
@@ -97,8 +103,6 @@ export class CarteraPage extends BasePage implements OnInit {
     else{
       //si hay otro rango
       if(ranges.length>rangeIndex + 1){
-        
-      
         let nextDocument=ranges[rangeIndex+1].docs[0];
         this.processPayDocument(document,antDocument, nextDocument, document.selected);
       }
@@ -118,8 +122,11 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   processPayDocument(document, antDocument, nextDocument, selected){
     // para chequear o deschequear el siguiente documento
-    this.pagoServices.pago.nextDocNum=nextDocument.numDoc;
-    nextDocument.habilitado = selected;
+    if(nextDocument){
+      this.pagoServices.pago.nextDocNum=nextDocument.numDoc;
+      nextDocument.habilitado = selected;
+    }
+      
     if(antDocument)
       antDocument.habilitado = !selected; //para evitar que lo deseleccionen
     if(document.tipoDocumento== "Factura"){
