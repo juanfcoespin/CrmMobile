@@ -74,8 +74,11 @@ export class CarteraServices {
         }
       });
     });
+    //se habilita el primer registro
     if(ms && ms.length>0 && ms[0].docType=='Factura' && ms[0].ranges){
-      ms[0].ranges[0].docs[0].habilitado=true;
+      let firstDoc=ms[0].ranges[0].docs[0];
+      if(!firstDoc.isOnCache)
+        firstDoc.habilitado=true;
     }
     return ms;
   }
@@ -83,10 +86,12 @@ export class CarteraServices {
     if(this.notificationService.pagos){
       for(let pago of this.notificationService.pagos){
         //enableNexDocument
-        if(pago.nextDocNum==doc.numDoc)
+        if(pago.nextDocNum==doc.numDoc){
           doc.habilitado=true;
+        }
         for(let cacheDoc of pago.facturasAPagar){
           if(doc.numDoc==cacheDoc.numDoc){
+            cacheDoc.isOnCache=true;
             return cacheDoc;
           }
         }

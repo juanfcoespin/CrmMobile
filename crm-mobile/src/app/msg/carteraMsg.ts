@@ -10,4 +10,5 @@ export class DocCarteraMsg{
     habilitado:boolean;
     tipoDocumento:string;
     editedFromCache:boolean;
+    isOnCache: boolean;
 }
