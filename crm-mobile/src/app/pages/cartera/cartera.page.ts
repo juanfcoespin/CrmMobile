@@ -47,7 +47,7 @@ export class CarteraPage extends BasePage implements OnInit {
       }
     });
     notificationService.onItemCacheSaved().subscribe(()=>{
-      console.log('entro a map cartera por ns');
+      console.log('entro a map cartera por ns');//p
       this.setCarteraByClient();
     })
    }
@@ -83,31 +83,48 @@ export class CarteraPage extends BasePage implements OnInit {
   }
  
   facturaChecked(event, ranges, rangeIndex, docIndex){
-    if(!this.docChecked)
+    if(!this.docChecked) //cuando se da click en el rango por alguna rara razón entra a esta función
       return;
     this.docChecked=false;
-
+    let antDocument=this.getAntDocument(ranges, rangeIndex, docIndex);
     let document=ranges[rangeIndex].docs[docIndex];
-    // si hay mas facturas en este rango
+    
+    // si hay mas facturas en este rango (depende del docIndex)
     if(ranges[rangeIndex].docs.length>docIndex +1){
       let nextDocument=ranges[rangeIndex].docs[docIndex+1];
-      this.processPayDocument(document, nextDocument, document.selected);
+      this.processPayDocument(document, antDocument, nextDocument, document.selected);
     }
     else{
       //si hay otro rango
       if(ranges.length>rangeIndex + 1){
+        
+      
         let nextDocument=ranges[rangeIndex+1].docs[0];
-        this.processPayDocument(document, nextDocument, document.selected);
+        this.processPayDocument(document,antDocument, nextDocument, document.selected);
       }
     }
   }
-
-  processPayDocument(document, nextDocument, selected){
+  getAntDocument(ranges, rangeIndex, docIndex){
+    let antDocument=null;
+    if(docIndex>0)
+      antDocument=ranges[rangeIndex].docs[docIndex-1];  
+    else{
+      if(docIndex==0 && rangeIndex>0){//si es el primer documento y existe un rango anterior
+        let antRangeDocuments=ranges[rangeIndex-1].docs;
+        antDocument=antRangeDocuments[antRangeDocuments.length-1];//el ultimo documento del anterior rango
+      }
+    }
+    return antDocument;
+  }
+  processPayDocument(document, antDocument, nextDocument, selected){
     // para chequear o deschequear el siguiente documento
     this.pagoServices.pago.nextDocNum=nextDocument.numDoc;
     nextDocument.habilitado = selected;
+    if(antDocument)
+      antDocument.habilitado = !selected; //para evitar que lo deseleccionen
     if(document.tipoDocumento== "Factura"){
       if(selected){
+        
         this.pagoServices.pago.facturasAPagar.push(document);
         this.pagoServices.pago.totalAPagar+=document.toPay;
       }else{
