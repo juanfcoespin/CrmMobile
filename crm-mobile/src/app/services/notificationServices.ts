@@ -239,6 +239,7 @@ export class NotificationServices{
             });
             //actualizo el catalog de cartera
             this.catalogService.setLocalCatalog('cartera', cartera);
+            this.pagoService.clearPago();
         }
     }
     removeSyncronizedItemFromCache(sycronizedItems, cacheName){
