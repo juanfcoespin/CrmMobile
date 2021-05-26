@@ -4,6 +4,7 @@ import { StringUtils } from '../utils/stringUtils';
 import { DocCarteraMsg } from '../msg/carteraMsg';
 import { NotificationServices } from './notificationServices';
 import { PagoMsg } from '../msg/PagoMsg';
+import { CatalogServices } from './catalogServices';
 
 enum eDocType{
     factura="Factura",
@@ -13,6 +14,7 @@ enum eDocType{
 export class CarteraServices {
   constructor(
     private notificationService:NotificationServices,
+    private catalogService: CatalogServices
   ){
 
   }
@@ -120,5 +122,9 @@ export class CarteraServices {
   }
   getCarteraByClient(cartera, idClient){
       return cartera.filter(c=>c.CodSocioNegocio==idClient);
+  }
+  getCarteraCatalog(){
+    let carteraObj= this.catalogService.getCatalogObjByName('cartera');
+    return carteraObj;
   }
 }

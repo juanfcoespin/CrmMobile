@@ -8,6 +8,8 @@ import { ClientServices } from './clientServices';
 import { NetworkServices } from './networkServices';
 import { HttpClient } from '@angular/common/http';
 import { ConfigUtils } from '../utils/configUtils';
+import { CarteraServices } from './carteraServices';
+import { CatalogServices } from './catalogServices';
 
 
 @Injectable()
@@ -43,6 +45,7 @@ export class NotificationServices{
     constructor(
         private storageService: StorageServices,
         public pagoService: PagoServices,
+        private catalogService: CatalogServices,
         public route: Router,
         public http: HttpClient,
         public networkService: NetworkServices,
@@ -120,8 +123,6 @@ export class NotificationServices{
         this.storageService.setObject(cacheName,items);
     }
     private showItems(items, cacheName){
-        console.log('showItems');
-        console.log(items);
         switch(cacheName){
             case 'orders':
                 this.orders=items;
@@ -170,6 +171,7 @@ export class NotificationServices{
         this.busy.next(true);
         this.showStatusMessage.next('Sincronizando '+titulo+'...');      
         console.log(urlWs);
+      
         let call=this.http.post<any>(urlWs,items).subscribe(resps=>{
             call.unsubscribe();
             this.busy.next(false);
@@ -177,12 +179,14 @@ export class NotificationServices{
             console.log(resps);
             let i=0;
             let msgNotSync='';
+
             resps.forEach(resp=>{//always num resps are equal to items to Sync
                 console.log('resp SAP:')
                 console.log(resp);
-                if(resp=='ok' || resp=='Anteriormente ya se procesó este item!')
+                if(resp=='ok' || resp=='Anteriormente ya se procesó este item!'){
                     items[i].synchronized=true;
-                else{
+                    
+                }else{
                     items[i].synchronized=false;
                     msgNotSync+=items[i].CodCliente+items[i].col1+ ': '+resp;
                 }
@@ -191,6 +195,9 @@ export class NotificationServices{
             let sycronizedItems=items.filter(o=>o.synchronized);
             console.log('Ordenes sincronizadas:');
             console.log(sycronizedItems);
+            if(cacheName=='pagos'){
+                this.updateCartera(sycronizedItems);
+            }
             //TO DO: guardar pagos sincronizados en la app
             //this.saveSyncronizedOrdersOnCache(sycronizedOrders)
             this.removeSyncronizedItemFromCache(sycronizedItems, cacheName);
@@ -209,6 +216,30 @@ export class NotificationServices{
             }
         );
         
+    }
+    updateCartera(pagos: PagoMsg[]){
+        let carteraObj=this.catalogService.getCatalogObjByName('cartera');
+        if(carteraObj && carteraObj.data){
+            let cartera=carteraObj.data;
+            pagos.forEach(pago=>{
+                pago.facturasAPagar.forEach(factura=>{
+                    let idCartera=cartera.findIndex(c=> c.NumFolio==factura.numDoc);
+                    if(idCartera>0){
+                        let saldoCartera=cartera[idCartera].SaldoVencido;
+                        let newSaldoCartera=saldoCartera-factura.toPay;
+                        if(newSaldoCartera>0.5) //todavia queda saldo 
+                            cartera[idCartera].SaldoVencido=newSaldoCartera; //se actualiza el nuevo saldo
+                        else{ // se ha pagado el saldo en su totalidad (un saldo < 0.5 se considera pagado)
+                            // elimino de cartera
+                            cartera.splice(idCartera,1);
+                        }
+                    }
+                });
+                
+            });
+            //actualizo el catalog de cartera
+            this.catalogService.setLocalCatalog('cartera', cartera);
+        }
     }
     removeSyncronizedItemFromCache(sycronizedItems, cacheName){
         switch(cacheName){

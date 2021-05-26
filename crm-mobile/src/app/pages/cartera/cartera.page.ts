@@ -57,13 +57,14 @@ export class CarteraPage extends BasePage implements OnInit {
       this.pagoServices.pago=new PagoMsg();
   }
   setCarteraCatalog(){
-    let carteraObj= this.catalogService.getCatalogObjByName('cartera');
+    let carteraObj= this.carteraService.getCarteraCatalog();
     this.carteraTotal=carteraObj.data;
     this.carteraDate=carteraObj.date;
   }
   
   setCarteraByClient(){
     this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
+    console.log(this.cartera);
     this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
     console.log('entro a map cartera por set cartera by client');
     this.mapCartera();

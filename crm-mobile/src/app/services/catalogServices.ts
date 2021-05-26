@@ -114,8 +114,20 @@ export class CatalogServices{
           this.errorToSyncCatalog.next();
         });
     }
+    // guarda el catalogo en el almacenamiento local del dispositivo
+    setLocalCatalog(catalogName, catalog){
+        let call=this.storageService.onObjSetted().subscribe(()=>{
+            call.unsubscribe();
+            this.removeCatalogToProcess(catalogName);
+        });
+        let cacheItem={
+            data: catalog,
+            date: StringUtils.getCurrentDate()
+        };
+        this.updateCacheCatalog(catalogName, cacheItem);
+        this.storageService.setObject(catalogName, cacheItem);
+    }
     setCacheCatalog(catalogName){
-        
         let call=this.storageService.onValueArrived().subscribe(catalog=>{
             call.unsubscribe();
             if(catalog){
