@@ -131,7 +131,14 @@ export class NotificationServices{
                 this.pagos=items;
                 break;
         }
-        let numNotifactions=this.orders.length + this.pagos.length;
+        let numOrders = 0;
+        let numPagos = 0;
+        if(this.orders)
+            numOrders=this.orders.length;
+        if(this.pagos)
+            numPagos=this.pagos.length;    
+        let numNotifactions=numOrders + numPagos;
+        
         this.pushNotification(numNotifactions);
     }
     getUrlWs(cacheName){
