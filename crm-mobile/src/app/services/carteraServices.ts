@@ -18,6 +18,13 @@ export class CarteraServices {
   ){
 
   }
+  private carteraClicked: Subject<any>=new Subject<any>();
+  onCarteraClicked():Observable<any>{
+    return this.carteraClicked.asObservable();
+  }
+  clickCartera(){
+    this.carteraClicked.next();
+  }
   getTotalSaldoVencido(cartera){
     let totalSaldoVencido=0;
     if(cartera){

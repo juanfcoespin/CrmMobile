@@ -14,7 +14,6 @@ export class PagoServices{
     this.clearPago();
   }
   clearPago(){
-    console.log('pago services deleted');
     this.pago=new PagoMsg();
   }
 }

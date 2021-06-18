@@ -1,8 +1,5 @@
 <ion-content>
   <app-search-client (onClick)="onClientSelected($event)"></app-search-client>
-  <div>
-    {{this.lat}} {{this.lon}}
-  </div>
   <div class="menuMobile">
     <ion-slides *ngIf="showMenu" pager="true"  [options]="slideOpts">
       <ion-slide>

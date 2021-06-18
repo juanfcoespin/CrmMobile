@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { NumberUtils } from 'src/app/utils/numberUtils';
 import { PagoMsg } from 'src/app/msg/PagoMsg';
 import { NotificationServices } from 'src/app/services/notificationServices';
+import { StorageServices } from 'src/app/services/storageService';
 
 
 @Component({
@@ -28,7 +29,7 @@ export class CarteraPage extends BasePage implements OnInit {
   docChecked: boolean=false;
 
   constructor(ac:AlertController, private catalogService: CatalogServices,
-              public carteraService: CarteraServices,
+              public carteraService: CarteraServices, private storageService: StorageServices,
               private clientService: ClientServices, private pagoServices: PagoServices,
               public notificationService:NotificationServices, private route: Router) {
     super(ac);
@@ -39,6 +40,9 @@ export class CarteraPage extends BasePage implements OnInit {
       if(this.pagoServices.pago && this.pagoServices.pago.CodCliente!=client.id)
         this.pagoServices.clearPago();
     });
+    carteraService.onCarteraClicked().subscribe(()=>{
+      this.setPago();
+    });
     catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       console.log('cartera Updated');
       if(catalogName=='cartera'){
@@ -47,12 +51,23 @@ export class CarteraPage extends BasePage implements OnInit {
       }
     });
     notificationService.onItemCacheSaved().subscribe(()=>{
-      console.log('entro a map cartera por ns');//p
+      console.log('entro a map cartera por ns');
       this.setCarteraByClient();
     })
    }
 
   ngOnInit() {
+    this.setPago();
+  }
+  async setPago(){
+    //para inicializar cartera con los pagos en cache si los hay
+    let cachePagos= await this.storageService.prepareGetObject2('pagos');
+    if(cachePagos){
+      cachePagos.forEach(pago => {
+        if(this.clientService.selectedClient.id==pago.CodCliente)
+          this.pagoServices.pago=pago;
+      });
+    }
     if(!this.pagoServices.pago)
       this.pagoServices.pago=new PagoMsg();
   }
@@ -64,9 +79,7 @@ export class CarteraPage extends BasePage implements OnInit {
   
   setCarteraByClient(){
     this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
-    console.log(this.cartera);
     this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
-    console.log('entro a map cartera por set cartera by client');
     this.mapCartera();
   }
   mapCartera(){
@@ -146,8 +159,6 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   registrarPago(){
     this.pagoServices.pago.totalPagado=this.pagoServices.pago.totalAPagar;
-    console.log('entro a map cartera por registrar pago');
-    this.mapCartera(); //para que se actualice con los pagos en cache
     this.route.navigateByUrl('tabs/pago');
   }
 }

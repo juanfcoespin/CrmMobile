@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { OrderServices } from 'src/app/services/orderServices';
 import { StorageServices } from 'src/app/services/storageService';
 import { Plugins } from '@capacitor/core';
+import { CarteraServices } from 'src/app/services/carteraServices';
 
 const { Geolocation } = Plugins;
 
@@ -30,6 +31,7 @@ export class ClientPage extends BasePage implements OnInit {
   constructor(public ac: AlertController, 
               public cs: ClientServices,
               private orderService: OrderServices,
+              private carteraService: CarteraServices,
               catalogServices: CatalogServices, 
               private route: Router,
               public storageService: StorageServices
@@ -79,12 +81,17 @@ export class ClientPage extends BasePage implements OnInit {
       this.lat = coordinates.coords.latitude;
       this.lon = coordinates.coords.longitude;
     }
-    console.log('Current', coordinates);
+    console.log('Client GeoPosition', coordinates);
   }
 
   goTo(url, pageTitle){
-    if(pageTitle=='Pedido'){
-      this.orderService.clearCurrentOrder();
+    switch(pageTitle){
+      case 'Pedido':
+        this.orderService.clearCurrentOrder();
+        break;
+      case 'Cartera':
+        this.carteraService.clickCartera();
+        break;
     }
     this.route.navigateByUrl(url);
     this.cs.selectMenuItem(pageTitle);

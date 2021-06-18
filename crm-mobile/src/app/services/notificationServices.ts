@@ -200,7 +200,7 @@ export class NotificationServices{
                 i++;
             });
             let sycronizedItems=items.filter(o=>o.synchronized);
-            console.log('Ordenes sincronizadas:');
+            console.log('Items sincronizados:');
             console.log(sycronizedItems);
             if(cacheName=='pagos'){
                 this.updateCartera(sycronizedItems);
