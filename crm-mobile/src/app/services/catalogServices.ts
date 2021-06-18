@@ -90,8 +90,8 @@ export class CatalogServices{
           call.unsubscribe();
           let call2=this.storageService.onObjSetted().subscribe(()=>{
             call2.unsubscribe();
-            if(showPopupMessageWhenSynchroniced)
-                this.show.next('Catalogo sincronizado');
+            //if(showPopupMessageWhenSynchroniced)
+            //    this.show.next('Catalogo sincronizado');
             this.syncMessage.next('');
             this.setBusy(catalogName, false);
             this.removeCatalogToProcess(catalogName);
