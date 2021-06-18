@@ -78,6 +78,18 @@ export class PagoPage extends BasePage implements OnInit {
         return false;
       }
     }
+    if(this.pagoServices.pago.tipoPago=='Cheque'){
+      if(!this.pagoServices.pago.FechaVencimientoChequeStr){
+        this.show("Debe registrar la fecha de vencimiento del cheque!!");
+        return false;
+      }
+    }
+    if(this.pagoServices.pago.tipoPago=='Cheque' || this.pagoServices.pago.tipoPago=='Transferencia'){
+      if(!this.pagoServices.pago.RefBancaria || this.pagoServices.pago.RefBancaria <= 0){
+        this.show("Debe registrar el número de Transferencia o cheque!!");
+        return false;
+      }
+    }
     return true;
   }
   modificarFacturasAPagar(){
@@ -106,5 +118,6 @@ export class PagoPage extends BasePage implements OnInit {
     this.notificatioService.saveItemOnCache(this.pagoServices.pago, 'pagos');
     this.show("Pago Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
     this.route.navigateByUrl('tabs/client');
+    console.log(this.pagoServices.pago);
   }
 }

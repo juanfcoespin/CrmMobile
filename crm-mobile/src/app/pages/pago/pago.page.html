@@ -59,6 +59,14 @@
       <ion-select-option value="_SYS00000000691">Internacional Cta Cte 0500601729</ion-select-option>
     </ion-select>
   </ion-item>
+  <ion-item *ngIf="pagoServices.pago.tipoPago=='Cheque' || pagoServices.pago.tipoPago=='Transferencia'">
+    <ion-label>Num Transf. ó Cheque:</ion-label>
+    <ion-input type="number" min="0" [(ngModel)]="pagoServices.pago.RefBancaria"></ion-input>
+  </ion-item>
+  <ion-item *ngIf="pagoServices.pago.tipoPago=='Cheque'">
+    <ion-label>Fec. Vencimiento:</ion-label>
+    <ion-datetime displayFormat="YYYY-MM-DD" placeholder="AAAA-MM-DD" [(ngModel)]="pagoServices.pago.FechaVencimientoChequeStr"></ion-datetime>
+  </ion-item>
   <ion-img *ngIf="pagoServices.pago.photoComprobanteData" [src]="photoService.getPhoto(pagoServices.pago.photoComprobanteData)"></ion-img>
   <ion-item-divider>
     <ion-label>Comentarios del pago</ion-label>

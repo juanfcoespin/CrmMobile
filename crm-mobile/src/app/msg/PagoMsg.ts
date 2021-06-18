@@ -10,6 +10,8 @@ export class PagoMsg extends CacheItemMsg{
     photoComprobanteData: string;
     comment: string;
     CodigoCuentaJB: string;
+    RefBancaria: number;
+    FechaVencimientoChequeStr: string;
     constructor(){
         super();
         this.totalAPagar=0;
