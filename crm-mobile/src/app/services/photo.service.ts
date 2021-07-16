@@ -13,7 +13,7 @@ export class PhotoService {
   urlPhoto: string;
   
   getPhoto(data): string {
-    return 'data:image/jpeg;base64,' + data;
+    return 'data:image/png;base64,' + data;
   }
   photoData:any;
   private _photoTaked: Subject<any>=new Subject<any>();
@@ -32,5 +32,5 @@ export class PhotoService {
   }
   onPhotoTaked():Observable<any>{
     return this._photoTaked.asObservable();
-}
+  }
 }

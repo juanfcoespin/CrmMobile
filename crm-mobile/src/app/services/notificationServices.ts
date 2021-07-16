@@ -229,11 +229,20 @@ export class NotificationServices{
         if(carteraObj && carteraObj.data){
             let cartera=carteraObj.data;
             pagos.forEach(pago=>{
+                //para hacer el calculo del abono a la ultima factura
+                let saldo = pago.totalPagado;
                 pago.facturasAPagar.forEach(factura=>{
+                    //se busca el registro correspondiente de cartera
                     let idCartera=cartera.findIndex(c=> c.NumFolio==factura.numDoc);
                     if(idCartera>0){
                         let saldoCartera=cartera[idCartera].SaldoVencido;
-                        let newSaldoCartera=saldoCartera-factura.toPay;
+                        if(saldo>=factura.toPay){
+                            factura.pagado=factura.toPay;
+                            saldo-=factura.toPay
+                        }else{//abono a la ultima factura
+                            factura.pagado=saldo;
+                        }
+                        let newSaldoCartera=saldoCartera-factura.pagado;
                         if(newSaldoCartera>0.5) //todavia queda saldo 
                             cartera[idCartera].SaldoVencido=newSaldoCartera; //se actualiza el nuevo saldo
                         else{ // se ha pagado el saldo en su totalidad (un saldo < 0.5 se considera pagado)

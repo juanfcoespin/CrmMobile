@@ -11,4 +11,5 @@ export class DocCarteraMsg{
     tipoDocumento:string;
     editedFromCache:boolean;
     isOnCache: boolean;
+    pagado: number;
 }
