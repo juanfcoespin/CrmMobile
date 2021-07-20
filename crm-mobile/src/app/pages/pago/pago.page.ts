@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
+import { TipoPagoMsg } from 'src/app/msg/PagoMsg';
+import { CatalogServices } from 'src/app/services/catalogServices';
 import { ClientServices } from 'src/app/services/clientServices';
 import { NotificationServices } from 'src/app/services/notificationServices';
 import { PagoServices } from 'src/app/services/pagoServices';
 import { PhotoService } from 'src/app/services/photo.service';
 import { NumberUtils } from 'src/app/utils/numberUtils';
+import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { BasePage } from '../basePage';
 
 @Component({
@@ -16,29 +19,30 @@ import { BasePage } from '../basePage';
 export class PagoPage extends BasePage implements OnInit {
 
   viewButtonCamara: boolean=false;
+  bancos: any[]=[];
+  isEditingTipoPago: boolean=false;
+  currentTipoPago: TipoPagoMsg=new TipoPagoMsg();
   constructor(public a: AlertController, private pagoServices: PagoServices,
-     public notificatioService: NotificationServices,
+     public notificatioService: NotificationServices, public catalogService: CatalogServices,
      public photoService: PhotoService, private route: Router, private cs: ClientServices) {
     super(a);
     this.photoService.onPhotoTaked().subscribe(photoData=>{
       this.pagoServices.pago.photoComprobanteData=photoData;
     });
+    this.setCatalogos()
   }
 
   ngOnInit() {
-    this.checkButtonCamara();
+    this.cancelEditTipoPago();
   }
-  checkButtonCamara(){
-    let tipoPago=this.pagoServices.pago.tipoPago;
-    this.viewButtonCamara=false;
-    switch(tipoPago){
-      case "Transferencia":
-        this.viewButtonCamara=true;
-        break;
-      case "Cheque":
-        this.viewButtonCamara=true;
-        break;
-    }
+  setCatalogos(){
+    //bancos
+    this.bancos=this.catalogService.getCatalogByName('banks');
+    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='banks'){
+        this.bancos=this.catalogService.getCatalogByName('banks');
+      }
+    });
   }
   tomarFoto(){
     this.photoService.takePhoto();
@@ -46,15 +50,30 @@ export class PagoPage extends BasePage implements OnInit {
   transform(value){
     return NumberUtils.transform(value);
   }
-  
+  tieneTipoPago(tipoPago){
+    for(let tp of this.pagoServices.pago.tiposPago){
+      if(tp.tipoPago==tipoPago)
+        return true;
+    }
+    return false;
+  }
+  getTipoPago(tipoPago){
+    for(let tp of this.pagoServices.pago.tiposPago){
+      if(tp.tipoPago==tipoPago)
+        return tp;
+    }
+    return null;
+  }
   valid(){
     if(this.pagoServices.pago.totalPagado==0){
-      this.show("Debe registrar el valor pagado!!",'Advertencia');
+      this.show("Debe registrar el pago en al menos un tipo de pago",'Advertencia');
       return false;
     }
-    if(this.pagoServices.pago.tipoPago==''){
-      this.show("Debe registrar el tipo de pago!!",'Advertencia');
-      return false;
+    if(this.pagoServices.pago.tiposPago.length>0 && !this.pagoServices.pago.photoComprobanteData){
+      if(this.tieneTipoPago('Transferencia') || this.tieneTipoPago('Cheque')){
+        this.show("Debe tomar una foto al comprobante de pago",'Advertencia');
+        return false;
+      }
     }
     if(this.pagoServices.pago.totalPagado>this.pagoServices.pago.totalAPagar){
       this.show("El valor pagado no puede ser mayor a la suma de las facturas a pagar",'Advertencia');
@@ -68,30 +87,96 @@ export class PagoPage extends BasePage implements OnInit {
       this.show("El monto registrado como pagado no cubre las facturas con deuda seleccionadas!!",'Advertencia');
       return false;
     }
-    if(this.pagoServices.pago.tipoPago!='Efectivo' && !this.pagoServices.pago.photoComprobanteData){
-      this.show("Debe tomar una foto al comprobante de pago!!");
+    if(this.pagoServices.pago.totalPagado>this.pagoServices.pago.totalAPagar){
+      this.show("El valor pagado no puede ser mayor que el total a pagar!!");
       return false;
-    }
-    if(this.pagoServices.pago.tipoPago=='Transferencia'){
-      if(!this.pagoServices.pago.CodigoCuentaJB){
-        this.show("Debe registrar la cuenta de la transferencia!!");
-        return false;
-      }
-    }
-    if(this.pagoServices.pago.tipoPago=='Cheque'){
-      if(!this.pagoServices.pago.FechaVencimientoChequeStr){
-        this.show("Debe registrar la fecha de vencimiento del cheque!!");
-        return false;
-      }
-    }
-    if(this.pagoServices.pago.tipoPago=='Cheque' || this.pagoServices.pago.tipoPago=='Transferencia'){
-      if(!this.pagoServices.pago.RefBancaria || this.pagoServices.pago.RefBancaria <= 0){
-        this.show("Debe registrar el número de Transferencia o cheque!!");
-        return false;
-      }
     }
     return true;
   }
+  tipoPagoValid(tipoPago: TipoPagoMsg){
+    if(!tipoPago.tipoPago){
+      this.show("Debe registrar el tipo de pago!!");
+      return false;
+    }
+    if(tipoPago.monto==0){
+      this.show("Debe registrar el monto del pago!!");
+      return false;
+    }
+    if(!this.isEditingTipoPago && this.tieneTipoPago(tipoPago.tipoPago)){
+      this.show("Ya está registrado el tipo pago: "+tipoPago.tipoPago+"!!");
+      this.cancelEditTipoPago();
+      return false;
+    }
+    switch(tipoPago.tipoPago){
+      case 'Transferencia':
+        if(!tipoPago.CodigoCuentaJB){
+          this.show("Debe registrar la cuenta de la transferencia!!");
+          return false;
+        }
+        if(!tipoPago.NumTransferencia){
+          this.show("Debe registrar el número de transferencia!!");
+          return false;
+        }
+        break;
+      case 'Cheque':
+        if(!tipoPago.CodigoBanco){
+          this.show("Debe registrar el banco al que pertenece el cheque!!");
+          return false;
+        } 
+        if(!tipoPago.FechaVencimientoChequeStr){
+          this.show("Debe registrar la fecha de vencimiento del cheque!!");
+          return false;
+        }
+        if(!tipoPago.NumCheque){
+          this.show("Debe registrar el número de cheque!!");
+          return false;
+        }
+        if(!tipoPago.Posfechado){
+          this.show("Debe indicar si el cheque es posfechado!!");
+          return false;
+        }
+        break;
+    }
+    return true;
+  }
+  
+  registrarTipoPago(){
+    if(this.tipoPagoValid(this.currentTipoPago)){
+      //para que al limpiar currentTipoPago no se pierda la referencia del objeto
+      //y se guarde una copia del objeto
+      if(!this.isEditingTipoPago)
+        this.currentTipoPago.setUniqueKey();
+      let tipoPago=ObjectUtils.getObjectCopy(this.currentTipoPago);
+      if(this.isEditingTipoPago){
+        let id=this.pagoServices.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
+        this.pagoServices.pago.tiposPago[id]=tipoPago;
+
+      }else{
+        tipoPago.set
+        this.pagoServices.pago.tiposPago.push(tipoPago);
+      }
+      this.cancelEditTipoPago();
+    }
+  }
+  editTipoPago(tp){
+    this.currentTipoPago=ObjectUtils.getObjectCopy(tp);
+    this.isEditingTipoPago=true;
+  }
+  deleteTipoPago(tipoPago){
+    let id=this.pagoServices.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
+    this.pagoServices.pago.tiposPago.splice(id,1);
+    this.pagoServices.pago.setTotalPagado();
+    this.cancelEditTipoPago();
+  }
+  cancelEditTipoPago(){
+    this.isEditingTipoPago=false;
+    this.currentTipoPago=new TipoPagoMsg();
+    this.pagoServices.pago.setTotalPagado();
+    this.currentTipoPago.monto=this.pagoServices.pago.totalAPagar-this.pagoServices.pago.totalPagado;
+    this.currentTipoPago.monto=parseFloat(this.currentTipoPago.monto.toFixed(2));
+    console.log(this.pagoServices.pago.tiposPago);
+  }
+  
   modificarFacturasAPagar(){
     /*
       La facturas se modifican desde cartera

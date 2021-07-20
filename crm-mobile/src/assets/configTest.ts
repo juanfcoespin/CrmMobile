@@ -29,6 +29,10 @@ const conf=[
             {
                 "endPointName": "syncOrders",
                 "url": "http://test.jbp.com.ec/api/orden/getOrdersByVendor"
+            },
+            {
+                "endPointName": "banks",
+                "url": "http://test.jbp.com.ec/api/catalogos/getbancosecuador"
             }
         ]
     }

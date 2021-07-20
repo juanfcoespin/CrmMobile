@@ -14,6 +14,7 @@ export class CatalogServices{
         {name: "Cartera", catalogName: 'cartera', busy: false, data:null, date: null, requireVendor:true},
         {name: "Clientes", catalogName: 'clients', busy: false, data:null, date: null, requireVendor:true},
         {name: "Productos", catalogName: 'products', busy: false, data:null, date: null, requireVendor:false},
+        {name: "Bancos", catalogName: 'banks', busy: false, data:null, date: null, requireVendor:false},
         {name: "Pedidos", catalogName: 'syncOrders', busy: false, data:null, date: null, requireVendor:true}
       ];
     online: boolean=false;

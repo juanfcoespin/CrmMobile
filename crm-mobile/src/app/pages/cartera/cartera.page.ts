@@ -158,7 +158,6 @@ export class CarteraPage extends BasePage implements OnInit {
     }
   }
   registrarPago(){
-    this.pagoServices.pago.totalPagado=this.pagoServices.pago.totalAPagar;
     this.route.navigateByUrl('tabs/pago');
   }
 }

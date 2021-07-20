@@ -29,6 +29,10 @@ const conf=[
             {
                 "endPointName": "syncOrders",
                 "url": "http://localhost:53628/api/orden/getOrdersByVendor"
+            },
+            {
+                "endPointName": "banks",
+                "url": "http://localhost:53628/api/catalogos/getbancosecuador"
             }
         ]
     }
