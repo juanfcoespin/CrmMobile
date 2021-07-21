@@ -5,10 +5,10 @@ import { DocCarteraMsg } from "./carteraMsg";
 export class PagoMsg extends CacheItemMsg{
     totalAPagar: number;
     totalPagado:number=0; 
-    setTotalPagado(){
-        this.totalPagado=0;
-        if(this.tiposPago && this.tiposPago.length>0){
-            this.tiposPago.forEach(tp=>this.totalPagado+=tp.monto);
+    static setTotalPagado(me: PagoMsg){
+        me.totalPagado=0;
+        if(me.tiposPago && me.tiposPago.length>0){
+            me.tiposPago.forEach(tp=>me.totalPagado+=tp.monto);
         }
     }
     facturasAPagar: DocCarteraMsg[]; 
@@ -26,6 +26,7 @@ export class PagoMsg extends CacheItemMsg{
 export class TipoPagoMsg extends BaseTxObj{
     tipoPago: string;
     monto: number;
+    bancoTxt: string;
     //cheque
     CodigoBanco: string;
     FechaVencimientoChequeStr: string;

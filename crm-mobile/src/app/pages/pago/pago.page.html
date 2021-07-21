@@ -48,9 +48,7 @@
   <ion-item *ngIf="currentTipoPago.tipoPago=='Transferencia'">
     <ion-label>Cuenta Banco JB:</ion-label>
     <ion-select [(ngModel)]="currentTipoPago.CodigoCuentaJB" okText="Aceptar" cancelText="Cancelar">
-      <ion-select-option value="_SYS00000000689">Pichincha Cta Cte 3020975604</ion-select-option>
-      <ion-select-option value="_SYS00000000690">Produbanco Cta Cte 02005133846</ion-select-option>
-      <ion-select-option value="_SYS00000000691">Internacional Cta Cte 0500601729</ion-select-option>
+      <ion-select-option *ngFor="let b of bancosJB" value="{{b.code}}">{{b.name}}</ion-select-option>
     </ion-select>
   </ion-item>
   <ion-item *ngIf="currentTipoPago.tipoPago=='Transferencia'">
@@ -78,18 +76,20 @@
     <ion-label>Fec. Vencimiento:</ion-label>
     <ion-datetime displayFormat="YYYY-MM-DD" placeholder="AAAA-MM-DD" [(ngModel)]="currentTipoPago.FechaVencimientoChequeStr"></ion-datetime>
   </ion-item>
-  <ion-img *ngIf="pagoServices.pago.photoComprobanteData" [src]="photoService.getPhoto(pagoServices.pago.photoComprobanteData)"></ion-img>
-  <ion-button expand="block" fill="clear" (click)="registrarTipoPago();">Registrar Tipo Pago</ion-button>
+  <ion-button expand="block" fill="clear" *ngIf="!isEditingTipoPago" (click)="registrarTipoPago();">Registrar Tipo Pago</ion-button>
+  <ion-button expand="block" fill="clear" *ngIf="isEditingTipoPago" (click)="registrarTipoPago();">Actualizar Tipo Pago</ion-button>
   <ion-button *ngIf="isEditingTipoPago" expand="block" fill="clear" color="warning" (click)="cancelEditTipoPago();">Cancelar</ion-button>
   <table *ngIf="pagoServices.pago.tiposPago.length>0" border="1" align="center">
     <thead>
       <th>Tipo Pago</th>
       <th>Monto</th>
+      <th>Banco</th>
     </thead>
     <tbody>
       <tr *ngFor="let tp of pagoServices.pago.tiposPago">
         <td>{{tp.tipoPago}}</td>
         <td>{{tp.monto}}</td>
+        <td>{{tp.bancoTxt}}</td>
         <td>
           <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editTipoPago(tp)"></ion-icon>
         </td>
@@ -99,6 +99,7 @@
       </tr>
     </tbody>
   </table><br>
+  <ion-img *ngIf="pagoServices.pago.photoComprobanteData" [src]="photoService.getPhoto(pagoServices.pago.photoComprobanteData)"></ion-img>
   <ion-item-divider>
     <ion-label>Comentarios del pago</ion-label>
   </ion-item-divider>

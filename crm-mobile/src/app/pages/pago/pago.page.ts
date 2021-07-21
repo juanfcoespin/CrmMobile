@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
-import { TipoPagoMsg } from 'src/app/msg/PagoMsg';
+import { PagoMsg, TipoPagoMsg } from 'src/app/msg/PagoMsg';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { ClientServices } from 'src/app/services/clientServices';
 import { NotificationServices } from 'src/app/services/notificationServices';
@@ -22,6 +22,7 @@ export class PagoPage extends BasePage implements OnInit {
   bancos: any[]=[];
   isEditingTipoPago: boolean=false;
   currentTipoPago: TipoPagoMsg=new TipoPagoMsg();
+  bancosJB: any[]=[];
   constructor(public a: AlertController, private pagoServices: PagoServices,
      public notificatioService: NotificationServices, public catalogService: CatalogServices,
      public photoService: PhotoService, private route: Router, private cs: ClientServices) {
@@ -36,6 +37,20 @@ export class PagoPage extends BasePage implements OnInit {
     this.cancelEditTipoPago();
   }
   setCatalogos(){
+    //bancos JB
+    this.bancosJB.push({
+      "code": "_SYS00000000689",
+      "name": "Pichincha Cta Cte 3020975604"
+    });
+    this.bancosJB.push({
+      "code": "_SYS00000000690",
+      "name": "Produbanco Cta Cte 02005133846"
+    });
+    this.bancosJB.push({
+      "code": "_SYS00000000691",
+      "name": "Internacional Cta Cte 0500601729"
+    });
+
     //bancos
     this.bancos=this.catalogService.getCatalogByName('banks');
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
@@ -50,9 +65,11 @@ export class PagoPage extends BasePage implements OnInit {
   transform(value){
     return NumberUtils.transform(value);
   }
+  
   tieneTipoPago(tipoPago){
     for(let tp of this.pagoServices.pago.tiposPago){
-      if(tp.tipoPago==tipoPago)
+      //se puede registrar mas de un cheque
+      if(tp.tipoPago!="Cheque" && tp.tipoPago==tipoPago)
         return true;
     }
     return false;
@@ -123,23 +140,42 @@ export class PagoPage extends BasePage implements OnInit {
           this.show("Debe registrar el banco al que pertenece el cheque!!");
           return false;
         } 
-        if(!tipoPago.FechaVencimientoChequeStr){
-          this.show("Debe registrar la fecha de vencimiento del cheque!!");
+        if(!tipoPago.Posfechado){
+          this.show("Debe indicar si el cheque es posfechado!!");
           return false;
         }
         if(!tipoPago.NumCheque){
           this.show("Debe registrar el número de cheque!!");
           return false;
         }
-        if(!tipoPago.Posfechado){
-          this.show("Debe indicar si el cheque es posfechado!!");
+        if(!tipoPago.FechaVencimientoChequeStr){
+          this.show("Debe registrar la fecha de vencimiento del cheque!!");
           return false;
         }
         break;
     }
     return true;
   }
-  
+  setBancoTxt(){
+    this.pagoServices.pago.tiposPago.forEach(tp=>{
+      if(!tp.bancoTxt){
+        switch(tp.tipoPago){
+          case "Transferencia":
+            this.bancosJB.forEach(b=>{
+              if(b.code==tp.CodigoCuentaJB)
+                tp.bancoTxt=b.name;
+            });
+            break;
+          case "Cheque":
+            this.bancos.forEach(b=>{
+              if(b.Cod==tp.CodigoBanco)
+                tp.bancoTxt=b.Nombre;
+            });
+            break;
+        }
+      }
+    });
+  }
   registrarTipoPago(){
     if(this.tipoPagoValid(this.currentTipoPago)){
       //para que al limpiar currentTipoPago no se pierda la referencia del objeto
@@ -165,13 +201,13 @@ export class PagoPage extends BasePage implements OnInit {
   deleteTipoPago(tipoPago){
     let id=this.pagoServices.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
     this.pagoServices.pago.tiposPago.splice(id,1);
-    this.pagoServices.pago.setTotalPagado();
     this.cancelEditTipoPago();
   }
   cancelEditTipoPago(){
     this.isEditingTipoPago=false;
     this.currentTipoPago=new TipoPagoMsg();
-    this.pagoServices.pago.setTotalPagado();
+    this.setBancoTxt();
+    PagoMsg.setTotalPagado(this.pagoServices.pago);
     this.currentTipoPago.monto=this.pagoServices.pago.totalAPagar-this.pagoServices.pago.totalPagado;
     this.currentTipoPago.monto=parseFloat(this.currentTipoPago.monto.toFixed(2));
     console.log(this.pagoServices.pago.tiposPago);
