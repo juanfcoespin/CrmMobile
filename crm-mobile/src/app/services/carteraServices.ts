@@ -30,7 +30,9 @@ export class CarteraServices {
     if(cartera){
       //las notas de credito llegan con signo negativo
       cartera.forEach(doc=>{
-        totalSaldoVencido+=doc.SaldoVencido;
+        //La cartera solo aplica a factura
+        if(doc.TipoDocumento=='Factura' || doc.TipoDocumento=='Cheque Protestado')
+          totalSaldoVencido+=doc.SaldoVencido;
       });
     }
     return totalSaldoVencido;
@@ -38,12 +40,15 @@ export class CarteraServices {
   mapCartera(cartera){
     let ms=[];
     cartera.forEach(c=>{
+      // se carga el tipo documento por cada item de cartera
+      // si no ha sido cargado previamente
       if(!this.existDocType(c.TipoDocumento,ms)){
         let item:any={};
         item.docType=c.TipoDocumento;
         item.ranges=[];
         ms.push(item);
       }
+      //documentos por tipo documento
       ms.forEach(item=>{
         if(item.docType==c.TipoDocumento){
           if(!this.existRange(c.RangoDiasVencido, item.ranges)){
@@ -51,18 +56,21 @@ export class CarteraServices {
             r.range=c.RangoDiasVencido;
             r.totalRange=0;
             r.docs=[];
-            r.showDocs=(c.TipoDocumento=='Nota Credito');
+            // se requiere visualizar los cheques protestados 
+            // para que los vendedores muestren esta información al cliente.
+            r.showDocs=(c.TipoDocumento=='Factura' || c.TipoDocumento=='Cheque Protestado');
             item.ranges.push(r);
           }
           item.ranges.forEach(obj=>{
             if(obj.range==c.RangoDiasVencido){
               let doc:DocCarteraMsg= new DocCarteraMsg();
-              if(c.TipoDocumento==eDocType.factura){
+              obj.totalRange+=c.SaldoVencido;
+              /*if(c.TipoDocumento==eDocType.factura){
                 obj.totalRange+=c.SaldoVencido
               }
               if(c.TipoDocumento==eDocType.notaCredito){
                 obj.totalRange+=c.TotalDocumento
-              }
+              }*/
               doc.total=c.TotalDocumento;
               doc.toPay=c.SaldoVencido;
               doc.numDoc=c.NumFolio;
@@ -70,6 +78,7 @@ export class CarteraServices {
               doc.dueDate=c.FechaVencimiento;
               doc.tipoDocumento=c.TipoDocumento;
               doc = this.getCacheDocState(doc);
+              doc.habilitado=false;
               obj.docs.push(doc);
               
               obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
@@ -77,18 +86,19 @@ export class CarteraServices {
                   return 1;
                 return -1;
               });
-              
             }
           })
         }
       });
     });
-    //se habilita el primer registro
-    if(ms && ms.length>0 && ms[0].docType=='Factura' && ms[0].ranges){
-      let firstDoc=ms[0].ranges[0].docs[0];
-      if(!firstDoc.isOnCache)
-        firstDoc.habilitado=true;
-    }
+    //se habilita el primer registro de cada tipo documento
+    ms.forEach(tipoDocumento=>{
+      if( (tipoDocumento.docType=='Factura' || tipoDocumento.docType=='Cheque Protestado') && tipoDocumento.ranges){
+        let firstDoc=tipoDocumento.ranges[0].docs[0];
+        if(!firstDoc.isOnCache)
+          firstDoc.habilitado=true;
+      }
+    });
     return ms;
   }
   getCacheDocState(doc: DocCarteraMsg){
@@ -128,7 +138,19 @@ export class CarteraServices {
       return false;
   }
   getCarteraByClient(cartera, idClient){
-      return cartera.filter(c=>c.CodSocioNegocio==idClient);
+      let ms= cartera.filter(c=>c.CodSocioNegocio==idClient);
+      //se ordena para que las facturas aparezcan primero como tipo de documento
+      /*
+        Ej. Que en la cartera aparezca primero las facturas,
+         luego los cheques protestados
+      */
+      //OrdenTipoDocumento se setea en la vista de cartera del lado del servidor
+      ms= ms.sort((a,b)=>{
+        if(a.OrdenTipoDocumento>b.OrdenTipoDocumento)
+          return 1;
+        return -1;
+      });
+      return ms;
   }
   getCarteraCatalog(){
     let carteraObj= this.catalogService.getCatalogObjByName('cartera');

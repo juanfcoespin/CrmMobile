@@ -76,7 +76,6 @@ export class CarteraPage extends BasePage implements OnInit {
     this.carteraTotal=carteraObj.data;
     this.carteraDate=carteraObj.date;
   }
-  
   setCarteraByClient(){
     this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
     this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
@@ -96,7 +95,9 @@ export class CarteraPage extends BasePage implements OnInit {
     this.docChecked=true;
   }
  
-  facturaChecked(event, ranges, rangeIndex, docIndex){
+  facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex){
+    console.log(typeDocIndex);
+  
     if(!this.docChecked) //cuando se da click en el rango por alguna rara razón entra a esta función
       return;
     this.docChecked=false;
@@ -134,6 +135,7 @@ export class CarteraPage extends BasePage implements OnInit {
     }
     return antDocument;
   }
+  
   processPayDocument(document, antDocument, nextDocument, selected){
     // para chequear o deschequear el siguiente documento
     if(nextDocument){
@@ -143,9 +145,8 @@ export class CarteraPage extends BasePage implements OnInit {
       
     if(antDocument)
       antDocument.habilitado = !selected; //para evitar que lo deseleccionen
-    if(document.tipoDocumento== "Factura"){
+    if(document.tipoDocumento== "Factura" || document.tipoDocumento== "Cheque Protestado"){
       if(selected){
-        
         this.pagoServices.pago.facturasAPagar.push(document);
         this.pagoServices.pago.totalAPagar+=document.toPay;
       }else{
