@@ -16,7 +16,8 @@ export class HomePage extends BasePage implements OnInit {
     {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline'},
     {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search'},
     {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline'},
-    {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline'}
+    {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline'},
+    {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'clipboard'}
   ]
   constructor(ac:AlertController, 
               private route: Router, 
@@ -27,17 +28,25 @@ export class HomePage extends BasePage implements OnInit {
 
   ngOnInit() {}
   goToPage(menuItemName){
-    if(menuItemName=='Cliente'){
-      this.tabService.marcAsTouched('Cliente');
-      this.route.navigateByUrl('tabs/client');
+    let path='';
+    switch(menuItemName){
+      case 'Cliente':
+        this.tabService.marcAsTouched('Cliente');
+        path='tabs/client';
+        break;
+      case 'Cartera Total':
+        path='tabs/carteraTotal';
+        break;
+      case 'Productos':
+        path='tabs/product';
+        break;
+      case 'Pedidos Enviados':
+        path='tabs/order_report';
+        break;
+      case 'Notificación Reacciones':
+        path='tabs/reacciones';
+        break;
     }
-    if(menuItemName=='Cartera Total')
-      this.route.navigateByUrl('tabs/carteraTotal');
-    if(menuItemName=='Productos')
-      this.route.navigateByUrl('tabs/product');
-    
-    if(menuItemName=='Pedidos Enviados')
-      this.route.navigateByUrl('tabs/order_report');
+    this.route.navigateByUrl(path);
   }
-
 }

@@ -69,6 +69,10 @@ const routes: Routes = [
   {
     path: 'pago',
     loadChildren: () => import('./pages/pago/pago.module').then( m => m.PagoPageModule)
+  },
+  {
+    path: 'reacciones',
+    loadChildren: () => import('./pages/reacciones/reacciones.module').then( m => m.ReaccionesPageModule)
   }
 
 

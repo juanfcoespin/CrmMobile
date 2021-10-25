@@ -48,6 +48,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/product/product.module').then(m => m.ProductPageModule)
       },
       {
+        path: 'reacciones',
+        loadChildren: () => import('../pages/reacciones/reacciones.module').then(m => m.ReaccionesPageModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'

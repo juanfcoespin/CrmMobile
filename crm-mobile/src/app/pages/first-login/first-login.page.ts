@@ -86,8 +86,9 @@ export class FirstLoginPage extends BasePage implements OnInit {
     this.busy=true;
     const url=ConfigUtils.getUrlFromEndPointName('login');
     this.http.post<any>(url,this.loginForm.value).subscribe(resp=>{
+        console.log(resp);
         this.busy=false;
-        if(resp && resp.IdVendor>0) //is a vendor profile
+        if(resp && (this.isAdmin(resp) || resp.IdVendor>0)) //is a vendor profile
           this.saveVendor(resp);
         else
           this.show('Usuario no registrado en el sistema, o contraseña incorrecta!!')
@@ -97,6 +98,12 @@ export class FirstLoginPage extends BasePage implements OnInit {
         this.busy=false;
         this.show("Error de comunicación, intente mas tarde: ",'Error');
       });
+  }
+  isAdmin(resp){
+    if(resp && resp.Perfiles){
+      return resp.Perfiles.includes('Administrador') || resp.Perfiles.includes('Administrador Ventas');
+    }
+    return false;
   }
   saveVendor(vendor){
     let call=this.storageService.onObjSetted().subscribe(()=>{
