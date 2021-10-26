@@ -1,12 +1,30 @@
 <ion-content>
-  <form [formGroup]="frmReacciones">
+  <form [formGroup]="frm">
     <ion-item>
-      <ion-label position="floating">Nombres</ion-label>
-      <ion-input formControlName="nombres"></ion-input>
+      <ion-label position="floating">Nombres (*)</ion-label>
+      <ion-input formControlName="nombres" required></ion-input>
+      <span class="error" *ngIf="isSubmitted && frm.controls.nombres.errors?.required">
+        *Los Nombres son requeridos
+      </span>
     </ion-item>
     <ion-item>
-      <ion-label position="floating">Apellidos</ion-label>
+      <ion-label position="floating">Apellidos (*)</ion-label>
       <ion-input formControlName="apellidos"></ion-input>
+      <span class="error" *ngIf="isSubmitted && frm.controls.apellidos.errors?.required">
+        *Los Apellidos son requeridos
+      </span>
     </ion-item>
+    <ion-item>
+      <ion-label position="floating">Sexo (*)</ion-label>
+      <!-- <ion-select [(ngModel)]="reaccionesMsg.sexo" okText="Aceptar" cancelText="Cancelar"> -->
+      <ion-select formControlName="sexo" okText="Aceptar" cancelText="Cancelar">
+        <ion-select-option value="m">Masculino</ion-select-option>
+        <ion-select-option value="f">Femenino</ion-select-option>
+      </ion-select>
+      <span class="error" *ngIf="isSubmitted && frm.controls.sexo.errors?.required">
+        *El Campo sexo es requerido
+      </span>
+    </ion-item>
+    <ion-button expand="block" fill="clear" (click)="guardarReaccion();" >Siguiente</ion-button>
   </form>
 </ion-content>

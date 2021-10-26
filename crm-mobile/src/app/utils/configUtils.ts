@@ -1,6 +1,6 @@
-//import conf from '../../assets/configProduccion';
+import conf from '../../assets/configProduccion';
 //import conf from '../../assets/configTest';
-import conf from '../../assets/configLocal';
+//import conf from '../../assets/configLocal';
 
 export class ConfigUtils {
     static getUrlFromEndPointName(endPointName){
