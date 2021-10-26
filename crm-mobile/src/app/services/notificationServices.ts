@@ -17,6 +17,7 @@ export class NotificationServices{
     //list of items
     orders: any[]=[];
     pagos:  PagoMsg[]=[];
+    reacciones: any[]=[]; // reacciones adversas a medicamentos notificados por visitadores medicos
     changeNumNotification: Subject<number>=new Subject<number>();
     numNotifactions: number=0;
     online: boolean;
@@ -67,6 +68,7 @@ export class NotificationServices{
     prepareNotifications(){
         this.prepareNotification('orders');
         this.prepareNotification('pagos');
+        this.prepareNotification('reacciones');
     }
     async prepareNotification(cacheName){
         let items= await this.storageService.prepareGetObject2(cacheName);
@@ -112,6 +114,13 @@ export class NotificationServices{
               item.col2= item.tipoPago;
             });
             break;
+          case 'reacciones':
+            items.forEach(item=>{
+              item.col1= item.nombres +' '+item.apellidos;
+              item.col2= item.rangoEdad;
+              item.col3= item.fechaRegistro;
+            });
+            break;
         }
     }
     saveItemsOnCache(items, cacheName){
@@ -130,14 +139,20 @@ export class NotificationServices{
             case 'pagos':
                 this.pagos=items;
                 break;
+            case 'reacciones':
+                this.reacciones=items;
+                break;
         }
         let numOrders = 0;
         let numPagos = 0;
+        let numReacciones = 0;
         if(this.orders)
             numOrders=this.orders.length;
         if(this.pagos)
-            numPagos=this.pagos.length;    
-        let numNotifactions=numOrders + numPagos;
+            numPagos=this.pagos.length;
+        if(this.reacciones)
+            numReacciones=this.reacciones.length;    
+        let numNotifactions=numOrders + numPagos + numReacciones;
         
         this.pushNotification(numNotifactions);
     }
@@ -150,6 +165,9 @@ export class NotificationServices{
             case 'pagos':
                 endPointName='pago';
                 break;
+            case 'reacciones':
+                endPointName='reacciones';
+                break;
         }
         if(!endPointName)
             return null;
@@ -161,6 +179,8 @@ export class NotificationServices{
                 return 'pedidos';
             case 'pagos':
                 return 'pagos';
+            case 'reacciones':
+                return 'reacciones';
         }
         return 'items';
     }
@@ -265,6 +285,9 @@ export class NotificationServices{
                 break;
             case 'orders':
                 this.removeSyncronizedItemFromCacheItemsGiven(this.orders, sycronizedItems, cacheName)
+                break;
+            case 'reacciones':
+                this.removeSyncronizedItemFromCacheItemsGiven(this.reacciones, sycronizedItems, cacheName)
                 break;
         }
     }

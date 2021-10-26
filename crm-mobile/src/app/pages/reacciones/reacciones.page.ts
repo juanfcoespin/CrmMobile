@@ -4,6 +4,10 @@ import { AlertController } from '@ionic/angular';
 import { ReaccionesMsg } from 'src/app/msg/regReaccionesMsg';
 import { BasePage } from '../basePage';
 import catalogo from '../../../assets/catalogos';
+import { NotificationServices } from 'src/app/services/notificationServices';
+import { ReaccionServices } from 'src/app/services/reaccionServices';
+import { ObjectUtils } from 'src/app/utils/objectUtils';
+import { StringUtils } from 'src/app/utils/stringUtils';
 
 @Component({
   selector: 'app-reacciones',
@@ -14,7 +18,9 @@ export class ReaccionesPage extends BasePage implements OnInit {
   frm: FormGroup;
   catalog: any;
   isSubmitted:boolean = false;
-  constructor(ac:AlertController, private fb: FormBuilder) { 
+  constructor(ac:AlertController, private fb: FormBuilder, 
+    private notificatioService: NotificationServices, 
+    private reaccionServices: ReaccionServices) { 
     super(ac);
     this.frm = this.fb.group({
       nombres: [null, Validators.required],
@@ -35,7 +41,6 @@ export class ReaccionesPage extends BasePage implements OnInit {
   }
   ngOnInit() {
     this.catalog=catalogo;
-    console.log(this.catalog);
   }
   get errorControl() {
     return this.frm.controls;
@@ -44,8 +49,12 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.isSubmitted = true;
     if(!this.frm.valid)
       this.show('Por Favor registre los campos requeridos!!');
-    console.log(this.frm.value);
-    console.log(this.frm.controls.pesoKg.errors);
+    else{
+      this.reaccionServices.reaccion=ObjectUtils.getObjectCopy(this.frm.value);
+      this.reaccionServices.reaccion.key=StringUtils.getUnicKey();
+      this.reaccionServices.reaccion.fechaRegistro=StringUtils.getCurrentDate();
+      console.log(this.reaccionServices.reaccion);
+      this.notificatioService.saveItemOnCache(this.reaccionServices.reaccion, 'reacciones');
+    }
   }
-
 }

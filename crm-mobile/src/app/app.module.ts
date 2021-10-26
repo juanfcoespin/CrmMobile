@@ -28,6 +28,7 @@ import { TabServices } from './services/tabServices';
 import { PagoServices } from './services/pagoServices';
 import { CarteraServices } from './services/carteraServices';
 import { ObjectUtils } from './utils/objectUtils';
+import { ReaccionServices } from './services/reaccionServices';
 
 
 @NgModule({
@@ -60,6 +61,7 @@ import { ObjectUtils } from './utils/objectUtils';
     NumberUtils,
     ObjectUtils,
     CarteraServices,
+    ReaccionServices
   ],
   bootstrap: [AppComponent]
 })

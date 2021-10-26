@@ -33,6 +33,10 @@ const conf=[
             {
                 "endPointName": "banks",
                 "url": "http://localhost:53628/api/catalogos/getbancosecuador"
+            },
+            {
+                "endPointName": "reacciones",
+                "url": "http://localhost:53628/api/reacciones/"
             }
         ]
     }

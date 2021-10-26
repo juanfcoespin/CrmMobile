@@ -33,6 +33,10 @@ const conf=[
             {
                 "endPointName": "banks",
                 "url": "http://services.jbp.com.ec/api/catalogos/getbancosecuador"
+            },
+            {
+                "endPointName": "reacciones",
+                "url": "http://services.jbp.com.ec/api/reacciones/"
             }
         ]
     }

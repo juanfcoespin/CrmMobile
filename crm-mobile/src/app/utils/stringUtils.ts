@@ -41,4 +41,7 @@ export class StringUtils {
     static setThousandSeparator(value: any) {
         return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     }
+    static getUnicKey(){
+        return '_' + Math.random().toString(36).substr(2, 9);
+    }
 }

@@ -3,11 +3,11 @@ import { BaseTxObj } from "./baseTxObj";
 import { CacheItemMsg } from "./CacheItemMsg";
 import { DocCarteraMsg } from "./carteraMsg";
 
-export class ReaccionesMsg{
+export class ReaccionesMsg extends BaseTxObj{
     nombres: string;
     apellidos: string;
     sexo: string;
-    edad: number;
+    rangoEdad: number;
     pesoKg: number;
     alturaCm: number;
     quienPadecioReaccion: string; //se parametriza del catálogo "quienPadecioReaccionArr"
