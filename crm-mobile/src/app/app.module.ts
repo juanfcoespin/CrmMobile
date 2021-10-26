@@ -30,8 +30,6 @@ import { CarteraServices } from './services/carteraServices';
 import { ObjectUtils } from './utils/objectUtils';
 
 
-
-
 @NgModule({
   declarations: [AppComponent, HeaderComponent, LoadingComponent],
   entryComponents: [],
@@ -61,7 +59,7 @@ import { ObjectUtils } from './utils/objectUtils';
     PagoServices,
     NumberUtils,
     ObjectUtils,
-    CarteraServices
+    CarteraServices,
   ],
   bootstrap: [AppComponent]
 })
