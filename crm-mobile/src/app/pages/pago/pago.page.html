@@ -43,6 +43,7 @@
   </ion-item>
   <ion-item>
     <ion-label>Monto Pago:</ion-label>
+    <ion-button  (click)="cancelEditTipoPago();">Llenar</ion-button>
     <ion-input type="number" min="0" [(ngModel)]="currentTipoPago.monto"></ion-input>
   </ion-item>
   <ion-item *ngIf="currentTipoPago.tipoPago=='Transferencia'">

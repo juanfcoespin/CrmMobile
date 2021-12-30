@@ -5,6 +5,7 @@ import { CacheItemEdited } from 'src/app/msg/NotificationMsg';
 import { BasePage } from 'src/app/pages/basePage';
 import { NotificationServices } from 'src/app/services/notificationServices';
 import { StorageServices } from 'src/app/services/storageService';
+import { StringUtils } from 'src/app/utils/stringUtils';
 
 @Component({
   selector: 'app-cache-items',
@@ -12,6 +13,7 @@ import { StorageServices } from 'src/app/services/storageService';
   styleUrls: ['./cache-items.component.scss'],
 })
 export class CacheItemsComponent extends BasePage implements OnInit {
+  idControl: string;
   busy:boolean=false;
   @Input()
   items: any[]=[];
@@ -21,12 +23,19 @@ export class CacheItemsComponent extends BasePage implements OnInit {
   cacheName: string;
   deleteItemPressed:boolean=false;
   constructor(public ac: AlertController, 
+
     public actionSheetController: ActionSheetController,
     private storageService: StorageServices,
     private notificationService: NotificationServices,
     private route: Router) { 
       super(ac);
-      this.notificationService.onShowMessage().subscribe(msg=>this.show(msg));//only show when orders are sync
+      this.idControl= StringUtils.getUnicKey();
+      this.notificationService.onShowMessage().subscribe(me=>{
+        //por que hay varias instancias del control en la página de notificaciones
+        //si no se hace este control aparecen tantos mensajes como número de instancias
+        if(me.idControl==this.idControl)
+          this.show(me.msg);
+      });//only show when orders are sync
       this.notificationService.onBusy().subscribe(busy=>this.busy=busy);
     }
 
@@ -86,6 +95,7 @@ export class CacheItemsComponent extends BasePage implements OnInit {
             this.show('Debe seleccionar al menos un item para sincronizar!!');
             return;
         }
-    this.notificationService.syncItems(itemsToSync, this.cacheName);
+    console.log(itemsToSync);
+    this.notificationService.syncItems(itemsToSync, this.cacheName, this.idControl);
   }
 }

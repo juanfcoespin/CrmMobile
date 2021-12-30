@@ -54,9 +54,12 @@ export class PagoPage extends BasePage implements OnInit {
     //bancos
     this.bancos=this.catalogService.getCatalogByName('banks');
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      this.pagoServices.pago=new PagoMsg();
+      console.log("antes de sincronizar",this.pagoServices.pago);
       if(catalogName=='banks'){
         this.bancos=this.catalogService.getCatalogByName('banks');
       }
+      this.cancelEditTipoPago();
     });
   }
   tomarFoto(){
@@ -86,6 +89,7 @@ export class PagoPage extends BasePage implements OnInit {
       this.show("Debe registrar el pago en al menos un tipo de pago",'Advertencia');
       return false;
     }
+    
     if(this.pagoServices.pago.tiposPago.length>0 && !this.pagoServices.pago.photoComprobanteData){
       if(this.tieneTipoPago('Transferencia') || this.tieneTipoPago('Cheque')){
         this.show("Debe tomar una foto al comprobante de pago",'Advertencia');
@@ -117,6 +121,12 @@ export class PagoPage extends BasePage implements OnInit {
     }
     if(tipoPago.monto==0){
       this.show("Debe registrar el monto del pago!!");
+      return false;
+    }
+    console.log(this.pagoServices.pago);
+    console.log(tipoPago.monto);
+    if(tipoPago.monto>this.pagoServices.pago.totalAPagar){
+      this.show("El monto del pago no puede ser superior al valor total de las facturas!!",'Advertencia');
       return false;
     }
     if(!this.isEditingTipoPago && this.tieneTipoPago(tipoPago.tipoPago)){
@@ -208,9 +218,12 @@ export class PagoPage extends BasePage implements OnInit {
     this.currentTipoPago=new TipoPagoMsg();
     this.setBancoTxt();
     PagoMsg.setTotalPagado(this.pagoServices.pago);
+    this.setMontoTipoPago();
+    console.log(this.pagoServices.pago.tiposPago);
+  }
+  setMontoTipoPago(){
     this.currentTipoPago.monto=this.pagoServices.pago.totalAPagar-this.pagoServices.pago.totalPagado;
     this.currentTipoPago.monto=parseFloat(this.currentTipoPago.monto.toFixed(2));
-    console.log(this.pagoServices.pago.tiposPago);
   }
   
   modificarFacturasAPagar(){

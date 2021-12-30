@@ -10,6 +10,7 @@ import { HttpClient } from '@angular/common/http';
 import { ConfigUtils } from '../utils/configUtils';
 import { CarteraServices } from './carteraServices';
 import { CatalogServices } from './catalogServices';
+import { ThrowStmt } from '@angular/compiler';
 
 
 @Injectable()
@@ -22,7 +23,7 @@ export class NotificationServices{
     numNotifactions: number=0;
     online: boolean;
     private itemsSetted: Subject<any>=new Subject<any>();
-    private showMessage: Subject<string>=new Subject<string>();
+    private showMessage: Subject<any>=new Subject<string>();
     private showStatusMessage: Subject<string>=new Subject<string>();
     private busy: Subject<boolean>=new Subject<boolean>();
     private itemCacheSaved:Subject<any>=new Subject<any>();
@@ -36,7 +37,7 @@ export class NotificationServices{
     onBusy():Observable<boolean>{
         return this.busy.asObservable();
     }
-    onShowMessage():Observable<string>{
+    onShowMessage():Observable<any>{
         return this.showMessage.asObservable();
     }
     onShowStatusMessage():Observable<string>{
@@ -184,15 +185,28 @@ export class NotificationServices{
         }
         return 'items';
     }
-    syncItems(items, cacheName){
+    showMessageFromControl(msg, idControl){
+        let ms={
+            "msg": msg,
+            "idControl": idControl
+        }
+        this.showMessage.next(ms);
+    }
+    syncItems(items, cacheName, idControl){
         let titulo=this.getTitulo(cacheName);
         if(!this.online){
-            this.showMessage.next('Necesita estar conectado a internet para enviar los '+titulo+'!!');
+            this.showMessageFromControl(
+                'Necesita estar conectado a internet para enviar los '+titulo+'!!',
+                idControl
+            );
             return;
         }
         let urlWs=this.getUrlWs(cacheName);
         if(!urlWs){
-            this.showMessage.next('No se ha configurado la url del servicio web para: '+cacheName);
+            this.showMessageFromControl(
+                'No se ha configurado la url del servicio web para: '+cacheName,
+                idControl
+            );
             return;
         }
         this.busy.next(true);
@@ -203,7 +217,6 @@ export class NotificationServices{
             call.unsubscribe();
             this.busy.next(false);
             this.showStatusMessage.next('');
-            console.log(resps);
             let i=0;
             let msgNotSync='';
 
@@ -230,16 +243,25 @@ export class NotificationServices{
             this.removeSyncronizedItemFromCache(sycronizedItems, cacheName);
             
             if(sycronizedItems.length==items.length)
-                this.showMessage.next('Se han sincronizado los items seleccionados');
+            this.showMessageFromControl(
+                'Se han sincronizado los items seleccionados',
+                idControl
+            );
             else{
-                this.showMessage.next('Al menos un item no se sincronizó reporte lo siguiente al administrador del sistema: '+msgNotSync);
+                this.showMessageFromControl(
+                    'Al menos un item no se sincronizó reporte lo siguiente al administrador del sistema: '+msgNotSync,
+                    idControl
+                );
             }
             
         },
             error=>{
                 console.log(error);
                 this.busy.next(false);
-                this.showMessage.next('Error de comunicación, intente mas tarde!');
+                this.showMessageFromControl(
+                    'Error de comunicación, intente mas tarde!',
+                    idControl
+                );
             }
         );
         

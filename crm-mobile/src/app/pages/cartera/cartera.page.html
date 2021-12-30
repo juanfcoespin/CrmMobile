@@ -8,7 +8,9 @@
     <br>
     <h3 class="totalSaldo2">A pagar: USD {{transform(pagoServices.pago.totalAPagar.toFixed(2))}} </h3>
   </ion-label>
-  
+  <ion-button *ngIf="pagoServices.pago.totalAPagar>0"
+    expand="block"
+     (click)="registrarPago();">Registrar Pago</ion-button>
   <ion-item-group *ngFor="let item of cartera; let typeDocIndex = index" [attr.data-index]="typeDocIndex">
     <ion-label>
       <h1 class="docType">
@@ -63,6 +65,6 @@
     </ion-item-group>
   </ion-item-group>
   <ion-button *ngIf="pagoServices.pago.totalAPagar>0"
-     expand="block" fill="clear"
+     expand="block"
       (click)="registrarPago();">Registrar Pago</ion-button>
 </ion-content>
