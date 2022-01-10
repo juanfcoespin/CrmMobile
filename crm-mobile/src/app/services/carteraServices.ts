@@ -145,11 +145,21 @@ export class CarteraServices {
          luego los cheques protestados
       */
       //OrdenTipoDocumento se setea en la vista de cartera del lado del servidor
+      
+      
+      //se ordena por rango
+      ms= ms.sort((a,b)=>{
+        if(a.OrdenRango>b.OrdenRango)
+          return -1;
+        return 1;
+      });
+      //se ordena por tipo documento
       ms= ms.sort((a,b)=>{
         if(a.OrdenTipoDocumento>b.OrdenTipoDocumento)
           return 1;
         return -1;
       });
+      //console.log(ms);
       return ms;
   }
   getCarteraCatalog(){

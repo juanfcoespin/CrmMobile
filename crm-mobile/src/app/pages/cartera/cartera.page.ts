@@ -83,6 +83,7 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   mapCartera(){
     this.cartera=this.carteraService.mapCartera(this.cartera);
+    //console.log(this.cartera);
   }
   showDocs(range){
     range.showDocs=!range.showDocs
