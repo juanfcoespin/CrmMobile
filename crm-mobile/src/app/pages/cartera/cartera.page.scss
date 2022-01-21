@@ -17,10 +17,15 @@
     text-align: right; 
     padding-right: 20px;
 }
+#contenedor {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
 .docType{
     padding-left: 20px; 
     padding-top:20px;
-    color: rgb(5, 38, 99)
+    color: rgb(5, 38, 99);
 }
 .range{
     font-size: 18px;
@@ -29,8 +34,18 @@
 .doc{
     font-size: 14px;
 }
+.saldo{
+    font-size: 14px;
+    color: rgb(211, 15, 74);
+    font-weight: bold;
+}
 .docEnfasis{
     color: rgb(5, 38, 99);
+    font-weight: normal;
+}
+.docEnfasis2{
+    font-size: 14px;
+    color: rgb(119, 30, 131);
     font-weight: normal;
 }
 .rangeDivider{

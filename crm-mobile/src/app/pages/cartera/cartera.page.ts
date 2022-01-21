@@ -78,11 +78,14 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   setCarteraByClient(){
     this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
+    //console.log(this.cartera);
     this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
     this.mapCartera();
   }
   mapCartera(){
+    console.log(this.cartera);
     this.cartera=this.carteraService.mapCartera(this.cartera);
+    console.log(this.cartera);
   }
   showDocs(range){
     range.showDocs=!range.showDocs

@@ -85,4 +85,40 @@ export class LoginPage extends BasePage implements OnInit {
   goToHome(){
     this.route.navigateByUrl('tabs');
   }
+  test(){
+    var resp=this.fibonacci3(this.pin);
+    console.log("Fibonacci de "+this.pin+": ",resp);
+  }
+  fibonacci(n){
+    if(n<=1)
+      return n;
+    else
+      return this.fibonacci(n-2)+this.fibonacci(n-1);
+  }
+  fibonacci2(n){
+    let ms = new Array();
+    for(let i=0; i<=n; i++){
+      if(i<=1)
+        ms.push(i);
+      else
+       ms.push(ms[i-2] + ms[i-1])
+    }
+    console.log(ms);
+    return ms[n];
+  }
+  fibonacci3(n){
+    var ant=0;
+    var antAnt=0;
+    for(let i=0; i<=n; i++){
+      if(i==1){
+        ant=1
+      }
+      else{
+        var tmp=ant;
+        ant = ant + antAnt;
+        antAnt=tmp;
+      }
+    }
+    return ant;
+  }
 }

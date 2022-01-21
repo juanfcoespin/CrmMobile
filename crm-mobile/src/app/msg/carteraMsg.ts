@@ -12,4 +12,5 @@ export class DocCarteraMsg{
     editedFromCache:boolean;
     isOnCache: boolean;
     pagado: number;
+    retenciones: any;
 }

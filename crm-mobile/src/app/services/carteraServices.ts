@@ -79,6 +79,7 @@ export class CarteraServices {
               doc.tipoDocumento=c.TipoDocumento;
               doc = this.getCacheDocState(doc);
               doc.habilitado=false;
+              doc.retenciones=c.Retenciones;
               obj.docs.push(doc);
               
               obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
