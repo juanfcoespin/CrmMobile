@@ -175,11 +175,11 @@ export class CarteraPage extends BasePage implements OnInit {
     if(document.tipoDocumento== "Factura" || document.tipoDocumento== "Cheque Protestado"){
       if(selected){
         this.pagoServices.pago.facturasAPagar.push(document);
-        this.pagoServices.pago.totalAPagar+=document.toPay;
+        this.pagoServices.pago.totalAPagar+=document._toPayMasProntoPago;
       }else{
         //quito la factura
         this.pagoServices.pago.facturasAPagar=this.pagoServices.pago.facturasAPagar.filter(doc=>doc!=document);
-        this.pagoServices.pago.totalAPagar-=document.toPay;
+        this.pagoServices.pago.totalAPagar-=document._toPayMasProntoPago;
       }
       if(this.pagoServices.pago.totalAPagar<0)
         this.pagoServices.pago.totalAPagar=0;

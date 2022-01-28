@@ -80,6 +80,7 @@ export class CarteraServices {
               doc = this.getCacheDocState(doc);
               doc.habilitado=false;
               doc.retenciones=c.Retenciones;
+              doc.pagos=c.Pagos;
               doc.porcentajeProntoPago=0;
               obj.docs.push(doc);
               

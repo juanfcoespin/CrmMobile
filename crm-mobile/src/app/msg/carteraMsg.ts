@@ -13,6 +13,17 @@ export class DocCarteraMsg{
     isOnCache: boolean;
     pagado: number;
     retenciones: any;
-    porcentajeProntoPago: number;
-    otroPorcentajeProntoPago: number;
+    pagos: any;
+    porcentajeProntoPago: number=0;
+    otroPorcentajeProntoPago: number=0;
+    _toPayMasProntoPago:number=0;
+    get porcentajePP():number{
+        if(this.porcentajeProntoPago== -1)
+            return this.otroPorcentajeProntoPago;
+        return this.porcentajeProntoPago;
+    }
+    get toPayMasProntoPago():number{
+        this._toPayMasProntoPago=this.toPay - this.toPay*(this.porcentajePP/100);
+        return this._toPayMasProntoPago;
+    }
 }
