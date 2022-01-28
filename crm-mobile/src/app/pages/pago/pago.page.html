@@ -13,18 +13,7 @@
     </table>
   </ion-item-divider>
   <ion-item *ngFor="let doc of pagoServices.pago.facturasAPagar">
-    <table>
-      <tr>
-        <td class="doc">
-          <span class="docEnfasis">{{doc.numDoc}}</span> ({{doc.date}} / {{doc.dueDate}})
-        </td>
-      </tr>
-      <tr>
-        <td class="doc">
-          <span class="docEnfasis">USD {{transform(doc.total.toFixed(2))}}</span> (Saldo: USD {{transform(doc.toPay.toFixed(2))}})
-        </td>
-      </tr>
-    </table>
+    <app-pago-item [doc]="doc"></app-pago-item>
   </ion-item>
   <ion-item>
     <ion-label class="totalSaldo2">Pagado: {{pagoServices.pago.totalPagado}}</ion-label>

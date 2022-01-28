@@ -13,4 +13,6 @@ export class DocCarteraMsg{
     isOnCache: boolean;
     pagado: number;
     retenciones: any;
+    porcentajeProntoPago: number;
+    otroPorcentajeProntoPago: number;
 }

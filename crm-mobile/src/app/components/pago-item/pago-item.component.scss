@@ -1,0 +1,22 @@
+#contenedor {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.doc{
+    font-size: 14px;
+}
+.docEnfasis{
+    color: rgb(5, 38, 99);
+    font-weight: normal;
+}
+.docEnfasis2{
+    font-size: 14px;
+    color: rgb(119, 30, 131);
+    font-weight: normal;
+}
+.saldo{
+    font-size: 14px;
+    color: rgb(211, 15, 74);
+    font-weight: bold;
+}

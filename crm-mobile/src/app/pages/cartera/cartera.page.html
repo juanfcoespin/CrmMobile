@@ -36,51 +36,38 @@
       <!-- para poder ocultar los documentos por rango -->
       <div *ngIf="r.showDocs">
         <ion-item disabled="{{!doc.habilitado}}" *ngFor="let doc of r.docs ; let docIndex = index" [attr.data-index]="docIndex">
-          <table>
-            <tr>
-              <td *ngIf="item.docType=='Factura' || item.docType=='Cheque Protestado'">
-                <ion-checkbox [(ngModel)] ="doc.selected" (click)="docChek()" (ionChange)="facturaChecked($event,item.ranges, rangeIndex, docIndex, typeDocIndex)"></ion-checkbox>
-              </td>
-              <td style="padding-left: 20px;">
-                <ion-label>
-                  <div id="contenedor">
-                    <div>
-                      <span class="docEnfasis">Num: {{doc.numDoc}}</span><br>
-                      <spam class="doc">Fecha: {{doc.date}} Venc: {{doc.dueDate}}</spam><br>
-                      <span class="docEnfasis">Total Factura: USD {{transform(doc.total.toFixed(2))}}</span>
-                      <span *ngIf="item.docType=='Factura' && doc.retenciones">
-                        <div *ngFor="let ret of doc.retenciones" class="docEnfasis2">
-                          Valor Retencion: {{ret.Valor}} USD ({{ret.PorcentajeRet}}%)
-                        </div>
-                      </span>
-                      <span class="saldo">Saldo: USD {{transform(doc.toPay.toFixed(2))}}</span>
-                    </div>
-                    <div style="text-align: right; padding-left:30px">
-                      <ion-list>
-                        <ion-radio-group>
-                          <ion-list-header>
-                            <ion-label>% Descuento Pronto Pago:</ion-label>
-                          </ion-list-header>
-                          <ion-item>
-                            <ion-label>5%</ion-label>
-                            <ion-radio slot="start" value="5"></ion-radio>
-                          </ion-item>
-                          <ion-item>
-                            <ion-label>10%</ion-label>
-                            <ion-radio slot="start" value="10"></ion-radio>
-                          </ion-item>
-                          <ion-item>
-                            <ion-label>otro</ion-label>
-                            <ion-radio slot="start" value="15"></ion-radio>
-                          </ion-item>
-                        </ion-radio-group>
-                      </ion-list>
-                    </div>
-                  </div>
-                  </ion-label>
-              </td>
-            </tr>
-          </table>
+          <div id="contenedor">
+            <div>
+              <ion-checkbox 
+                *ngIf="item.docType=='Factura' || item.docType=='Cheque Protestado'"
+                [(ngModel)] ="doc.selected" 
+                (click)="docChek()" 
+                (ionChange)="facturaChecked($event,item.ranges, rangeIndex, docIndex, typeDocIndex)">
+              </ion-checkbox>
+            </div>
+            <app-pago-item [doc]="doc"></app-pago-item>
+            <div *ngIf="doc.selected" style="text-align: right; padding-left:30px">
+              <ion-list>
+                <ion-radio-group [(ngModel)] ="doc.porcentajeProntoPago">
+                  <ion-row>% Descuento Pronto Pago:</ion-row>
+                  <ion-row>
+                    <ion-col *ngFor="let porcentage of comunPorcentajesProntoPago">
+                      <ion-item class="ion-no-padding" style="--inner-padding-end: 0 !important;">
+                        <ion-radio value="{{porcentage.value}}"></ion-radio>
+                        <ion-label>{{porcentage.label}}</ion-label>
+                      </ion-item>
+                    </ion-col>
+                  </ion-row>
+                </ion-radio-group>
+              </ion-list>
+              <ion-item *ngIf="doc.porcentajeProntoPago == -1">
+                <ion-label>Valor:</ion-label>
+                <ion-select placeholder="Seleccione" [(ngModel)]="doc.otroPorcentajeProntoPago">
+                  <ion-select-option *ngFor="let p of otrosPorcentajesProntoPago" [value]="p.value">{{p.label}}</ion-select-option>
+                </ion-select>
+              </ion-item> 
+            </div>
+          </div>
         </ion-item>
       </div>
     </ion-item-group>

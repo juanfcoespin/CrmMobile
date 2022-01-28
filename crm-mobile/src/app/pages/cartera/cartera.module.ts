@@ -9,6 +9,7 @@ import { CarteraPageRoutingModule } from './cartera-routing.module';
 import { CarteraPage } from './cartera.page';
 import { LoadingComponent } from 'src/app/components/loading/loading.component';
 import { ClientInfoComponent } from 'src/app/components/client-info/client-info.component';
+import { PagoItemComponent } from 'src/app/components/pago-item/pago-item.component';
 
 @NgModule({
   imports: [
@@ -17,6 +18,6 @@ import { ClientInfoComponent } from 'src/app/components/client-info/client-info.
     IonicModule,
     CarteraPageRoutingModule
   ],
-  declarations: [CarteraPage, LoadingComponent, ClientInfoComponent]
+  declarations: [CarteraPage, LoadingComponent, ClientInfoComponent, PagoItemComponent]
 })
 export class CarteraPageModule {}

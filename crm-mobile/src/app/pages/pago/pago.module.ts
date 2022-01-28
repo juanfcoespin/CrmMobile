@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { PagoPageRoutingModule } from './pago-routing.module';
 
 import { PagoPage } from './pago.page';
+import { PagoItemComponent } from 'src/app/components/pago-item/pago-item.component';
 
 @NgModule({
   imports: [
@@ -15,6 +16,6 @@ import { PagoPage } from './pago.page';
     IonicModule,
     PagoPageRoutingModule
   ],
-  declarations: [PagoPage]
+  declarations: [PagoPage, PagoItemComponent]
 })
 export class PagoPageModule {}

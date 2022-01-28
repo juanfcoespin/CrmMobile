@@ -22,3 +22,8 @@ th, td{
     padding-left: 10px;
     padding-right: 10px;
 }
+#contenedor {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}

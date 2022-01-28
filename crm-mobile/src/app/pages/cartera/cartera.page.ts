@@ -24,8 +24,9 @@ export class CarteraPage extends BasePage implements OnInit {
   carteraTotal: any[];
   carteraDate: string;
   totalSaldoVencido: number=0;
-  
-  
+  porcentajesProntoPago: any[]=[];
+  comunPorcentajesProntoPago: any[]=[];
+  otrosPorcentajesProntoPago: any[]=[];
   docChecked: boolean=false;
 
   constructor(ac:AlertController, private catalogService: CatalogServices,
@@ -57,7 +58,30 @@ export class CarteraPage extends BasePage implements OnInit {
    }
 
   ngOnInit() {
+    this.setPorcentajeProntoPago();
     this.setPago();
+  }
+  setPorcentajeProntoPago(){
+    /*
+     los que tienen el valor isCommon en true aparecen como radio buttons
+     los otros en el combo para escogerse como otro valor
+    */
+    const maxAllowedPercentage=10;
+    const porcentajesComunes=[0,5,10];
+    for(let i=0; i<=maxAllowedPercentage; i++){
+      this.porcentajesProntoPago.push({
+        label: i + '%',
+        value: i,
+        isCommon: porcentajesComunes.includes(i)?true:false
+      });
+    }
+    this.porcentajesProntoPago.push({
+      label: 'Otro',
+      value: -1,
+      isCommon: true
+    });
+    this.comunPorcentajesProntoPago=this.porcentajesProntoPago.filter(p=> p.isCommon);
+    this.otrosPorcentajesProntoPago=this.porcentajesProntoPago.filter(p=> !p.isCommon);
   }
   async setPago(){
     //para inicializar cartera con los pagos en cache si los hay
@@ -83,9 +107,9 @@ export class CarteraPage extends BasePage implements OnInit {
     this.mapCartera();
   }
   mapCartera(){
-    console.log(this.cartera);
+    //console.log(this.cartera);
     this.cartera=this.carteraService.mapCartera(this.cartera);
-    console.log(this.cartera);
+    //console.log(this.cartera);
   }
   showDocs(range){
     range.showDocs=!range.showDocs
