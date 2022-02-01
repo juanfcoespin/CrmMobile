@@ -160,7 +160,6 @@ export class CarteraPage extends BasePage implements OnInit {
     }
     return antDocument;
   }
-  
   processPayDocument(document, antDocument, nextDocument, selected){
     // para chequear o deschequear el siguiente documento
     if(nextDocument){
@@ -177,26 +176,9 @@ export class CarteraPage extends BasePage implements OnInit {
         this.pagoServices.pago.facturasAPagar=this.pagoServices.pago.facturasAPagar.filter(doc=>doc!=document);
       }
     }
-    //this.setTotalAPagar();
-  }
-  setTotalAPagar(){
-    /*this.pagoServices.pago.totalAPagar=0;
-    this.cartera.forEach(item=>{
-      item.ranges.forEach(range => {
-        range.docs.filter(doc=>doc.selected).forEach(fact => {
-          this.pagoServices.pago.totalAPagar+=fact.toPayMasProntoPago;
-        });
-      });
-    });
-    if(this.pagoServices.pago.totalAPagar<0)
-        this.pagoServices.pago.totalAPagar=0;*/
-    //console.log(this.pagoServices.pago);
   }
   registrarPago(){
     this.route.navigateByUrl('tabs/pago');
-  }
-  porcentajePPChanged(){
-    this.setTotalAPagar();
   }
 }
 

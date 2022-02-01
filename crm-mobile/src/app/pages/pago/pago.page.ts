@@ -32,7 +32,6 @@ export class PagoPage extends BasePage implements OnInit {
     });
     this.setCatalogos()
   }
-
   ngOnInit() {
     this.cancelEditTipoPago();
   }
@@ -68,7 +67,6 @@ export class PagoPage extends BasePage implements OnInit {
   transform(value){
     return NumberUtils.transform(value);
   }
-  
   tieneTipoPago(tipoPago){
     for(let tp of this.pagoServices.pago.tiposPago){
       //se puede registrar mas de un cheque
@@ -96,7 +94,8 @@ export class PagoPage extends BasePage implements OnInit {
         return false;
       }
     }
-    if(this.pagoServices.pago.totalPagado>this.pagoServices.pago.totalAPagar){
+    let diff=this.pagoServices.pago.totalPagado - this.pagoServices.pago.totalAPagar;
+    if(diff>=1){
       this.show("El valor pagado no puede ser mayor a la suma de las facturas a pagar",'Advertencia');
       return false;
     }
@@ -108,12 +107,10 @@ export class PagoPage extends BasePage implements OnInit {
       this.show("El monto registrado como pagado no cubre las facturas con deuda seleccionadas!!",'Advertencia');
       return false;
     }
-    if(this.pagoServices.pago.totalPagado>this.pagoServices.pago.totalAPagar){
-      this.show("El valor pagado no puede ser mayor que el total a pagar!!");
-      return false;
-    }
+    
     return true;
   }
+  
   tipoPagoValid(tipoPago: TipoPagoMsg){
     if(!tipoPago.tipoPago){
       this.show("Debe registrar el tipo de pago!!");
@@ -225,7 +222,6 @@ export class PagoPage extends BasePage implements OnInit {
     this.currentTipoPago.monto=this.pagoServices.pago.totalAPagar-this.pagoServices.pago.totalPagado;
     this.currentTipoPago.monto=parseFloat(this.currentTipoPago.monto.toFixed(2));
   }
-  
   modificarFacturasAPagar(){
     /*
       La facturas se modifican desde cartera
