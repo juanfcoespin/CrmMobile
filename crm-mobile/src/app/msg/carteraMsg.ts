@@ -16,14 +16,17 @@ export class DocCarteraMsg{
     pagos: any;
     porcentajeProntoPago: number=0;
     otroPorcentajeProntoPago: number=0;
-    _toPayMasProntoPago:number=0;
+    _toPayMasProntoPago: number=0;
+    _porcentajePP: number=0;
     get porcentajePP():number{
-        if(this.porcentajeProntoPago== -1)
-            return this.otroPorcentajeProntoPago;
-        return this.porcentajeProntoPago;
+        this._porcentajePP = 
+            (this.porcentajeProntoPago== -1)?
+                this.otroPorcentajeProntoPago:
+                this.porcentajeProntoPago;
+        return this._porcentajePP;
     }
     get toPayMasProntoPago():number{
-        this._toPayMasProntoPago=this.toPay - this.toPay*(this.porcentajePP/100);
+        this._toPayMasProntoPago= this.toPay - this.toPay*(this.porcentajePP/100);;
         return this._toPayMasProntoPago;
     }
 }

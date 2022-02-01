@@ -123,8 +123,6 @@ export class CarteraPage extends BasePage implements OnInit {
   }
  
   facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex){
-    console.log(typeDocIndex);
-  
     if(!this.docChecked) //cuando se da click en el rango por alguna rara razón entra a esta función
       return;
     this.docChecked=false;
@@ -169,24 +167,36 @@ export class CarteraPage extends BasePage implements OnInit {
       this.pagoServices.pago.nextDocNum=nextDocument.numDoc;
       nextDocument.habilitado = selected;
     }
-      
     if(antDocument)
       antDocument.habilitado = !selected; //para evitar que lo deseleccionen
     if(document.tipoDocumento== "Factura" || document.tipoDocumento== "Cheque Protestado"){
       if(selected){
         this.pagoServices.pago.facturasAPagar.push(document);
-        this.pagoServices.pago.totalAPagar+=document._toPayMasProntoPago;
       }else{
         //quito la factura
         this.pagoServices.pago.facturasAPagar=this.pagoServices.pago.facturasAPagar.filter(doc=>doc!=document);
-        this.pagoServices.pago.totalAPagar-=document._toPayMasProntoPago;
       }
-      if(this.pagoServices.pago.totalAPagar<0)
-        this.pagoServices.pago.totalAPagar=0;
     }
+    //this.setTotalAPagar();
+  }
+  setTotalAPagar(){
+    /*this.pagoServices.pago.totalAPagar=0;
+    this.cartera.forEach(item=>{
+      item.ranges.forEach(range => {
+        range.docs.filter(doc=>doc.selected).forEach(fact => {
+          this.pagoServices.pago.totalAPagar+=fact.toPayMasProntoPago;
+        });
+      });
+    });
+    if(this.pagoServices.pago.totalAPagar<0)
+        this.pagoServices.pago.totalAPagar=0;*/
+    //console.log(this.pagoServices.pago);
   }
   registrarPago(){
     this.route.navigateByUrl('tabs/pago');
+  }
+  porcentajePPChanged(){
+    this.setTotalAPagar();
   }
 }
 

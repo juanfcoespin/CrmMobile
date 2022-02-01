@@ -3,7 +3,7 @@ import { CacheItemMsg } from "./CacheItemMsg";
 import { DocCarteraMsg } from "./carteraMsg";
 
 export class PagoMsg extends CacheItemMsg{
-    totalAPagar: number;
+    
     totalPagado:number=0; 
     static setTotalPagado(me: PagoMsg){
         me.totalPagado=0;
@@ -16,11 +16,20 @@ export class PagoMsg extends CacheItemMsg{
     nextDocNum: string; //para poder habilitar el siguiente documento en caso de una edicion
     photoComprobanteData: string;
     comment: string;
+    _totalAPagar: number=0;
     constructor(){
         super();
-        this.totalAPagar=0;
         this.facturasAPagar=[]; 
         this.tiposPago=[];
+    }
+    get totalAPagar(): number{
+        this._totalAPagar=0;
+        this.facturasAPagar.forEach(fact=>{
+            this._totalAPagar+=fact.toPayMasProntoPago;
+        });
+        if(this._totalAPagar<0)
+            this._totalAPagar=0;
+        return this._totalAPagar;
     }
 }
 export class TipoPagoMsg extends BaseTxObj{
