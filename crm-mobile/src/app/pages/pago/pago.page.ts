@@ -220,7 +220,8 @@ export class PagoPage extends BasePage implements OnInit {
   }
   setMontoTipoPago(){
     this.currentTipoPago.monto=this.pagoServices.pago.totalAPagar-this.pagoServices.pago.totalPagado;
-    this.currentTipoPago.monto=parseFloat(this.currentTipoPago.monto.toFixed(2));
+    if(this.currentTipoPago.monto>0)
+      this.currentTipoPago.monto=parseFloat(this.currentTipoPago.monto.toFixed(2));
   }
   modificarFacturasAPagar(){
     /*

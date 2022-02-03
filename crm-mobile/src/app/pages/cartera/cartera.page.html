@@ -6,7 +6,7 @@
     <h3 [class]="totalSaldoVencido>0 ? 'totalSaldo' : 'totalSaldo2'">Cartera: USD {{transform(totalSaldoVencido.toFixed(2))}} </h3>
     <p class="catalogDate">Fecha Cartera: {{carteraDate}} </p>
     <br>
-    <h3 class="totalSaldo2">A pagar: USD {{transform(pagoServices.pago.totalAPagar.toFixed(2))}} </h3>
+    <!-- <h3 class="totalSaldo2">A pagar: USD {{transform(pagoServices.pago.totalAPagar.toFixed(2))}} </h3> -->
   </ion-label>
   <ion-button *ngIf="pagoServices.pago.totalAPagar>0"
     expand="block"
