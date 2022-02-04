@@ -1,8 +1,8 @@
 import { BaseTxObj } from "./baseTxObj";
 
 export class DocCarteraMsg{
-    total:number;
-    toPay:number;
+    total:number=0;
+    toPay:number=0;
     numDoc:string;
     date:string;
     dueDate:string;
@@ -11,9 +11,9 @@ export class DocCarteraMsg{
     tipoDocumento:string;
     editedFromCache:boolean;
     isOnCache: boolean;
-    pagado: number;
-    retenciones: any;
-    pagos: any;
+    pagado: number=0;
+    retenciones: any={};
+    pagos: any={};
     porcentajeProntoPago: number=0;
     otroPorcentajeProntoPago: number=0;
     _toPayMasProntoPago: number=0;

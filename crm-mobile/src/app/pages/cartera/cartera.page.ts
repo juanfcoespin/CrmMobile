@@ -88,8 +88,10 @@ export class CarteraPage extends BasePage implements OnInit {
     let cachePagos= await this.storageService.prepareGetObject2('pagos');
     if(cachePagos){
       cachePagos.forEach(pago => {
-        if(this.clientService.selectedClient.id==pago.CodCliente)
+        if(this.clientService.selectedClient.id==pago.CodCliente){
+          console.log(pago);
           this.pagoServices.pago=pago;
+        }
       });
     }
     if(!this.pagoServices.pago)

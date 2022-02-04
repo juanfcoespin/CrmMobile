@@ -3,14 +3,7 @@ import { CacheItemMsg } from "./CacheItemMsg";
 import { DocCarteraMsg } from "./carteraMsg";
 
 export class PagoMsg extends CacheItemMsg{
-    
     totalPagado:number=0; 
-    static setTotalPagado(me: PagoMsg){
-        me.totalPagado=0;
-        if(me.tiposPago && me.tiposPago.length>0){
-            me.tiposPago.forEach(tp=>me.totalPagado+=tp.monto);
-        }
-    }
     facturasAPagar: DocCarteraMsg[]; 
     tiposPago: TipoPagoMsg[]; 
     nextDocNum: string; //para poder habilitar el siguiente documento en caso de una edicion
@@ -30,6 +23,15 @@ export class PagoMsg extends CacheItemMsg{
         if(this._totalAPagar<0)
             this._totalAPagar=0;
         return this._totalAPagar;
+    }
+    // set totalAPagar(value){
+    //     this._totalAPagar=value;
+    // }
+    static setTotalPagado(me: PagoMsg){
+        me.totalPagado=0;
+        if(me.tiposPago && me.tiposPago.length>0){
+            me.tiposPago.forEach(tp=>me.totalPagado+=tp.monto);
+        }
     }
 }
 export class TipoPagoMsg extends BaseTxObj{
