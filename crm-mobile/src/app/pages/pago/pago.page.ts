@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
+import { DocCarteraMsg } from 'src/app/msg/carteraMsg';
 import { PagoMsg, TipoPagoMsg } from 'src/app/msg/PagoMsg';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { ClientServices } from 'src/app/services/clientServices';
@@ -54,7 +55,6 @@ export class PagoPage extends BasePage implements OnInit {
     this.bancos=this.catalogService.getCatalogByName('banks');
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       this.pagoServices.pago=new PagoMsg();
-      console.log("antes de sincronizar",this.pagoServices.pago);
       if(catalogName=='banks'){
         this.bancos=this.catalogService.getCatalogByName('banks');
       }
@@ -94,16 +94,15 @@ export class PagoPage extends BasePage implements OnInit {
         return false;
       }
     }
-    let diff=this.pagoServices.pago.totalPagado - this.pagoServices.pago.totalAPagar;
-    if(diff>=1){
-      this.show("El valor pagado no puede ser mayor a la suma de las facturas a pagar",'Advertencia');
-      return false;
-    }
+    
     //que cubra algo de la última factura seleccionada
     const idexUltimaFactura=this.pagoServices.pago.facturasAPagar.length-1;
-    let saldoUltimaFactura = this.pagoServices.pago.facturasAPagar[idexUltimaFactura].toPay;
-    let valorMenosUltimaFactura = this.pagoServices.pago.totalAPagar-saldoUltimaFactura;
-    if(this.pagoServices.pago.totalPagado<=valorMenosUltimaFactura){
+    let saldoUltimaFactura = DocCarteraMsg.getToPayMasProntoPago(this.pagoServices.pago.facturasAPagar[idexUltimaFactura]);
+    let pendienteDePago =  this.pagoServices.pago.totalAPagar-this.pagoServices.pago.totalPagado;
+    //Si no se ha hecho ningún abono a la última factura
+    
+    let diff= Math.abs(saldoUltimaFactura-pendienteDePago);
+    if(diff<1){ //el saldoUltimaFactura coincide con el pendienteDePago
       this.show("El monto registrado como pagado no cubre las facturas con deuda seleccionadas!!",'Advertencia');
       return false;
     }
@@ -120,12 +119,12 @@ export class PagoPage extends BasePage implements OnInit {
       this.show("Debe registrar el monto del pago!!");
       return false;
     }
-    console.log(this.pagoServices.pago);
-    console.log(tipoPago.monto);
-    if(tipoPago.monto>this.pagoServices.pago.totalAPagar){
+    let diffMonto= Math.abs(tipoPago.monto-this.pagoServices.pago.totalAPagar);
+    if(diffMonto>=1){
       this.show("El monto del pago no puede ser superior al valor total de las facturas!!",'Advertencia');
       return false;
     }
+    
     if(!this.isEditingTipoPago && this.tieneTipoPago(tipoPago.tipoPago)){
       this.show("Ya está registrado el tipo pago: "+tipoPago.tipoPago+"!!");
       this.cancelEditTipoPago();
@@ -220,6 +219,9 @@ export class PagoPage extends BasePage implements OnInit {
   }
   setMontoTipoPago(){
     this.currentTipoPago.monto=this.pagoServices.pago.totalAPagar-this.pagoServices.pago.totalPagado;
+    if(this.currentTipoPago.monto<1) // por los decimales
+      this.currentTipoPago.monto=0;
+
     if(this.currentTipoPago.monto>0)
       this.currentTipoPago.monto=parseFloat(this.currentTipoPago.monto.toFixed(2));
   }

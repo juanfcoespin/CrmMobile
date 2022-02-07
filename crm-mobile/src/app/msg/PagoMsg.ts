@@ -9,24 +9,20 @@ export class PagoMsg extends CacheItemMsg{
     nextDocNum: string; //para poder habilitar el siguiente documento en caso de una edicion
     photoComprobanteData: string;
     comment: string;
-    _totalAPagar: number=0;
     constructor(){
         super();
         this.facturasAPagar=[]; 
         this.tiposPago=[];
     }
-    get totalAPagar(): number{
-        this._totalAPagar=0;
-        this.facturasAPagar.forEach(fact=>{
-            this._totalAPagar+=fact.toPayMasProntoPago;
+    totalAPagar: number=0;
+    static setTotalAPagar(me: PagoMsg){
+        me.totalAPagar=0;
+        me.facturasAPagar.forEach(fact=>{
+            me.totalAPagar+= DocCarteraMsg.getToPayMasProntoPago(fact);
         });
-        if(this._totalAPagar<0)
-            this._totalAPagar=0;
-        return this._totalAPagar;
+        if(me.totalAPagar<0)
+            me.totalAPagar=0;
     }
-    // set totalAPagar(value){
-    //     this._totalAPagar=value;
-    // }
     static setTotalPagado(me: PagoMsg){
         me.totalPagado=0;
         if(me.tiposPago && me.tiposPago.length>0){

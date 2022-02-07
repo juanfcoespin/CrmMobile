@@ -48,7 +48,7 @@
             <app-pago-item [doc]="doc"></app-pago-item>
             <div *ngIf="doc.selected" style="text-align: right; padding-left:30px">
               <ion-list>
-                <ion-radio-group [(ngModel)] ="doc.porcentajeProntoPago">
+                <ion-radio-group [(ngModel)] ="doc.porcentajeProntoPago" (ionChange)="setTotalAPagar()">
                   <ion-row>% Descuento Pronto Pago:</ion-row>
                   <ion-row>
                     <ion-col *ngFor="let porcentage of comunPorcentajesProntoPago">
@@ -62,7 +62,7 @@
               </ion-list>
               <ion-item *ngIf="doc.porcentajeProntoPago == -1">
                 <ion-label>Valor:</ion-label>
-                <ion-select placeholder="Seleccione" [(ngModel)]="doc.otroPorcentajeProntoPago">
+                <ion-select placeholder="Seleccione" [(ngModel)]="doc.otroPorcentajeProntoPago" (ionChange)="setTotalAPagar()">
                   <ion-select-option *ngFor="let p of otrosPorcentajesProntoPago" [value]="p.value">{{p.label}}</ion-select-option>
                 </ion-select>
               </ion-item> 

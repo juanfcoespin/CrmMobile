@@ -61,6 +61,9 @@ export class CarteraPage extends BasePage implements OnInit {
     this.setPorcentajeProntoPago();
     this.setPago();
   }
+  setTotalAPagar(){
+    PagoMsg.setTotalAPagar(this.pagoServices.pago);
+  }
   setPorcentajeProntoPago(){
     /*
      los que tienen el valor isCommon en true aparecen como radio buttons
@@ -89,7 +92,6 @@ export class CarteraPage extends BasePage implements OnInit {
     if(cachePagos){
       cachePagos.forEach(pago => {
         if(this.clientService.selectedClient.id==pago.CodCliente){
-          console.log(pago);
           this.pagoServices.pago=pago;
         }
       });
@@ -123,10 +125,12 @@ export class CarteraPage extends BasePage implements OnInit {
     //para que facturaChecked solo se dispare con el checkbox no al dar click en range
     this.docChecked=true;
   }
- 
   facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex){
-    if(!this.docChecked) //cuando se da click en el rango por alguna rara razón entra a esta función
+    if(!this.docChecked){ //cuando se da click en el rango por alguna rara razón entra a esta función
+      console.log("entro check factura");
       return;
+    } 
+      
     this.docChecked=false;
     
     let document=ranges[rangeIndex].docs[docIndex];
@@ -149,6 +153,7 @@ export class CarteraPage extends BasePage implements OnInit {
         this.processPayDocument(document,antDocument, nextDocument, document.selected);
       }
     }
+    this.setTotalAPagar();
   }
   getAntDocument(ranges, rangeIndex, docIndex){
     let antDocument=null;
@@ -174,8 +179,9 @@ export class CarteraPage extends BasePage implements OnInit {
       if(selected){
         this.pagoServices.pago.facturasAPagar.push(document);
       }else{
+        console.log("Quitar factura");
         //quito la factura
-        this.pagoServices.pago.facturasAPagar=this.pagoServices.pago.facturasAPagar.filter(doc=>doc!=document);
+        this.pagoServices.pago.facturasAPagar=this.pagoServices.pago.facturasAPagar.filter(doc=>doc.numDoc!=document.numDoc);
       }
     }
   }

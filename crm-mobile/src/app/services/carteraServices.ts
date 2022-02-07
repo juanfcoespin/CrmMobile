@@ -77,11 +77,9 @@ export class CarteraServices {
               doc.date=c.FechaDocumento;
               doc.dueDate=c.FechaVencimiento;
               doc.tipoDocumento=c.TipoDocumento;
-              doc = this.getCacheDocState(doc);
-              doc.habilitado=false;
+              doc = this.getCacheDocState(doc); //para habilitar el siguiente documento para edición
               doc.retenciones=c.Retenciones;
               doc.pagos=c.Pagos;
-              doc.porcentajeProntoPago=0;
               obj.docs.push(doc);
               
               obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
