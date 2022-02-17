@@ -24,6 +24,7 @@ export class PagoPage extends BasePage implements OnInit {
   isEditingTipoPago: boolean=false;
   currentTipoPago: TipoPagoMsg=new TipoPagoMsg();
   bancosJB: any[]=[];
+  puedeRegistrarPago:boolean=true;
   constructor(public a: AlertController, private pagoServices: PagoServices,
      public notificatioService: NotificationServices, public catalogService: CatalogServices,
      public photoService: PhotoService, private route: Router, private cs: ClientServices) {
@@ -123,12 +124,13 @@ export class PagoPage extends BasePage implements OnInit {
       this.show("El monto del pago no puede ser superior al valor total de las facturas!!",'Advertencia');
       return false;
     }
-    const sumaPagos=this.pagoServices.pago.totalPagado+tipoPago.monto;
-    if(NumberUtils.round(sumaPagos,2) > NumberUtils.round(this.pagoServices.pago.totalAPagar,2)){
-      this.show("La suma de los pagos no puede ser superior al valor total de las facturas!!",'Advertencia');
-      return false;
+    if(!this.isEditingTipoPago){
+      const sumaPagos=this.pagoServices.pago.totalPagado+tipoPago.monto;
+      if(NumberUtils.round(sumaPagos,2) > NumberUtils.round(this.pagoServices.pago.totalAPagar,2)){
+        this.show("La suma de los pagos no puede ser superior al valor total de las facturas!!",'Advertencia');
+        return false;
+      }
     }
-    
     if(!this.isEditingTipoPago && this.tieneTipoPago(tipoPago.tipoPago)){
       this.show("Ya está registrado el tipo pago: "+tipoPago.tipoPago+"!!");
       this.cancelEditTipoPago();
@@ -198,7 +200,6 @@ export class PagoPage extends BasePage implements OnInit {
         this.pagoServices.pago.tiposPago[id]=tipoPago;
 
       }else{
-        tipoPago.set
         this.pagoServices.pago.tiposPago.push(tipoPago);
       }
       this.cancelEditTipoPago();
@@ -207,6 +208,7 @@ export class PagoPage extends BasePage implements OnInit {
   editTipoPago(tp){
     this.currentTipoPago=ObjectUtils.getObjectCopy(tp);
     this.isEditingTipoPago=true;
+    this.puedeRegistrarPago=true;
   }
   deleteTipoPago(tipoPago){
     let id=this.pagoServices.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
@@ -219,7 +221,7 @@ export class PagoPage extends BasePage implements OnInit {
     this.setBancoTxt();
     PagoMsg.setTotalPagado(this.pagoServices.pago);
     this.setMontoTipoPago();
-    console.log(this.pagoServices.pago.tiposPago);
+    this.puedeRegistrarPago=this.pagoServices.pago.totalPagado<this.pagoServices.pago.totalAPagar;
   }
   setMontoTipoPago(){
     this.currentTipoPago.monto=this.pagoServices.pago.totalAPagar-this.pagoServices.pago.totalPagado;

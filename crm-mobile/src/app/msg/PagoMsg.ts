@@ -20,6 +20,7 @@ export class PagoMsg extends CacheItemMsg{
         me.totalAPagar=0;
         me.facturasAPagar.forEach(fact=>{
             me.totalAPagar+= DocCarteraMsg.getToPayMasProntoPago(fact);
+            me.totalAPagar=NumberUtils.round(me.totalAPagar,2);
         });
         if(me.totalAPagar<0)
             me.totalAPagar=0;
