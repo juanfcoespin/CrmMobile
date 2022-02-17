@@ -9,6 +9,7 @@ import { StorageServices } from 'src/app/services/storageService';
 import { Router } from '@angular/router';
 import { VendorServices } from 'src/app/services/vendorServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { LoginServices } from 'src/app/services/loginServices';
 
 @Component({
   selector: 'app-first-login',
@@ -32,7 +33,7 @@ export class FirstLoginPage extends BasePage implements OnInit {
     ac:AlertController, networkService: NetworkServices, 
     private fb: FormBuilder, private http: HttpClient,
     private storageService: StorageServices, private router: Router,
-    private vendorService: VendorServices,
+    private vendorService: VendorServices, private loginService: LoginServices,
     catalogService: CatalogServices) { 
       super(ac);
       this.initForms();
@@ -84,20 +85,19 @@ export class FirstLoginPage extends BasePage implements OnInit {
     if(!this.validLogin())
       return;
     this.busy=true;
-    const url=ConfigUtils.getUrlFromEndPointName('login');
-    this.http.post<any>(url,this.loginForm.value).subscribe(resp=>{
-        console.log(resp);
-        this.busy=false;
-        if(resp && (this.isAdmin(resp) || resp.IdVendor>0)) //is a vendor profile
-          this.saveVendor(resp);
-        else
-          this.show('Usuario no registrado en el sistema, o contraseña incorrecta!!')
-      },error=>{
-        console.log('error first login');
-        console.log(error);
-        this.busy=false;
-        this.show("Error de comunicación, intente mas tarde: ",'Error');
-      });
+    this.loginService.login(this.loginForm.value).subscribe(resp=>{
+      console.log(resp);
+      this.busy=false;
+      if(resp && (this.isAdmin(resp) || resp.IdVendor>0)) //is a vendor profile
+        this.saveVendor(resp);
+      else
+        this.show('Usuario no registrado en el sistema, o contraseña incorrecta!!')
+    },error=>{
+      console.log('error first login');
+      console.log(error);
+      this.busy=false;
+      this.show("Error de comunicación, intente mas tarde: ",'Error');
+    });
   }
   isAdmin(resp){
     if(resp && resp.Perfiles){

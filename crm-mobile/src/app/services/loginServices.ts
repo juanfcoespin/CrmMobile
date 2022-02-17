@@ -1,0 +1,21 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { ConfigUtils } from '../utils/configUtils';
+
+enum eDocType{
+    factura="Factura",
+    notaCredito="Nota Credito",
+}
+@Injectable()
+export class LoginServices {
+  constructor(
+    public http: HttpClient
+  ){
+
+  }
+  login(me):Observable<any>{
+    const url=ConfigUtils.getUrlFromEndPointName('login');
+    return this.http.post<any>(url,me);
+  }
+}

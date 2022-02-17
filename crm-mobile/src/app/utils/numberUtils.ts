@@ -20,4 +20,8 @@ export class NumberUtils {
         
         return ms;
       }
+    static round(me, numDecimales){
+      const ms=Number(me).toFixed(numDecimales);
+      return Number(ms);
+    }
 }

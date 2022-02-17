@@ -1,3 +1,4 @@
+import { NumberUtils } from "../utils/numberUtils";
 import { BaseTxObj } from "./baseTxObj";
 import { CacheItemMsg } from "./CacheItemMsg";
 import { DocCarteraMsg } from "./carteraMsg";
@@ -27,6 +28,7 @@ export class PagoMsg extends CacheItemMsg{
         me.totalPagado=0;
         if(me.tiposPago && me.tiposPago.length>0){
             me.tiposPago.forEach(tp=>me.totalPagado+=tp.monto);
+            me.totalPagado=NumberUtils.round(me.totalPagado,2);
         }
     }
 }

@@ -12,7 +12,7 @@ export class DocCarteraMsg{
     editedFromCache:boolean;
     isOnCache: boolean;
     pagado: number=0;
-    retenciones: any={};
+    retenciones: any[]=[];
     pagos: any={};
     porcentajeProntoPago: number=0;
     otroPorcentajeProntoPago: number=0;
@@ -28,5 +28,11 @@ export class DocCarteraMsg{
     static getToPayMasProntoPago(me):number{
         me.toPayMasProntoPago= me.toPay - me.toPay*(DocCarteraMsg.getPorcentajePP(me)/100);;
         return me.toPayMasProntoPago;
+    }
+    getMontoRetenciones(){
+        let ms=0;
+        if(this.retenciones)
+        this.retenciones.forEach(ret=>ms+=ret.Valor);
+        return ms;
     }
 }

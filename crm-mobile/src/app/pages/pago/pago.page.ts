@@ -119,9 +119,13 @@ export class PagoPage extends BasePage implements OnInit {
       this.show("Debe registrar el monto del pago!!");
       return false;
     }
-    let diffMonto= Math.abs(tipoPago.monto-this.pagoServices.pago.totalAPagar);
-    if(diffMonto>=1){
+    if(NumberUtils.round(tipoPago.monto,2) > NumberUtils.round(this.pagoServices.pago.totalAPagar,2)){
       this.show("El monto del pago no puede ser superior al valor total de las facturas!!",'Advertencia');
+      return false;
+    }
+    const sumaPagos=this.pagoServices.pago.totalPagado+tipoPago.monto;
+    if(NumberUtils.round(sumaPagos,2) > NumberUtils.round(this.pagoServices.pago.totalAPagar,2)){
+      this.show("La suma de los pagos no puede ser superior al valor total de las facturas!!",'Advertencia');
       return false;
     }
     

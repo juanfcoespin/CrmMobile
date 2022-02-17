@@ -6,7 +6,7 @@
       <tr>
         <td width="100%">
           <ion-label position="floating">Pin de acceso</ion-label>
-          <ion-input [type]="hide ? 'password' : 'text'" [(ngModel)]="pin"></ion-input>
+          <ion-input [type]="hide ? 'password' : 'text'" [(ngModel)]="pin" (keyup.enter)="login()"></ion-input>
         </td>
         <td valign="bottom">
           <ion-button (click)="hide=!hide;" fill="clear">

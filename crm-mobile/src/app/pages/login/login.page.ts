@@ -65,7 +65,7 @@ export class LoginPage extends BasePage implements OnInit {
       this.busy=false;
     });
   }
-  ngOnInit() {  }
+  ngOnInit() { }
 
   login(){
     if(this.valid()){
@@ -74,6 +74,11 @@ export class LoginPage extends BasePage implements OnInit {
       else
         this.show('El pin ingresado es incorrecto!!');
     }
+  }
+  redondear(){
+    console.log(this.pin);
+    const resp=Number(this.pin).toFixed(4);//Math.round(this.pin);
+    console.log(resp);
   }
   valid(){
     if(!this.pin){

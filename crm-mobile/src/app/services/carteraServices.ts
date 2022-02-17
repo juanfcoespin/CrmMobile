@@ -5,6 +5,7 @@ import { DocCarteraMsg } from '../msg/carteraMsg';
 import { NotificationServices } from './notificationServices';
 import { PagoMsg } from '../msg/PagoMsg';
 import { CatalogServices } from './catalogServices';
+import { NumberUtils } from '../utils/numberUtils';
 
 enum eDocType{
     factura="Factura",
@@ -80,8 +81,11 @@ export class CarteraServices {
               doc = this.getCacheDocState(doc); //para habilitar el siguiente documento para edición
               doc.retenciones=c.Retenciones;
               doc.pagos=c.Pagos;
-              obj.docs.push(doc);
-              
+              doc.toPayMasProntoPago=DocCarteraMsg.getToPayMasProntoPago(doc);
+              const retenciones=doc.getMontoRetenciones();
+              if(NumberUtils.round(doc.toPayMasProntoPago,2) > 
+                NumberUtils.round(retenciones,2))//si el saldo no es la retención
+                obj.docs.push(doc);
               obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
                 if(a.numDoc>b.numDoc)
                   return 1;
@@ -96,7 +100,7 @@ export class CarteraServices {
     ms.forEach(tipoDocumento=>{
       if( (tipoDocumento.docType=='Factura' || tipoDocumento.docType=='Cheque Protestado') && tipoDocumento.ranges){
         let firstDoc=tipoDocumento.ranges[0].docs[0];
-        if(!firstDoc.isOnCache)
+        if(firstDoc && !firstDoc.isOnCache)
           firstDoc.habilitado=true;
       }
     });

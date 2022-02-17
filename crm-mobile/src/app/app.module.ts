@@ -29,6 +29,7 @@ import { PagoServices } from './services/pagoServices';
 import { CarteraServices } from './services/carteraServices';
 import { ObjectUtils } from './utils/objectUtils';
 import { ReaccionServices } from './services/reaccionServices';
+import { LoginServices } from './services/loginServices';
 
 
 @NgModule({
@@ -61,7 +62,8 @@ import { ReaccionServices } from './services/reaccionServices';
     NumberUtils,
     ObjectUtils,
     CarteraServices,
-    ReaccionServices
+    ReaccionServices,
+    LoginServices
   ],
   bootstrap: [AppComponent]
 })
