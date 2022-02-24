@@ -29,10 +29,10 @@ export class DocCarteraMsg{
         me.toPayMasProntoPago= me.toPay - me.toPay*(DocCarteraMsg.getPorcentajePP(me)/100);;
         return me.toPayMasProntoPago;
     }
-    getMontoRetenciones(){
+    static getMontoRetenciones(me){
         let ms=0;
-        if(this.retenciones)
-        this.retenciones.forEach(ret=>ms+=ret.Valor);
+        if(me.retenciones)
+        me.retenciones.forEach(ret=>ms+=ret.Valor);
         return ms;
     }
 }

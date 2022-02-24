@@ -46,20 +46,16 @@
               </ion-checkbox>
             </div>
             <app-pago-item [doc]="doc"></app-pago-item>
-            <div *ngIf="doc.selected" style="text-align: right; padding-left:30px">
-              <ion-list>
-                <ion-radio-group [(ngModel)] ="doc.porcentajeProntoPago" (ionChange)="setTotalAPagar()">
-                  <ion-row>% Descuento Pronto Pago:</ion-row>
-                  <ion-row>
-                    <ion-col *ngFor="let porcentage of comunPorcentajesProntoPago">
-                      <ion-item class="ion-no-padding" style="--inner-padding-end: 0 !important;">
-                        <ion-radio value="{{porcentage.value}}"></ion-radio>
-                        <ion-label>{{porcentage.label}}</ion-label>
-                      </ion-item>
-                    </ion-col>
-                  </ion-row>
-                </ion-radio-group>
-              </ion-list>
+            <div *ngIf="doc.selected" style="padding-left:30px">
+              <span>% Descuento Pronto Pago:</span>
+              <ion-radio-group [(ngModel)] ="doc.porcentajeProntoPago" (ionChange)="setTotalAPagar()">
+                <ion-list lines="none" id="contenedor">
+                  <ion-item *ngFor="let porcentage of comunPorcentajesProntoPago" style="--inner-padding-end: 0 !important;"  >
+                    <ion-radio value="{{porcentage.value}}"></ion-radio>
+                    <ion-label>{{porcentage.label}}</ion-label>
+                  </ion-item>
+                </ion-list>
+              </ion-radio-group>
               <ion-item *ngIf="doc.porcentajeProntoPago == -1">
                 <ion-label>Valor:</ion-label>
                 <ion-select placeholder="Seleccione" [(ngModel)]="doc.otroPorcentajeProntoPago" (ionChange)="setTotalAPagar()">

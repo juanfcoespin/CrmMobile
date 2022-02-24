@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { StorageServices } from 'src/app/services/storageService';
 import { BasePage } from '../basePage';
-import { AlertController } from '@ionic/angular';
+import { AlertController, IonInput } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { VendorServices } from 'src/app/services/vendorServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
@@ -20,7 +20,10 @@ export class LoginPage extends BasePage implements OnInit {
   catalogMessage: string='Preparando Sincronización de catálogos';
   busy:boolean=false;
   vendorName:string;
-  
+
+  //@ViewChild("inputPin") inputPin;
+  @ViewChild('inputPin', { static: false }) inputPin: IonInput;
+
   constructor(ac:AlertController, private storageService: StorageServices,
               private route: Router, private vendorService: VendorServices,
               private catalogService: CatalogServices
@@ -66,6 +69,10 @@ export class LoginPage extends BasePage implements OnInit {
     });
   }
   ngOnInit() { }
+  ionViewWillEnter(){
+    //set autofocus on ionInput "inputPin"
+    setTimeout(() => this.inputPin.setFocus(), 300);
+  }
 
   login(){
     if(this.valid()){

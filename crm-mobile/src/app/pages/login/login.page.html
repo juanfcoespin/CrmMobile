@@ -6,7 +6,7 @@
       <tr>
         <td width="100%">
           <ion-label position="floating">Pin de acceso</ion-label>
-          <ion-input [type]="hide ? 'password' : 'text'" [(ngModel)]="pin" (keyup.enter)="login()"></ion-input>
+          <ion-input #inputPin autofocus="true" [type]="hide ? 'password' : 'text'" [(ngModel)]="pin" (keyup.enter)="login()"></ion-input>
         </td>
         <td valign="bottom">
           <ion-button (click)="hide=!hide;" fill="clear">
@@ -17,7 +17,7 @@
     </table>
   </ion-item>
   <div style="padding-top: 40px;"></div>
-  <ion-button *ngIf="!busy" expand="block" fill="clear" (click)="login();">
+  <ion-button *ngIf="!busy" expand="block" fill="clear" (click)="login(inputPin);">
     Ingresar
   </ion-button>
   <!-- <ion-button  expand="block" fill="clear" (click)="test();">

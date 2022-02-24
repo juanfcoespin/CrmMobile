@@ -1,4 +1,5 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { IonSearchbar } from '@ionic/angular';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { ClientServices } from 'src/app/services/clientServices';
 import { ArrayUtils } from 'src/app/utils/arrayUtils';
@@ -13,7 +14,7 @@ export class SearchClientPage implements OnInit {
   clientsResp: any[]=[];
   showClientInfo: boolean=true;
   @Output() onClick: EventEmitter<any> = new EventEmitter()
-
+  @ViewChild("clientInput",{static: false}) clientInput: IonSearchbar;
   constructor(public cs: ClientServices,catalogServices: CatalogServices) { 
     var catalogClients=catalogServices.getCatalogByName('clients');
     this.clients=catalogClients;
@@ -26,8 +27,17 @@ export class SearchClientPage implements OnInit {
       }
     });
   }
-
+  ionViewWillEnter() {
+    this.setAutoFocus();
+  }
+  
   ngOnInit() {
+    
+  }
+  setAutoFocus(){
+    console.log('entro a cliente');
+    //setAutoFocus on search bar "clientInput";
+    setTimeout(() => this.clientInput.setFocus(), 300);
   }
   showResult(){
     if(!this.clientsResp || this.clientsResp.length == 0)

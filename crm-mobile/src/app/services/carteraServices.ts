@@ -82,9 +82,9 @@ export class CarteraServices {
               doc.retenciones=c.Retenciones;
               doc.pagos=c.Pagos;
               doc.toPayMasProntoPago=DocCarteraMsg.getToPayMasProntoPago(doc);
-              const retenciones=doc.getMontoRetenciones();
+              const sumRetenciones=DocCarteraMsg.getMontoRetenciones(doc);
               if(NumberUtils.round(doc.toPayMasProntoPago,2) > 
-                NumberUtils.round(retenciones,2))//si el saldo no es la retención
+                NumberUtils.round(sumRetenciones,2))//si el saldo no es la retención
                 obj.docs.push(doc);
               obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
                 if(a.numDoc>b.numDoc)
