@@ -26,7 +26,8 @@ export class DocCarteraMsg{
         return me.porcentajePP;
     }
     static getToPayMasProntoPago(me):number{
-        me.toPayMasProntoPago= me.toPay - me.toPay*(DocCarteraMsg.getPorcentajePP(me)/100);;
+        //El pronto pago se aplica al total de la factura
+        me.toPayMasProntoPago= me.toPay - me.total*(DocCarteraMsg.getPorcentajePP(me)/100);;
         return me.toPayMasProntoPago;
     }
     static getMontoRetenciones(me){
