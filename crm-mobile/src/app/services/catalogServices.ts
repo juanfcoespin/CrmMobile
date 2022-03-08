@@ -15,7 +15,8 @@ export class CatalogServices{
         {name: "Clientes", catalogName: 'clients', busy: false, data:null, date: null, requireVendor:true},
         {name: "Productos", catalogName: 'products', busy: false, data:null, date: null, requireVendor:false},
         {name: "Bancos", catalogName: 'banks', busy: false, data:null, date: null, requireVendor:false},
-        {name: "Pedidos", catalogName: 'syncOrders', busy: false, data:null, date: null, requireVendor:true}
+        {name: "Pedidos", catalogName: 'syncOrders', busy: false, data:null, date: null, requireVendor:true},
+        {name: "Reacciones", catalogName: 'catalogReacciones', busy: false, data:null, date: null, requireVendor:false}
       ];
     online: boolean=false;
     //syncOrders

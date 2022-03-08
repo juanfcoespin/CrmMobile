@@ -37,6 +37,10 @@ const conf=[
             {
                 "endPointName": "reacciones",
                 "url": "http://services.jbp.com.ec/api/reacciones/"
+            },
+            {
+                "endPointName": "catalogReacciones",
+                "url": "http://services.jbp.com.ec/api/reacciones/getCatalogos"
             }
         ]
     }
