@@ -8,15 +8,18 @@ import { ConfigPageRoutingModule } from './config-routing.module';
 
 import { ConfigPage } from './config.page';
 import { SyncCatalogsPage } from '../configPages/sync-catalogs/sync-catalogs.page';
-import { ConfigVendorPage } from '../configPages/config-vendor/config-vendor.page';
+import { ConfigVendorPageModule } from '../configPages/config-vendor/config-vendor.module';
+import { SyncCatalogsPageModule } from '../configPages/sync-catalogs/sync-catalogs.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    ConfigPageRoutingModule
+    ConfigPageRoutingModule,
+    ConfigVendorPageModule,
+    SyncCatalogsPageModule
   ],
-  declarations: [ConfigPage, SyncCatalogsPage, ConfigVendorPage]
+  declarations: [ConfigPage]
 })
 export class ConfigPageModule {}

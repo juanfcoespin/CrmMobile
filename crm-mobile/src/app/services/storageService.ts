@@ -37,17 +37,18 @@ export class StorageServices{
     }
     async prepareGetObject(key: string) {
         let ms=null;
-        try {
+        //try {
+            await this.storage.create();
             let result = await this.storage.get(key);
             if (result != null) {
                 ms=JSON.parse(result);
             }
             this.valueArrive.next(ms);
-        }catch (reason) {
+        /*}catch (reason) {
             this.error=reason;
             console.log('error from storage services');
             console.log(this.error);
-        }
+        }*/
     }
     async prepareGetObject2(key: string) {
         let ms=null;

@@ -5,17 +5,20 @@ import { IonicModule } from '@ionic/angular';
 import { ClientPageRoutingModule } from './client-routing.module';
 import { ClientPage } from './client.page';
 import { MenuItemComponent } from 'src/app/components/menu-item/menu-item.component';
-import { ClientInfoComponent } from 'src/app/components/client-info/client-info.component';
-import { LoadingComponent } from 'src/app/components/loading/loading.component';
-import { SearchClientPage } from 'src/app/components/search-client/search-client.page';
+import { ClientInfoModule } from 'src/app/components/client-info/client-info.module';
+import { LoadingModule } from 'src/app/components/loading/loading.module';
+import { SearchClientPageModule } from 'src/app/components/search-client/search-client.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    ClientPageRoutingModule
+    ClientPageRoutingModule,
+    ClientInfoModule,
+    LoadingModule,
+    SearchClientPageModule
   ],
-  declarations: [ClientPage, MenuItemComponent, ClientInfoComponent, LoadingComponent, SearchClientPage]
+  declarations: [ClientPage, MenuItemComponent]
 })
 export class ClientPageModule {}

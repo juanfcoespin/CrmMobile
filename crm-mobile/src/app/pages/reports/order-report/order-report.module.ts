@@ -1,14 +1,11 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
 import { IonicModule } from '@ionic/angular';
-
 import { OrderReportPageRoutingModule } from './order-report-routing.module';
-
 import { OrderReportPage } from './order-report.page';
-import { SearchClientPage } from 'src/app/components/search-client/search-client.page';
-import { ClientInfoComponent } from 'src/app/components/client-info/client-info.component';
+import { ClientInfoModule } from 'src/app/components/client-info/client-info.module';
+import { SearchClientPageModule } from 'src/app/components/search-client/search-client.module';
 
 
 @NgModule({
@@ -16,8 +13,10 @@ import { ClientInfoComponent } from 'src/app/components/client-info/client-info.
     CommonModule,
     FormsModule,
     IonicModule,
-    OrderReportPageRoutingModule
+    OrderReportPageRoutingModule,
+    ClientInfoModule,
+    SearchClientPageModule
   ],
-  declarations: [OrderReportPage, SearchClientPage, ClientInfoComponent]
+  declarations: [OrderReportPage]
 })
 export class OrderReportPageModule {}

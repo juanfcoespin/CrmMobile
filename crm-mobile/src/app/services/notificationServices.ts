@@ -8,9 +8,7 @@ import { ClientServices } from './clientServices';
 import { NetworkServices } from './networkServices';
 import { HttpClient } from '@angular/common/http';
 import { ConfigUtils } from '../utils/configUtils';
-import { CarteraServices } from './carteraServices';
 import { CatalogServices } from './catalogServices';
-import { ThrowStmt } from '@angular/compiler';
 
 
 @Injectable()

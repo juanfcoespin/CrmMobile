@@ -31,7 +31,7 @@ export class CarteraPage extends BasePage implements OnInit {
 
   constructor(ac:AlertController, private catalogService: CatalogServices,
               public carteraService: CarteraServices, private storageService: StorageServices,
-              private clientService: ClientServices, private pagoServices: PagoServices,
+              public clientService: ClientServices, public pagoServices: PagoServices,
               public notificationService:NotificationServices, private route: Router) {
     super(ac);
     this.setCarteraCatalog();
