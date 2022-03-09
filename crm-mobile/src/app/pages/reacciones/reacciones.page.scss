@@ -2,3 +2,21 @@
     color: red;
     font-size: 12px;
 }
+/*ion-accordion.accordion-expanding ion-item[slot="header"],
+ion-accordion.accordion-expanded ion-item[slot="header"]{
+    --color: red;
+}*/
+/*
+ion-accordion.accordion-collapsed ion-item[slot="header"],
+ion-accordion.accordion-collaping ion-item[slot="header"],
+ion-accordion.accordion-expanded ion-item[slot="header"],
+ion-accordion.accordion-expanding ion-item[slot="header"]{
+    font-size: 20px;
+    font-weight: bold;
+}*/
+
+ion-item[slot="header"]{
+    font-size: 20px;
+    font-weight: bold;
+}
+

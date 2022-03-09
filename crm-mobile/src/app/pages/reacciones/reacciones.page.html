@@ -1,107 +1,130 @@
 <ion-content>
-  <form [formGroup]="frm">
-    <ion-item>
-      <ion-label position="floating">Nombres (*)</ion-label>
-      <ion-input formControlName="nombres" required></ion-input>
-      <span class="error" *ngIf="isSubmitted && frm.controls.nombres.errors?.required">
-        *Los Nombres son requeridos
-      </span>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Apellidos (*)</ion-label>
-      <ion-input formControlName="apellidos"></ion-input>
-      <span class="error" *ngIf="isSubmitted && frm.controls.apellidos.errors?.required">
-        *Los Apellidos son requeridos
-      </span>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Sexo (*)</ion-label>
-      <ion-select formControlName="sexo" okText="Aceptar" cancelText="Cancelar">
-        <ion-select-option value="m">Masculino</ion-select-option>
-        <ion-select-option value="f">Femenino</ion-select-option>
-      </ion-select>
-      <span class="error" *ngIf="isSubmitted && frm.controls.sexo.errors?.required">
-        *El Campo sexo es requerido
-      </span>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Rango Edad (*)</ion-label>
-      <ion-select formControlName="rangoEdad" okText="Aceptar" cancelText="Cancelar">
-        <ion-select-option *ngFor="let rango of this.catalog.rangoEdad" value="{{rango.id}}">{{rango.name}}</ion-select-option>
-      </ion-select>
-      <span class="error" *ngIf="isSubmitted && frm.controls.rangoEdad.errors?.required">
-        *El Rango de Edad es requerido
-      </span>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Peso (Kg)</ion-label>
-      <ion-input type="number" formControlName="pesoKg"></ion-input>
-      <span class="error" *ngIf="isSubmitted && (frm.controls.pesoKg.errors?.max || frm.controls.pesoKg.errors?.min)">
-        *El rango de peso permitido es de 0 a 200 kg.
-      </span>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Altura (cm)</ion-label>
-      <ion-input type="number" formControlName="alturaCm"></ion-input>
-      <span class="error" *ngIf="isSubmitted && (frm.controls.alturaCm.errors?.max || frm.controls.alturaCm.errors?.min)">
-        *El rango de altura permitido es de 0 a 250 cm.
-      </span>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Quién ha padecido la reacción adversa? (*)</ion-label>
-      <ion-select formControlName="quienPadecioReaccion" okText="Aceptar" cancelText="Cancelar">
-        <ion-select-option *ngFor="let valor of this.catalog.quienPadecioReaccion" value="{{valor.id}}">{{valor.name}}</ion-select-option>
-      </ion-select>
-      <span class="error" *ngIf="isSubmitted && frm.controls.quienPadecioReaccion.errors?.required">
-        *Este campo es requerido
-      </span>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Padece otra enfermedad?</ion-label>
-      <ion-select formControlName="padeceOtraEnfermedad" okText="Aceptar" cancelText="Cancelar">
-        <ion-select-option value="true">Si</ion-select-option>
-        <ion-select-option value="false">No</ion-select-option>
-      </ion-select>
-    </ion-item>
-    <ion-item *ngIf="this.frm.value.padeceOtraEnfermedad">
-      <ion-label position="floating">Otra Enfermedad</ion-label>
-      <ion-input formControlName="otraEnfermedad"></ion-input>
-    </ion-item>
-    <ion-button expand="block" fill="clear" (click)="guardarReaccion();" >Siguiente</ion-button>
+  
     <ion-accordion-group value="numbers">
-      <ion-accordion value="colors">
+      <ion-accordion value="paciente">
         <ion-item slot="header">
-          <ion-label>Colors</ion-label>
+          <ion-label>Paciente</ion-label>
         </ion-item>
-    
         <ion-list slot="content">
-          <ion-item>
-            <ion-label>Red</ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label>Green</ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label>Blue</ion-label>
-          </ion-item>
+          <form [formGroup]="frm">
+            <ion-item>
+              <ion-label position="floating">Nombres (*)</ion-label>
+              <ion-input formControlName="nombres" required></ion-input>
+              <span class="error" *ngIf="isSubmitted && frm.controls.nombres.errors?.required">
+                *Los Nombres son requeridos
+              </span>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Apellidos (*)</ion-label>
+              <ion-input formControlName="apellidos"></ion-input>
+              <span class="error" *ngIf="isSubmitted && frm.controls.apellidos.errors?.required">
+                *Los Apellidos son requeridos
+              </span>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Sexo (*)</ion-label>
+              <ion-select formControlName="sexo" okText="Aceptar" cancelText="Cancelar">
+                <ion-select-option value="m">Masculino</ion-select-option>
+                <ion-select-option value="f">Femenino</ion-select-option>
+              </ion-select>
+              <span class="error" *ngIf="isSubmitted && frm.controls.sexo.errors?.required">
+                *El Campo sexo es requerido
+              </span>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Rango Edad (*)</ion-label>
+              <ion-select formControlName="rangoEdad" okText="Aceptar" cancelText="Cancelar">
+                <ion-select-option *ngFor="let rango of this.catalog.rangoEdad" value="{{rango.id}}">{{rango.name}}</ion-select-option>
+              </ion-select>
+              <span class="error" *ngIf="isSubmitted && frm.controls.rangoEdad.errors?.required">
+                *El Rango de Edad es requerido
+              </span>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Peso (Kg)</ion-label>
+              <ion-input type="number" formControlName="pesoKg"></ion-input>
+              <span class="error" *ngIf="isSubmitted && (frm.controls.pesoKg.errors?.max || frm.controls.pesoKg.errors?.min)">
+                *El rango de peso permitido es de 0 a 200 kg.
+              </span>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Altura (cm)</ion-label>
+              <ion-input type="number" formControlName="alturaCm"></ion-input>
+              <span class="error" *ngIf="isSubmitted && (frm.controls.alturaCm.errors?.max || frm.controls.alturaCm.errors?.min)">
+                *El rango de altura permitido es de 0 a 250 cm.
+              </span>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Quién ha padecido la reacción adversa? (*)</ion-label>
+              <ion-select formControlName="quienPadecioReaccion" okText="Aceptar" cancelText="Cancelar">
+                <ion-select-option *ngFor="let valor of this.catalog.quienPadecioReaccion" value="{{valor.id}}">{{valor.name}}</ion-select-option>
+              </ion-select>
+              <span class="error" *ngIf="isSubmitted && frm.controls.quienPadecioReaccion.errors?.required">
+                *Este campo es requerido
+              </span>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Padece otra enfermedad?</ion-label>
+              <ion-select formControlName="padeceOtraEnfermedad" okText="Aceptar" cancelText="Cancelar">
+                <ion-select-option value="true">Si</ion-select-option>
+                <ion-select-option value="false">No</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item *ngIf="this.frm.value.padeceOtraEnfermedad">
+              <ion-label position="floating">Otra Enfermedad</ion-label>
+              <ion-input formControlName="otraEnfermedad"></ion-input>
+            </ion-item>
+          </form>
         </ion-list>
+        
       </ion-accordion>
-      <ion-accordion value="shapes">
+      <ion-accordion value="medicamentos">
         <ion-item slot="header">
-          <ion-label>Shapes</ion-label>
+          <ion-label>Medicamentos</ion-label>
         </ion-item>
         <ion-list slot="content">
-          <ion-item>
-            <ion-label>Circle</ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label>Triangle</ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label>Square</ion-label>
-          </ion-item>
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                Via Administracion
+              </ion-col>
+            </ion-row>
+            <ion-row *ngFor="let medicamento of this.medicamentos.value">
+              <ion-col>
+                {{medicamento.viaAdministracion}}
+              </ion-col>
+              <ion-col>
+                <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editMedicamento(medicamento)"></ion-icon>
+              </ion-col>
+              <ion-col>
+                <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteMedicamento(medicamento)"></ion-icon>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+          <form [formGroup]="frmCurrentMedicamento">
+            <ion-item>
+              <ion-label position="floating">Para que utilizó el medicamento? (*)</ion-label>
+              <ion-input formControlName="paraQueUtilizo" required></ion-input>
+              <span class="error" *ngIf="isSubmitted && frmCurrentMedicamento.controls.paraQueUtilizo.errors?.required">
+                *Requerido
+              </span>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Via de administración (*)</ion-label>
+              <ion-select formControlName="viaAdministracion" okText="Aceptar" cancelText="Cancelar">
+                <ion-select-option *ngFor="let valor of this.catalog.viaAdministracion" value="{{valor.id}}">{{valor.name}}</ion-select-option>
+              </ion-select>
+              <span class="error" *ngIf="isSubmitted && frmCurrentMedicamento.controls.viaAdministracion.errors?.required">
+                *Este campo es requerido
+              </span>
+            </ion-item>
+          </form>
+          <ion-button expand="block" fill="clear" (click)="guardarMedicamento();" >Agregar Medicamento</ion-button>
         </ion-list>
       </ion-accordion>
     </ion-accordion-group>
-  </form>
+    
+    <ion-button expand="block" (click)="guardarReaccion();" >Guardar</ion-button>
+    
+  
 </ion-content>

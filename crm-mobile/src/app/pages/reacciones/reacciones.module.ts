@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { ReaccionesPageRoutingModule } from './reacciones-routing.module';
 
 import { ReaccionesPage } from './reacciones.page';
+import { BrowserModule } from '@angular/platform-browser';
 
 @NgModule({
   imports: [
@@ -14,7 +15,7 @@ import { ReaccionesPage } from './reacciones.page';
     FormsModule,
     IonicModule,
     ReactiveFormsModule,
-    ReaccionesPageRoutingModule
+    ReaccionesPageRoutingModule,
   ],
   declarations: [ReaccionesPage]
 })

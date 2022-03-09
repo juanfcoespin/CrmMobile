@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators} from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import { AlertController } from '@ionic/angular';
 import { ReaccionesMsg } from 'src/app/msg/regReaccionesMsg';
 import { BasePage } from '../basePage';
@@ -16,6 +16,7 @@ import { CatalogServices } from 'src/app/services/catalogServices';
 })
 export class ReaccionesPage extends BasePage implements OnInit {
   frm: FormGroup;
+  frmCurrentMedicamento: FormGroup;
   catalog: any;
   isSubmitted:boolean = false;
   constructor(ac:AlertController, private fb: FormBuilder, 
@@ -31,12 +32,13 @@ export class ReaccionesPage extends BasePage implements OnInit {
         console.log(this.catalog);
       }
     });
-    this.initForm();
+    this.initForms();
+    console.log(this.medicamentos.value);
   }
   ngOnInit() {
     
   }
-  initForm(){
+  initForms(){
     this.frm = this.fb.group({
       nombres: [null, Validators.required],
       apellidos: [null, Validators.required],
@@ -53,10 +55,39 @@ export class ReaccionesPage extends BasePage implements OnInit {
       quienPadecioReaccion: [null, Validators.required],
       padeceOtraEnfermedad: false,
       otraEnfermedad:null,
+      medicamentos: this.fb.array([])
     });
+    this.frmCurrentMedicamento = this.getMedicamentoForm();
+  }
+  getMedicamentoForm(){
+    return this.fb.group({
+      paraQueUtilizo: [null, Validators.required],
+      viaAdministracion: [null, Validators.required],
+    });
+  }
+  get medicamentos(){
+    return this.frm.controls["medicamentos"] as FormArray;
   }
   get errorControl() {
     return this.frm.controls;
+  }
+  guardarMedicamento(){
+    if(!this.frmCurrentMedicamento.valid)
+      this.show('Por Favor registre los campos requeridos!!');
+    else{
+      var tmp=this.getMedicamentoForm();
+      tmp.patchValue(this.frmCurrentMedicamento.value);
+      this.medicamentos.push(tmp);
+      console.log(this.frm.value);
+      //se limpia
+      this.frmCurrentMedicamento.reset();
+    }
+  }
+  editMedicamento(medicamento){
+    this.frmCurrentMedicamento.patchValue(medicamento);
+  }
+  deleteMedicamento(medicamento){
+    //this.frmCurrentMedicamento.patchValue(medicamento);
   }
   guardarReaccion(){
     console.log(this.frm.value);
