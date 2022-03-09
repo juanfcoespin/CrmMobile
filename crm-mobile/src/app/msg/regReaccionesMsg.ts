@@ -1,7 +1,4 @@
-import { ThrowStmt } from "@angular/compiler";
 import { BaseTxObj } from "./baseTxObj";
-import { CacheItemMsg } from "./CacheItemMsg";
-import { DocCarteraMsg } from "./carteraMsg";
 
 export class ReaccionesMsg extends BaseTxObj{
     nombres: string;

@@ -1,0 +1,1 @@
+{"ast":null,"code":"import { PagoMsg } from '../msg/PagoMsg';\nexport class PagoServices {\n  constructor() {\n    this.clearPago();\n  }\n\n  clearPago() {\n    this.pago = new PagoMsg();\n  }\n\n}","map":null,"metadata":{},"sourceType":"module"}

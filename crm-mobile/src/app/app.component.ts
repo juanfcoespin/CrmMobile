@@ -31,7 +31,7 @@ export class AppComponent {
       private splashScreen: SplashScreen,
       private statusBar: StatusBar,
       public router: Router,
-      private orderService: OrderServices,
+      public orderService: OrderServices,
       private headerServices: HeaderServices
   ) {
     

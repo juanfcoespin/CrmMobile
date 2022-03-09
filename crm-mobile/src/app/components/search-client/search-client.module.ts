@@ -3,19 +3,20 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
-
-import { SearchClientPageRoutingModule } from './search-client-routing.module';
-
 import { SearchClientPage } from './search-client.page';
-import { ClientInfoComponent } from '../client-info/client-info.component';
+import { ClientInfoModule } from '../client-info/client-info.module';
 
 @NgModule({
+  declarations: [SearchClientPage],
   imports: [
     CommonModule,
     FormsModule,
-    IonicModule,
-    SearchClientPageRoutingModule
+    IonicModule.forRoot(), 
+    ClientInfoModule
   ],
-  declarations: [SearchClientPage, ClientInfoComponent]
+  exports: [
+    SearchClientPage
+  ]
+  
 })
 export class SearchClientPageModule {}

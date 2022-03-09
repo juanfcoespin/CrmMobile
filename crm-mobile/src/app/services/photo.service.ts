@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { Plugins, CameraResultType, Capacitor, FilesystemDirectory, 
-  CameraPhoto, CameraSource, CameraOptions } from '@capacitor/core';
+import { CameraResultType, CameraSource } from '@capacitor/camera';
+//import { Plugins, CameraResultType, Capacitor, FilesystemDirectory,   CameraPhoto, CameraSource, CameraOptions } from '@capacitor/core';
+import { Plugins} from '@capacitor/core';
 import { Observable, Subject } from 'rxjs';
 
 const { Camera, Filesystem, Storage } = Plugins;

@@ -9,7 +9,7 @@ import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { Network } from '@ionic-native/network/ngx';
-import {IonicStorageModule} from '@ionic/storage';
+import {IonicStorageModule} from '@ionic/storage-angular';
 import { NetworkServices } from './services/networkServices';
 import { HeaderComponent } from './components/header/header.component';
 import { HttpClientModule } from '@angular/common/http';
@@ -23,26 +23,40 @@ import { NotificationServices } from './services/notificationServices';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { VendorServices } from './services/vendorServices';
 import { CatalogServices } from './services/catalogServices';
-import { LoadingComponent } from './components/loading/loading.component';
 import { TabServices } from './services/tabServices';
 import { PagoServices } from './services/pagoServices';
 import { CarteraServices } from './services/carteraServices';
 import { ObjectUtils } from './utils/objectUtils';
 import { ReaccionServices } from './services/reaccionServices';
 import { LoginServices } from './services/loginServices';
+import { ClientInfoModule } from './components/client-info/client-info.module';
+import { LoadingModule } from './components/loading/loading.module';
+import { PagoItemModule } from './components/pago-item/pago-item.module';
+import { ProductInfoModule } from './components/product-info/product-info.module';
+import { SearchClientPageModule } from './components/search-client/search-client.module';
+import { ConfigVendorPageModule } from './pages/configPages/config-vendor/config-vendor.module';
+import { SyncCatalogsPageModule } from './pages/configPages/sync-catalogs/sync-catalogs.module';
 
 
 @NgModule({
-  declarations: [AppComponent, HeaderComponent, LoadingComponent],
+  declarations: [AppComponent, HeaderComponent],
   entryComponents: [],
   imports: [
     BrowserModule, 
     HttpClientModule,
+    ClientInfoModule,
+    LoadingModule,
+    PagoItemModule,
+    ProductInfoModule,
+    SearchClientPageModule,
+    ConfigVendorPageModule,
+    SyncCatalogsPageModule,
     FormsModule,
     ReactiveFormsModule,
     IonicModule.forRoot(), 
     IonicStorageModule.forRoot(),
     AppRoutingModule],
+
   providers: [
     StatusBar,
     SplashScreen,

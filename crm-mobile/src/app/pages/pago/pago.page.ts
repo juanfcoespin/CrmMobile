@@ -25,7 +25,7 @@ export class PagoPage extends BasePage implements OnInit {
   currentTipoPago: TipoPagoMsg=new TipoPagoMsg();
   bancosJB: any[]=[];
   puedeRegistrarPago:boolean=true;
-  constructor(public a: AlertController, private pagoServices: PagoServices,
+  constructor(public a: AlertController, public pagoServices: PagoServices,
      public notificatioService: NotificationServices, public catalogService: CatalogServices,
      public photoService: PhotoService, private route: Router, private cs: ClientServices) {
     super(a);

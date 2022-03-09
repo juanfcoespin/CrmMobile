@@ -1,0 +1,1 @@
+{"ast":null,"code":"export class ObjectUtils {\n  static getObjectCopy(obj) {\n    let strObj = JSON.stringify(obj);\n    return JSON.parse(strObj);\n  }\n\n}","map":null,"metadata":{},"sourceType":"module"}

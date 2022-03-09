@@ -1,0 +1,1 @@
+{"ast":null,"code":"import { BaseTxObj } from \"./baseTxObj\";\nexport class CacheItemMsg extends BaseTxObj {\n  constructor() {\n    super();\n  }\n\n}","map":null,"metadata":{},"sourceType":"module"}

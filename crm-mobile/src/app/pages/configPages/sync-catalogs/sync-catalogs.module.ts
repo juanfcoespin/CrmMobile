@@ -9,12 +9,13 @@ import { SyncCatalogsPageRoutingModule } from './sync-catalogs-routing.module';
 import { SyncCatalogsPage } from './sync-catalogs.page';
 
 @NgModule({
+  declarations: [SyncCatalogsPage],
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
     SyncCatalogsPageRoutingModule
   ],
-  declarations: [SyncCatalogsPage]
+  exports: [SyncCatalogsPage]
 })
 export class SyncCatalogsPageModule {}
