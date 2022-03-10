@@ -83,25 +83,37 @@
           <ion-label>Medicamentos</ion-label>
         </ion-item>
         <ion-list slot="content">
-          <ion-grid>
-            <ion-row>
-              <ion-col>
-                Via Administracion
-              </ion-col>
-            </ion-row>
-            <ion-row *ngFor="let medicamento of this.medicamentos.value">
-              <ion-col>
-                {{medicamento.viaAdministracion}}
-              </ion-col>
-              <ion-col>
-                <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editMedicamento(medicamento)"></ion-icon>
-              </ion-col>
-              <ion-col>
-                <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteMedicamento(medicamento)"></ion-icon>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
+          <table align="center" border="1" *ngIf="this.seRegistroMedicamento">
+            <thead>
+              <th>Medicamento</th>
+              <th>Para que utilizo</th>
+              <th>Via Administracion</th>
+            </thead>
+            <tbody>
+              <tr *ngFor="let med of this.medicamentosResumen">
+                <td>{{med.medicamento}}</td>
+                <td>{{med.paraQueUtilizo}}</td>
+                <td>{{med.viaAdmnistracion}}</td>
+                <td>
+                  <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editMedicamento(med.id)"></ion-icon>
+                </td>
+                <td>
+                  <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteMedicamento(med.id)"></ion-icon>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          
           <form [formGroup]="frmCurrentMedicamento">
+            <ion-item>
+              <ion-label position="floating">Medicamento (*)</ion-label>
+              <ion-select formControlName="codMedicamento" okText="Aceptar" cancelText="Cancelar">
+                <ion-select-option *ngFor="let med of this.catalog.medicamentosConLotes" value="{{med.codArticulo}}">{{med.articulo}}</ion-select-option>
+              </ion-select>
+              <span class="error" *ngIf="isSubmitted && frm.controls.rangoEdad.errors?.required">
+                *El Medicamento es requerido
+              </span>
+            </ion-item>
             <ion-item>
               <ion-label position="floating">Para que utilizó el medicamento? (*)</ion-label>
               <ion-input formControlName="paraQueUtilizo" required></ion-input>
@@ -111,7 +123,7 @@
             </ion-item>
             <ion-item>
               <ion-label position="floating">Via de administración (*)</ion-label>
-              <ion-select formControlName="viaAdministracion" okText="Aceptar" cancelText="Cancelar">
+              <ion-select formControlName="codViaAdministracion" okText="Aceptar" cancelText="Cancelar">
                 <ion-select-option *ngFor="let valor of this.catalog.viaAdministracion" value="{{valor.id}}">{{valor.name}}</ion-select-option>
               </ion-select>
               <span class="error" *ngIf="isSubmitted && frmCurrentMedicamento.controls.viaAdministracion.errors?.required">
@@ -119,7 +131,9 @@
               </span>
             </ion-item>
           </form>
-          <ion-button expand="block" fill="clear" (click)="guardarMedicamento();" >Agregar Medicamento</ion-button>
+          <ion-button fill="clear" *ngIf="!this.editingMedicamento" (click)="guardarMedicamento();" >Agregar Medicamento</ion-button>
+          <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="guardarMedicamento();" >Aceptar</ion-button>
+          <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="cancelar();" >Cancelar</ion-button>
         </ion-list>
       </ion-accordion>
     </ion-accordion-group>

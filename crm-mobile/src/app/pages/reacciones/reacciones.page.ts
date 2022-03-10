@@ -18,6 +18,8 @@ export class ReaccionesPage extends BasePage implements OnInit {
   frm: FormGroup;
   frmCurrentMedicamento: FormGroup;
   catalog: any;
+  medicamentosResumen: any[]=[];
+  editingMedicamento: boolean=false;
   isSubmitted:boolean = false;
   constructor(ac:AlertController, private fb: FormBuilder, 
     private notificatioService: NotificationServices, 
@@ -33,7 +35,6 @@ export class ReaccionesPage extends BasePage implements OnInit {
       }
     });
     this.initForms();
-    console.log(this.medicamentos.value);
   }
   ngOnInit() {
     
@@ -61,8 +62,10 @@ export class ReaccionesPage extends BasePage implements OnInit {
   }
   getMedicamentoForm(){
     return this.fb.group({
+      id: null,
+      codMedicamento: [null, Validators.required],
       paraQueUtilizo: [null, Validators.required],
-      viaAdministracion: [null, Validators.required],
+      codViaAdministracion: [null, Validators.required],
     });
   }
   get medicamentos(){
@@ -71,22 +74,66 @@ export class ReaccionesPage extends BasePage implements OnInit {
   get errorControl() {
     return this.frm.controls;
   }
+  get seRegistroMedicamento(){
+    return this.medicamentosResumen.length>0;
+  }
   guardarMedicamento(){
-    if(!this.frmCurrentMedicamento.valid)
-      this.show('Por Favor registre los campos requeridos!!');
-    else{
-      var tmp=this.getMedicamentoForm();
-      tmp.patchValue(this.frmCurrentMedicamento.value);
-      this.medicamentos.push(tmp);
-      console.log(this.frm.value);
-      //se limpia
-      this.frmCurrentMedicamento.reset();
+    this.editingMedicamento=false;
+    if(this.frmCurrentMedicamento.invalid){
+      this.show('Por Favor registre los campos requeridos de medicamento!!');
+      return
     }
+    
+    const medicamentoObj=this.frmCurrentMedicamento.value;
+    let tmp=this.getMedicamentoForm();
+    if(medicamentoObj.id){ //se edita
+      tmp.patchValue(medicamentoObj);
+      const id=this.medicamentos.value.findIndex(med=>med.id==medicamentoObj.id);
+      this.frm.controls["medicamentos"][id]=tmp;
+    }else{ //nuevo
+        medicamentoObj.id=StringUtils.getUnicKey();
+        
+        tmp.patchValue(medicamentoObj);
+        this.medicamentos.push(tmp);
+        //this.setMedicamentoResumen(medicamentoObj);
+    }
+    console.log(this.frm.value);
+    this.setMedicamentoResumen();
+    //se limpia
+    this.frmCurrentMedicamento.reset();
+    
   }
-  editMedicamento(medicamento){
-    this.frmCurrentMedicamento.patchValue(medicamento);
+  setMedicamentoResumen(){
+    console.log(this.medicamentos.value);
+    this.medicamentosResumen=[];
+    this.medicamentos.value.forEach(med=>{
+      this.medicamentosResumen.push({
+        id: med.id,
+        medicamento: this.getMedimentoById(med.codMedicamento),
+        paraQueUtilizo: med.paraQueUtilizo,
+        viaAdmnistracion: this.getViaAdministracionById(med.codViaAdministracion)
+      });
+    });
+    console.log(this.medicamentosResumen);
   }
-  deleteMedicamento(medicamento){
+  getMedimentoById(id){
+    const ms=this.catalog.medicamentosConLotes.find(m=>m.codArticulo==id);
+    return ms.articulo;
+  }
+  getViaAdministracionById(id){
+    const ms=this.catalog.viaAdministracion.find(m=>m.id==id);
+    return ms.name;
+  }
+  editMedicamento(idMedicamento){
+    const medObj=this.medicamentos.value.find(m=>m.id==idMedicamento);
+    this.frmCurrentMedicamento.patchValue(medObj);
+    this.editingMedicamento=true;
+  }
+  cancelar(){
+    this.editingMedicamento=false;
+    this.frmCurrentMedicamento.reset();
+  }
+  deleteMedicamento(idMedicamento){
     //this.frmCurrentMedicamento.patchValue(medicamento);
   }
   guardarReaccion(){
