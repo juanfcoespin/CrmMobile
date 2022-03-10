@@ -19,8 +19,10 @@ export class ReaccionesPage extends BasePage implements OnInit {
   frmCurrentMedicamento: FormGroup;
   catalog: any;
   medicamentosResumen: any[]=[];
+  lotes: any[]=[];
   editingMedicamento: boolean=false;
   isSubmitted:boolean = false;
+  isSubmittedMedicamento:boolean = false;
   constructor(ac:AlertController, private fb: FormBuilder, 
     private notificatioService: NotificationServices, 
     private catalogService: CatalogServices,
@@ -66,6 +68,10 @@ export class ReaccionesPage extends BasePage implements OnInit {
       codMedicamento: [null, Validators.required],
       paraQueUtilizo: [null, Validators.required],
       codViaAdministracion: [null, Validators.required],
+      lote: [null, Validators.required],
+      fechaVencimiento: [null, Validators.required],
+      fechaUtilizacion:null,// [null, Validators.required],
+      quePasoConMedicamento:[null, Validators.required],
     });
   }
   get medicamentos(){
@@ -78,30 +84,36 @@ export class ReaccionesPage extends BasePage implements OnInit {
     return this.medicamentosResumen.length>0;
   }
   guardarMedicamento(){
-    this.editingMedicamento=false;
+    this.isSubmittedMedicamento=true;
     if(this.frmCurrentMedicamento.invalid){
       this.show('Por Favor registre los campos requeridos de medicamento!!');
       return
     }
-    
     const medicamentoObj=this.frmCurrentMedicamento.value;
     let tmp=this.getMedicamentoForm();
     if(medicamentoObj.id){ //se edita
-      tmp.patchValue(medicamentoObj);
-      const id=this.medicamentos.value.findIndex(med=>med.id==medicamentoObj.id);
-      this.frm.controls["medicamentos"][id]=tmp;
+      this.editMedicamentoObj(medicamentoObj);
     }else{ //nuevo
-        medicamentoObj.id=StringUtils.getUnicKey();
-        
-        tmp.patchValue(medicamentoObj);
-        this.medicamentos.push(tmp);
-        //this.setMedicamentoResumen(medicamentoObj);
+      this.newMedicamentoObj(medicamentoObj, tmp);
     }
-    console.log(this.frm.value);
     this.setMedicamentoResumen();
-    //se limpia
-    this.frmCurrentMedicamento.reset();
-    
+    this.cancelar(); //se limpia el formulario
+  }
+  newMedicamentoObj(medicamentoObj: any, tmp: FormGroup) {
+    medicamentoObj.id = StringUtils.getUnicKey();
+    tmp.patchValue(medicamentoObj);
+    this.medicamentos.push(tmp);
+  }
+  editMedicamentoObj(medicamentoObj) {
+    let medArr = ObjectUtils.getObjectCopy(this.medicamentos.value);
+    const id = medArr.findIndex(med => med.id == medicamentoObj.id);
+    medArr[id] = medicamentoObj;
+    this.frm.controls["medicamentos"].patchValue(medArr);
+  }
+  deleteMedicamento(idMedicamento){
+    const id = this.medicamentos.value.findIndex(med => med.id == idMedicamento);
+    this.medicamentos.removeAt(id);
+    this.setMedicamentoResumen();
   }
   setMedicamentoResumen(){
     console.log(this.medicamentos.value);
@@ -115,6 +127,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
       });
     });
     console.log(this.medicamentosResumen);
+    this.isSubmittedMedicamento=false;
   }
   getMedimentoById(id){
     const ms=this.catalog.medicamentosConLotes.find(m=>m.codArticulo==id);
@@ -132,9 +145,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   cancelar(){
     this.editingMedicamento=false;
     this.frmCurrentMedicamento.reset();
-  }
-  deleteMedicamento(idMedicamento){
-    //this.frmCurrentMedicamento.patchValue(medicamento);
+    this.lotes=[];
   }
   guardarReaccion(){
     console.log(this.frm.value);
@@ -147,5 +158,19 @@ export class ReaccionesPage extends BasePage implements OnInit {
       this.reaccionServices.reaccion.fechaRegistro=StringUtils.getCurrentDate();
       //this.notificatioService.saveItemOnCache(this.reaccionServices.reaccion, 'reacciones');
     }
+  }
+  onMedicamentoSelected(e){
+    if(!e.detail.value)
+      return;
+    this.lotes=[];
+    const codArticulo=e.detail.value;
+    this.lotes=this.catalog.medicamentosConLotes.find(m=>m.codArticulo==codArticulo).lotes;
+  }
+  onLoteSelected(e){
+    if(!e.detail.value)
+      return;
+    const loteValue=e.detail.value;
+    const lote=this.lotes.find(l=>l.lote==loteValue);
+    this.frmCurrentMedicamento.controls["fechaVencimiento"].patchValue(lote.fechaVen);
   }
 }
