@@ -9,6 +9,7 @@ import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { CatalogServices } from 'src/app/services/catalogServices';
 
+
 @Component({
   selector: 'app-reacciones',
   templateUrl: './reacciones.page.html',
@@ -172,5 +173,8 @@ export class ReaccionesPage extends BasePage implements OnInit {
     const loteValue=e.detail.value;
     const lote=this.lotes.find(l=>l.lote==loteValue);
     this.frmCurrentMedicamento.controls["fechaVencimiento"].patchValue(lote.fechaVen);
+  }
+  dateChange(e){
+    console.log(e);
   }
 }

@@ -8,6 +8,7 @@ import { ReaccionesPageRoutingModule } from './reacciones-routing.module';
 
 import { ReaccionesPage } from './reacciones.page';
 import { BrowserModule } from '@angular/platform-browser';
+import { DateComponent } from 'src/app/components/date/date.component';
 
 @NgModule({
   imports: [
@@ -17,6 +18,6 @@ import { BrowserModule } from '@angular/platform-browser';
     ReactiveFormsModule,
     ReaccionesPageRoutingModule,
   ],
-  declarations: [ReaccionesPage]
+  declarations: [ReaccionesPage, DateComponent]
 })
 export class ReaccionesPageModule {}
