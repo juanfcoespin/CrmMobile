@@ -1,4 +1,5 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, forwardRef } from '@angular/core';
+import { AbstractControl, ControlContainer, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { format, parseISO } from 'date-fns';
 
 
@@ -6,19 +7,34 @@ import { format, parseISO } from 'date-fns';
   selector: 'app-date',
   templateUrl: './date.component.html',
   styleUrls: ['./date.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => DateComponent),
+      multi: true
+    }
+  ],
 })
 export class DateComponent implements OnInit {
   dateValue:any;
   formatedString: string;
+  control:AbstractControl;
 
   @Input()
   label: any;
 
+  @Input()
+  formControlName:string;
+  
   @Output() onChange: EventEmitter<any> = new EventEmitter()
 
-  constructor() { }
+  constructor(private controlContainer: ControlContainer) { }
 
-  ngOnInit() {}
+  ngOnInit() {
+    if(this.controlContainer && this.formControlName){
+      this.control = this.controlContainer.control.get(this.formControlName);
+   }
+  }
 
   dateChanged(me){
     this.dateValue=me;

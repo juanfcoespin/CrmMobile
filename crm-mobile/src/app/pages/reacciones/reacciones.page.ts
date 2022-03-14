@@ -85,6 +85,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
     return this.medicamentosResumen.length>0;
   }
   guardarMedicamento(){
+    console.log(this.frmCurrentMedicamento.value);
     this.isSubmittedMedicamento=true;
     if(this.frmCurrentMedicamento.invalid){
       this.show('Por Favor registre los campos requeridos de medicamento!!');

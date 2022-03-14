@@ -145,13 +145,7 @@
                 *Via de administración requerida
               </span>
             </ion-item>
-            <!-- <ion-item>
-              <ion-label position="floating">Cuando Empezó a utilizarlo? (*)</ion-label>
-              <ion-datetime formControlName="fechaUtilizacion" presentation="date"></ion-datetime>
-            </ion-item> -->
-            <app-date label="Cuando Uso el medicamento?" (onChange)="dateChange($event)"></app-date>
-            
-            <!-- fin prueba -->
+            <app-date label="Cuando Uso el medicamento?" formControlName="fechaUtilizacion" (onChange)="dateChange($event)"></app-date>
             <ion-item>
               <ion-label position="floating">Qué ha pasado con el medicamento? (*)</ion-label>
               <ion-select formControlName="quePasoConMedicamento" okText="Aceptar" cancelText="Cancelar">
