@@ -8,6 +8,7 @@ import { ReaccionServices } from 'src/app/services/reaccionServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { parseISO, toDate } from 'date-fns';
 
 
 @Component({
@@ -24,6 +25,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   editingMedicamento: boolean=false;
   isSubmitted:boolean = false;
   isSubmittedMedicamento:boolean = false;
+  fechaUsoCorrecta:boolean = false;
   constructor(ac:AlertController, private fb: FormBuilder, 
     private notificatioService: NotificationServices, 
     private catalogService: CatalogServices,
@@ -87,7 +89,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   guardarMedicamento(){
     console.log(this.frmCurrentMedicamento.value);
     this.isSubmittedMedicamento=true;
-    if(this.frmCurrentMedicamento.invalid){
+    if(this.frmCurrentMedicamento.invalid || !this.fechaUsoCorrecta){
       this.show('Por Favor registre los campos requeridos de medicamento!!');
       return
     }
@@ -147,6 +149,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   cancelar(){
     this.editingMedicamento=false;
     this.frmCurrentMedicamento.reset();
+    console.log(this.frmCurrentMedicamento.value);
     this.lotes=[];
   }
   guardarReaccion(){
@@ -176,6 +179,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.frmCurrentMedicamento.controls["fechaVencimiento"].patchValue(lote.fechaVen);
   }
   dateChange(e){
-    console.log(e);
+    var hoy=new Date();
+    this.fechaUsoCorrecta = (e.date<hoy);
   }
 }

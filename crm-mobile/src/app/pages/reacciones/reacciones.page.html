@@ -145,7 +145,10 @@
                 *Via de administración requerida
               </span>
             </ion-item>
-            <app-date label="Cuando Uso el medicamento?" formControlName="fechaUtilizacion" (onChange)="dateChange($event)"></app-date>
+            <app-date label="Cuando Uso el medicamento? (*)" formControlName="fechaUtilizacion" (onChange)="dateChange($event)"></app-date>
+            <span class="error" style="padding-left: 15px;" *ngIf="(isSubmittedMedicamento &&  !fechaUsoCorrecta) || (!fechaUsoCorrecta && frmCurrentMedicamento.value.fechaUtilizacion)">
+              *La fecha de uso debe ser menor a la fecha actual
+            </span>
             <ion-item>
               <ion-label position="floating">Qué ha pasado con el medicamento? (*)</ion-label>
               <ion-select formControlName="quePasoConMedicamento" okText="Aceptar" cancelText="Cancelar">

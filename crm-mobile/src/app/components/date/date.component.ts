@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter, forwardRef } from '@angular/core';
-import { AbstractControl, ControlContainer, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { AbstractControl, ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { format, parseISO } from 'date-fns';
 
 
@@ -15,10 +15,11 @@ import { format, parseISO } from 'date-fns';
     }
   ],
 })
-export class DateComponent implements OnInit {
+export class DateComponent implements OnInit, ControlValueAccessor {
   dateValue:any;
   formatedString: string;
   control:AbstractControl;
+  
 
   @Input()
   label: any;
@@ -35,16 +36,32 @@ export class DateComponent implements OnInit {
       this.control = this.controlContainer.control.get(this.formControlName);
    }
   }
-
   dateChanged(me){
-    this.dateValue=me;
-    this.formatedString = format(parseISO(me), 'MMM dd yyyy');
+    this.dateValue=me.value;
+    this.setStringValue(this.dateValue);
     
     this.onChange.emit(
       {
-        date: this.dateValue,
+        date: new Date(this.dateValue),
         dateString: this.formatedString 
       });
+    me.cancel(true);
+  }
+  setStringValue(value){
+    this.formatedString = value?format(parseISO(value), 'MMM dd yyyy'):null;
+  }
+  registerOnChange(){
+    //console.log(this.control.value);
+  }
+
+  registerOnTouched(){
+    //console.log(this.control.value);
+  }
+  writeValue(){
+    this.setStringValue(this.control.value);
+  }
+  setDisabledState(){
+    //console.log(this.control.value);
   }
   
 }
