@@ -1,9 +1,9 @@
-<ion-item id="open-modal">
+<ion-item id="open-modal{{id}}">
   <ion-label  slot="start">{{label}}</ion-label>
   <ion-text>{{formatedString}}</ion-text>
   <ion-icon icon="calendar-outline" color="primary" slot="end"></ion-icon>
 </ion-item>
-<ion-modal trigger="open-modal">
+<ion-modal trigger="open-modal{{id}}">
   <ng-template>
     <ion-content style="padding-left: 20px;">
       <ion-datetime 
@@ -11,6 +11,7 @@
         [value]="dateValue"
         [formControl]="control"
         (ionChange)="dateChanged(dateTime)"
+        [showClearButton]="true"
         >
       </ion-datetime>
     </ion-content>

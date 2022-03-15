@@ -1,6 +1,7 @@
 import { Component, Input, OnInit, Output, EventEmitter, forwardRef } from '@angular/core';
 import { AbstractControl, ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { format, parseISO } from 'date-fns';
+import { StringUtils } from 'src/app/utils/stringUtils';
 
 
 @Component({
@@ -19,7 +20,7 @@ export class DateComponent implements OnInit, ControlValueAccessor {
   dateValue:any;
   formatedString: string;
   control:AbstractControl;
-  
+  id: string= StringUtils.getUnicKey();
 
   @Input()
   label: any;
@@ -63,5 +64,5 @@ export class DateComponent implements OnInit, ControlValueAccessor {
   setDisabledState(){
     //console.log(this.control.value);
   }
-  
+ 
 }

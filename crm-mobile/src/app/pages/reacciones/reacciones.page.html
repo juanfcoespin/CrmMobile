@@ -76,7 +76,6 @@
             </ion-item>
           </form>
         </ion-list>
-        
       </ion-accordion>
       <ion-accordion value="medicamentos">
         <ion-item slot="header">
@@ -137,6 +136,13 @@
               </span>
             </ion-item>
             <ion-item>
+              <ion-label position="floating">¿Cómo utilizó el medicamento? (Posología) (*)</ion-label>
+              <ion-input formControlName="posologia" required></ion-input>
+              <span class="error" *ngIf="isSubmittedMedicamento && frmCurrentMedicamento.controls.posologia.errors?.required">
+                *Requerido
+              </span>
+            </ion-item>
+            <ion-item>
               <ion-label position="floating">Via de administración (*)</ion-label>
               <ion-select formControlName="codViaAdministracion" okText="Aceptar" cancelText="Cancelar">
                 <ion-select-option *ngFor="let valor of this.catalog.viaAdministracion" value="{{valor.id}}">{{valor.name}}</ion-select-option>
@@ -151,17 +157,39 @@
             </span>
             <ion-item>
               <ion-label position="floating">Qué ha pasado con el medicamento? (*)</ion-label>
-              <ion-select formControlName="quePasoConMedicamento" okText="Aceptar" cancelText="Cancelar">
+              <ion-select 
+                #selQuePasoConMedicamento
+                formControlName="quePasoConMedicamento" (ionChange)="itemId = $event.detail.value" okText="Aceptar" cancelText="Cancelar">
                 <ion-select-option *ngFor="let valor of this.catalog.quePasoConMedicamento" value="{{valor.id}}">{{valor.name}}</ion-select-option>
               </ion-select>
               <span class="error" *ngIf="isSubmittedMedicamento && frmCurrentMedicamento.controls.quePasoConMedicamento.errors?.required">
                 *Este campo es requerido
               </span>
             </ion-item>
+            <app-date *ngIf="itemId==72" label="¿Cuándo dejó de utilizarlo?" formControlName="cuandoDejoUsar"></app-date>
+            <ion-item *ngIf="itemId==73">
+              <ion-label position="floating">¿Ha vuelto a tener una reacción?</ion-label>
+              <ion-select formControlName="haVueltoReaccion" okText="Aceptar" cancelText="Cancelar">
+                <ion-select-option value="Si">Si</ion-select-option>
+                <ion-select-option value="No">No</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item *ngIf="itemId==75">
+              <ion-label position="floating">Indique cantidad/frecuencia</ion-label>
+              <ion-input formControlName="cantidadFrecuencia"></ion-input>
+            </ion-item>
           </form>
           <ion-button fill="clear" *ngIf="!this.editingMedicamento" (click)="guardarMedicamento();" >Agregar Medicamento</ion-button>
           <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="guardarMedicamento();" >Aceptar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="cancelar();" >Cancelar</ion-button>
+        </ion-list>
+      </ion-accordion>
+      <ion-accordion value="reacciones">
+        <ion-item slot="header">
+          <ion-label>Reacciones</ion-label>
+        </ion-item>
+        <ion-list>
+          
         </ion-list>
       </ion-accordion>
     </ion-accordion-group>

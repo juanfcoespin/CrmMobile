@@ -31,12 +31,15 @@ export class StringUtils {
         }
         return me;
     }
-    static getCurrentDate(){
+    static getCurrentDate(onlyDate=false){
         const year=new Date().getFullYear();
         const month= StringUtils.getTwoDigitNumber(new Date().getMonth()+1);
         const day=StringUtils.getTwoDigitNumber(new Date().getDate());
         const time=new Date().toLocaleTimeString();
-        return year+'-'+month+'-'+day+' '+time;
+        let ms= year+'-'+month+'-'+day;
+        if(!onlyDate)
+            ms+=' '+time;
+        return ms;
     }
     static setThousandSeparator(value: any) {
         return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");

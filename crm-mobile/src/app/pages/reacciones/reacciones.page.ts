@@ -61,7 +61,8 @@ export class ReaccionesPage extends BasePage implements OnInit {
       quienPadecioReaccion: [null, Validators.required],
       padeceOtraEnfermedad: false,
       otraEnfermedad:null,
-      medicamentos: this.fb.array([])
+      medicamentos: this.fb.array([]),
+      reacciones: this.fb.array([]),
     });
     this.frmCurrentMedicamento = this.getMedicamentoForm();
   }
@@ -70,11 +71,15 @@ export class ReaccionesPage extends BasePage implements OnInit {
       id: null,
       codMedicamento: [null, Validators.required],
       paraQueUtilizo: [null, Validators.required],
+      posologia: [null, Validators.required],
       codViaAdministracion: [null, Validators.required],
       lote: [null, Validators.required],
       fechaVencimiento: [null, Validators.required],
-      fechaUtilizacion:null,// [null, Validators.required],
+      fechaUtilizacion:null,
       quePasoConMedicamento:[null, Validators.required],
+      cuandoDejoUsar:null,
+      haVueltoReaccion:null,
+      cantidadFrecuencia:null
     });
   }
   get medicamentos(){
@@ -180,6 +185,11 @@ export class ReaccionesPage extends BasePage implements OnInit {
   }
   dateChange(e){
     var hoy=new Date();
+    hoy.setHours(0, 0, 0, 0); //para no traer la hora y que bloque la fecha actual
     this.fechaUsoCorrecta = (e.date<hoy);
+  }
+  onQuePasoSelected(e, me){
+    console.log(e.detail);
+    console.log(me);
   }
 }

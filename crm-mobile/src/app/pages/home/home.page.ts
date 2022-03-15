@@ -17,7 +17,7 @@ export class HomePage extends BasePage implements OnInit {
     {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search'},
     {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline'},
     {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline'},
-    {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'clipboard'}
+    {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline'}
   ]
   constructor(ac:AlertController, 
               private route: Router, 
