@@ -45,10 +45,11 @@ export class CacheItemsComponent extends BasePage implements OnInit {
     slidingItem.close();
     if(!this.cacheName)
       return;
-    if(!this.deleteItemPressed){//for extrange razon when press delete edit is invoked
+    if(!this.deleteItemPressed){//for extrange razon when press delete, edit is invoked
       let cacheItemToEdit=new CacheItemEdited();
       cacheItemToEdit.cacheName=this.cacheName;
       cacheItemToEdit.cacheItem=item;
+      console.log(item);
       this.notificationService.editCacheItem(cacheItemToEdit);
     } 
       

@@ -9,6 +9,7 @@ import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { parseISO, toDate } from 'date-fns';
+import { getWeekYearWithOptions } from 'date-fns/fp';
 
 
 @Component({
@@ -26,6 +27,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   isSubmitted:boolean = false;
   isSubmittedMedicamento:boolean = false;
   fechaUsoCorrecta:boolean = false;
+  reaccionesReportadas:number[]=[];
   constructor(ac:AlertController, private fb: FormBuilder, 
     private notificatioService: NotificationServices, 
     private catalogService: CatalogServices,
@@ -39,10 +41,30 @@ export class ReaccionesPage extends BasePage implements OnInit {
         console.log(this.catalog);
       }
     });
+    reaccionServices.onClearReaccion().subscribe(()=>{
+      this.loadEditingItem();
+    });
     this.initForms();
+    this.loadEditingItem();
+    
   }
+
   ngOnInit() {
     
+  }
+  loadEditingItem(){
+    if(this.reaccionServices.reaccion){// si se esta editando un registro existente
+      this.frm.patchValue(this.reaccionServices.reaccion);
+      this.reaccionServices.reaccion.medicamentos.forEach(m=>{
+        const frmMedicamento=this.getMedicamentoForm();
+        frmMedicamento.patchValue(m);
+        this.medicamentos.push(frmMedicamento);
+      })
+    }else{
+      this.frm.reset();
+      this.medicamentos.clear()
+    }
+    this.setMedicamentoResumen();
   }
   initForms(){
     this.frm = this.fb.group({
@@ -62,7 +84,6 @@ export class ReaccionesPage extends BasePage implements OnInit {
       padeceOtraEnfermedad: false,
       otraEnfermedad:null,
       medicamentos: this.fb.array([]),
-      reacciones: this.fb.array([]),
     });
     this.frmCurrentMedicamento = this.getMedicamentoForm();
   }
@@ -135,7 +156,6 @@ export class ReaccionesPage extends BasePage implements OnInit {
         viaAdmnistracion: this.getViaAdministracionById(med.codViaAdministracion)
       });
     });
-    console.log(this.medicamentosResumen);
     this.isSubmittedMedicamento=false;
   }
   getMedimentoById(id){
@@ -157,17 +177,19 @@ export class ReaccionesPage extends BasePage implements OnInit {
     console.log(this.frmCurrentMedicamento.value);
     this.lotes=[];
   }
-  guardarReaccion(){
-    console.log(this.frm.value);
+  guardar(){
+    
     this.isSubmitted = true;
     if(!this.frm.valid)
       this.show('Por Favor registre los campos requeridos!!');
-    else{
+    //else{
       this.reaccionServices.reaccion=ObjectUtils.getObjectCopy(this.frm.value);
+      this.reaccionServices.reaccion.reaccionesReportadas=this.reaccionesReportadas;
       this.reaccionServices.reaccion.key=StringUtils.getUnicKey();
       this.reaccionServices.reaccion.fechaRegistro=StringUtils.getCurrentDate();
-      //this.notificatioService.saveItemOnCache(this.reaccionServices.reaccion, 'reacciones');
-    }
+      console.log(this.reaccionServices.reaccion);
+      this.notificatioService.saveItemOnCache(this.reaccionServices.reaccion, 'reacciones');
+    //}
   }
   onMedicamentoSelected(e){
     if(!e.detail.value)
@@ -191,5 +213,15 @@ export class ReaccionesPage extends BasePage implements OnInit {
   onQuePasoSelected(e, me){
     console.log(e.detail);
     console.log(me);
+  }
+  onReaccionCkecked(checked, idReaccion){
+    console.log(checked);
+    console.log(idReaccion);
+    if(checked)
+      this.reaccionesReportadas.push(idReaccion);
+    else{
+      this.reaccionesReportadas=this.reaccionesReportadas.filter(r=>r!=idReaccion);
+    }
+    console.log(this.reaccionesReportadas); 
   }
 }

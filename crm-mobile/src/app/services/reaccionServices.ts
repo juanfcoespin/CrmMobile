@@ -11,11 +11,14 @@ import { ReaccionesMsg } from '../msg/regReaccionesMsg';
 
 export class ReaccionServices{
   reaccion: any;
-  constructor(){
-    this.clear();
+  private _clearReaccion: Subject<any>=new Subject<any>();
+  constructor(){}
+  clearReaccion(){
+    this.reaccion=null;
+    this._clearReaccion.next();
   }
-  clear(){
-    this.reaccion={};
+  onClearReaccion(){
+    return this._clearReaccion.asObservable();
   }
 }
 

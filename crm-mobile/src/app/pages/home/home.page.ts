@@ -5,6 +5,7 @@ import { NetworkServices } from 'src/app/services/networkServices';
 import { Router } from '@angular/router';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { TabServices } from 'src/app/services/tabServices';
+import { ReaccionServices } from 'src/app/services/reaccionServices';
 
 @Component({
   selector: 'app-home',
@@ -21,6 +22,7 @@ export class HomePage extends BasePage implements OnInit {
   ]
   constructor(ac:AlertController, 
               private route: Router, 
+              private reaccionService: ReaccionServices,
               private headerService: HeaderServices,
               private tabService: TabServices) { 
     super(ac);
@@ -44,6 +46,7 @@ export class HomePage extends BasePage implements OnInit {
         path='tabs/order_report';
         break;
       case 'Notificación Reacciones':
+        this.reaccionService.clearReaccion();
         path='tabs/reacciones';
         break;
     }

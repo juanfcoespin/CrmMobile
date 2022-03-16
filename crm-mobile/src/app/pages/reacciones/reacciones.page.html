@@ -191,10 +191,10 @@
         <ion-list slot="content">
           <ion-item *ngFor="let item of this.catalog.reacciones">
             <ion-label>{{item.name}}</ion-label>
-            <ion-checkbox color="primary" slot="start"></ion-checkbox>
+            <ion-checkbox color="primary" (checked)="item.selected" (ionChange)="onReaccionCkecked($event.detail.checked, item.id)" slot="start"></ion-checkbox>
           </ion-item>
         </ion-list>
       </ion-accordion>
     </ion-accordion-group>
-    <ion-button expand="block" (click)="guardarReaccion();" >Guardar</ion-button>
+    <ion-button expand="block" (click)="guardar();">Guardar</ion-button>
 </ion-content>

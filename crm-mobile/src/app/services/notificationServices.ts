@@ -9,6 +9,7 @@ import { NetworkServices } from './networkServices';
 import { HttpClient } from '@angular/common/http';
 import { ConfigUtils } from '../utils/configUtils';
 import { CatalogServices } from './catalogServices';
+import { ReaccionServices } from './reaccionServices';
 
 
 @Injectable()
@@ -45,6 +46,7 @@ export class NotificationServices{
     constructor(
         private storageService: StorageServices,
         public pagoService: PagoServices,
+        public reaccionServices: ReaccionServices,
         private catalogService: CatalogServices,
         public route: Router,
         public http: HttpClient,
@@ -60,6 +62,10 @@ export class NotificationServices{
                 this.pagoService.pago=cacheItemToEdit.cacheItem;
                 this.clientService.selectClientById(this.pagoService.pago.CodCliente);
                 this.route.navigateByUrl('tabs/pago');
+                break;
+            case 'reacciones':
+                this.reaccionServices.reaccion=cacheItemToEdit.cacheItem;
+                this.route.navigateByUrl('tabs/reacciones');
                 break;
         }
     }
