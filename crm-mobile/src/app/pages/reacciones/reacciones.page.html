@@ -1,12 +1,12 @@
 <ion-content>
-  
+  <form [formGroup]="frm">
     <ion-accordion-group value="numbers">
       <ion-accordion value="paciente">
         <ion-item slot="header">
           <ion-label>Paciente</ion-label>
         </ion-item>
         <ion-list slot="content">
-          <form [formGroup]="frm">
+          
             <ion-item>
               <ion-label position="floating">Nombres (*)</ion-label>
               <ion-input formControlName="nombres" required></ion-input>
@@ -74,7 +74,7 @@
               <ion-label position="floating">Otra Enfermedad</ion-label>
               <ion-input formControlName="otraEnfermedad"></ion-input>
             </ion-item>
-          </form>
+          
         </ion-list>
       </ion-accordion>
       <ion-accordion value="medicamentos">
@@ -183,18 +183,19 @@
           <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="guardarMedicamento();" >Aceptar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="cancelar();" >Cancelar</ion-button>
         </ion-list>
-      </ion-accordion>
+      </ion-accordion> 
       <ion-accordion value="reacciones">
         <ion-item slot="header">
           <ion-label>Reacciones</ion-label>
         </ion-item>
-        <ion-list slot="content">
-          <ion-item *ngFor="let item of this.catalog.reacciones">
-            <ion-label>{{item.name}}</ion-label>
-            <ion-checkbox color="primary" (checked)="item.selected" (ionChange)="onReaccionCkecked($event.detail.checked, item.id)" slot="start"></ion-checkbox>
+        <ion-list slot="content" formArrayName="reacciones">
+          <ion-item [formGroupName]="i" *ngFor="let item of reacciones.controls; let i=index">
+            <ion-label>{{item.value.name}}</ion-label>
+            <ion-checkbox color="primary" formControlName="selected" slot="start"></ion-checkbox>
           </ion-item>
         </ion-list>
       </ion-accordion>
     </ion-accordion-group>
     <ion-button expand="block" (click)="guardar();">Guardar</ion-button>
+  </form>
 </ion-content>
