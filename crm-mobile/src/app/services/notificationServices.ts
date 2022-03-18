@@ -66,6 +66,7 @@ export class NotificationServices{
             case 'reacciones':
                 this.reaccionServices.reaccion=cacheItemToEdit.cacheItem;
                 this.route.navigateByUrl('tabs/reacciones');
+                this.reaccionServices.editReaccion();
                 break;
         }
     }

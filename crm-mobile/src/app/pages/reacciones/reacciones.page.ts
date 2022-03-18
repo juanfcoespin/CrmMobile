@@ -19,6 +19,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   frmCurrentMedicamento: FormGroup;
   frmReacciones: FormGroup;
   catalog: any;
+  key: string;
   medicamentosResumen: any[]=[];
   lotes: any[]=[];
   editingMedicamento: boolean=false;
@@ -37,10 +38,10 @@ export class ReaccionesPage extends BasePage implements OnInit {
   get seRegistroMedicamento(){
     return this.medicamentosResumen.length>0;
   }
-  constructor(ac:AlertController, private fb: FormBuilder, 
-    private notificatioService: NotificationServices, 
+  constructor(ac:AlertController, private fb: FormBuilder,
+    private notificatioService: NotificationServices,
     private catalogService: CatalogServices,
-    private reaccionServices: ReaccionServices) { 
+    private reaccionServices: ReaccionServices) {
     super(ac);
     this.catalog=catalogService.getCatalogByName('catalogReacciones');
     catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
@@ -49,14 +50,19 @@ export class ReaccionesPage extends BasePage implements OnInit {
       }
     });
     reaccionServices.onClearReaccion().subscribe(()=>{
+      console.log("clear");
+      this.loadEditingItem();
+    });
+    reaccionServices.onEditReaccion().subscribe(()=>{
+      this.key=this.reaccionServices.reaccion.key;
+      console.log("edit");
       this.loadEditingItem();
     });
     this.initForms();
-    
   }
   ngOnInit() {}
   loadEditingItem(){
-    console.log("entro");
+    console.log(this.reaccionServices.reaccion);
     if(this.reaccionServices.reaccion){// si se esta editando un registro existente
       this.frm.patchValue(this.reaccionServices.reaccion);
       //se carga medicamentos
@@ -65,16 +71,15 @@ export class ReaccionesPage extends BasePage implements OnInit {
           const frmMedicamento=this.getMedicamentoForm();
           frmMedicamento.patchValue(m);
           this.medicamentos.push(frmMedicamento);
-          
         })
         this.setMedicamentoResumen();
       }
       //se cargan reacciones
       if(this.reaccionServices.reaccion.reacciones){
-        console.log(this.reaccionServices.reaccion.reacciones);
         this.reacciones.patchValue(this.reaccionServices.reaccion.reacciones);
-        console.log(this.reacciones);
       }
+    }else{
+      this.clearForm();
     }
   }
   initForms(){
@@ -104,15 +109,14 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.frm.reset();
     this.medicamentos.clear()
     this.setMedicamentoResumen();
+    this.reacciones.patchValue(this.catalog.reacciones);
   }
   initFrmReacciones() {
-    let arrReacciones=[];
     this.catalog.reacciones.forEach(r=>{
       const frm=this.getReaccionForm();
       frm.patchValue(r);
       this.reacciones.push(frm);
     });
-    console.log(this.reacciones);
   }
   getMedicamentoForm(){
     return this.fb.group({
@@ -137,7 +141,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
       selected: false
     })
   }
-  
+
   guardarMedicamento(){
     this.isSubmittedMedicamento=true;
     if(this.frmCurrentMedicamento.invalid || !this.fechaUsoCorrecta){
@@ -145,7 +149,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
       return
     }
     const medicamentoObj=this.frmCurrentMedicamento.value;
-    
+
     if(medicamentoObj.id){ //se edita
       this.editMedicamentoObj(medicamentoObj);
     }else{ //nuevo
@@ -207,8 +211,10 @@ export class ReaccionesPage extends BasePage implements OnInit {
     if(!this.frm.valid)
       this.show('Por Favor registre los campos requeridos!!');
     //else{
+      
       this.reaccionServices.reaccion=ObjectUtils.getObjectCopy(this.frm.value);
-      this.reaccionServices.reaccion.key=StringUtils.getUnicKey();
+      this.reaccionServices.reaccion.key=
+        (this.key)? this.key :StringUtils.getUnicKey(); //si se edita o es nuevo
       this.reaccionServices.reaccion.fechaRegistro=StringUtils.getCurrentDate();
       console.log(this.reaccionServices.reaccion);
       this.notificatioService.saveItemOnCache(this.reaccionServices.reaccion, 'reacciones');

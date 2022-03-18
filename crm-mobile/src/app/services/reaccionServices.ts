@@ -12,6 +12,7 @@ import { ReaccionesMsg } from '../msg/regReaccionesMsg';
 export class ReaccionServices{
   reaccion: any;
   private _clearReaccion: Subject<any>=new Subject<any>();
+  private _editReaccion: Subject<any>=new Subject<any>();
   constructor(){}
   clearReaccion(){
     this.reaccion=null;
@@ -19,6 +20,12 @@ export class ReaccionServices{
   }
   onClearReaccion(){
     return this._clearReaccion.asObservable();
+  }
+  editReaccion(){
+    this._editReaccion.next();
+  }
+  onEditReaccion(){
+    return this._editReaccion.asObservable();
   }
 }
 
