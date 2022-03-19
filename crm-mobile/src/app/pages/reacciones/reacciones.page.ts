@@ -18,6 +18,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   frm: FormGroup;
   frmCurrentMedicamento: FormGroup;
   frmReacciones: FormGroup;
+  frmInfoReaccion: FormGroup;
   catalog: any;
   key: string;
   medicamentosResumen: any[]=[];
@@ -104,6 +105,16 @@ export class ReaccionesPage extends BasePage implements OnInit {
     });
     this.frmCurrentMedicamento = this.getMedicamentoForm();
     this.initFrmReacciones();
+    this.frmInfoReaccion = this.getInfoReaccionForm();
+  }
+  getInfoReaccionForm(): FormGroup {
+    return this.fb.group({
+      id: null,
+      sintomas: [null, Validators.required],
+      fechaInicio: null,
+      fechaFin: null,
+      siguioTratamiento: false,
+    });
   }
   clearForm(){
     this.frm.reset();

@@ -74,7 +74,6 @@
               <ion-label position="floating">Otra Enfermedad</ion-label>
               <ion-input formControlName="otraEnfermedad"></ion-input>
             </ion-item>
-          
         </ion-list>
       </ion-accordion>
       <ion-accordion value="medicamentos">
@@ -105,7 +104,6 @@
             </table>
           </div>
           <form [formGroup]="frmCurrentMedicamento">
-            
             <ion-item>
               <ion-label position="floating">Medicamento (*)</ion-label>
               <ion-select (ionChange)="onMedicamentoSelected($event);" formControlName="codMedicamento" okText="Aceptar" cancelText="Cancelar">
@@ -193,6 +191,28 @@
             <ion-label>{{item.value.name}}</ion-label>
             <ion-checkbox color="primary" formControlName="selected" slot="start"></ion-checkbox>
           </ion-item>
+        </ion-list>
+      </ion-accordion>
+      <ion-accordion value="informacionReaccion">
+        <ion-item slot="header">
+          <ion-label>Información sobre la reacción adversa</ion-label>
+        </ion-item>
+        <ion-list slot="content">
+          <form [formGroup]="frmInfoReaccion">
+            <ion-item>
+              <ion-label position="floating">Síntomas de la reacción adversa (*)</ion-label>
+              <ion-input formControlName="sintomas"></ion-input>
+            </ion-item>
+            <app-date label="Cuando han empezado esos síntomas?" formControlName="fechaInicio"></app-date>
+            <app-date label="Cuándo han terminado los síntomas, si es que han terminado?" formControlName="fechaFin"></app-date>
+            <ion-item>
+              <ion-label position="floating">Ha seguido algún tratamiento para que mejoren los síntomas de la reacción adversa?</ion-label>
+              <ion-select formControlName="siguioTratamiento" okText="Aceptar" cancelText="Cancelar">
+                <ion-select-option value="true">Si</ion-select-option>
+                <ion-select-option value="false">No</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </form>
         </ion-list>
       </ion-accordion>
     </ion-accordion-group>
