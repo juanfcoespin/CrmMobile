@@ -1,6 +1,7 @@
 import { Component, Input, OnInit, Output, EventEmitter, forwardRef } from '@angular/core';
-import { AbstractControl, ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { AbstractControl, ControlContainer, ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { format, parseISO } from 'date-fns';
+import { TouchSequence } from 'selenium-webdriver';
 import { StringUtils } from 'src/app/utils/stringUtils';
 
 
@@ -35,18 +36,23 @@ export class DateComponent implements OnInit, ControlValueAccessor {
   ngOnInit() {
     if(this.controlContainer && this.formControlName){
       this.control = this.controlContainer.control.get(this.formControlName);
+      this.control.valueChanges.subscribe(e=>{
+        this.emitDateChanged(e);
+      })
    }
   }
   dateChanged(me){
-    this.dateValue=me.value;
+    this.emitDateChanged(me.value);
+    me.cancel(true); //cierra el popup
+  }
+  emitDateChanged(me){
+    this.dateValue=me;
     this.setStringValue(this.dateValue);
-    
-    this.onChange.emit(
-      {
-        date: new Date(this.dateValue),
-        dateString: this.formatedString 
-      });
-    me.cancel(true);
+    let ms=    {
+      date: new Date(this.dateValue),
+      dateString: this.formatedString 
+    };
+    this.onChange.emit(ms);
   }
   setStringValue(value){
     this.formatedString = value?format(parseISO(value), 'MMM dd yyyy'):null;

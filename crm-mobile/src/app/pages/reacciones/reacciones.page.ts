@@ -8,6 +8,7 @@ import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { concatAll } from 'rxjs/operators';
+import { VendorServices } from 'src/app/services/vendorServices';
 
 @Component({
   selector: 'app-reacciones',
@@ -18,17 +19,22 @@ export class ReaccionesPage extends BasePage implements OnInit {
   frm: FormGroup;
   frmCurrentMedicamento: FormGroup;
   frmReacciones: FormGroup;
-  frmInfoReaccion: FormGroup;
+  frmCurrentInfoReaccion: FormGroup;
   catalog: any;
   key: string;
   medicamentosResumen: any[]=[];
+  infoReaccionesResumen: any[]=[];
   lotes: any[]=[];
   editingMedicamento: boolean=false;
+  editingInfoReaccionAdversa: boolean=false;
   isSubmitted:boolean = false;
   isSubmittedMedicamento:boolean = false;
   fechaUsoCorrecta:boolean = false;
   get medicamentos(){
     return this.frm.controls["medicamentos"] as FormArray;
+  }
+  get informacionesReaccion(){
+    return this.frm.controls["informacionesReaccion"] as FormArray;
   }
   get reacciones(){
     return this.frm.controls["reacciones"] as FormArray;
@@ -39,9 +45,13 @@ export class ReaccionesPage extends BasePage implements OnInit {
   get seRegistroMedicamento(){
     return this.medicamentosResumen.length>0;
   }
+  get seRegistroInfoReaccion(){
+    return this.infoReaccionesResumen.length>0;
+  }
   constructor(ac:AlertController, private fb: FormBuilder,
     private notificatioService: NotificationServices,
     private catalogService: CatalogServices,
+    private vendorService: VendorServices,
     private reaccionServices: ReaccionServices) {
     super(ac);
     this.catalog=catalogService.getCatalogByName('catalogReacciones');
@@ -60,14 +70,17 @@ export class ReaccionesPage extends BasePage implements OnInit {
       this.loadEditingItem();
     });
     this.initForms();
+    if(this.reaccionServices.reaccion){
+      this.key=this.reaccionServices.reaccion.key;
+      this.loadEditingItem();
+    }
   }
   ngOnInit() {}
   loadEditingItem(){
-    console.log(this.reaccionServices.reaccion);
     if(this.reaccionServices.reaccion){// si se esta editando un registro existente
       this.frm.patchValue(this.reaccionServices.reaccion);
       //se carga medicamentos
-      if(this.reaccionServices.reaccion.reacciones){
+      if(this.reaccionServices.reaccion.medicamentos){
         this.reaccionServices.reaccion.medicamentos.forEach(m=>{
           const frmMedicamento=this.getMedicamentoForm();
           frmMedicamento.patchValue(m);
@@ -78,6 +91,15 @@ export class ReaccionesPage extends BasePage implements OnInit {
       //se cargan reacciones
       if(this.reaccionServices.reaccion.reacciones){
         this.reacciones.patchValue(this.reaccionServices.reaccion.reacciones);
+      }
+      //se carga información de reacciones
+      if(this.reaccionServices.reaccion.informacionesReaccion){
+        this.reaccionServices.reaccion.informacionesReaccion.forEach(i=>{
+          const frmInfoReaccion=this.getInfoReaccionForm();
+          frmInfoReaccion.patchValue(i);
+          this.informacionesReaccion.push(frmInfoReaccion);
+        })
+        this.setInfoReaccionResumen();
       }
     }else{
       this.clearForm();
@@ -102,10 +124,18 @@ export class ReaccionesPage extends BasePage implements OnInit {
       otraEnfermedad:null,
       medicamentos: this.fb.array([]),
       reacciones: this.fb.array([]),
+      informacionesReaccion: this.fb.array([]),
+      notificador: [
+        (this.vendorService.currentVendor)?this.vendorService.currentVendor.Nombre:null
+        , Validators.required],
+      notificadorMail: [
+        (this.vendorService.currentVendor)?this.vendorService.currentVendor.correo:null
+        , Validators.email],
+      notificadorTelefono: null,
     });
     this.frmCurrentMedicamento = this.getMedicamentoForm();
     this.initFrmReacciones();
-    this.frmInfoReaccion = this.getInfoReaccionForm();
+    this.frmCurrentInfoReaccion = this.getInfoReaccionForm();
   }
   getInfoReaccionForm(): FormGroup {
     return this.fb.group({
@@ -113,14 +143,26 @@ export class ReaccionesPage extends BasePage implements OnInit {
       sintomas: [null, Validators.required],
       fechaInicio: null,
       fechaFin: null,
+      estadoPersonaAfectada: false,
       siguioTratamiento: false,
+      tratamiento:null,
     });
   }
   clearForm(){
+    console.log("clearForm");
     this.frm.reset();
     this.medicamentos.clear()
     this.setMedicamentoResumen();
+
     this.reacciones.patchValue(this.catalog.reacciones);
+    
+    this.informacionesReaccion.clear();
+    this.setInfoReaccionResumen();
+    if(this.vendorService.currentVendor){
+      this.frm.controls["notificador"].patchValue(this.vendorService.currentVendor.Nombre);
+      this.frm.controls["notificadorMail"].patchValue(this.vendorService.currentVendor.correo);
+    }
+    
   }
   initFrmReacciones() {
     this.catalog.reacciones.forEach(r=>{
@@ -152,7 +194,6 @@ export class ReaccionesPage extends BasePage implements OnInit {
       selected: false
     })
   }
-
   guardarMedicamento(){
     this.isSubmittedMedicamento=true;
     if(this.frmCurrentMedicamento.invalid || !this.fechaUsoCorrecta){
@@ -168,7 +209,6 @@ export class ReaccionesPage extends BasePage implements OnInit {
     }
     this.setMedicamentoResumen();
     this.cancelar(); //se limpia el formulario
-    console.log(this.frm.value);
   }
   newMedicamentoObj(medicamentoObj: any) {
     medicamentoObj.id = StringUtils.getUnicKey();
@@ -219,18 +259,21 @@ export class ReaccionesPage extends BasePage implements OnInit {
   }
   guardar(){//es el guardado general del objeto
     this.isSubmitted = true;
-    if(!this.frm.valid)
-      this.show('Por Favor registre los campos requeridos!!');
-    //else{
-      
+    if(this.validForm()){
       this.reaccionServices.reaccion=ObjectUtils.getObjectCopy(this.frm.value);
       this.reaccionServices.reaccion.key=
         (this.key)? this.key :StringUtils.getUnicKey(); //si se edita o es nuevo
       this.reaccionServices.reaccion.fechaRegistro=StringUtils.getCurrentDate();
-      console.log(this.reaccionServices.reaccion);
       this.notificatioService.saveItemOnCache(this.reaccionServices.reaccion, 'reacciones');
+      this.isSubmitted=false;
       this.clearForm();
-    //}
+    }
+  }
+  validForm(){
+    if(!this.frm.valid){
+      this.show('Por Favor registre los campos requeridos!!');
+      return false;
+    }
   }
   onMedicamentoSelected(e){
     if(!e.detail.value)
@@ -249,10 +292,65 @@ export class ReaccionesPage extends BasePage implements OnInit {
   dateChange(e){
     var hoy=new Date();
     hoy.setHours(0, 0, 0, 0); //para no traer la hora y que bloque la fecha actual
+    console.log(hoy);
+    console.log(e.date);
     this.fechaUsoCorrecta = (e.date<hoy);
   }
   onQuePasoSelected(e, me){
     console.log(e.detail);
     console.log(me);
   }
+  guardarInfoReaccionAdversa(){
+    if(this.frmCurrentInfoReaccion.invalid){
+      this.show('Por Favor registre los campos requeridos de la información de la reacción!!');
+      return
+    }
+    const obj=this.frmCurrentInfoReaccion.value;
+
+    if(obj.id){ //se edita
+      this.editInfoReaccionObj(obj);
+    }else{ //nuevo
+      this.newInfoReaccionObj(obj);
+    }
+    this.setInfoReaccionResumen();
+    this.cancelarInfoReaccionAdversa(); //se limpia el formulario
+  }
+  setInfoReaccionResumen() {
+    this.infoReaccionesResumen=[];
+    this.informacionesReaccion.value.forEach(obj=>{
+      this.infoReaccionesResumen.push({
+        id: obj.id,
+        sintomas: obj.sintomas,
+      });
+    });
+  }
+  cancelarInfoReaccionAdversa(){
+    this.editingInfoReaccionAdversa=false;
+    this.frmCurrentInfoReaccion.reset();
+  }
+  newInfoReaccionObj(obj: any) {
+    obj.id = StringUtils.getUnicKey();
+    let tmp=this.getInfoReaccionForm();
+    tmp.patchValue(obj);
+    this.informacionesReaccion.push(tmp);
+  }
+  editInfoReaccionObj(obj) {
+    let arr = ObjectUtils.getObjectCopy(this.informacionesReaccion.value);
+    const id = arr.findIndex(o => o.id == obj.id);
+    arr[id] = obj;
+    this.frm.controls["informacionesReaccion"].patchValue(arr);
+  }
+  deleteInfoReaccionObj(idInfoReaccion){
+    const id = this.informacionesReaccion.value.findIndex(o => o.id == idInfoReaccion);
+    this.informacionesReaccion.removeAt(id);
+    this.setInfoReaccionResumen();
+    this.cancelarInfoReaccionAdversa();
+    console.log(this.frm.value);
+  }
+  editInfoReaccion(id){
+    const obj=this.informacionesReaccion.value.find(o=>o.id==id);
+    this.frmCurrentInfoReaccion.patchValue(obj);
+    this.editingInfoReaccionAdversa=true;
+  }
+ 
 }

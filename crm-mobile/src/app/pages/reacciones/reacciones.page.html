@@ -6,21 +6,20 @@
           <ion-label>Paciente</ion-label>
         </ion-item>
         <ion-list slot="content">
-          
-            <ion-item>
-              <ion-label position="floating">Nombres (*)</ion-label>
-              <ion-input formControlName="nombres" required></ion-input>
-              <span class="error" *ngIf="isSubmitted && frm.controls.nombres.errors?.required">
-                *Los Nombres son requeridos
-              </span>
-            </ion-item>
-            <ion-item>
-              <ion-label position="floating">Apellidos (*)</ion-label>
-              <ion-input formControlName="apellidos"></ion-input>
-              <span class="error" *ngIf="isSubmitted && frm.controls.apellidos.errors?.required">
-                *Los Apellidos son requeridos
-              </span>
-            </ion-item>
+          <ion-item>
+            <ion-label position="floating">Nombres (*)</ion-label>
+            <ion-input formControlName="nombres" required></ion-input>
+            <span class="error" *ngIf="isSubmitted && frm.controls.nombres.errors?.required">
+              *Los Nombres son requeridos
+            </span>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">Apellidos (*)</ion-label>
+            <ion-input formControlName="apellidos"></ion-input>
+            <span class="error" *ngIf="isSubmitted && frm.controls.apellidos.errors?.required">
+              *Los Apellidos son requeridos
+            </span>
+          </ion-item>
             <ion-item>
               <ion-label position="floating">Sexo (*)</ion-label>
               <ion-select formControlName="sexo" okText="Aceptar" cancelText="Cancelar">
@@ -177,7 +176,7 @@
               <ion-input formControlName="cantidadFrecuencia"></ion-input>
             </ion-item>
           </form>
-          <ion-button fill="clear" *ngIf="!this.editingMedicamento" (click)="guardarMedicamento();" >Agregar Medicamento</ion-button>
+          <ion-button fill="clear" *ngIf="!this.editingMedicamento" (click)="guardarMedicamento();" >Agregar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="guardarMedicamento();" >Aceptar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="cancelar();" >Cancelar</ion-button>
         </ion-list>
@@ -195,10 +194,29 @@
       </ion-accordion>
       <ion-accordion value="informacionReaccion">
         <ion-item slot="header">
-          <ion-label>Información sobre la reacción adversa</ion-label>
+          <ion-label>Información sobre reacción adversa</ion-label>
         </ion-item>
         <ion-list slot="content">
-          <form [formGroup]="frmInfoReaccion">
+          <div style="padding-left: 10px; padding-right: 10px;">
+            <table  align="center" border="1" *ngIf="this.seRegistroInfoReaccion">
+              <thead>
+                <th>Reaccion</th>
+              </thead>
+              <tbody>
+                <tr *ngFor="let obj of this.infoReaccionesResumen">
+                  <td>{{obj.sintomas}}</td>
+                  
+                  <td>
+                    <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editInfoReaccion(obj.id)"></ion-icon>
+                  </td>
+                  <td *ngIf="!this.editingInfoReaccionAdversa">
+                    <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteInfoReaccionObj(obj.id)"></ion-icon>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <form [formGroup]="frmCurrentInfoReaccion">
             <ion-item>
               <ion-label position="floating">Síntomas de la reacción adversa (*)</ion-label>
               <ion-input formControlName="sintomas"></ion-input>
@@ -206,13 +224,54 @@
             <app-date label="Cuando han empezado esos síntomas?" formControlName="fechaInicio"></app-date>
             <app-date label="Cuándo han terminado los síntomas, si es que han terminado?" formControlName="fechaFin"></app-date>
             <ion-item>
-              <ion-label position="floating">Ha seguido algún tratamiento para que mejoren los síntomas de la reacción adversa?</ion-label>
-              <ion-select formControlName="siguioTratamiento" okText="Aceptar" cancelText="Cancelar">
+              <ion-label position="floating">Cuál es el estado actual de la persona afectada?</ion-label>
+              <ion-select formControlName="estadoPersonaAfectada" okText="Aceptar" cancelText="Cancelar">
+                <ion-select-option *ngFor="let item of this.catalog.estadoPersonaAfectada" value="{{item.id}}">{{item.name}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Ha seguido algún tratamiento para que mejoren los síntomas?</ion-label>
+              <ion-select 
+                formControlName="siguioTratamiento"
+                (ionChange)="siguioTrat = $event.detail.value"
+                okText="Aceptar" cancelText="Cancelar">
                 <ion-select-option value="true">Si</ion-select-option>
                 <ion-select-option value="false">No</ion-select-option>
               </ion-select>
             </ion-item>
+            <ion-item *ngIf="siguioTrat=='true'">
+              <ion-label position="floating">Tratamiento</ion-label>
+              <ion-input formControlName="tratamiento"></ion-input>
+            </ion-item>
           </form>
+          <ion-button fill="clear" *ngIf="!this.editingInfoReaccionAdversa" (click)="guardarInfoReaccionAdversa();" >Agregar</ion-button>
+          <ion-button fill="clear" *ngIf="this.editingInfoReaccionAdversa" (click)="guardarInfoReaccionAdversa();" >Aceptar</ion-button>
+          <ion-button fill="clear" *ngIf="this.editingInfoReaccionAdversa" (click)="cancelarInfoReaccionAdversa();" >Cancelar</ion-button>
+        </ion-list>
+      </ion-accordion>
+      <ion-accordion value="notificador">
+        <ion-item slot="header">
+          <ion-label>Datos del Notificador</ion-label>
+        </ion-item>
+        <ion-list slot="content">
+          <ion-item>
+            <ion-label position="floating">Nombres</ion-label>
+            <ion-input formControlName="notificador" required></ion-input>
+            <span class="error" *ngIf="isSubmitted && frm.controls.notificador.errors?.required">
+              *Los Nombres son requeridos
+            </span>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">Correo</ion-label>
+            <ion-input formControlName="notificadorMail"></ion-input>
+            <span class="error" *ngIf="isSubmitted && frm.controls.notificadorMail.errors?.email">
+              *El correo no tiene un formato correcto
+            </span>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">Teléfono</ion-label>
+            <ion-input formControlName="notificadorTelefono"></ion-input>
+          </ion-item>
         </ion-list>
       </ion-accordion>
     </ion-accordion-group>

@@ -33,6 +33,7 @@ export class LoginPage extends BasePage implements OnInit {
     let call=storageService.onValueArrived().subscribe(obj=>{
       call.unsubscribe();
       if(obj){
+        console.log(obj);
         this.vendorService.currentVendor=obj;
         this.vendorName=obj.Nombre;
       }

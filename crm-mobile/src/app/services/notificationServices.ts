@@ -123,8 +123,7 @@ export class NotificationServices{
           case 'reacciones':
             items.forEach(item=>{
               item.col1= item.nombres +' '+item.apellidos;
-              item.col2= item.rangoEdad;
-              item.col3= item.fechaRegistro;
+              item.col2= item.fechaRegistro;
             });
             break;
         }
