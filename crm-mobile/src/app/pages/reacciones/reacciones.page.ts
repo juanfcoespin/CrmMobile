@@ -9,6 +9,7 @@ import { StringUtils } from 'src/app/utils/stringUtils';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { concatAll } from 'rxjs/operators';
 import { VendorServices } from 'src/app/services/vendorServices';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-reacciones',
@@ -52,7 +53,8 @@ export class ReaccionesPage extends BasePage implements OnInit {
     private notificatioService: NotificationServices,
     private catalogService: CatalogServices,
     private vendorService: VendorServices,
-    private reaccionServices: ReaccionServices) {
+    private reaccionServices: ReaccionServices,
+    public route: Router,) {
     super(ac);
     this.catalog=catalogService.getCatalogByName('catalogReacciones');
     catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
@@ -112,11 +114,11 @@ export class ReaccionesPage extends BasePage implements OnInit {
       sexo: [null, Validators.required],
       rangoEdad: [null, Validators.required],
       pesoKg:[0, Validators.compose([
-        Validators.min(0),
+        Validators.min(1),
         Validators.max(200)
       ])],
       alturaCm: [0, Validators.compose([
-        Validators.min(0),
+        Validators.min(1),
         Validators.max(250)
       ])],
       quienPadecioReaccion: [null, Validators.required],
@@ -267,6 +269,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
       this.notificatioService.saveItemOnCache(this.reaccionServices.reaccion, 'reacciones');
       this.isSubmitted=false;
       this.clearForm();
+      this.route.navigateByUrl('tabs/notification');
     }
   }
   validForm(){
@@ -274,6 +277,20 @@ export class ReaccionesPage extends BasePage implements OnInit {
       this.show('Por Favor registre los campos requeridos!!');
       return false;
     }
+    if(this.medicamentos.length==0){
+      this.show('Debe registrar al menos un medicamento!!');
+      return false;
+    }
+    let reaccionesSeleccionadas=this.reacciones.value.find(r=>r.selected)
+    if(!reaccionesSeleccionadas){
+      this.show('Debe registrar al menos una reacción!!');
+      return false;
+    }
+    if(this.informacionesReaccion.length==0){
+      this.show('Debe registrar al menos un registro de información asociada a la reacción!!');
+      return false;
+    }
+    return true;
   }
   onMedicamentoSelected(e){
     if(!e.detail.value)

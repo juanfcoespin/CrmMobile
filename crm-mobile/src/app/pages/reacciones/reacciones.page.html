@@ -43,14 +43,14 @@
               <ion-label position="floating">Peso (Kg)</ion-label>
               <ion-input type="number" formControlName="pesoKg"></ion-input>
               <span class="error" *ngIf="isSubmitted && (frm.controls.pesoKg.errors?.max || frm.controls.pesoKg.errors?.min)">
-                *El rango de peso permitido es de 0 a 200 kg.
+                *El rango de peso permitido es de 1 a 200 kg.
               </span>
             </ion-item>
             <ion-item>
               <ion-label position="floating">Altura (cm)</ion-label>
               <ion-input type="number" formControlName="alturaCm"></ion-input>
               <span class="error" *ngIf="isSubmitted && (frm.controls.alturaCm.errors?.max || frm.controls.alturaCm.errors?.min)">
-                *El rango de altura permitido es de 0 a 250 cm.
+                *El rango de altura permitido es de 1 a 250 cm.
               </span>
             </ion-item>
             <ion-item>
@@ -176,9 +176,11 @@
               <ion-input formControlName="cantidadFrecuencia"></ion-input>
             </ion-item>
           </form>
-          <ion-button fill="clear" *ngIf="!this.editingMedicamento" (click)="guardarMedicamento();" >Agregar</ion-button>
-          <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="guardarMedicamento();" >Aceptar</ion-button>
-          <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="cancelar();" >Cancelar</ion-button>
+          <ion-list style="text-align: center;">
+            <ion-button fill="clear" *ngIf="!this.editingMedicamento" (click)="guardarMedicamento();" >Agregar</ion-button>
+            <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="guardarMedicamento();" >Aceptar</ion-button>
+            <ion-button fill="clear" *ngIf="this.editingMedicamento" (click)="cancelar();" >Cancelar</ion-button>
+          </ion-list>
         </ion-list>
       </ion-accordion> 
       <ion-accordion value="reacciones">
@@ -244,9 +246,12 @@
               <ion-input formControlName="tratamiento"></ion-input>
             </ion-item>
           </form>
+        <ion-list style="text-align: center;">
           <ion-button fill="clear" *ngIf="!this.editingInfoReaccionAdversa" (click)="guardarInfoReaccionAdversa();" >Agregar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingInfoReaccionAdversa" (click)="guardarInfoReaccionAdversa();" >Aceptar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingInfoReaccionAdversa" (click)="cancelarInfoReaccionAdversa();" >Cancelar</ion-button>
+        </ion-list>
+          
         </ion-list>
       </ion-accordion>
       <ion-accordion value="notificador">
