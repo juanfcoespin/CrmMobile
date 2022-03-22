@@ -309,8 +309,6 @@ export class ReaccionesPage extends BasePage implements OnInit {
   dateChange(e){
     var hoy=new Date();
     hoy.setHours(0, 0, 0, 0); //para no traer la hora y que bloque la fecha actual
-    console.log(hoy);
-    console.log(e.date);
     this.fechaUsoCorrecta = (e.date<hoy);
   }
   onQuePasoSelected(e, me){

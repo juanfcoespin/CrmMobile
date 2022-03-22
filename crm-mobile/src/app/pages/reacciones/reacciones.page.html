@@ -95,7 +95,7 @@
                   <td>
                     <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editMedicamento(med.id)"></ion-icon>
                   </td>
-                  <td>
+                  <td *ngIf="!this.editingMedicamento">
                     <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteMedicamento(med.id)"></ion-icon>
                   </td>
                 </tr>
