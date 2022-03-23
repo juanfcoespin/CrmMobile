@@ -32,10 +32,10 @@
             </ion-item>
             <ion-item>
               <ion-label position="floating">Rango Edad (*)</ion-label>
-              <ion-select formControlName="rangoEdad" okText="Aceptar" cancelText="Cancelar">
+              <ion-select formControlName="idRangoEdad" okText="Aceptar" cancelText="Cancelar">
                 <ion-select-option *ngFor="let rango of this.catalog.rangoEdad" value="{{rango.id}}">{{rango.name}}</ion-select-option>
               </ion-select>
-              <span class="error" *ngIf="isSubmitted && frm.controls.rangoEdad.errors?.required">
+              <span class="error" *ngIf="isSubmitted && frm.controls.idRangoEdad.errors?.required">
                 *El Rango de Edad es requerido
               </span>
             </ion-item>
@@ -55,10 +55,10 @@
             </ion-item>
             <ion-item>
               <ion-label position="floating">Quién ha padecido la reacción adversa? (*)</ion-label>
-              <ion-select formControlName="quienPadecioReaccion" okText="Aceptar" cancelText="Cancelar">
+              <ion-select formControlName="idQuienPadecioReaccion" okText="Aceptar" cancelText="Cancelar">
                 <ion-select-option *ngFor="let valor of this.catalog.quienPadecioReaccion" value="{{valor.id}}">{{valor.name}}</ion-select-option>
               </ion-select>
-              <span class="error" *ngIf="isSubmitted && frm.controls.quienPadecioReaccion.errors?.required">
+              <span class="error" *ngIf="isSubmitted && frm.controls.idQuienPadecioReaccion.errors?.required">
                 *Este campo es requerido
               </span>
             </ion-item>
@@ -167,8 +167,8 @@
             <ion-item *ngIf="itemId==73">
               <ion-label position="floating">¿Ha vuelto a tener una reacción?</ion-label>
               <ion-select formControlName="haVueltoReaccion" okText="Aceptar" cancelText="Cancelar">
-                <ion-select-option value="Si">Si</ion-select-option>
-                <ion-select-option value="No">No</ion-select-option>
+                <ion-select-option value="true">Si</ion-select-option>
+                <ion-select-option value="false">No</ion-select-option>
               </ion-select>
             </ion-item>
             <ion-item *ngIf="itemId==75">

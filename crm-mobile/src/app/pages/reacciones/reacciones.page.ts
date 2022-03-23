@@ -112,7 +112,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
       nombres: [null, Validators.required],
       apellidos: [null, Validators.required],
       sexo: [null, Validators.required],
-      rangoEdad: [null, Validators.required],
+      idRangoEdad: [null, Validators.required],
       pesoKg:[0, Validators.compose([
         Validators.min(1),
         Validators.max(200)
@@ -121,7 +121,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
         Validators.min(1),
         Validators.max(250)
       ])],
-      quienPadecioReaccion: [null, Validators.required],
+      idQuienPadecioReaccion: [null, Validators.required],
       padeceOtraEnfermedad: false,
       otraEnfermedad:null,
       medicamentos: this.fb.array([]),
