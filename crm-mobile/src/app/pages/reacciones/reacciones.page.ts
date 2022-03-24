@@ -145,7 +145,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
       sintomas: [null, Validators.required],
       fechaInicio: null,
       fechaFin: null,
-      estadoPersonaAfectada: false,
+      idEstadoPersonaAfectada: null,
       siguioTratamiento: false,
       tratamiento:null,
     });
@@ -183,7 +183,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
       lote: [null, Validators.required],
       fechaVencimiento: [null, Validators.required],
       fechaUtilizacion:null,
-      quePasoConMedicamento:[null, Validators.required],
+      idQuePasoConMedicamento:[null, Validators.required],
       cuandoDejoUsar:null,
       haVueltoReaccion:null,
       cantidadFrecuencia:null
