@@ -64,12 +64,12 @@
             </ion-item>
             <ion-item>
               <ion-label position="floating">Padece otra enfermedad?</ion-label>
-              <ion-select formControlName="padeceOtraEnfermedad" okText="Aceptar" cancelText="Cancelar">
+              <ion-select formControlName="padeceOtraEnfermedad" (ionChange)="itemId = $event.detail.value" okText="Aceptar" cancelText="Cancelar">
                 <ion-select-option value="true">Si</ion-select-option>
                 <ion-select-option value="false">No</ion-select-option>
               </ion-select>
             </ion-item>
-            <ion-item *ngIf="this.frm.value.padeceOtraEnfermedad">
+            <ion-item *ngIf="itemId=='true'">
               <ion-label position="floating">Otra Enfermedad</ion-label>
               <ion-input formControlName="otraEnfermedad"></ion-input>
             </ion-item>
@@ -156,7 +156,7 @@
               <ion-label position="floating">Qué ha pasado con el medicamento? (*)</ion-label>
               <ion-select 
                 #selQuePasoConMedicamento
-                formControlName="quePasoConMedicamento" (ionChange)="itemId = $event.detail.value" okText="Aceptar" cancelText="Cancelar">
+                formControlName="idQuePasoConMedicamento" (ionChange)="itemId = $event.detail.value" okText="Aceptar" cancelText="Cancelar">
                 <ion-select-option *ngFor="let valor of this.catalog.quePasoConMedicamento" value="{{valor.id}}">{{valor.name}}</ion-select-option>
               </ion-select>
               <span class="error" *ngIf="isSubmittedMedicamento && frmCurrentMedicamento.controls.quePasoConMedicamento.errors?.required">
@@ -223,11 +223,11 @@
               <ion-label position="floating">Síntomas de la reacción adversa (*)</ion-label>
               <ion-input formControlName="sintomas"></ion-input>
             </ion-item>
-            <app-date label="Cuando han empezado esos síntomas?" formControlName="fechaInicio"></app-date>
-            <app-date label="Cuándo han terminado los síntomas, si es que han terminado?" formControlName="fechaFin"></app-date>
+            <app-date label="Inicio síntomas" formControlName="fechaInicio"></app-date>
+            <app-date label="Fin síntomas (Si aplica)" formControlName="fechaFin"></app-date>
             <ion-item>
               <ion-label position="floating">Cuál es el estado actual de la persona afectada?</ion-label>
-              <ion-select formControlName="estadoPersonaAfectada" okText="Aceptar" cancelText="Cancelar">
+              <ion-select formControlName="idEstadoPersonaAfectada" okText="Aceptar" cancelText="Cancelar">
                 <ion-select-option *ngFor="let item of this.catalog.estadoPersonaAfectada" value="{{item.id}}">{{item.name}}</ion-select-option>
               </ion-select>
             </ion-item>
