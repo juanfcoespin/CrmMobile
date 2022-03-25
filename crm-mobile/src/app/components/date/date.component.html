@@ -6,10 +6,17 @@
 <ion-modal trigger="open-modal{{id}}">
   <ng-template>
     <ion-content style="padding-left: 20px;">
-      <ion-datetime 
+      <ion-datetime *ngIf="this.controlContainer"
         #dateTime
         [value]="dateValue"
         [formControl]="control"
+        (ionChange)="dateChanged(dateTime)"
+        [showClearButton]="true"
+        >
+      </ion-datetime>
+      <ion-datetime *ngIf="!this.controlContainer"
+        #dateTime
+        [value]="dateValue"
         (ionChange)="dateChanged(dateTime)"
         [showClearButton]="true"
         >

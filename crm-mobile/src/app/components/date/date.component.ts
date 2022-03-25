@@ -1,7 +1,6 @@
-import { Component, Input, OnInit, Output, EventEmitter, forwardRef } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, forwardRef, Optional } from '@angular/core';
 import { AbstractControl, ControlContainer, ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { format, parseISO } from 'date-fns';
-import { TouchSequence } from 'selenium-webdriver';
 import { StringUtils } from 'src/app/utils/stringUtils';
 
 
@@ -18,8 +17,17 @@ import { StringUtils } from 'src/app/utils/stringUtils';
   ],
 })
 export class DateComponent implements OnInit, ControlValueAccessor {
+  @Input()
   dateValue:any;
-  formatedString: string;
+  @Output() dateValueChange = new EventEmitter();
+
+  get formatedString(): string{
+    if(this.dateValue){
+      return this.dateValue?format(parseISO(this.dateValue), 'MMM dd yyyy'):null;
+    }
+      
+    return null;
+  };
   control:AbstractControl;
   id: string= StringUtils.getUnicKey();
 
@@ -31,7 +39,7 @@ export class DateComponent implements OnInit, ControlValueAccessor {
   
   @Output() onChange: EventEmitter<any> = new EventEmitter()
 
-  constructor(private controlContainer: ControlContainer) { }
+  constructor(@Optional() public controlContainer: ControlContainer) {}
 
   ngOnInit() {
     if(this.controlContainer && this.formControlName){
@@ -39,7 +47,7 @@ export class DateComponent implements OnInit, ControlValueAccessor {
       this.control.valueChanges.subscribe(e=>{
         this.emitDateChanged(e);
       })
-   }
+    }
   }
   dateChanged(me){
     this.emitDateChanged(me.value);
@@ -47,28 +55,18 @@ export class DateComponent implements OnInit, ControlValueAccessor {
   }
   emitDateChanged(me){
     this.dateValue=me;
-    this.setStringValue(this.dateValue);
+    this.dateValueChange.emit(this.dateValue);
     let ms=    {
+      dateValue: me,
       date: new Date(this.dateValue),
       dateString: this.formatedString 
     };
     this.onChange.emit(ms);
   }
-  setStringValue(value){
-    this.formatedString = value?format(parseISO(value), 'MMM dd yyyy'):null;
-  }
-  registerOnChange(){
-    //console.log(this.control.value);
-  }
-
-  registerOnTouched(){
-    //console.log(this.control.value);
-  }
+  registerOnChange(){}
+  registerOnTouched(){}
   writeValue(){
-    this.setStringValue(this.control.value);
+    this.dateValue=this.control.value;
   }
-  setDisabledState(){
-    //console.log(this.control.value);
-  }
- 
+  setDisabledState(){}
 }

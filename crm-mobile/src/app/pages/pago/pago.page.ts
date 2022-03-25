@@ -207,6 +207,7 @@ export class PagoPage extends BasePage implements OnInit {
   }
   editTipoPago(tp){
     this.currentTipoPago=ObjectUtils.getObjectCopy(tp);
+    console.log(this.currentTipoPago);
     this.isEditingTipoPago=true;
     this.puedeRegistrarPago=true;
   }

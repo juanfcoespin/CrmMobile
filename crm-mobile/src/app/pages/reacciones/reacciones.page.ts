@@ -7,7 +7,6 @@ import { ReaccionServices } from 'src/app/services/reaccionServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { CatalogServices } from 'src/app/services/catalogServices';
-import { concatAll } from 'rxjs/operators';
 import { VendorServices } from 'src/app/services/vendorServices';
 import { Router } from '@angular/router';
 
@@ -69,6 +68,8 @@ export class ReaccionesPage extends BasePage implements OnInit {
     reaccionServices.onEditReaccion().subscribe(()=>{
       this.key=this.reaccionServices.reaccion.key;
       console.log("edit");
+      console.log(this.frm.value);
+      //if(!this.frm || this.frm.invalid)//si el formulario está vacío
       this.loadEditingItem();
     });
     this.initForms();
@@ -78,7 +79,9 @@ export class ReaccionesPage extends BasePage implements OnInit {
     }
   }
   ngOnInit() {}
+  
   loadEditingItem(){
+    this.clearForm();
     if(this.reaccionServices.reaccion){// si se esta editando un registro existente
       this.frm.patchValue(this.reaccionServices.reaccion);
       //se carga medicamentos
@@ -122,7 +125,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
         Validators.max(250)
       ])],
       idQuienPadecioReaccion: [null, Validators.required],
-      padeceOtraEnfermedad: false,
+      padeceOtraEnfermedad: [null, Validators.required],
       otraEnfermedad:null,
       medicamentos: this.fb.array([]),
       reacciones: this.fb.array([]),
@@ -259,9 +262,9 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.frmCurrentMedicamento.reset();
     this.lotes=[];
   }
-  guardar(){//es el guardado general del objeto
+  guardar(ac){//es el guardado general del objeto
     this.isSubmitted = true;
-    if(this.validForm()){
+    if(this.validForm(ac)){
       this.reaccionServices.reaccion=ObjectUtils.getObjectCopy(this.frm.value);
       this.reaccionServices.reaccion.key=
         (this.key)? this.key :StringUtils.getUnicKey(); //si se edita o es nuevo
@@ -272,21 +275,25 @@ export class ReaccionesPage extends BasePage implements OnInit {
       this.route.navigateByUrl('tabs/notification');
     }
   }
-  validForm(){
+  validForm(ac){
     if(!this.frm.valid){
+      ac.value='paciente'; //abre el accordion en paciente
       this.show('Por Favor registre los campos requeridos!!');
       return false;
     }
     if(this.medicamentos.length==0){
+      ac.value='medicamentos';
       this.show('Debe registrar al menos un medicamento!!');
       return false;
     }
     let reaccionesSeleccionadas=this.reacciones.value.find(r=>r.selected)
     if(!reaccionesSeleccionadas){
+      ac.value='reacciones';
       this.show('Debe registrar al menos una reacción!!');
       return false;
     }
     if(this.informacionesReaccion.length==0){
+      ac.value='informacionReaccion';
       this.show('Debe registrar al menos un registro de información asociada a la reacción!!');
       return false;
     }
@@ -367,5 +374,4 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.frmCurrentInfoReaccion.patchValue(obj);
     this.editingInfoReaccionAdversa=true;
   }
- 
 }

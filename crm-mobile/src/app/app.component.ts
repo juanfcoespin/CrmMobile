@@ -34,7 +34,6 @@ export class AppComponent {
       public orderService: OrderServices,
       private headerServices: HeaderServices
   ) {
-    console.log("entro");
     this.initializeApp();
     this.initNavigation();
     this.appTitle='JB - Mobile';

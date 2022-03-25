@@ -1,6 +1,6 @@
 <ion-content>
   <form [formGroup]="frm">
-    <ion-accordion-group value="numbers">
+    <ion-accordion-group #acgReacciones>
       <ion-accordion value="paciente">
         <ion-item slot="header">
           <ion-label>Paciente</ion-label>
@@ -68,6 +68,9 @@
                 <ion-select-option value="true">Si</ion-select-option>
                 <ion-select-option value="false">No</ion-select-option>
               </ion-select>
+              <span class="error" *ngIf="isSubmitted && frm.controls.padeceOtraEnfermedad.errors?.required">
+                *Este campo es requerido
+              </span>
             </ion-item>
             <ion-item *ngIf="itemId=='true'">
               <ion-label position="floating">Otra Enfermedad</ion-label>
@@ -159,7 +162,7 @@
                 formControlName="idQuePasoConMedicamento" (ionChange)="itemId = $event.detail.value" okText="Aceptar" cancelText="Cancelar">
                 <ion-select-option *ngFor="let valor of this.catalog.quePasoConMedicamento" value="{{valor.id}}">{{valor.name}}</ion-select-option>
               </ion-select>
-              <span class="error" *ngIf="isSubmittedMedicamento && frmCurrentMedicamento.controls.quePasoConMedicamento.errors?.required">
+              <span class="error" *ngIf="isSubmittedMedicamento && frmCurrentMedicamento.controls.idQuePasoConMedicamento.errors?.required">
                 *Este campo es requerido
               </span>
             </ion-item>
@@ -280,6 +283,6 @@
         </ion-list>
       </ion-accordion>
     </ion-accordion-group>
-    <ion-button expand="block" (click)="guardar();">Guardar</ion-button>
+    <ion-button expand="block" (click)="guardar(acgReacciones);">Guardar</ion-button>
   </form>
 </ion-content>
