@@ -25,7 +25,6 @@ export class FirstLoginPage extends BasePage implements OnInit {
   hidePin:boolean=true;
   hideConfirmationPin:boolean=true;
   busy:boolean=false;
-  showForm:boolean=false;
   loged:boolean=false;
   times:number=0;
   
@@ -39,11 +38,9 @@ export class FirstLoginPage extends BasePage implements OnInit {
       this.initForms();
       networkService.onNetworkChange().subscribe(online=>this.online=online);
       catalogService.onCatalogsRemoved().subscribe(()=>{
-        this.showForm=true;
         this.loged=false;
         this.initForms();
       });
-    this.checkPin();
   }
   ngOnInit() {
     
@@ -51,17 +48,6 @@ export class FirstLoginPage extends BasePage implements OnInit {
   initForms(){
     this.setLoginForm();
     this.setPinForm();
-  }
-  checkPin(){
-    let call=this.storageService.onValueArrived().subscribe(obj=>{
-      call.unsubscribe();
-      if(obj){ 
-        this.goToLoginPage(obj);
-      }else{
-        this.showForm=true;
-      }
-    });
-    this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
   }
   setLoginForm(){
     this.loginForm = this.fb.group({
@@ -135,6 +121,10 @@ export class FirstLoginPage extends BasePage implements OnInit {
       this.storageService.setObject('pin',pin);
     }
   }
+  goToLoginPage(pin){
+    this.vendorService.pin=pin;
+    this.router.navigateByUrl('login');
+  }
   validPin(){
     if(this.pinForm.invalid){
       this.show("El pin de acceso debe tener 4 números")
@@ -146,8 +136,5 @@ export class FirstLoginPage extends BasePage implements OnInit {
     }
     return true;
   }
-  goToLoginPage(pin){
-    this.vendorService.pin=pin;
-    this.router.navigateByUrl('login');
-  }
+  
 }

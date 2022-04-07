@@ -84,7 +84,8 @@ export class AppComponent {
     this.platform.ready().then(() => {
       this.statusBar.styleDefault();
       this.splashScreen.hide();
-      this.router.navigateByUrl('first-login');
+      //this.router.navigateByUrl('first-login');
+      this.router.navigateByUrl('login');
     });
   }
   myGoBack(){

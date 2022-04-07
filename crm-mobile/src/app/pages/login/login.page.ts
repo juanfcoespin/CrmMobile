@@ -20,27 +20,41 @@ export class LoginPage extends BasePage implements OnInit {
   catalogMessage: string='Preparando Sincronización de catálogos';
   busy:boolean=false;
   vendorName:string;
-
   //@ViewChild("inputPin") inputPin;
   @ViewChild('inputPin', { static: false }) inputPin: IonInput;
 
   constructor(ac:AlertController, private storageService: StorageServices,
               private route: Router, private vendorService: VendorServices,
-              private catalogService: CatalogServices
+              private catalogService: CatalogServices,
+              private router: Router,
               ) { 
     super(ac);
-    console.log(vendorService.pin);
-    let call=storageService.onValueArrived().subscribe(obj=>{
+    this.setCatalogServiceSubscriptions(); 
+    this.checkPin();
+  }
+  getVendorObjCache(){
+    let call=this.storageService.onValueArrived().subscribe(obj=>{
       call.unsubscribe();
       if(obj){
         console.log(obj);
         this.vendorService.currentVendor=obj;
         this.vendorName=obj.Nombre;
       }
-      this.setCatalogServiceSubscriptions(); 
-      this.catalogService.prepareCacheCatalogs();
+      
     });
     this.storageService.prepareGetObject('vendor');
+  }
+  //valida si es la primera vez que se ingresa al sistema
+  checkPin(){
+    let call=this.storageService.onValueArrived().subscribe(obj=>{
+      call.unsubscribe();
+      if(!obj)
+        this.goToFirstLoginPage();
+    });
+    this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
+  }
+  goToFirstLoginPage(){
+    this.router.navigateByUrl('first-login');
   }
   setCatalogServiceSubscriptions(){
     let call1=this.catalogService.onSyncMessage().subscribe(msg=>{
@@ -52,21 +66,18 @@ export class LoginPage extends BasePage implements OnInit {
       call2.unsubscribe();
       this.busy=false;
     });
-    
-    let call3=this.catalogService.onNeedSyncAllCatalogs().subscribe(()=>{
+    let call3=this.catalogService.onSincronizandoCatalogos().subscribe(()=>{
+      //para que muestre al usuario que se están 
+      //sincronizando los catálogos
       call3.unsubscribe();
-      if(this.vendorService.pin && !this.busy){
-        console.log('need sync');
-        this.busy=true;
-        this.catalogService.prepareSyncCatalogs();
-      }
+      this.busy=true;
     });
-    let call4=this.catalogService.onSyncAllCompleate().subscribe(()=>{
+    let call4=this.catalogService.onCatalogLoaded().subscribe(()=>{
       call1.unsubscribe();
-      call2.unsubscribe();
-      call3.unsubscribe();
       call4.unsubscribe();
       this.busy=false;
+      this.goToHome();
+      this.getVendorObjCache();
     });
   }
   ngOnInit() { }
@@ -74,14 +85,23 @@ export class LoginPage extends BasePage implements OnInit {
     //set autofocus on ionInput "inputPin"
     setTimeout(() => this.inputPin.setFocus(), 300);
   }
-
-  login(){
-    if(this.valid()){
-      if(this.pin==this.vendorService.pin)
-        this.goToHome();
-      else
-        this.show('El pin ingresado es incorrecto!!');
-    }
+  // se valida con el pin guardado en caché
+  async login(){
+    let call=this.storageService.onValueArrived().subscribe(cachePin=>{
+      call.unsubscribe();
+      if(cachePin){ 
+        if(this.valid()){
+          if(this.pin==cachePin){
+            //Esta función dispara el proceso de sincronizacion de catálogos
+            this.catalogService.prepareCacheCatalogs();
+          }
+          else
+            this.show('El pin ingresado es incorrecto!!');
+        }    
+      }
+    });
+    this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
+    
   }
   redondear(){
     console.log(this.pin);
