@@ -41,6 +41,7 @@ export class TabsPage{
     }
   }
   goTo(tabTitle){
+    
     let url=null;
     switch(tabTitle){
       case 'Inicio':
@@ -57,6 +58,7 @@ export class TabsPage{
         break;
     }
     this.markAsSelected(tabTitle);
+    console.log(url);
     if(url){
       this.route.navigateByUrl(url);
     }

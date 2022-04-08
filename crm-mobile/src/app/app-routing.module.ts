@@ -51,14 +51,11 @@ const routes: Routes = [
     path: 'login',
     loadChildren: () => import('./pages/login/login.module').then( m => m.LoginPageModule)
   },
-  {
-    path: 'config-vendor',
-    loadChildren: () => import('./pages/configPages/config-vendor/config-vendor.module').then( m => m.ConfigVendorPageModule)
-  },
-  {
+   {
     path: 'product',
     loadChildren: () => import('./pages/product/product.module').then( m => m.ProductPageModule)
-  },  {
+  },
+  {
     path: 'cartera-total',
     loadChildren: () => import('./pages/reports/cartera-total/cartera-total.module').then( m => m.CarteraTotalPageModule)
   },

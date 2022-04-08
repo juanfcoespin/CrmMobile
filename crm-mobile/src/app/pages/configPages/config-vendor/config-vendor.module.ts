@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
-import { ConfigVendorPageRoutingModule } from './config-vendor-routing.module';
 import { ConfigVendorPage } from './config-vendor.page';
 
 @NgModule({
@@ -11,7 +10,6 @@ import { ConfigVendorPage } from './config-vendor.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    ConfigVendorPageRoutingModule
   ],
   exports: [ConfigVendorPage]
 })

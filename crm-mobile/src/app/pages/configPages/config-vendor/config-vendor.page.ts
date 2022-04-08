@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { StorageServices } from 'src/app/services/storageService';
@@ -13,6 +13,10 @@ import { ClientServices } from 'src/app/services/clientServices';
 export class ConfigVendorPage implements OnInit {
 
   catalogsDeleting: boolean=false;
+  
+  //@Input()
+  //mostrar: boolean=false; //por alguna extraña razón en el menu del cliente siempre se muestra este componente al dar click en cualquier opocion
+
   constructor(
     private route: Router, 
     private catalogService: CatalogServices, 
@@ -23,7 +27,7 @@ export class ConfigVendorPage implements OnInit {
   }
 
   ngOnInit() {
-  
+    console.log('entro a config vendor');
   }
   changeVendor(){
     this.vendorServices.pin=null;

@@ -23,12 +23,12 @@
     <table align="center" *ngIf="showMenu">
       <tr>
         <td>
-          <app-menu-item iconImg="../../../assets/img/cartera.svg" (click)="goTo('tabs/cartera','Cartera')"  
+          <app-menu-item iconImg="../../../assets/img/cartera.svg" (click)="goTo('/tabs/cartera','Cartera')"  
           name="Cartera" subtitle="Información de cartera"
           description="Vea información detallada de cartera del cliente: Facturas con deuda, Notas de crédito, Cheques Protestados, etc"></app-menu-item>
         </td>
         <td>
-          <app-menu-item iconImg="../../../assets/img/pedido.svg" (click)="goTo('tabs/order','Pedido')"
+          <app-menu-item iconImg="../../../assets/img/pedido.svg" (click)="goTo('/tabs/order','Pedido')"
           name="Pedido" subtitle="Toma de pedidos del cliente"
           description="Realice los pedidos de productos requeridos por el cliente, registre bonificaciones y valide stock"></app-menu-item>
         </td>

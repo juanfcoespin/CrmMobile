@@ -52,6 +52,8 @@ export class AppComponent {
   //se dispara cada que se cambia de página
   // se oculta el botón de 'atras' cuando la página está en el arreglo pagesToHideBackButton
   private _setURLs(event: NavigationEnd): void {
+    if(this._currentUrl=='/')
+      return;
     const tempUrl = this._currentUrl;
     this._previousUrl = tempUrl;
     this._currentUrl = event.urlAfterRedirects;
