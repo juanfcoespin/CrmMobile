@@ -4,11 +4,13 @@ import { AlertController } from '@ionic/angular';
 import { BasePage } from '../basePage';
 import { NotificationServices } from 'src/app/services/notificationServices';
 import { ReaccionServices } from 'src/app/services/reaccionServices';
+import { NetworkServices } from 'src/app/services/networkServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { VendorServices } from 'src/app/services/vendorServices';
 import { Router } from '@angular/router';
+import { SearchClientPageRoutingModule } from 'src/app/components/search-client/search-client-routing.module';
 
 @Component({
   selector: 'app-reacciones',
@@ -17,10 +19,14 @@ import { Router } from '@angular/router';
 })
 export class ReaccionesPage extends BasePage implements OnInit {
   frm: FormGroup;
+  requiereSincronizar: boolean=true;
   frmCurrentMedicamento: FormGroup;
   frmReacciones: FormGroup;
   frmCurrentInfoReaccion: FormGroup;
   catalog: any;
+  catalogMessage: string;
+  errorAlCargarCatalogos: boolean=false;
+  busy:boolean;
   key: string;
   medicamentosResumen: any[]=[];
   infoReaccionesResumen: any[]=[];
@@ -50,17 +56,21 @@ export class ReaccionesPage extends BasePage implements OnInit {
   }
   constructor(ac:AlertController, private fb: FormBuilder,
     private notificatioService: NotificationServices,
-    private catalogService: CatalogServices,
+    public catalogService: CatalogServices,
     private vendorService: VendorServices,
+    
     private reaccionServices: ReaccionServices,
     public route: Router,) {
     super(ac);
     this.catalog=catalogService.getCatalogByName('catalogReacciones');
-    catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
-      if(catalogName=='catalogReacciones'){
-        this.catalog=catalogService.getCatalogByName('catalogReacciones');
-      }
-    });
+    /*
+      Cuando se llama directamente a la pagina sin entrar por login,
+      se requiere que se carguen los catálogos
+    */ 
+    this.setCatalogSubscribers();
+    if(!this.catalog){
+      this.cargarCatalogo();
+    }
     reaccionServices.onClearReaccion().subscribe(()=>{
       console.log("clear");
       this.loadEditingItem();
@@ -79,6 +89,40 @@ export class ReaccionesPage extends BasePage implements OnInit {
     }
   }
   ngOnInit() {}
+  setCatalogSubscribers(){
+    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='catalogReacciones'){
+        this.catalog=this.catalogService.getCatalogByName('catalogReacciones');
+      }
+    });
+    this.catalogService.onSyncMessage().subscribe(msg=>{
+      console.log(msg);
+      this.catalogMessage=msg;
+    });
+    this.catalogService.onErrorToSyncCatalog().subscribe(()=>{
+      this.errorAlCargarCatalogos=true;
+      this.busy=false;
+    });
+    this.catalogService.onCatalogLoaded().subscribe(()=>{
+      console.log("catalogo cargado")
+      this.catalog=this.catalogService.getCatalogByName('catalogReacciones');
+      console.log(this.catalog);
+      if(this.catalog){
+        this.busy=false;
+        this.initFrmReacciones();
+      }
+    })
+  }
+  cargarCatalogo(){
+    /*
+      llama directamente al servicio web de guardado
+      no guarda de manera offline
+    */
+    this.catalogMessage="Cargando catalogos..."
+    this.busy=true;
+    this.catalogService.prepareCacheCatalogs('catalogReacciones');
+    this.requiereSincronizar=false;
+  }
   
   loadEditingItem(){
     this.clearForm();
@@ -170,12 +214,18 @@ export class ReaccionesPage extends BasePage implements OnInit {
     
   }
   initFrmReacciones() {
-    this.catalog.reacciones.forEach(r=>{
-      const frm=this.getReaccionForm();
-      frm.patchValue(r);
-      this.reacciones.push(frm);
-    });
+    if(this.catalog){
+      console.log(this.catalog);
+      this.catalog.reacciones.forEach(r=>{
+        const frm=this.getReaccionForm();
+        frm.patchValue(r);
+        this.reacciones.push(frm);
+      });
+    }else{
+      console.log("catalog null");
+    }
   }
+ 
   getMedicamentoForm(){
     return this.fb.group({
       id: null,

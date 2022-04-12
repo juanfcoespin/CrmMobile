@@ -1,5 +1,6 @@
 <ion-content>
-  <form [formGroup]="frm">
+  <app-loading [show]="busy" [text]="catalogMessage"></app-loading>
+  <form *ngIf="!busy && !errorAlCargarCatalogos" [formGroup]="frm">
     <ion-accordion-group #acgReacciones>
       <ion-accordion value="paciente">
         <ion-item slot="header">

@@ -4,7 +4,7 @@ import { Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { ClientServices } from './services/clientServices';
-import { NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { OrderServices } from './services/orderServices';
 import { NetworkServices } from './services/networkServices';
 import { TabServices } from './services/tabServices';
@@ -31,6 +31,7 @@ export class AppComponent {
       private splashScreen: SplashScreen,
       private statusBar: StatusBar,
       public router: Router,
+      public route: ActivatedRoute,
       public orderService: OrderServices,
       private headerServices: HeaderServices
   ) {
@@ -67,7 +68,8 @@ export class AppComponent {
     this.pagesToHideBackButton=[
       'home',
       'login',
-      'first-login'
+      'first-login',
+      'reacciones'
     ];
   }
   changePageTitle(pageUrl){
@@ -86,8 +88,18 @@ export class AppComponent {
     this.platform.ready().then(() => {
       this.statusBar.styleDefault();
       this.splashScreen.hide();
-      //this.router.navigateByUrl('first-login');
-      this.router.navigateByUrl('login');
+      //this.router.navigateByUrl('login');
+      //Consulto la páguina de inicio, si no indico nada
+      // se va al login
+      // this.route.queryParams.subscribe(params => {
+      //   console.log(params); // ...?initPage=reacciones
+      //   const initPage = params.initPage;
+      //   if(initPage)
+      //     this.router.navigateByUrl(initPage);
+      //   else
+      //     this.router.navigateByUrl('login');
+      // });
+      
     });
   }
   myGoBack(){

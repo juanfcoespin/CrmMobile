@@ -29,6 +29,12 @@ export class HeaderServices{
           case '/tabs/config':
             ms="Configuraciones";
             break;
+          case '/tabs/reacciones':
+            ms="Farmaco Vigilancia";
+            break;
+          case '/reacciones':
+            ms="Farmaco Vigilancia";
+            break;
         }
         console.log(pageUrl);
         return ms;

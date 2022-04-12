@@ -21,6 +21,7 @@ export class CatalogServices{
     online: boolean=false;
     //syncOrders
     private catalogsToProcess: any[]=[];
+    private syncCatalogOnConected: boolean=false;
     private show: Subject<string>=new Subject<string>();
     private syncMessage: Subject<string>=new Subject<string>();
     private errorToSyncCatalog: Subject<any>=new Subject<any>();
@@ -34,7 +35,14 @@ export class CatalogServices{
             private storageService: StorageServices, 
             private vendorService: VendorServices
         ){
-            networkService.onNetworkChange().subscribe(online=>this.online=online);
+            networkService.onNetworkChange().subscribe(online=>{
+                this.online=online;
+                /*
+                    chequea si hay catalogos pendientes de sincronizar
+                */
+                if(online && this.syncCatalogOnConected && this.catalogsToProcess.length>0)
+                    this.syncCatalog(this.catalogsToProcess[0],false,true);
+            });
     }
     onSincronizandoCatalogos():Observable<string>{
         return this.sincronizandoCatalogos.asObservable();
@@ -58,28 +66,44 @@ export class CatalogServices{
         return this.syncMessage.asObservable();
     }
     //se cargan todos los catálogos al iniciarse el sistema
-    prepareCacheCatalogs(){
+    prepareCacheCatalogs(catalogName=null){
         this.catalogsToProcess=[];
-        this.catalogs.forEach(c=>{
-            this.catalogsToProcess.push(c.catalogName);
-        });
-        // solo se envia el primer catálogo ya que la función
-        // se llama a si misma para cargar el resto
-        // si no esta en cache lo trae del servidor
+        /*
+            solo carga el catalogo mandado como parámetro
+            caso contrario todos
+        */
+        if(catalogName) 
+            this.catalogsToProcess.push(catalogName);
+        else{
+            this.catalogs.forEach(c=>{
+                this.catalogsToProcess.push(c.catalogName);
+            });
+        }
+        /*
+         solo se envia el primer catálogo ya que la función
+         se llama a si misma para cargar el resto
+         si no esta en cache lo trae del servidor
+        */
         this.setCacheCatalog(this.catalogsToProcess[0]);
+        this.evaluateIfNeedSyncCatalogs(catalogName);
     }
    
-    prepareSyncCatalogs(){
+    prepareSyncCatalogs(catalogName=null){
         console.log("empezando sincronizacion");
         this.catalogsToProcess=[];
-        this.catalogs.forEach(c=>{
-            this.catalogsToProcess.push(c.catalogName);
-        });
+        if(catalogName){
+            this.catalogsToProcess.push(catalogName);
+        }else{
+            this.catalogs.forEach(c=>{
+                this.catalogsToProcess.push(c.catalogName);
+            });
+        }
         this.syncCatalog(this.catalogsToProcess[0],false,true);
     }
     syncCatalog(catalogName, showPopupMessageWhenSynchroniced:boolean=true, syncAll:boolean=false){
         if(!this.online){
           this.show.next("Debe estar conectado a internet para sincronizar el catálogo");
+          this.syncCatalogOnConected=true;
           return;
         }
         this.setBusy(catalogName, true);
@@ -143,36 +167,50 @@ export class CatalogServices{
         let call=this.storageService.onValueArrived().subscribe(catalog=>{
             call.unsubscribe();
             if(catalog){
+                //se carga el catalogo
                 this.catalogs.forEach(c=>{
                     if(c.catalogName==catalogName){
                         c.date=catalog.date;
                         c.data=catalog.data;
                     }
                 });
-            }
-            this.removeCatalogToProcess(catalogName);
-            if(this.catalogsToProcess && this.catalogsToProcess.length>0){
-                this.setCacheCatalog(this.catalogsToProcess[0]);
-            }else{
-                this.evaluateIfNeedSyncAllCatalogs();
+                this.removeCatalogToProcess(catalogName);
+                if(this.catalogsToProcess && this.catalogsToProcess.length>0){
+                    this.setCacheCatalog(this.catalogsToProcess[0]);
+                }
             }
         });
         //console.log(catalogName+' from cache');
         this.storageService.prepareGetObject(catalogName);
     }
-    evaluateIfNeedSyncAllCatalogs(){
+    evaluateIfNeedSyncCatalogs(catalogName=null){
+        /*
+         si se pasa como parametro catalog name solo valida ese catalogo
+        */
         let need=true;
-        this.catalogs.forEach(c=>{
-            if(c.data){//if almost one catalog has data not need to sync all
-                need=false;
-                
-            }
-        });
+        if(catalogName){
+           console.log(catalogName);
+           console.log(this.catalogs);
+           //const catalog=this.getCatalogByName(catalogName);
+           let catalog=this.catalogs.find(c=>c.catalogName==catalogName);
+           console.log(catalog);
+           if(catalog){
+            need=false;
+           }
+        }else{
+            this.catalogs.forEach(c=>{
+                if(c.data){//if almost one catalog has data not need to sync all
+                    need=false;
+                }
+            });
+        }
+        console.log(need);
         if(need){
             this.sincronizandoCatalogos.next();
-            this.prepareSyncCatalogs();
+            this.prepareSyncCatalogs(catalogName);
         }else{
             //catalogo cargado por caché
+            console.log("loaded");
             this.catalogLoaded.next();
         }
     }
@@ -198,7 +236,12 @@ export class CatalogServices{
         });
     }
     getCatalogByName(catalogName){
-        return this.getCatalogObjByName(catalogName).data;
+        var catalog=this.catalogs.find(c=>c.catalogName==catalogName);
+        console.log(catalog);
+        if(catalog)
+            return catalog.data;
+        return null;
+        //return this.getCatalogObjByName(catalogName).data;
     }
     getCatalogObjByName(catalogName){
         for(let catalog of this.catalogs){
