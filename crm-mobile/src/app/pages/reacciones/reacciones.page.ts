@@ -62,13 +62,14 @@ export class ReaccionesPage extends BasePage implements OnInit {
     private reaccionServices: ReaccionServices,
     public route: Router,) {
     super(ac);
-    this.catalog=catalogService.getCatalogByName('catalogReacciones');
-    /*
-      Cuando se llama directamente a la pagina sin entrar por login,
-      se requiere que se carguen los catálogos
-    */ 
     this.setCatalogSubscribers();
+    this.catalog=catalogService.getCatalogByName('catalogReacciones');
+    console.log(this.catalog);
     if(!this.catalog){
+      /*
+        Cuando se llama directamente a la pagina sin entrar por login,
+        se requiere que se carguen los catálogos
+      */
       this.cargarCatalogo();
     }
     reaccionServices.onClearReaccion().subscribe(()=>{

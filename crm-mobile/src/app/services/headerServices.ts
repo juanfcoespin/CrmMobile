@@ -36,7 +36,6 @@ export class HeaderServices{
             ms="Farmaco Vigilancia";
             break;
         }
-        console.log(pageUrl);
         return ms;
     }
 }

@@ -1,11 +1,11 @@
 <ion-app>
   <ion-header>
     <ion-toolbar>
-      <!-- <ion-back-button text="Atrás" *ngIf="viewBackButton && !this.orderService.isEditing" (click)="onBackClick()" [defaultHref]="backPageUrl" slot="start"></ion-back-button> -->
       <ion-back-button 
         text="" 
         *ngIf="viewBackButton && !this.orderService.isEditing" 
         defaultHref="/tabs/home" slot="start" (click)="myGoBack()"></ion-back-button>
+      
       <ion-title>
         <table align="center">
           <tr>

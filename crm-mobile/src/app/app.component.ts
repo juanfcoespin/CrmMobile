@@ -22,10 +22,11 @@ export class AppComponent {
   viewBackButton:boolean;
   online:boolean=false;
   statusMessage:string=null;
-  pagesToHideBackButton:any[];
+  
   private _previousUrl: string;
   private _currentUrl: string;
   private _routeHistory: string[];
+  private redirectedTologin: boolean;
   constructor(
       private platform: Platform,
       private splashScreen: SplashScreen,
@@ -40,7 +41,6 @@ export class AppComponent {
     this.appTitle='JB - Mobile';
     this.viewBackButton=false;
     this.orderService.onShowStatusMessage().subscribe(msg=>this.statusMessage=msg);
-    this.showBackButton();
   }
   initNavigation(){
     this._routeHistory = [];
@@ -55,26 +55,31 @@ export class AppComponent {
   private _setURLs(event: NavigationEnd): void {
     if(this._currentUrl=='/')
       return;
+    const pagesToHideBackButton=[
+        'home',
+        'login',
+        'first-login',
+        'reacciones'
+      ];
     const tempUrl = this._currentUrl;
     this._previousUrl = tempUrl;
     this._currentUrl = event.urlAfterRedirects;
     this._routeHistory.push(event.urlAfterRedirects);
     this.changePageTitle(this._currentUrl);
     let pageName=this.getPageName(this._currentUrl);
-    let bloquedPage= (this.pagesToHideBackButton.find(u=>u==pageName));
-    this.viewBackButton=(!bloquedPage);
+    if(pageName!=''){
+      let bloquedPage= (pagesToHideBackButton.find(u=>u==pageName));
+      this.viewBackButton=(!bloquedPage);
+    }else{ // porque siempre que se cambia de página primero pasa por la pagina vacía
+      if(!this.redirectedTologin){
+        this.redirectedTologin=true;
+        this.router.navigateByUrl('login');
+      }
+    }
   }
-  showBackButton(){
-    this.pagesToHideBackButton=[
-      'home',
-      'login',
-      'first-login',
-      'reacciones'
-    ];
-  }
+
   changePageTitle(pageUrl){
     this.appTitle=this.headerServices.getPageTitle(pageUrl)
-    
   }
   getPageName(url){
     if(url){
@@ -86,11 +91,11 @@ export class AppComponent {
   }
   initializeApp() {
     this.platform.ready().then(() => {
-      this.statusBar.styleDefault();
-      this.splashScreen.hide();
       //this.router.navigateByUrl('login');
-      //Consulto la páguina de inicio, si no indico nada
-      // se va al login
+      //this.statusBar.styleDefault();
+      //this.splashScreen.hide();
+     
+      //Consulto la páguina de inicio, si no indico nada se va al login
       // this.route.queryParams.subscribe(params => {
       //   console.log(params); // ...?initPage=reacciones
       //   const initPage = params.initPage;
