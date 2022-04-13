@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { CatalogServices } from 'src/app/services/catalogServices';
 
 @Component({
   selector: 'app-config',
@@ -8,7 +9,7 @@ import { Component, OnInit } from '@angular/core';
 export class ConfigPage implements OnInit {
 
   
-  constructor() { 
+  constructor(private catalogServices: CatalogServices) { 
     
   }
 

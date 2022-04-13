@@ -1,18 +1,14 @@
-<ion-item-group>
-  <ion-item-divider>
-    <ion-label>Sincronizar Catalogos</ion-label>
-  </ion-item-divider>
-  <ion-item *ngFor="let cItem of catalogService.catalogs">
-      <ion-label>
-          <h5>Catálogo: {{cItem.name}}</h5>
-          <p>Fecha ultima sincronización:</p>
-          <p>{{cItem.date}}</p>
-      </ion-label>
-      <ion-button expand="block" fill="clear" 
-          [attr.disabled]="cItem.busy"
-          (click)="syncCatalog(cItem.catalogName);">
-          <ion-spinner *ngIf="cItem.busy" name="crescent"></ion-spinner>
-          {{cItem.busy?'Sincronizando...':'Sincronizar'}}
-      </ion-button>
-  </ion-item>
-</ion-item-group>
+<ion-item >
+    <ion-label>
+        <h5>Catálogo: {{catalog.name}}</h5>
+        <p>Fecha ultima sincronización:</p>
+        <p>{{catalog.date}}</p>
+    </ion-label>
+    <ion-button expand="block" fill="clear" 
+        [attr.disabled]="sincronizando"
+        (click)="syncCatalog(catalog.catalogName);">
+        <ion-spinner *ngIf="sincronizando" name="crescent"></ion-spinner>
+        {{syncMsg}}
+    </ion-button>
+</ion-item>
+

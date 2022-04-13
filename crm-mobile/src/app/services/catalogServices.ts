@@ -7,29 +7,30 @@ import { StorageServices } from './storageService';
 import { StringUtils } from '../utils/stringUtils';
 import { ConfigUtils } from '../utils/configUtils';
 import { VendorServices } from './vendorServices';
+import { timer } from 'rxjs';
 
 @Injectable()
 export class CatalogServices{
     catalogs: any[]=[
-        {name: "Cartera", catalogName: 'cartera', busy: false, data:null, date: null, requireVendor:true},
-        {name: "Clientes", catalogName: 'clients', busy: false, data:null, date: null, requireVendor:true},
-        {name: "Productos", catalogName: 'products', busy: false, data:null, date: null, requireVendor:false},
-        {name: "Bancos", catalogName: 'banks', busy: false, data:null, date: null, requireVendor:false},
-        {name: "Pedidos", catalogName: 'syncOrders', busy: false, data:null, date: null, requireVendor:true},
-        {name: "Reacciones", catalogName: 'catalogReacciones', busy: false, data:null, date: null, requireVendor:false}
+        {name: "Cartera", catalogName: 'cartera', data:null, date: null, requireVendor:true},
+        {name: "Clientes", catalogName: 'clients', data:null, date: null, requireVendor:true},
+        {name: "Productos", catalogName: 'products', data:null, date: null, requireVendor:false},
+        {name: "Bancos", catalogName: 'banks', data:null, date: null, requireVendor:false},
+        {name: "Pedidos", catalogName: 'syncOrders', data:null, date: null, requireVendor:true},
+        {name: "Reacciones", catalogName: 'catalogReacciones', data:null, date: null, requireVendor:false}
       ];
     online: boolean=false;
     //syncOrders
-    private catalogsToProcess: any[]=[];
-    private syncCatalogOnConected: boolean=false;
-    private show: Subject<string>=new Subject<string>();
     private syncMessage: Subject<string>=new Subject<string>();
     private errorToSyncCatalog: Subject<any>=new Subject<any>();
     private catalogsRemoved: Subject<any>=new Subject<any>();
     private sincronizandoCatalogos: Subject<any>=new Subject<any>();
     private cacheCatalogUpdated: Subject<string>=new Subject<string>();
     private catalogLoaded: Subject<string>=new Subject<string>();
-    private syncCatalogInProcess: boolean;
+    //cuando desde el apartado de configuraciones se forza el sincronizado
+    //de un catálogo
+    private catalogSyncronized: Subject<string>=new Subject<string>();
+    private sincronizandoCatalogo: boolean;
     constructor(
             private http: HttpClient, 
             networkService: NetworkServices,
@@ -38,14 +39,6 @@ export class CatalogServices{
         ){
             networkService.onNetworkChange().subscribe(online=>{
                 this.online=online;
-                /*
-                    chequea si hay catalogos pendientes de sincronizar
-                */
-                if(online && this.syncCatalogOnConected && this.catalogsToProcess.length>0){
-                    console.log('online');
-                    this.syncCatalog(this.catalogsToProcess[0],false,true);
-                }
-                    
             });
     }
     onSincronizandoCatalogos():Observable<string>{
@@ -54,6 +47,10 @@ export class CatalogServices{
     onCatalogLoaded():Observable<string>{
         return this.catalogLoaded.asObservable();
     }
+    onCatalogSyncronized():Observable<string>{
+        return this.catalogSyncronized.asObservable();
+    }
+    
     onCacheCatalogUpdated():Observable<string>{
         return this.cacheCatalogUpdated.asObservable();
     }
@@ -63,24 +60,21 @@ export class CatalogServices{
     onCatalogsRemoved():Observable<any>{
         return this.catalogsRemoved.asObservable();
     }
-    onShow():Observable<string>{
-        return this.show.asObservable();
-    }
     onSyncMessage():Observable<string>{
         return this.syncMessage.asObservable();
     }
     //se cargan todos los catálogos al iniciarse el sistema
     prepareCacheCatalogs(catalogName=null){
-        this.catalogsToProcess=[];
+        let catalogsToProcess=[];
         /*
             solo carga el catalogo mandado como parámetro
             caso contrario todos
         */
         if(catalogName) 
-            this.catalogsToProcess.push(catalogName);
+            catalogsToProcess.push(catalogName);
         else{
             this.catalogs.forEach(c=>{
-                this.catalogsToProcess.push(c.catalogName);
+                catalogsToProcess.push(c.catalogName);
             });
         }
         /*
@@ -88,37 +82,60 @@ export class CatalogServices{
          se llama a si misma para cargar el resto
          si no esta en cache lo trae del servidor
         */
-       console.log('prepareCacheCatalogs', this.catalogsToProcess);
-        this.setCacheCatalog(this.catalogsToProcess[0]);
+        this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
     }
-   
-    prepareSyncCatalogs(catalogName=null){
-        console.log("empezando sincronizacion:", catalogName);
-        this.catalogsToProcess=[];
-        if(catalogName){
-            this.catalogsToProcess.push(catalogName);
-        }else{
-            console.log(this.catalogs);
-            this.catalogs.forEach(c=>{
-                this.catalogsToProcess.push(c.catalogName);
+    /*
+    Esta función se llama a si misma para hasta que se procesen todos los catálogos
+    de catalogsToProcess
+    */
+    setCacheCatalog(catalogName, catalogsToProcess){
+        let call=this.storageService.onValueArrived().subscribe(catalog=>{
+            call.unsubscribe();
+            if(catalog){
+                //console.log(catalog);
+                //se carga el catalogo
+                this.catalogs.forEach(c=>{
+                    if(c.catalogName==catalogName){
+                        c.date=catalog.date;
+                        c.data=catalog.data;
+                    }
+                });
+                this.removeCatalogToProcess(catalogName, catalogsToProcess);
+            }else{// trae desde el servidor
+                this.syncCatalog(catalogName, catalogsToProcess);
+            }
+            /**
+             * se espera 1 seg para volver a invocar a la función
+             * para que no llame al servidor 2 veces en el proceso de sincronizacion
+             */
+            const sleepTime=1000;
+            timer(sleepTime).subscribe(x => { 
+                if(catalogsToProcess.length>0){
+                    this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
+                }else
+                    this.catalogLoaded.next(); // se cargaron todos los catalogos y finaliza el procesamiento    
             });
-        }
-        console.log('prepareSyncCatalogs:',this.catalogsToProcess);
-        this.syncCatalog(this.catalogsToProcess[0],false,true);
+        });
+        this.storageService.prepareGetObject(catalogName);
     }
-    syncCatalog(catalogName, showPopupMessageWhenSynchroniced:boolean=true, syncAll:boolean=false){
-        if(this.syncCatalogInProcess) //siempre está entrando a esta función cada que detecta que hay conexión al server
+    
+    syncCatalog(catalogName,catalogsToProcess){
+        /**
+         * Se incorpora esta bandera porque se intenta sincronizar
+         * hasta que encuentre conexión a internet o mientras
+         * existan catálogos pendientes de procesar en catalogsToProcess
+         * invocado desde la función: setCacheCatalog
+         */
+        if(this.sincronizandoCatalogo)
             return;
-        
         if(!this.online){
-          const msg="Debe estar conectado a internet para sincronizar el catálogo";
+          const msg="Se intentará sincronizar el catálogo "+catalogName+" cuando tenga conexión a internet :)";
           console.log(msg);
-          this.show.next(msg);
-          this.syncCatalogOnConected=true;
+          this.syncMessage.next(msg);
           return;
         }
-        this.syncCatalogInProcess=true;
-        this.setBusy(catalogName, true);
+        this.sincronizandoCatalogo=true;
+        this.sincronizandoCatalogos.next();
         let cacheCatalog=this.catalogs.filter(c=>c.catalogName==catalogName).shift();
         this.syncMessage.next('Sincronizando '+cacheCatalog.name+'...');
         let url=ConfigUtils.getUrlFromEndPointName(catalogName);
@@ -131,41 +148,22 @@ export class CatalogServices{
           call.unsubscribe();
           let call2=this.storageService.onObjSetted().subscribe(()=>{
             call2.unsubscribe();
-            //if(showPopupMessageWhenSynchroniced)
-            //    this.show.next('Catalogo sincronizado');
             this.syncMessage.next('');
-            this.setBusy(catalogName, false);
-            console.log(this.catalogsToProcess.length);
-            this.removeCatalogToProcess(catalogName);
-            console.log(this.catalogsToProcess.length);
-            if(syncAll && this.catalogsToProcess.length>0){
-                console.log('volvio a cargar catalogo')
-                this.syncCatalog(this.catalogsToProcess[0],false,true);
-            }
-            // se finaliza el procesamiento
-            this.catalogLoaded.next();
-            this.syncCatalogInProcess=false;
+            this.removeCatalogToProcess(catalogName, catalogsToProcess);
+            this.catalogSyncronized.next();
+            this.sincronizandoCatalogo=false;
           });
-          let cacheItem={
-            data: catalog,
-            date: StringUtils.getCurrentDate()
-          };
-          this.updateCacheCatalog(catalogName, cacheItem);
-          this.storageService.setObject(catalogName, cacheItem);
-          console.log(catalogName);
-          console.log(cacheItem);
+          this.setLocalCatalog(catalogName, catalog);
         },error=>{
-          this.show.next('Error de comunicacion, intente mas tarde!!');
-          this.setBusy(catalogName, false);
-          this.errorToSyncCatalog.next();
+          this.errorToSyncCatalog.next('Error de comunicacion, intente mas tarde!!');
         });
     }
-    // guarda el catalogo en el almacenamiento local del dispositivo
+    
+    /**
+     * 
+     * Esta función guarda en el caché local del computador
+     */
     setLocalCatalog(catalogName, catalog){
-        let call=this.storageService.onObjSetted().subscribe(()=>{
-            call.unsubscribe();
-            this.removeCatalogToProcess(catalogName);
-        });
         let cacheItem={
             data: catalog,
             date: StringUtils.getCurrentDate()
@@ -173,66 +171,10 @@ export class CatalogServices{
         this.updateCacheCatalog(catalogName, cacheItem);
         this.storageService.setObject(catalogName, cacheItem);
     }
-    //esta función se llama a si misma para cargar todos los catalogos
-    //en cache
-    setCacheCatalog(catalogName){
-        let call=this.storageService.onValueArrived().subscribe(catalog=>{
-            call.unsubscribe();
-            if(catalog){
-                //console.log(catalog);
-                //se carga el catalogo
-                this.catalogs.forEach(c=>{
-                    if(c.catalogName==catalogName){
-                        c.date=catalog.date;
-                        c.data=catalog.data;
-                    }
-                });
-                this.removeCatalogToProcess(catalogName);
-                if(this.catalogsToProcess && this.catalogsToProcess.length>0){
-                    this.setCacheCatalog(this.catalogsToProcess[0]);
-                }else
-                    this.catalogLoaded.next(); // se cargaron todos los catalogos
-            }else{// trae desde el servidor
-                this.sincronizandoCatalogos.next();
-                this.prepareSyncCatalogs(catalogName);
-            }
-        });
-        this.storageService.prepareGetObject(catalogName);
-    }
-    /*evaluateIfNeedSyncCatalogs(catalogName){
-        /*
-      
-        let need=true;
-        if(catalogName){
-        //    console.log(catalogName);
-        //    console.log(this.catalogs);
-            console.log('evaluateIfNeedSyncCatalogs');
-           const catalog=this.getCatalogByName(catalogName);
-//           console.log(catalog);
-           if(catalog){
-            need=false;
-           }
-        }else{
-            this.catalogs.forEach(c=>{
-                if(c.data){//if almost one catalog has data not need to sync all
-                    need=false;
-                }
-            });
-        }
-        console.log(need);
-        if(need){
-            this.sincronizandoCatalogos.next();
-            this.prepareSyncCatalogs(catalogName);
-        }else{
-            //catalogo cargado por caché
-            console.log("loaded");
-            this.catalogLoaded.next();
-        }
-    }*/
-    removeCatalogToProcess(catalogName){
-        let index=this.catalogsToProcess.indexOf(catalogName,0);
+    removeCatalogToProcess(catalogName, catalogsToProcess){
+        let index=catalogsToProcess.indexOf(catalogName,0);
         if(index>-1){
-            this.catalogsToProcess.splice(index,1);
+            catalogsToProcess.splice(index,1);
         }
     }
     updateCacheCatalog(catalogName, catalog){
@@ -244,19 +186,11 @@ export class CatalogServices{
             }
         });
     }
-    setBusy(catalogName, busy){
-        this.catalogs.forEach(c=>{
-            if(catalogName==c.catalogName)
-            c.busy=busy;
-        });
-    }
     getCatalogByName(catalogName){
         var catalog=this.catalogs.find(c=>c.catalogName==catalogName);
-        console.log(catalog);
         if(catalog)
             return catalog.data;
         return null;
-        //return this.getCatalogObjByName(catalogName).data;
     }
     getCatalogObjByName(catalogName){
         for(let catalog of this.catalogs){
@@ -265,26 +199,16 @@ export class CatalogServices{
         }
     }
     clearCacheCatalogs(){
-        this.catalogsToProcess=[];
         this.catalogs.forEach(c=>{
+            this.clearCacheCatalog(c.catalogName);
             c.data=null;
             c.date=null;
-            this.catalogsToProcess.push(c.catalogName);
         });
-        this.clearCacheCatalog(this.catalogsToProcess[0]);
-
     }
     private clearCacheCatalog(catalogName){
         let call=this.storageService.onObjRemoved().subscribe(()=>{
             call.unsubscribe();
-            this.removeCatalogToProcess(catalogName);
-            console.log('catalog '+catalogName+' removed');
-            if(this.catalogsToProcess && this.catalogsToProcess.length>0)
-                this.clearCacheCatalog(this.catalogsToProcess[0]);
-            else{
-                this.catalogsToProcess=[];
-                this.catalogsRemoved.next();
-            }
+            this.catalogsRemoved.next(catalogName);
         });
         this.storageService.removeObject(catalogName);
     }

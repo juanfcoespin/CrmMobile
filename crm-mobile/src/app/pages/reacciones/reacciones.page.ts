@@ -64,7 +64,6 @@ export class ReaccionesPage extends BasePage implements OnInit {
     super(ac);
     this.setCatalogSubscribers();
     this.catalog=catalogService.getCatalogByName('catalogReacciones');
-    console.log(this.catalog);
     if(!this.catalog){
       /*
         Cuando se llama directamente a la pagina sin entrar por login,
@@ -80,7 +79,6 @@ export class ReaccionesPage extends BasePage implements OnInit {
       this.key=this.reaccionServices.reaccion.key;
       console.log("edit");
       console.log(this.frm.value);
-      //if(!this.frm || this.frm.invalid)//si el formulario está vacío
       this.loadEditingItem();
     });
     this.initForms();
@@ -97,7 +95,6 @@ export class ReaccionesPage extends BasePage implements OnInit {
       }
     });
     this.catalogService.onSyncMessage().subscribe(msg=>{
-      console.log(msg);
       this.catalogMessage=msg;
     });
     this.catalogService.onErrorToSyncCatalog().subscribe(()=>{
@@ -105,9 +102,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
       this.busy=false;
     });
     this.catalogService.onCatalogLoaded().subscribe(()=>{
-      console.log("catalogo cargado")
       this.catalog=this.catalogService.getCatalogByName('catalogReacciones');
-      console.log(this.catalog);
       if(this.catalog){
         this.busy=false;
         this.initFrmReacciones();
@@ -216,14 +211,11 @@ export class ReaccionesPage extends BasePage implements OnInit {
   }
   initFrmReacciones() {
     if(this.catalog){
-      console.log(this.catalog);
       this.catalog.reacciones.forEach(r=>{
         const frm=this.getReaccionForm();
         frm.patchValue(r);
         this.reacciones.push(frm);
       });
-    }else{
-      console.log("catalog null");
     }
   }
  

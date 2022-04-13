@@ -1,7 +1,10 @@
 <ion-content>
-    <app-sync-catalogs></app-sync-catalogs>
-    <app-config-vendor></app-config-vendor>
     <ion-item-group>
+        <ion-item-divider>
+            <ion-label>Sincronizar Catalogos</ion-label>
+        </ion-item-divider>
+        <app-sync-catalogs *ngFor="let cItem of catalogServices.catalogs" [catalog]="cItem"></app-sync-catalogs>
+        <app-config-vendor></app-config-vendor>
         <ion-item-divider>
           <ion-label>Acerca de </ion-label>
         </ion-item-divider>
