@@ -74,7 +74,8 @@ export class CatalogServices{
             catalogsToProcess.push(catalogName);
         else{
             this.catalogs.forEach(c=>{
-                catalogsToProcess.push(c.catalogName);
+                if(!c.data)//solo se carga los catalogos que no tienen data
+                    catalogsToProcess.push(c.catalogName);
             });
         }
         /*
@@ -108,7 +109,7 @@ export class CatalogServices{
              * se espera 1 seg para volver a invocar a la función
              * para que no llame al servidor 2 veces en el proceso de sincronizacion
              */
-            const sleepTime=1000;
+            const sleepTime=50;
             timer(sleepTime).subscribe(x => { 
                 if(catalogsToProcess.length>0){
                     this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);

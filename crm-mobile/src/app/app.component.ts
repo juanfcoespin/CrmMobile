@@ -11,7 +11,6 @@ import { TabServices } from './services/tabServices';
 import { filter } from 'rxjs/operators';
 import { HeaderServices } from './services/headerServices';
 
-
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -53,8 +52,6 @@ export class AppComponent {
   //se dispara cada que se cambia de página
   // se oculta el botón de 'atras' cuando la página está en el arreglo pagesToHideBackButton
   private _setURLs(event: NavigationEnd): void {
-    if(this._currentUrl=='/')
-      return;
     const pagesToHideBackButton=[
         'home',
         'login',
@@ -62,9 +59,12 @@ export class AppComponent {
         'reacciones'
       ];
     const tempUrl = this._currentUrl;
-    this._previousUrl = tempUrl;
-    this._currentUrl = event.urlAfterRedirects;
-    this._routeHistory.push(event.urlAfterRedirects);
+    if(tempUrl!='/')
+      this._previousUrl = tempUrl;
+    this._currentUrl = event.url;
+    this._routeHistory.push(this._previousUrl);
+    //console.log('current:',this._currentUrl);
+    //console.log('prev:',this._previousUrl);
     this.changePageTitle(this._currentUrl);
     let pageName=this.getPageName(this._currentUrl);
     if(pageName!=''){
