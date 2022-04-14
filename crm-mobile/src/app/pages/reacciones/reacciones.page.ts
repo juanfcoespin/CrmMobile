@@ -305,17 +305,35 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.frmCurrentMedicamento.reset();
     this.lotes=[];
   }
-  guardar(ac){//es el guardado general del objeto
+  /**
+   * Es el guardado general del objeto
+   * @param ac objeto acordion de la vista
+   */
+  guardar(ac){
     this.isSubmitted = true;
     if(this.validForm(ac)){
       this.reaccionServices.reaccion=ObjectUtils.getObjectCopy(this.frm.value);
       this.reaccionServices.reaccion.key=
         (this.key)? this.key :StringUtils.getUnicKey(); //si se edita o es nuevo
       this.reaccionServices.reaccion.fechaRegistro=StringUtils.getCurrentDate();
-      this.notificatioService.saveItemOnCache(this.reaccionServices.reaccion, 'reacciones');
+      if(this.requiereSincronizar)
+        this.notificatioService.saveItemOnCache(this.reaccionServices.reaccion, 'reacciones');
+      else{//se guarda directamente en el servidor
+        this.reaccionServices.saveReaccion().subscribe(resp=>{
+          console.log(resp);
+          if(resp && resp.length>0){
+            const me=resp[0];
+            if(me=="ok")
+              this.show("Se ha guardado correctamente su reporte");
+            else
+              this.show("Error: "+me);
+          }
+        })
+      }
       this.isSubmitted=false;
       this.clearForm();
-      this.route.navigateByUrl('tabs/notification');
+      if(this.requiereSincronizar)
+        this.route.navigateByUrl('tabs/notification');
     }
   }
   validForm(ac){

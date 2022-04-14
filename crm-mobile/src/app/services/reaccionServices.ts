@@ -9,11 +9,12 @@ import { StorageServices } from './storageService';
 import { ConfigUtils } from '../utils/configUtils';
 import { ReaccionesMsg } from '../msg/regReaccionesMsg';
 
+@Injectable()
 export class ReaccionServices{
   reaccion: any;
   private _clearReaccion: Subject<any>=new Subject<any>();
   private _editReaccion: Subject<any>=new Subject<any>();
-  constructor(){}
+  constructor(public http: HttpClient){}
   clearReaccion(){
     this.reaccion=null;
     this._clearReaccion.next();
@@ -26,6 +27,10 @@ export class ReaccionServices{
   }
   onEditReaccion(){
     return this._editReaccion.asObservable();
+  }
+  saveReaccion(){
+    const url = ConfigUtils.getUrlFromEndPointName('reacciones');
+    return this.http.post<any>(url,[this.reaccion]);
   }
 }
 

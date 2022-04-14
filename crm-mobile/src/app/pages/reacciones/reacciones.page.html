@@ -1,4 +1,8 @@
 <ion-content>
+  <ion-item >
+    <span>(+) Se puede registrar uno o varios registros</span>
+  </ion-item>
+  
   <app-loading [show]="busy" [text]="catalogMessage"></app-loading>
   <form *ngIf="!busy && !errorAlCargarCatalogos" [formGroup]="frm">
     <ion-accordion-group #acgReacciones>
@@ -81,7 +85,7 @@
       </ion-accordion>
       <ion-accordion value="medicamentos">
         <ion-item slot="header">
-          <ion-label>Medicamentos</ion-label>
+          <ion-label>Medicamentos <span>(+)</span></ion-label>
         </ion-item>
         <ion-list slot="content">
           <div style="padding-left: 10px; padding-right: 10px;">
@@ -189,7 +193,7 @@
       </ion-accordion> 
       <ion-accordion value="reacciones">
         <ion-item slot="header">
-          <ion-label>Reacciones</ion-label>
+          <ion-label>Reacciones <span>(+)</span></ion-label>
         </ion-item>
         <ion-list slot="content" formArrayName="reacciones">
           <ion-item [formGroupName]="i" *ngFor="let item of reacciones.controls; let i=index">
@@ -200,7 +204,7 @@
       </ion-accordion>
       <ion-accordion value="informacionReaccion">
         <ion-item slot="header">
-          <ion-label>Información sobre reacción adversa</ion-label>
+          <ion-label>Información sobre reacción adversa <span>(+)</span></ion-label>
         </ion-item>
         <ion-list slot="content">
           <div style="padding-left: 10px; padding-right: 10px;">

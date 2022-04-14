@@ -30,7 +30,7 @@ export class HeaderServices{
             ms="Configuraciones";
             break;
           case '/tabs/reacciones':
-            ms="Farmaco Vigilancia";
+            ms="Fármaco Vigilancia";
             break;
           case '/reacciones':
             ms="Farmaco Vigilancia";
