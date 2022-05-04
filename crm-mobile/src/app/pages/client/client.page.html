@@ -13,9 +13,13 @@
           description="Realice los pedidos de productos requeridos por el cliente, registre bonificaciones y valide stock"></app-menu-item>
       </ion-slide>
       <ion-slide>
-        <app-menu-item iconName="gift-outline" (click)="underConstruction();"
-          name="Plan Puntos" subtitle="Información del plan puntos"
-          description="Revice información del estado de puntos del participante, cuanto le falta para cumplir la meta de compras del mes, etc."></app-menu-item>
+        <a href="{{this.urlPlanPuntos}}">
+          <app-menu-item iconName="gift-outline" 
+            name="Plan Puntos" subtitle="Información del plan puntos"
+            description="Revice información del estado de puntos del participante, cuanto le falta para cumplir la meta de compras del mes, etc.">
+          </app-menu-item>    
+        </a>
+        
       </ion-slide>
     </ion-slides>
   </div>
@@ -35,9 +39,11 @@
       </tr>
       <tr>
         <td>
-          <app-menu-item iconImg="../../../assets/img/puntos.svg" (click)="underConstruction();"
-          name="Plan Puntos" subtitle="Información del plan puntos"
-          description="Revice información del estado de puntos del participante, cuanto le falta para cumplir la meta de compras del mes, etc."></app-menu-item>
+          <a href="{{this.urlPlanPuntos}}" target="blank">
+            <app-menu-item iconImg="../../../assets/img/puntos.svg" 
+              name="Plan Puntos" subtitle="Información del plan puntos"
+              description="Revice información del estado de puntos del participante, cuanto le falta para cumplir la meta de compras del mes, etc."></app-menu-item>
+          </a>
         </td>
       </tr>
     </table>

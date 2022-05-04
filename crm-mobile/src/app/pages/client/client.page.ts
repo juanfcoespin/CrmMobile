@@ -8,6 +8,8 @@ import { OrderServices } from 'src/app/services/orderServices';
 import { StorageServices } from 'src/app/services/storageService';
 import { Plugins } from '@capacitor/core';
 import { CarteraServices } from 'src/app/services/carteraServices';
+import { Browser } from 'protractor';
+import { VendorServices } from 'src/app/services/vendorServices';
 
 const { Geolocation } = Plugins;
 
@@ -23,6 +25,7 @@ export class ClientPage extends BasePage implements OnInit {
   clientsResp: any[]=[];
   showMenu: boolean;
   viewVisit: boolean=false;
+  urlPlanPuntos:string = 'http://app.jbp.com.ec?idVendor=';
   slideOpts = {
     initialSlide: 0,
     speed: 400
@@ -34,12 +37,14 @@ export class ClientPage extends BasePage implements OnInit {
               private carteraService: CarteraServices,
               catalogServices: CatalogServices, 
               private route: Router,
-              public storageService: StorageServices
+              public storageService: StorageServices,
+              public vendorService: VendorServices
               ) { 
     super(ac);
     var catalogClients=catalogServices.getCatalogByName('clients');
     this.clients=catalogClients;
     this.clientsResp=catalogClients;
+    this.urlPlanPuntos += this.vendorService.currentVendor.IdVendor;
     catalogServices.onCacheCatalogUpdated().subscribe(catalogName=>{
       if(catalogName=='clients'){
         var catalogClients=catalogServices.getCatalogByName('clients');
@@ -100,4 +105,5 @@ export class ClientPage extends BasePage implements OnInit {
     this.show('En construccion');
     this.route.navigateByUrl('tabs/client');
   }
+
 }
