@@ -25,7 +25,7 @@ export class ClientPage extends BasePage implements OnInit {
   clientsResp: any[]=[];
   showMenu: boolean;
   viewVisit: boolean=false;
-  urlPlanPuntos:string = 'http://app.jbp.com.ec?idVendor=';
+  urlPlanPuntos:string ;
   slideOpts = {
     initialSlide: 0,
     speed: 400
@@ -38,13 +38,16 @@ export class ClientPage extends BasePage implements OnInit {
               catalogServices: CatalogServices, 
               private route: Router,
               public storageService: StorageServices,
-              public vendorService: VendorServices
+              public vendorService: VendorServices,
+              public clientService: ClientServices
               ) { 
     super(ac);
     var catalogClients=catalogServices.getCatalogByName('clients');
     this.clients=catalogClients;
     this.clientsResp=catalogClients;
-    this.urlPlanPuntos += this.vendorService.currentVendor.IdVendor;
+    
+    this.setUrlPlanPuntos();
+    
     catalogServices.onCacheCatalogUpdated().subscribe(catalogName=>{
       if(catalogName=='clients'){
         var catalogClients=catalogServices.getCatalogByName('clients');
@@ -55,6 +58,16 @@ export class ClientPage extends BasePage implements OnInit {
   }
 
   ngOnInit() {}
+  setUrlPlanPuntos(){
+    this.clientService.onSelectedClient().subscribe(c=>{
+      //se asigna la url para el plan puntos
+      this.urlPlanPuntos = 'http://app.jbp.com.ec/participantesPuntos?idVendedor=';
+      //this.urlPlanPuntos = 'http://localhost:4200/participantesPuntos?idVendedor=';
+      this.urlPlanPuntos+= this.vendorService.currentVendor.IdVendor;
+      this.urlPlanPuntos+="&rucCliente="+c.ruc;
+      console.log(this.urlPlanPuntos);
+    });
+  }
   
   onClientSelected(client){
     this.clearClientValues();
