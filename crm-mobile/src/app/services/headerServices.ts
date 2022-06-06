@@ -6,36 +6,41 @@ export class HeaderServices{
     constructor(){
     }
     getPageTitle(pageUrl){
-      let ms="JB - Mobile";
+      let title="JB - Mobile";
+      let subTitle='';
+      const tituloFV='Farmacovigilancia';
+      const subtituloFV='FOR-ARH-007 Recepción de eventos adversos y reacciones adversas de medicamentos'
       switch(pageUrl){
           case '/tabs/cartera':
-            ms="Cartera";
+            title="Cartera";
             break;
           case '/tabs/pago':
-            ms="Registrar Pago";
+            title="Registrar Pago";
             break;
           case '/tabs/order':
-            ms="Pedido";
+            title="Pedido";
             break;
           case '/tabs/order_report':
-            ms="Pedidos Sincronizados";
+            title="Pedidos Sincronizados";
             break;
           case '/tabs/notification':
-            ms="Notificaciones";
+            title="Notificaciones";
             break;
           case '/tabs/client':
-            ms="Menú Cliente";
+            title="Menú Cliente";
             break;
           case '/tabs/config':
-            ms="Configuraciones";
+            title="Configuraciones";
             break;
           case '/tabs/reacciones':
-            ms="Fármaco Vigilancia";
+            title=tituloFV;
+            subTitle=subtituloFV;
             break;
           case '/reacciones':
-            ms="Farmaco Vigilancia";
+            title=tituloFV;
+            subTitle=subtituloFV;
             break;
         }
-        return ms;
+        return {titulo: title, subtitulo: subTitle};
     }
 }

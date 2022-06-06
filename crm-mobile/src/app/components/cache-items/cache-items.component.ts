@@ -85,7 +85,8 @@ export class CacheItemsComponent extends BasePage implements OnInit {
     });
     await actionSheet.present();
   }
-  selectAll(checked){
+  selectAll(me){
+    var checked=me.detail.checked;
     this.items.forEach(item => {
       item.toSync=checked;
     });

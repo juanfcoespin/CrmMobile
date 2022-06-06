@@ -18,6 +18,7 @@ import { HeaderServices } from './services/headerServices';
 })
 export class AppComponent {
   appTitle: string;
+  appSubTitle: string;
   viewBackButton:boolean;
   online:boolean=false;
   statusMessage:string=null;
@@ -79,7 +80,9 @@ export class AppComponent {
   }
 
   changePageTitle(pageUrl){
-    this.appTitle=this.headerServices.getPageTitle(pageUrl)
+    const me=this.headerServices.getPageTitle(pageUrl);
+    this.appTitle=me.titulo;
+    this.appSubTitle=me.subtitulo;
   }
   getPageName(url){
     if(url){
