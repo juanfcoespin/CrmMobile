@@ -16,6 +16,7 @@ export class LoginServices {
   }
   login(me):Observable<any>{
     const url=ConfigUtils.getUrlFromEndPointName('login');
+    console.log(url);
     return this.http.post<any>(url,me);
   }
 }

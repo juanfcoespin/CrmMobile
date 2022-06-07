@@ -7,7 +7,7 @@ import { ConfigUtils } from 'src/app/utils/configUtils';
 import { HttpClient } from '@angular/common/http';
 import { StorageServices } from 'src/app/services/storageService';
 import { Router } from '@angular/router';
-import { VendorServices } from 'src/app/services/vendorServices';
+import { UserServices } from 'src/app/services/userServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { LoginServices } from 'src/app/services/loginServices';
 
@@ -32,7 +32,7 @@ export class FirstLoginPage extends BasePage implements OnInit {
     ac:AlertController, networkService: NetworkServices, 
     private fb: FormBuilder, private http: HttpClient,
     private storageService: StorageServices, private router: Router,
-    private vendorService: VendorServices, private loginService: LoginServices,
+    private userService: UserServices, private loginService: LoginServices,
     catalogService: CatalogServices) { 
       super(ac);
       this.initForms();
@@ -53,7 +53,7 @@ export class FirstLoginPage extends BasePage implements OnInit {
     this.loginForm = this.fb.group({
       User: [null, Validators.compose([
         Validators.required,
-        Validators.pattern('^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$') //email
+        Validators.minLength(4)
       ])],
       Pwd: [null, Validators.compose([
         Validators.required,
@@ -74,8 +74,8 @@ export class FirstLoginPage extends BasePage implements OnInit {
     this.loginService.login(this.loginForm.value).subscribe(resp=>{
       console.log(resp);
       this.busy=false;
-      if(resp && (this.isAdmin(resp) || resp.IdVendor>0)) //is a vendor profile
-        this.saveVendor(resp);
+      if(resp && resp.Nombre) //si es un usuario del AD
+        this.saveUser(resp);
       else
         this.show('Usuario no registrado en el sistema, o contraseña incorrecta!!')
     },error=>{
@@ -91,22 +91,23 @@ export class FirstLoginPage extends BasePage implements OnInit {
     }
     return false;
   }
-  saveVendor(vendor){
+  saveUser(user){
     let call=this.storageService.onObjSetted().subscribe(()=>{
       call.unsubscribe();
       this.loged=true;
-      this.show('Registre su pin para futuros accesos','Mensaje','Bienvenido '+vendor.Nombre);
+      this.show('Registre su pin para futuros accesos','Mensaje','Bienvenid@ '+user.Nombre);
     });
-    this.vendorService.currentVendor=vendor;
-    this.storageService.setObject('vendor',vendor);
+    this.userService.currentUser=user;
+    this.storageService.setObject('user',user);
   }
+  
   validLogin(){
     if(!this.online){
       this.show("Debe estar conectado a internet la primera vez que ingresa al sistema!!");
       return false;
     }
     if(this.loginForm.invalid){
-      this.show("Debe ingresar correctamente su correo y contraseña, recuerde que la contraseña tiene al menos 6 dígitos!!")
+      this.show("Debe ingresar correctamente su nombre de usuario y contraseña, recuerde que la contraseña tiene al menos 6 dígitos!!")
       return false;
     }
     return true;
@@ -122,7 +123,7 @@ export class FirstLoginPage extends BasePage implements OnInit {
     }
   }
   goToLoginPage(pin){
-    this.vendorService.pin=pin;
+    this.userService.pin=pin;
     this.router.navigateByUrl('login');
   }
   validPin(){

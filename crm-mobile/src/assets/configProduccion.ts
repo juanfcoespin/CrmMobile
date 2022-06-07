@@ -8,7 +8,7 @@ const conf=[
             },
             {
                 "endPointName": "login",
-                "url": "http://services.jbp.com.ec/api/vendor/login"
+                "url": "http://services.jbp.com.ec/api/user/login"
             },
             {
                 "endPointName": "clients",

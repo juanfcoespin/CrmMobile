@@ -3,7 +3,7 @@ import { StorageServices } from 'src/app/services/storageService';
 import { BasePage } from '../basePage';
 import { AlertController, IonInput } from '@ionic/angular';
 import { Router } from '@angular/router';
-import { VendorServices } from 'src/app/services/vendorServices';
+import { UserServices } from 'src/app/services/userServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { NetworkServices } from 'src/app/services/networkServices';
 import { OrderServices } from 'src/app/services/orderServices';
@@ -19,12 +19,12 @@ export class LoginPage extends BasePage implements OnInit {
   pin:number;
   catalogMessage: string='Preparando Sincronización de catálogos';
   busy:boolean=false;
-  vendorName:string;
+  userName:string;
   //@ViewChild("inputPin") inputPin;
   @ViewChild('inputPin', { static: false }) inputPin: IonInput;
 
   constructor(ac:AlertController, private storageService: StorageServices,
-              private route: Router, private vendorService: VendorServices,
+              private route: Router, private userService: UserServices,
               private catalogService: CatalogServices,
               private router: Router,
               ) { 
@@ -37,12 +37,12 @@ export class LoginPage extends BasePage implements OnInit {
       call.unsubscribe();
       if(obj){
         console.log(obj);
-        this.vendorService.currentVendor=obj;
-        this.vendorName=obj.Nombre;
+        this.userService.currentUser=obj;
+        this.userName=obj.Nombre;
       }
       
     });
-    this.storageService.prepareGetObject('vendor');
+    this.storageService.prepareGetObject('user');
   }
   //valida si es la primera vez que se ingresa al sistema
   checkPin(){
@@ -92,8 +92,16 @@ export class LoginPage extends BasePage implements OnInit {
       if(cachePin){ 
         if(this.valid()){
           if(this.pin==cachePin){
-            //Esta función dispara el proceso de sincronizacion de catálogos
-            this.catalogService.prepareCacheCatalogs();
+            
+            let call2=this.storageService.onValueArrived().subscribe(currentUser=>{
+              call2.unsubscribe();
+              this.userService.currentUser=currentUser;
+              console.log(this.userService.currentUser);
+              //Esta función dispara el proceso de sincronizacion de catálogos
+              //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
+              this.catalogService.prepareCacheCatalogs();
+            });
+            this.storageService.prepareGetObject('user'); //traigo al usuario logeado porque se necesita para establecer niveles de acceso        
           }
           else
             this.show('El pin ingresado es incorrecto!!');
@@ -101,7 +109,6 @@ export class LoginPage extends BasePage implements OnInit {
       }
     });
     this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
-    
   }
   redondear(){
     console.log(this.pin);

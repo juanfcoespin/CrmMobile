@@ -8,7 +8,7 @@ import { NetworkServices } from 'src/app/services/networkServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { CatalogServices } from 'src/app/services/catalogServices';
-import { VendorServices } from 'src/app/services/vendorServices';
+import { UserServices } from 'src/app/services/userServices';
 import { Router } from '@angular/router';
 import { SearchClientPageRoutingModule } from 'src/app/components/search-client/search-client-routing.module';
 
@@ -57,7 +57,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   constructor(ac:AlertController, private fb: FormBuilder,
     private notificatioService: NotificationServices,
     public catalogService: CatalogServices,
-    private vendorService: VendorServices,
+    private userService: UserServices,
     
     private reaccionServices: ReaccionServices,
     public route: Router,) {
@@ -171,10 +171,10 @@ export class ReaccionesPage extends BasePage implements OnInit {
       reacciones: this.fb.array([]),
       informacionesReaccion: this.fb.array([]),
       notificador: [
-        (this.vendorService.currentVendor)?this.vendorService.currentVendor.Nombre:null
+        (this.userService.currentUser)?this.userService.currentUser.Nombre:null
         , Validators.required],
       notificadorMail: [
-        (this.vendorService.currentVendor)?this.vendorService.currentVendor.correo:null
+        (this.userService.currentUser)?this.userService.currentUser.correo:null
         , Validators.email],
       notificadorTelefono: null,
     });
@@ -203,9 +203,9 @@ export class ReaccionesPage extends BasePage implements OnInit {
     
     this.informacionesReaccion.clear();
     this.setInfoReaccionResumen();
-    if(this.vendorService.currentVendor){
-      this.frm.controls["notificador"].patchValue(this.vendorService.currentVendor.Nombre);
-      this.frm.controls["notificadorMail"].patchValue(this.vendorService.currentVendor.correo);
+    if(this.userService.currentUser){
+      this.frm.controls["notificador"].patchValue(this.userService.currentUser.Nombre);
+      this.frm.controls["notificadorMail"].patchValue(this.userService.currentUser.correo);
     }
     
   }

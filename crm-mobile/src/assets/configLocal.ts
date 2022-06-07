@@ -8,7 +8,7 @@ const conf=[
             },
             {
                 "endPointName": "login",
-                "url": "http://localhost:53628/api/vendor/login"
+                "url": "http://localhost:53628/api/user/login"
             },
             {
                 "endPointName": "clients",

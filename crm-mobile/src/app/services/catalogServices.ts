@@ -6,7 +6,7 @@ import { NetworkServices } from './networkServices';
 import { StorageServices } from './storageService';
 import { StringUtils } from '../utils/stringUtils';
 import { ConfigUtils } from '../utils/configUtils';
-import { VendorServices } from './vendorServices';
+import { UserServices } from './userServices';
 import { timer } from 'rxjs';
 
 @Injectable()
@@ -35,7 +35,7 @@ export class CatalogServices{
             private http: HttpClient, 
             networkService: NetworkServices,
             private storageService: StorageServices, 
-            private vendorService: VendorServices
+            private userService: UserServices
         ){
             networkService.onNetworkChange().subscribe(online=>{
                 this.online=online;
@@ -70,12 +70,18 @@ export class CatalogServices{
             solo carga el catalogo mandado como parámetro
             caso contrario todos
         */
-        if(catalogName) 
-            catalogsToProcess.push(catalogName);
-        else{
+        if(catalogName){
+            if(this.catalogoHabilitadoParaUsuarioLogeado(catalogName))
+                catalogsToProcess.push(catalogName);
+        }else{
             this.catalogs.forEach(c=>{
-                if(!c.data)//solo se carga los catalogos que no tienen data
-                    catalogsToProcess.push(c.catalogName);
+                if(!c.data){//solo se carga los catalogos que no tienen data y que están permitidos por el usuario
+                    let habilitado=this.catalogoHabilitadoParaUsuarioLogeado(c.catalogName);
+                    //console.log(c.name);
+                    //console.log(habilitado);
+                    if(habilitado)
+                        catalogsToProcess.push(c.catalogName);
+                }
             });
         }
         /*
@@ -83,7 +89,20 @@ export class CatalogServices{
          se llama a si misma para cargar el resto
          si no esta en cache lo trae del servidor
         */
+        console.log(catalogsToProcess);
         this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
+    }
+    catalogoHabilitadoParaUsuarioLogeado(catalogName){
+        if(this.userService.currentUser.ModulosAcceso.Ventas){
+            if(catalogName=="cartera" || catalogName=="clients" || catalogName=="products" 
+            || catalogName=="banks" || catalogName=="syncOrders")
+                return true;
+        }
+        if(this.userService.currentUser.ModulosAcceso.FarmacoVigilancia){
+            if(catalogName=="catalogReacciones")
+                return true;
+        }
+        return false;
     }
     /*
     Esta función se llama a si misma para hasta que se procesen todos los catálogos
@@ -127,6 +146,8 @@ export class CatalogServices{
          * existan catálogos pendientes de procesar en catalogsToProcess
          * invocado desde la función: setCacheCatalog
          */
+        if(!catalogName)
+            return;
         if(this.sincronizandoCatalogo)
             return;
         if(!this.online){
@@ -135,13 +156,15 @@ export class CatalogServices{
           this.syncMessage.next(msg);
           return;
         }
+        
         this.sincronizandoCatalogo=true;
         this.sincronizandoCatalogos.next();
+        console.log('entro a traer del server');
         let cacheCatalog=this.catalogs.filter(c=>c.catalogName==catalogName).shift();
         this.syncMessage.next('Sincronizando '+cacheCatalog.name+'...');
         let url=ConfigUtils.getUrlFromEndPointName(catalogName);
         if(cacheCatalog.requireVendor)
-            url+='/'+this.vendorService.currentVendor.IdVendor;
+            url+='/'+this.userService.currentUser.IdVendor;
         console.log(url);
         let call=this.http.get<any>(url).subscribe(catalog=>{
           console.log(catalogName);

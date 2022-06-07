@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { Subject, Observable } from 'rxjs';
 
 @Injectable()
-export class VendorServices {
+export class UserServices {
     pin: number;
-    currentVendor: any;
+    currentUser: any;
     constructor(){}
 }

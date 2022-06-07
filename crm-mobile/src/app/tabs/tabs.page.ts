@@ -6,6 +6,7 @@ import { HeaderServices } from '../services/headerServices';
 import { NotificationServices } from '../services/notificationServices';
 import { OrderServices } from '../services/orderServices';
 import { TabServices } from '../services/tabServices';
+import { UserServices } from '../services/userServices';
 
 @Component({
   selector: 'app-tabs',
@@ -24,6 +25,7 @@ export class TabsPage{
               private orderService: OrderServices,
               private route: Router,
               public actionSheetController: ActionSheetController,
+              public userServices: UserServices,
               tabsevice: TabServices) {
     tabsevice.onMarcAsTouched().subscribe(tabTitle=>{
       this.markAsSelected(tabTitle);

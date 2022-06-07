@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { TabServices } from 'src/app/services/tabServices';
 import { ReaccionServices } from 'src/app/services/reaccionServices';
+import { UserServices } from 'src/app/services/userServices';
 
 @Component({
   selector: 'app-home',
@@ -14,18 +15,19 @@ import { ReaccionServices } from 'src/app/services/reaccionServices';
 })
 export class HomePage extends BasePage implements OnInit {
   menu:any[]=[
-    {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline'},
-    {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search'},
-    {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline'},
-    {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline'},
-    {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline'},
-    {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline'}
+    {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline', visible: this.userService.currentUser.ModulosAcceso.Ventas},
+    {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search', visible: this.userService.currentUser.ModulosAcceso.Ventas},
+    {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline', visible: this.userService.currentUser.ModulosAcceso.Ventas},
+    {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline', visible: this.userService.currentUser.ModulosAcceso.Ventas},
+    {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', visible: this.userService.currentUser.ModulosAcceso.FarmacoVigilancia},
+    {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: this.userService.currentUser.ModulosAcceso.Bodega}
   ]
   constructor(ac:AlertController, 
               private route: Router, 
               private reaccionService: ReaccionServices,
               private headerService: HeaderServices,
-              private tabService: TabServices) { 
+              private tabService: TabServices,
+              public userService: UserServices) { 
     super(ac);
   }
 

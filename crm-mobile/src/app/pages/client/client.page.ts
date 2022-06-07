@@ -9,7 +9,7 @@ import { StorageServices } from 'src/app/services/storageService';
 import { Plugins } from '@capacitor/core';
 import { CarteraServices } from 'src/app/services/carteraServices';
 import { Browser } from 'protractor';
-import { VendorServices } from 'src/app/services/vendorServices';
+import { UserServices } from 'src/app/services/userServices';
 
 const { Geolocation } = Plugins;
 
@@ -38,7 +38,7 @@ export class ClientPage extends BasePage implements OnInit {
               catalogServices: CatalogServices, 
               private route: Router,
               public storageService: StorageServices,
-              public vendorService: VendorServices,
+              public userService: UserServices,
               public clientService: ClientServices
               ) { 
     super(ac);
@@ -63,7 +63,7 @@ export class ClientPage extends BasePage implements OnInit {
       //se asigna la url para el plan puntos
       this.urlPlanPuntos = 'http://app.jbp.com.ec/participantesPuntos?idVendedor=';
       //this.urlPlanPuntos = 'http://localhost:4200/participantesPuntos?idVendedor=';
-      this.urlPlanPuntos+= this.vendorService.currentVendor.IdVendor;
+      this.urlPlanPuntos+= this.userService.currentUser.IdVendor;
       this.urlPlanPuntos+="&rucCliente="+c.ruc;
       console.log(this.urlPlanPuntos);
     });

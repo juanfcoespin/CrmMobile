@@ -21,7 +21,7 @@ import { NumberUtils } from './utils/numberUtils';
 import { HeaderServices } from './services/headerServices';
 import { NotificationServices } from './services/notificationServices';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { VendorServices } from './services/vendorServices';
+import { UserServices } from './services/userServices';
 import { CatalogServices } from './services/catalogServices';
 import { TabServices } from './services/tabServices';
 import { PagoServices } from './services/pagoServices';
@@ -69,7 +69,7 @@ import { SyncCatalogsPageModule } from './pages/configPages/sync-catalogs/sync-c
     StringUtils,
     HeaderServices,
     NotificationServices,    
-    VendorServices,
+    UserServices,
     CatalogServices,
     TabServices,
     PagoServices,

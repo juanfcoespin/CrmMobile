@@ -1,7 +1,7 @@
 <ion-content [fullscreen]="true">
   <h1>Menú General</h1>
- 
-  <ion-item *ngFor="let item of menu" (click)="goToPage(item.name)">
+ <div *ngFor="let item of menu">
+  <ion-item *ngIf="item.visible" (click)="goToPage(item.name)">
     <ion-avatar slot="start">
       <ion-icon style="zoom:2.0; color:rgb(5, 26, 83)" name="{{item.icon}}"></ion-icon>
     </ion-avatar>
@@ -10,4 +10,5 @@
       <p class="ion-text-wrap">{{item.description}}</p>
     </ion-label>
   </ion-item>
+ </div>
 </ion-content>
