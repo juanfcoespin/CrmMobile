@@ -9,7 +9,7 @@ import { CatalogServices } from 'src/app/services/catalogServices';
 export class ConfigPage implements OnInit {
 
   
-  constructor(private catalogServices: CatalogServices) { 
+  constructor(public catalogServices: CatalogServices) { 
     
   }
 

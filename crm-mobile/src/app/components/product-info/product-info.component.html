@@ -1,4 +1,4 @@
-<ion-searchbar *ngIf="!selectedOrderItem" placeholder="Buscar Producto" animated
+<ion-searchbar placeholder="Buscar Producto" animated
     (ionChange)="searchProduct($event);" (click)="showResult()"></ion-searchbar>
 <ion-list *ngIf="showList">
   <ion-item *ngFor="let p of productsResp" (click)="selectProduct(p);">

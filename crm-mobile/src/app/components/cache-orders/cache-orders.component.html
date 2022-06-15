@@ -6,7 +6,7 @@
       </ion-label>
     </ion-item-divider>
     <ion-item>
-      <ion-checkbox (ionChange)="selectAll($event.detail.checked)"></ion-checkbox>
+      <ion-checkbox (ionChange)="selectAll($event)"></ion-checkbox>
       <b>Seleccionar todos</b>
     </ion-item>
     <ion-item-sliding #slidingItem *ngFor="let order of orders">

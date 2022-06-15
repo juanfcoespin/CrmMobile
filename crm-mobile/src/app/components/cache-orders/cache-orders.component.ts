@@ -41,7 +41,8 @@ export class CacheOrdersComponent extends BasePage implements OnInit {
     this.orderService.onShowMessage().subscribe(msg=>this.show(msg));//only show when orders are sync
     this.orderService.onBusy().subscribe(busy=>this.busy=busy);
   }
-  selectAll(checked){
+  selectAll(e){
+    let checked=e.detail.checked;
     this.orders.forEach(order => {
       order.toSync=checked;
     });
