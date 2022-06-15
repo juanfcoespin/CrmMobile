@@ -36,6 +36,8 @@ export class ReaccionesPage extends BasePage implements OnInit {
   isSubmitted:boolean = false;
   isSubmittedMedicamento:boolean = false;
   fechaUsoCorrecta:boolean = false;
+  fechaInicioReaccionCorrecta:boolean = true;
+  fechaFinReaccionCorrecta:boolean = true;
   get medicamentos(){
     return this.frm.controls["medicamentos"] as FormArray;
   }
@@ -186,10 +188,10 @@ export class ReaccionesPage extends BasePage implements OnInit {
     return this.fb.group({
       id: null,
       sintomas: [null, Validators.required],
-      fechaInicio: null,
+      fechaInicio: [null, Validators.required],
       fechaFin: null,
-      idEstadoPersonaAfectada: null,
-      siguioTratamiento: false,
+      idEstadoPersonaAfectada: [null, Validators.required],
+      siguioTratamiento: [null, Validators.required],
       tratamiento:null,
     });
   }
@@ -376,7 +378,9 @@ export class ReaccionesPage extends BasePage implements OnInit {
   }
   dateChange(e){
     var hoy=new Date();
-    hoy.setHours(0, 0, 0, 0); //para no traer la hora y que bloque la fecha actual
+    hoy.setHours(23, 59, 0, 0); //para no traer la hora y que bloque la fecha actual
+    console.log('hoy',hoy);
+    console.log(e.date);
     this.fechaUsoCorrecta = (e.date<hoy);
   }
   onQuePasoSelected(e, me){
@@ -384,10 +388,8 @@ export class ReaccionesPage extends BasePage implements OnInit {
     console.log(me);
   }
   guardarInfoReaccionAdversa(){
-    if(this.frmCurrentInfoReaccion.invalid){
-      this.show('Por Favor registre los campos requeridos de la información de la reacción!!');
-      return
-    }
+    if(!this.infoReaccionAdversaValid())
+      return;
     const obj=this.frmCurrentInfoReaccion.value;
 
     if(obj.id){ //se edita
@@ -398,14 +400,36 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.setInfoReaccionResumen();
     this.cancelarInfoReaccionAdversa(); //se limpia el formulario
   }
+  infoReaccionAdversaValid(){
+    if(this.frmCurrentInfoReaccion.invalid || !this.fechaInicioReaccionCorrecta || !this.fechaFinReaccionCorrecta){
+      this.show('Por Favor registre los campos requeridos de la información de la reacción!!');
+      return false;
+    }
+    console.log(this.frmCurrentInfoReaccion.value.siguioTratamiento);
+    console.log(this.frmCurrentInfoReaccion.value.tratamiento);
+    if(this.frmCurrentInfoReaccion.value.siguioTratamiento=='true'){
+      if(!this.frmCurrentInfoReaccion.value.tratamiento){
+        this.show('Si siguió un tratamiento por favor indique cual');
+        return false;
+      }
+    }
+    return true;
+  }
   setInfoReaccionResumen() {
     this.infoReaccionesResumen=[];
     this.informacionesReaccion.value.forEach(obj=>{
       this.infoReaccionesResumen.push({
         id: obj.id,
         sintomas: obj.sintomas,
+        fechaInicio: obj.fechaInicio,
+        estadoActual: this.getEstadoActualById(obj.idEstadoPersonaAfectada)
       });
     });
+  }
+  getEstadoActualById(id){
+    this.catalog.estadoPersonaAfectada
+    const ms=this.catalog.estadoPersonaAfectada.find(m=>m.id==id);
+    return ms.name;
   }
   cancelarInfoReaccionAdversa(){
     this.editingInfoReaccionAdversa=false;
@@ -434,5 +458,24 @@ export class ReaccionesPage extends BasePage implements OnInit {
     const obj=this.informacionesReaccion.value.find(o=>o.id==id);
     this.frmCurrentInfoReaccion.patchValue(obj);
     this.editingInfoReaccionAdversa=true;
+  }
+  fechaInicioReaccionChange(e){
+    var hoy=new Date();
+    hoy.setHours(23, 59, 0, 0); //para no traer la hora y que bloque la fecha actual
+    this.fechaInicioReaccionCorrecta = (e.date<hoy);
+  }
+  fechaFinReaccionChange(e){
+    if(!e.dateValue){//la fecha fin no es requerida
+      this.fechaFinReaccionCorrecta =true;
+      return;
+    }
+    var hoy=new Date();
+    hoy.setHours(23, 59, 0, 0); //para no traer la hora y que bloque la fecha actual
+    console.log('hoy',hoy);
+    console.log(e.date);
+    console.log(this.frmCurrentInfoReaccion.value.fechaFin);
+    this.fechaFinReaccionCorrecta = (e.date<hoy) && (e.dateValue>this.frmCurrentInfoReaccion.value.fechaInicio);
+    console.log(e);
+    console.log(this.fechaFinReaccionCorrecta);
   }
 }

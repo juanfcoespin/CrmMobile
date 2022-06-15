@@ -6,13 +6,13 @@
         *ngIf="viewBackButton && !this.orderService.isEditing" 
         defaultHref="/tabs/home" slot="start" (click)="myGoBack()"></ion-back-button>
       
-      <ion-title>
+      <ion-title >
         <table align="center">
           <tr>
-            <td align="center" style="padding-top: 20px;">{{appTitle}}</td>
+            <td align="center" class="toolbar-title">{{appTitle}}</td>
           </tr>
           <tr>
-            <td align="center" style="font-size: 10px; ">{{appSubTitle}}</td>
+            <td align="center" class="toolbar-subtitle">{{appSubTitle}}</td>
           </tr>
         </table>
         
