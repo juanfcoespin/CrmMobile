@@ -38,6 +38,11 @@ export class ReaccionesPage extends BasePage implements OnInit {
   fechaUsoCorrecta:boolean = false;
   fechaInicioReaccionCorrecta:boolean = true;
   fechaFinReaccionCorrecta:boolean = true;
+  
+  //Mensaje de error en validacion:
+  errorFechaFinReaccion:string='La fecha fin debe ser menor a la fecha actual y mayor a la fecha de inicio de la reacción';
+  errorFechaInicioReaccion:string='La fecha de inicio de la reacción debe ser menor a la fecha actual';
+
   get medicamentos(){
     return this.frm.controls["medicamentos"] as FormArray;
   }
@@ -388,8 +393,12 @@ export class ReaccionesPage extends BasePage implements OnInit {
     console.log(me);
   }
   guardarInfoReaccionAdversa(){
-    if(!this.infoReaccionAdversaValid())
+    console.log(this.fechaFinReaccionCorrecta);
+    if(!this.infoReaccionAdversaValid()){
+      this.frmCurrentInfoReaccion.markAllAsTouched();
       return;
+    }
+      
     const obj=this.frmCurrentInfoReaccion.value;
 
     if(obj.id){ //se edita
@@ -401,12 +410,18 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.cancelarInfoReaccionAdversa(); //se limpia el formulario
   }
   infoReaccionAdversaValid(){
-    if(this.frmCurrentInfoReaccion.invalid || !this.fechaInicioReaccionCorrecta || !this.fechaFinReaccionCorrecta){
+    if(!this.fechaFinReaccionCorrecta){
+      this.show(this.errorFechaFinReaccion);
+      return false;
+    }
+    if(!this.fechaInicioReaccionCorrecta){
+      this.show(this.errorFechaInicioReaccion);
+      return false;
+    }
+    if(this.frmCurrentInfoReaccion.invalid){
       this.show('Por Favor registre los campos requeridos de la información de la reacción!!');
       return false;
     }
-    console.log(this.frmCurrentInfoReaccion.value.siguioTratamiento);
-    console.log(this.frmCurrentInfoReaccion.value.tratamiento);
     if(this.frmCurrentInfoReaccion.value.siguioTratamiento=='true'){
       if(!this.frmCurrentInfoReaccion.value.tratamiento){
         this.show('Si siguió un tratamiento por favor indique cual');
@@ -434,6 +449,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   cancelarInfoReaccionAdversa(){
     this.editingInfoReaccionAdversa=false;
     this.frmCurrentInfoReaccion.reset();
+    this.fechaFinReaccionCorrecta=true; //para que no aparezca el mensaje de error y permita agregar
   }
   newInfoReaccionObj(obj: any) {
     obj.id = StringUtils.getUnicKey();
@@ -445,7 +461,10 @@ export class ReaccionesPage extends BasePage implements OnInit {
     let arr = ObjectUtils.getObjectCopy(this.informacionesReaccion.value);
     const id = arr.findIndex(o => o.id == obj.id);
     arr[id] = obj;
+    console.log(arr);
+    console.log(obj);
     this.frm.controls["informacionesReaccion"].patchValue(arr);
+
   }
   deleteInfoReaccionObj(idInfoReaccion){
     const id = this.informacionesReaccion.value.findIndex(o => o.id == idInfoReaccion);
@@ -455,8 +474,12 @@ export class ReaccionesPage extends BasePage implements OnInit {
     console.log(this.frm.value);
   }
   editInfoReaccion(id){
+
     const obj=this.informacionesReaccion.value.find(o=>o.id==id);
+    console.log(obj);
     this.frmCurrentInfoReaccion.patchValue(obj);
+    this.fechaFinReaccionCorrecta=true;
+    console.log(this.frmCurrentInfoReaccion.value);
     this.editingInfoReaccionAdversa=true;
   }
   fechaInicioReaccionChange(e){
@@ -471,11 +494,13 @@ export class ReaccionesPage extends BasePage implements OnInit {
     }
     var hoy=new Date();
     hoy.setHours(23, 59, 0, 0); //para no traer la hora y que bloque la fecha actual
-    console.log('hoy',hoy);
-    console.log(e.date);
-    console.log(this.frmCurrentInfoReaccion.value.fechaFin);
-    this.fechaFinReaccionCorrecta = (e.date<hoy) && (e.dateValue>this.frmCurrentInfoReaccion.value.fechaInicio);
+    const fechaInicio=this.frmCurrentInfoReaccion.value.fechaInicio;
+    const fechaFin=e.date;
+    this.fechaFinReaccionCorrecta = (fechaFin<hoy) && (fechaInicio<=e.dateValue);
+    console.log('fechaCorrecta', this.fechaFinReaccionCorrecta);
+    console.log('hoy', hoy);
+    console.log('inicio', fechaInicio);
+    console.log('fin',fechaFin);    
     console.log(e);
-    console.log(this.fechaFinReaccionCorrecta);
   }
 }

@@ -240,11 +240,11 @@
             </ion-item>
             <app-date label="Inicio síntomas (*)" formControlName="fechaInicio" (onChange)="fechaInicioReaccionChange($event)"></app-date>
             <span class="error" style="padding-left: 15px;" *ngIf="!fechaInicioReaccionCorrecta">
-              *La fecha de inicio de la reacción debe ser menor a la fecha actual
+              *{{errorFechaInicioReaccion}}
             </span>
             <app-date label="Fin síntomas (Si aplica)" formControlName="fechaFin" (onChange)="fechaFinReaccionChange($event)"></app-date>
             <span class="error" style="padding-left: 15px;" *ngIf="!fechaFinReaccionCorrecta">
-              *La fecha fin debe ser menor a la fecha actual y mayor a la fecha de inicio de la reacción
+              *{{errorFechaFinReaccion}}
             </span>
             <ion-item>
               <ion-label position="floating">Cuál es el estado actual de la persona afectada? (*)</ion-label>

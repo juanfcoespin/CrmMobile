@@ -12,12 +12,12 @@ import { timer } from 'rxjs';
 @Injectable()
 export class CatalogServices{
     catalogs: any[]=[
-        {name: "Cartera", catalogName: 'cartera', data:null, date: null, requireVendor:true},
-        {name: "Clientes", catalogName: 'clients', data:null, date: null, requireVendor:true},
-        {name: "Productos", catalogName: 'products', data:null, date: null, requireVendor:false},
-        {name: "Bancos", catalogName: 'banks', data:null, date: null, requireVendor:false},
-        {name: "Pedidos", catalogName: 'syncOrders', data:null, date: null, requireVendor:true},
-        {name: "Reacciones", catalogName: 'catalogReacciones', data:null, date: null, requireVendor:false}
+        {name: "Cartera", catalogName: 'cartera', data:null, date: null, requireVendor:true, ver:false},
+        {name: "Clientes", catalogName: 'clients', data:null, date: null, requireVendor:true, ver:false},
+        {name: "Productos", catalogName: 'products', data:null, date: null, requireVendor:false, ver:false},
+        {name: "Bancos", catalogName: 'banks', data:null, date: null, requireVendor:false, ver:false},
+        {name: "Pedidos", catalogName: 'syncOrders', data:null, date: null, requireVendor:true, ver:false},
+        {name: "Reacciones", catalogName: 'catalogReacciones', data:null, date: null, requireVendor:false, ver:false}
       ];
     online: boolean=false;
     //syncOrders
@@ -76,10 +76,10 @@ export class CatalogServices{
         }else{
             this.catalogs.forEach(c=>{
                 if(!c.data){//solo se carga los catalogos que no tienen data y que están permitidos por el usuario
-                    let habilitado=this.catalogoHabilitadoParaUsuarioLogeado(c.catalogName);
+                    c.ver=this.catalogoHabilitadoParaUsuarioLogeado(c.catalogName);
                     //console.log(c.name);
                     //console.log(habilitado);
-                    if(habilitado)
+                    if(c.ver)
                         catalogsToProcess.push(c.catalogName);
                 }
             });

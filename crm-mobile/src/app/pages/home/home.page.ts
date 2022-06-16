@@ -52,6 +52,8 @@ export class HomePage extends BasePage implements OnInit {
         this.reaccionService.clearReaccion();
         path='tabs/reacciones';
         break;
+      case 'Entrada Mercancias por Compra':
+        break;
     }
     this.route.navigateByUrl(path);
   }
