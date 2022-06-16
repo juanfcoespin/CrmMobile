@@ -10,6 +10,7 @@ export class HeaderServices{
       let subTitle='';
       const tituloFV='Farmacovigilancia';
       const subtituloFV='FOR-ARH-007 Recepción de eventos adversos y reacciones adversas de medicamentos'
+      console.log(pageUrl);
       switch(pageUrl){
           case '/tabs/cartera':
             title="Cartera";
@@ -40,7 +41,14 @@ export class HeaderServices{
             title=tituloFV;
             subTitle=subtituloFV;
             break;
+          case '/tabs/emCompra':
+            title="Entrada de Mercancía";
+            subTitle="Por Compra";
+            break;
+            
         }
-        return {titulo: title, subtitulo: subTitle};
+        let ms= {titulo: title, subtitulo: subTitle};
+        console.log(ms);
+        return ms;
     }
 }

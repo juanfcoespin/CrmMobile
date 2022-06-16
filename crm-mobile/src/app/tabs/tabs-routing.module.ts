@@ -52,6 +52,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/reacciones/reacciones.module').then(m => m.ReaccionesPageModule)
       },
       {
+        path: 'emCompra',
+        loadChildren: () => import('../pages/bodega/entrada-mercancia-compra/entrada-mercancia-compra-routing.module').then(m => m.EntradaMercanciaCompraPageRoutingModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'

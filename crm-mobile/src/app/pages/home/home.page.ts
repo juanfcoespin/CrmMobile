@@ -53,6 +53,7 @@ export class HomePage extends BasePage implements OnInit {
         path='tabs/reacciones';
         break;
       case 'Entrada Mercancias por Compra':
+        path='tabs/emCompra';
         break;
     }
     this.route.navigateByUrl(path);

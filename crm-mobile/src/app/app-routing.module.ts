@@ -70,7 +70,11 @@ const routes: Routes = [
   {
     path: 'reacciones',
     loadChildren: () => import('./pages/reacciones/reacciones.module').then( m => m.ReaccionesPageModule)
+  },  {
+    path: 'entrada-mercancia-compra',
+    loadChildren: () => import('./pages/bodega/entrada-mercancia-compra/entrada-mercancia-compra.module').then( m => m.EntradaMercanciaCompraPageModule)
   }
+
 
 
 ];
