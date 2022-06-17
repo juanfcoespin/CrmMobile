@@ -1,0 +1,13 @@
+<ion-toolbar>
+  <ion-searchbar #clientInput *ngIf="this.data.length>0" (click)="showResult()"  [placeholder]="tituloBuscador" animated
+    (ionChange)="search($event);"></ion-searchbar>
+</ion-toolbar>
+<ion-list *ngIf="viewResult">
+  <ion-item *ngFor="let item of dataResp" (click)="selectItem(item);">
+    <ion-label class="ion-text-wrap">
+      <ion-text color="primary">
+        <h3>{{item.name}}</h3>
+      </ion-text>
+    </ion-label>
+  </ion-item>
+</ion-list>

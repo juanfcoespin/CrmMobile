@@ -17,7 +17,8 @@ export class CatalogServices{
         {name: "Productos", catalogName: 'products', data:null, date: null, requireVendor:false, ver:false},
         {name: "Bancos", catalogName: 'banks', data:null, date: null, requireVendor:false, ver:false},
         {name: "Pedidos", catalogName: 'syncOrders', data:null, date: null, requireVendor:true, ver:false},
-        {name: "Reacciones", catalogName: 'catalogReacciones', data:null, date: null, requireVendor:false, ver:false}
+        {name: "Reacciones", catalogName: 'catalogReacciones', data:null, date: null, requireVendor:false, ver:false},
+        {name: "Proveedores", catalogName: 'catalogProveedores', data:null, date: null, requireVendor:false, ver:false}
       ];
     online: boolean=false;
     //syncOrders
@@ -100,6 +101,10 @@ export class CatalogServices{
         }
         if(this.userService.currentUser.ModulosAcceso.FarmacoVigilancia){
             if(catalogName=="catalogReacciones")
+                return true;
+        }
+        if(this.userService.currentUser.ModulosAcceso.Bodega){
+            if(catalogName=="catalogProveedores")
                 return true;
         }
         return false;

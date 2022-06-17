@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { EntradaMercanciaCompraPageRoutingModule } from './entrada-mercancia-compra-routing.module';
 
 import { EntradaMercanciaCompraPage } from './entrada-mercancia-compra.page';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 
 @NgModule({
   imports: [
@@ -15,6 +16,6 @@ import { EntradaMercanciaCompraPage } from './entrada-mercancia-compra.page';
     IonicModule,
     EntradaMercanciaCompraPageRoutingModule
   ],
-  declarations: [EntradaMercanciaCompraPage]
+  declarations: [EntradaMercanciaCompraPage, SearchComboComponent]
 })
 export class EntradaMercanciaCompraPageModule {}
