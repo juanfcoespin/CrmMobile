@@ -12,6 +12,9 @@ export class SearchComboComponent implements OnInit {
 
   @Input()
   label: string;
+
+  @Input()
+  formControlName:string;
   
   @Output() onClick: EventEmitter<any> = new EventEmitter()
 
