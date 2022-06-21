@@ -11,43 +11,41 @@ export class SearchComboComponent implements OnInit {
   data: any[]=[]; //el arreglo debe tener un miembro name sino da error
 
   @Input()
-  tituloBuscador: string="Buscar";
-  
-  @Input()
   label: string;
   
   @Output() onClick: EventEmitter<any> = new EventEmitter()
 
   dataResp: any[]=[];
-  viewResult:boolean=false;
+  
   constructor() { }
-
+  
   ngOnInit() {}
 
-  showResult(){
-    if(!this.dataResp || this.dataResp.length == 0)
-        this.dataResp = this.data; 
+  showAll(){
+    console.log('all');
+    this.dataResp = this.data; 
   }
   search(e){
-    this.viewResult=true;
+    console.log('search');
     if(!this.data)
       return;
-    
     let token = e.detail.value;
-    if(token && token!='')
+    if(token && token!=''){
       this.dataResp=this.filter(token);
-    else
-      this.dataResp=this.data;
-    this.dataResp= this.dataResp.sort((a,b)=>{ //sort by name
-      if(a.name>b.name)
-        return 1;
-      return -1;
-    });
+      this.dataResp= this.dataResp.sort((a,b)=>{ //sort by name
+        if(a.name>b.name)
+          return 1;
+        return -1;
+      });
+    }else
+      this.showAll();
+  }
+  cancel(e){
+    this.showAll();
   }
   filter(token){
     let ms=[];
     token = token.toLocaleLowerCase();
-    
     const matrixToken = token.split(' ');
     for (let item of this.data) {
       let strInToSearch=item.name;
@@ -60,8 +58,8 @@ export class SearchComboComponent implements OnInit {
     return  ms;
   }
   selectItem(item){
-    this.viewResult=false;
-    this.tituloBuscador=item.name;
+    this.dataResp=[];
+    this.dataResp.push(item)
     this.onClick.emit(item);
   }
 }
