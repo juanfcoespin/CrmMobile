@@ -25,11 +25,9 @@ export class SearchComboComponent implements OnInit {
   ngOnInit() {}
 
   showAll(){
-    console.log('all');
     this.dataResp = this.data; 
   }
   search(e){
-    console.log('search');
     if(!this.data)
       return;
     let token = e.detail.value;
