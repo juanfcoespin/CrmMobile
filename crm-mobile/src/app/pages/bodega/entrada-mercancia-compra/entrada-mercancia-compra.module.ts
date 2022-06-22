@@ -8,13 +8,15 @@ import { EntradaMercanciaCompraPageRoutingModule } from './entrada-mercancia-com
 
 import { EntradaMercanciaCompraPage } from './entrada-mercancia-compra.page';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
+import { LoadingModule } from 'src/app/components/loading/loading.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    EntradaMercanciaCompraPageRoutingModule
+    EntradaMercanciaCompraPageRoutingModule,
+    LoadingModule
   ],
   declarations: [EntradaMercanciaCompraPage, SearchComboComponent]
 })

@@ -1,16 +1,20 @@
 import { Component, OnInit } from '@angular/core';
+import { AlertController } from '@ionic/angular';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { BasePage } from '../../basePage';
 
 @Component({
   selector: 'app-entrada-mercancia-compra',
   templateUrl: './entrada-mercancia-compra.page.html',
   styleUrls: ['./entrada-mercancia-compra.page.scss'],
 })
-export class EntradaMercanciaCompraPage implements OnInit {
+export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
   proveedores: any[]=[];
-
-  constructor(private catalogService: CatalogServices, private bodegaService: BodegaServices) {
+  cargandoPedidos: boolean=false;
+  pedidos: any[]=[];
+  constructor(ac:AlertController, private catalogService: CatalogServices, private bodegaService: BodegaServices) {
+    super(ac);
     this.setCatalogos();
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       if(catalogName=='catalogProveedores'){
@@ -40,10 +44,17 @@ export class EntradaMercanciaCompraPage implements OnInit {
     
   }
   onProveedorSelected(proveedor){
-    console.log(proveedor);
+    this.pedidos=[];
     if(proveedor && proveedor.Codigo){
-      this.bodegaService.getPedidosByProveedor(proveedor.Codigo).subscribe(pedidos=>{
-        console.log(pedidos);
+      this.cargandoPedidos=true;
+      this.bodegaService.getPedidosByProveedor(proveedor.Codigo).subscribe(me=>{
+        this.cargandoPedidos=false;
+        if(me.error){
+          this.show(me.error);
+          return;
+        }
+        this.pedidos=me.Pedidos;
+        console.log(this.pedidos);
       });
     }
     

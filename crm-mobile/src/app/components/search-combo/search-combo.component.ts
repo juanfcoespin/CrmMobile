@@ -16,7 +16,7 @@ export class SearchComboComponent implements OnInit {
   @Input()
   formControlName:string;
   
-  @Output() onClick: EventEmitter<any> = new EventEmitter()
+  @Output() onSelectedItem: EventEmitter<any> = new EventEmitter()
 
   dataResp: any[]=[];
   
@@ -61,6 +61,6 @@ export class SearchComboComponent implements OnInit {
   selectItem(item){
     this.dataResp=[];
     this.dataResp.push(item)
-    this.onClick.emit(item);
+    this.onSelectedItem.emit(item);
   }
 }

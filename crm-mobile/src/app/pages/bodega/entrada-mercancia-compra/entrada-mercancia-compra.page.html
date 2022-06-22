@@ -1,3 +1,33 @@
 <ion-content>
-  <app-search-combo [data]="proveedores" (onClick)="onProveedorSelected($event)" label="Proveedor"></app-search-combo>
+  <app-search-combo [data]="proveedores" (onSelectedItem)="onProveedorSelected($event)" label="Proveedor"></app-search-combo>
+  <app-loading [show]="cargandoPedidos" text="Cargando Pedidos ..."></app-loading>
+  <div *ngIf="this.pedidos.length>0">
+    <ion-item-divider>Pedidos:</ion-item-divider>
+    <ion-accordion-group>
+      <ion-accordion *ngFor="let pedido of this.pedidos" [value]="pedido.NumPedido">
+        <ion-item slot="header">
+          <ion-grid>
+            <ion-row >
+              <ion-col><b>Num.:</b> {{pedido.NumPedido}}</ion-col>
+              <ion-col><b>Fecha:</b> {{pedido.FechaPedido}}</ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+        <ion-list slot="content">
+          <ion-grid>
+            <ion-row>
+              <ion-col><b>CodArticulo</b></ion-col>
+              <ion-col><b>Articulo</b></ion-col>
+              <ion-col><b>Cant. Pedida</b></ion-col>
+            </ion-row>
+            <ion-row *ngFor="let linea of pedido.Lineas">
+              <ion-col>{{linea.CodArticulo}}</ion-col>
+              <ion-col>{{linea.Articulo}}</ion-col>
+              <ion-col>{{linea.CantidadPedido}}</ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-list>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div>
 </ion-content>
