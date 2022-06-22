@@ -37,7 +37,6 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
         proveedor.name=(proveedor.Ruc)?proveedor.Nombre+' ('+proveedor.Ruc+')':proveedor.Nombre;
       });
     }
-    console.log(this.proveedores);
   }
   //como este catálogo se va a instanciar en el componente "SearchCombo" requiere una propiedad name
   setNameAtributeOnProveedores(proveedores){
@@ -59,5 +58,7 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
     }
     
   }
-
+  ingresarMercancia(pedido){
+    console.log(pedido);
+  }
 }

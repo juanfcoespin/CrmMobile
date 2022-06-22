@@ -5,28 +5,26 @@
     <ion-item-divider>Pedidos:</ion-item-divider>
     <ion-accordion-group>
       <ion-accordion *ngFor="let pedido of this.pedidos" [value]="pedido.NumPedido">
-        <ion-item slot="header">
-          <ion-grid>
-            <ion-row >
-              <ion-col><b>Num.:</b> {{pedido.NumPedido}}</ion-col>
-              <ion-col><b>Fecha:</b> {{pedido.FechaPedido}}</ion-col>
-            </ion-row>
-          </ion-grid>
+        <ion-item slot="header" color="light">
+          <b>Num.:</b>&nbsp;{{pedido.NumPedido}}&nbsp;&nbsp;<b>Fecha:</b>&nbsp;{{pedido.FechaPedido}}
         </ion-item>
-        <ion-list slot="content">
-          <ion-grid>
-            <ion-row>
-              <ion-col><b>CodArticulo</b></ion-col>
-              <ion-col><b>Articulo</b></ion-col>
-              <ion-col><b>Cant. Pedida</b></ion-col>
-            </ion-row>
-            <ion-row *ngFor="let linea of pedido.Lineas">
-              <ion-col>{{linea.CodArticulo}}</ion-col>
-              <ion-col>{{linea.Articulo}}</ion-col>
-              <ion-col>{{linea.CantidadPedido}}</ion-col>
-            </ion-row>
-          </ion-grid>
-        </ion-list>
+        <div slot="content" class="contenedorPedido">
+          <table class="lineasPedido" width="100%">
+            <thead>
+              <th>Codigo</th>
+              <th>Artículo</th>
+              <th>Pedido</th>
+            </thead>
+            <tbody>
+              <tr *ngFor="let linea of pedido.Lineas">
+                <td style="padding-left: 5px;">{{linea.CodArticulo}}</td>
+                <td style="padding-left: 10px; padding-right: 10px;">{{linea.Articulo}}</td>
+                <td style="padding-right: 5px;">{{linea.CantidadPedido}}</td>
+              </tr>
+            </tbody>
+          </table>
+          <ion-button size="small" expand="block" (click)="ingresarMercancia(pedido)">Ingresar Mercancia</ion-button>
+        </div>
       </ion-accordion>
     </ion-accordion-group>
   </div>

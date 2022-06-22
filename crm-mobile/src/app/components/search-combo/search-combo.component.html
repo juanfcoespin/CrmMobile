@@ -1,8 +1,14 @@
-<ion-item>{{label}}:</ion-item>
-<ion-toolbar>
-  <ion-searchbar #clientInput *ngIf="this.data.length>0" class="search-combo" (click)="showAll()"  placeholder="Buscar" animated
-    (ionChange)="search($event);" (ionClear)="cancel($event)"></ion-searchbar>
-</ion-toolbar>
+<table cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td style="padding-top: 10px; padding-left: 10px;">{{label}}:</td>
+  </tr>
+  <tr>
+    <td>
+      <ion-searchbar #clientInput *ngIf="this.data.length>0" class="search-combo" (click)="showAll()"  placeholder="Buscar" animated
+        (ionChange)="search($event);" (ionClear)="cancel($event)"></ion-searchbar>    
+    </td>
+  </tr>
+</table>
 <ion-list>
   <ion-item *ngFor="let item of dataResp" (click)="selectItem(item);">
     <ion-label class="ion-text-wrap">
