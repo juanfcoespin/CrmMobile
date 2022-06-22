@@ -45,6 +45,10 @@ const conf=[
             {
                 "endPointName": "catalogProveedores",
                 "url": "http://localhost:53628/api/socioNegocio/getProveedores"
+            },
+            {
+                "endPointName": "bodega",
+                "url": "http://localhost:53628/api/bodega"
             }
         ]
     }

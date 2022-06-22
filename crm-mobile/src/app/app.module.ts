@@ -36,6 +36,7 @@ import { ProductInfoModule } from './components/product-info/product-info.module
 import { SearchClientPageModule } from './components/search-client/search-client.module';
 import { ConfigVendorPageModule } from './pages/configPages/config-vendor/config-vendor.module';
 import { SyncCatalogsPageModule } from './pages/configPages/sync-catalogs/sync-catalogs.module';
+import { BodegaServices } from './services/bodegaServices';
 
 
 @NgModule({
@@ -77,7 +78,8 @@ import { SyncCatalogsPageModule } from './pages/configPages/sync-catalogs/sync-c
     ObjectUtils,
     CarteraServices,
     ReaccionServices,
-    LoginServices
+    LoginServices,
+    BodegaServices
   ],
   bootstrap: [AppComponent]
 })

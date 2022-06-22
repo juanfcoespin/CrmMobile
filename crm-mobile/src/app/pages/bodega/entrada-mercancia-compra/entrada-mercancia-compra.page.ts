@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 
 @Component({
@@ -9,7 +10,7 @@ import { CatalogServices } from 'src/app/services/catalogServices';
 export class EntradaMercanciaCompraPage implements OnInit {
   proveedores: any[]=[];
 
-  constructor(private catalogService: CatalogServices) {
+  constructor(private catalogService: CatalogServices, private bodegaService: BodegaServices) {
     this.setCatalogos();
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       if(catalogName=='catalogProveedores'){
@@ -29,7 +30,7 @@ export class EntradaMercanciaCompraPage implements OnInit {
     this.proveedores=this.catalogService.getCatalogByName('catalogProveedores');
     if(this.proveedores){
       this.proveedores.forEach(proveedor=>{
-        proveedor.name=proveedor.Nombre;
+        proveedor.name=(proveedor.Ruc)?proveedor.Nombre+' ('+proveedor.Ruc+')':proveedor.Nombre;
       });
     }
     console.log(this.proveedores);
@@ -38,8 +39,14 @@ export class EntradaMercanciaCompraPage implements OnInit {
   setNameAtributeOnProveedores(proveedores){
     
   }
-  onProveedorSelected(e){
-    console.log(e);
+  onProveedorSelected(proveedor){
+    console.log(proveedor);
+    if(proveedor && proveedor.Codigo){
+      this.bodegaService.getPedidosByProveedor(proveedor.Codigo).subscribe(pedidos=>{
+        console.log(pedidos);
+      });
+    }
+    
   }
 
 }
