@@ -25,8 +25,8 @@
           <b>Cantidad Pendiente:</b>{{l.CantidadPendiente}}
         </ion-item>
         <ion-item-divider>Info Lote(s) <span>(+)</span>:</ion-item-divider>
-        <div class="tablaResumen">
-          <table  align="center"*ngIf="this.l.AsignacionesLote.length>0">
+        <div class="tablaResumen" *ngIf="this.l.AsignacionesLote.length>0">
+          <table  align="center">
             <thead>
               <th>Lote Fabricante</th>
               <th>Cantidad</th>
