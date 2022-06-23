@@ -90,7 +90,6 @@ export class CatalogServices{
          se llama a si misma para cargar el resto
          si no esta en cache lo trae del servidor
         */
-        console.log(catalogsToProcess);
         this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
     }
     catalogoHabilitadoParaUsuarioLogeado(catalogName){

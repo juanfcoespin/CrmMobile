@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
@@ -13,7 +14,8 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
   proveedores: any[]=[];
   cargandoPedidos: boolean=false;
   pedidos: any[]=[];
-  constructor(ac:AlertController, private catalogService: CatalogServices, private bodegaService: BodegaServices) {
+  constructor(ac:AlertController, private catalogService: CatalogServices, 
+      private bodegaService: BodegaServices, private router: Router) {
     super(ac);
     this.setCatalogos();
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
@@ -24,9 +26,7 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
     });
   }
 
-  ngOnInit() {
-    console.log('Entro EM!!')
-  }
+  ngOnInit() {}
   setCatalogos(){
     this.setCatalogoProveedores();
   }
@@ -53,12 +53,13 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
           return;
         }
         this.pedidos=me.Pedidos;
-        console.log(this.pedidos);
+        this.pedidos.forEach(p=>p.proveedor=proveedor.name); //se asiga el proveedor al pedido para la pantalla de registro
       });
     }
     
   }
   ingresarMercancia(pedido){
-    console.log(pedido);
+    BodegaServices.currentPedido=pedido;
+    this.router.navigateByUrl('tabs/registroEm');
   }
 }

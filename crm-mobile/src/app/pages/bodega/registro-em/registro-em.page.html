@@ -1,0 +1,77 @@
+<ion-content>
+  <ion-list>
+    <ion-item>
+      <b>{{this.pedido.proveedor}}</b>
+    </ion-item>
+    <ion-item>
+      <b>Num Pedido:</b>{{this.pedido.NumPedido}}<br>
+    </ion-item>
+    <ion-item>
+      <b>Fecha:</b>{{this.pedido.FechaPedido}}<br>  
+    </ion-item>
+  </ion-list>
+  <ion-item-divider>Artículos:</ion-item-divider>
+  <ion-accordion-group>
+    <ion-accordion *ngFor="let l of pedido.Lineas" [value]="l.CodArticulo">
+      <ion-item slot="header" color="light" style="font-size: 14px;">
+        ({{l.CodArticulo}}) {{l.Articulo}}
+      </ion-item>
+      <ion-list slot="content" class="contenedorPedido">
+        
+        <ion-item>
+          <b>Cantidad Pedida:</b>{{l.CantidadPedido}}
+        </ion-item>
+        <ion-item>
+          <b>Cantidad Pendiente:</b>{{l.CantidadPendiente}}
+        </ion-item>
+        <ion-item-divider>Info Lote(s) <span>(+)</span>:</ion-item-divider>
+        <div class="tablaResumen">
+          <table  align="center"*ngIf="this.l.AsignacionesLote.length>0">
+            <thead>
+              <th>Lote Fabricante</th>
+              <th>Cantidad</th>
+              <th>Fecha Fab</th>
+              <th>Fecha Ven</th>
+            </thead>
+            <tbody>
+              <tr *ngFor="let al of this.l.AsignacionesLote">
+                <td>{{al.LoteFabricante}}</td>
+                <td>{{al.Cantidad}}</td>
+                <td>{{al.FechaFabricacion.substring(0,10)}}</td>
+                <td>{{al.FechaVencimiento.substring(0,10)}}</td>
+                <td>
+                  <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editAsignacionLote(al.id)"></ion-icon>
+                </td>
+                <td *ngIf="!this.editingMedicamento">
+                  <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteAsignacionLote(al.id)"></ion-icon>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <ion-item>
+          <ion-label position="floating">Fabricante:</ion-label>
+          <ion-input [(ngModel)]="asignacionLote.Fabricante"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">LoteFabricante:</ion-label>
+          <ion-input [(ngModel)]="asignacionLote.LoteFabricante"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Cantidad:</ion-label>
+          <ion-input type="number" [(ngModel)]="asignacionLote.Cantidad"></ion-input>
+        </ion-item>
+        <app-date label="Fecha Fabricación" [(dateValue)]="asignacionLote.FechaFabricacion"></app-date>
+        <app-date label="Fecha Vencimiento" [(dateValue)]="asignacionLote.FechaVencimiento"></app-date>
+        <app-date label="Fecha Retest" [(dateValue)]="asignacionLote.FechaRetest"></app-date>
+        <ion-list style="text-align: center;">
+          <ion-button fill="clear" *ngIf="!this.editingAL" (click)="guardarAsignacionLote(l.id);" >Agregar</ion-button>
+          <ion-button fill="clear" *ngIf="this.editingAL" (click)="guardarAsignacionLote(l.id);" >Aceptar</ion-button>
+          <ion-button fill="clear" *ngIf="this.editingAL" (click)="cancelar();" >Cancelar</ion-button>
+        </ion-list>
+      </ion-list>
+    </ion-accordion>
+  </ion-accordion-group>
+  <ion-button expand="block" (click)="registrarEnSap()">Registrar en SAP</ion-button>
+</ion-content>

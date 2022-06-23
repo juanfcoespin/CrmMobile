@@ -11,6 +11,7 @@ import { ReaccionesMsg } from '../msg/regReaccionesMsg';
 
 @Injectable()
 export class BodegaServices{
+  static currentPedido: any;
   constructor(public http: HttpClient){}
   getPedidosByProveedor(codProveedor){
     let url = ConfigUtils.getUrlFromEndPointName('bodega');

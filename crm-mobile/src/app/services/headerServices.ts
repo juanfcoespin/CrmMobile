@@ -3,6 +3,8 @@ import { Subject, Observable } from 'rxjs';
 
 @Injectable()
 export class HeaderServices{
+    private pageChange: Subject<string>=new Subject<string>();
+
     constructor(){
     }
     getPageTitle(pageUrl){
@@ -10,7 +12,7 @@ export class HeaderServices{
       let subTitle='';
       const tituloFV='Farmacovigilancia';
       const subtituloFV='FOR-ARH-007 Recepción de eventos adversos y reacciones adversas de medicamentos'
-      console.log(pageUrl);
+      //console.log(pageUrl);
       switch(pageUrl){
           case '/tabs/cartera':
             title="Cartera";
@@ -45,10 +47,17 @@ export class HeaderServices{
             title="Entrada de Mercancía";
             subTitle="Por Compra";
             break;
-            
+          case '/tabs/registroEm':
+            title="Registrar Mercancía";
+            subTitle="Por Compra";
+            break;
         }
+        this.pageChange.next(pageUrl);
         let ms= {titulo: title, subtitulo: subTitle};
-        console.log(ms);
+        //console.log(ms);
         return ms;
     }
+    onPageChanged():Observable<any>{
+      return this.pageChange.asObservable();
+  }
 }

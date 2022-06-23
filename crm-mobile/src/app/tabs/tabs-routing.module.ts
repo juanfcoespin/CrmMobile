@@ -56,6 +56,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/bodega/entrada-mercancia-compra/entrada-mercancia-compra-routing.module').then(m => m.EntradaMercanciaCompraPageRoutingModule)
       },
       {
+        path: 'registroEm',
+        loadChildren: () => import('../pages/bodega/registro-em/registro-em-routing.module').then(m => m.RegistroEMPageRoutingModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'

@@ -36,7 +36,6 @@ export class LoginPage extends BasePage implements OnInit {
     let call=this.storageService.onValueArrived().subscribe(obj=>{
       call.unsubscribe();
       if(obj){
-        console.log(obj);
         this.userService.currentUser=obj;
         this.userName=obj.Nombre;
       }
@@ -96,7 +95,6 @@ export class LoginPage extends BasePage implements OnInit {
             let call2=this.storageService.onValueArrived().subscribe(currentUser=>{
               call2.unsubscribe();
               this.userService.currentUser=currentUser;
-              console.log(this.userService.currentUser);
               //Esta función dispara el proceso de sincronizacion de catálogos
               //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
               this.catalogService.prepareCacheCatalogs();
