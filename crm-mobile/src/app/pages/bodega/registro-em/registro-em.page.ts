@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { link } from 'fs';
 import { BodegaServices } from 'src/app/services/bodegaServices';
+import { CatalogServices } from 'src/app/services/catalogServices';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
@@ -20,7 +21,10 @@ export class RegistroEMPage extends BasePage implements OnInit {
   errorFechaFab: string;
   errorFechaVen: string;
   errorCantidad: string;
-  constructor(ac: AlertController, private headerService: HeaderServices) {
+  guardandoEnSap: boolean=false;
+  constructor(ac: AlertController, 
+      private headerService: HeaderServices, private bodegaService: BodegaServices,
+      private catalogService: CatalogServices) {
     super(ac);
     this.headerService.onPageChanged().subscribe(pageUrl=>{
       if(pageUrl=='/tabs/registroEm'){
@@ -44,9 +48,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
     };
   }
   ngOnInit() {}
-  registrarEnSap(){
-    console.log(this.pedido);
-  }
+  
   guardarAsignacionLote(id){
     if(!this.asignacionLoteValida()){
       this.show("Por favor corriga los errores de registro antes de agregar!!");
@@ -164,5 +166,45 @@ export class RegistroEMPage extends BasePage implements OnInit {
     var hoy=new Date();
     hoy.setHours(23, 59, 0, 0); //para no traer la hora y que bloque la fecha actual
     return hoy;
+  }
+  validoParaRegistrarEnSap(){
+    // si tiene al menos una asignacion lote
+    for(let l of this.pedido.Lineas){
+      if(l.AsignacionesLote && l.AsignacionesLote.length>0)
+        return true;
+    } 
+    this.show('Por lo menos debe ingresar un artículo del pedido!!');
+    return false;
+  }
+  tieneCantidadesPendientes(){
+    for(let linea of this.pedido.Lineas){
+      if(linea.CantidadPendiente>0)
+        return true;
+    }
+    return false;
+  }
+  sincronizarCatalogoProveedores(){
+    const catalogName='catalogProveedores';
+    this.catalogService.syncCatalog(catalogName, [catalogName]);
+  }
+  registrarEnSap(){
+    console.log('entro a guardar sap');
+    if(!this.validoParaRegistrarEnSap())
+      return;
+    console.log(this.pedido);
+    this.guardandoEnSap=true;
+    this.bodegaService.guardarEntradaMercanciaPorCompra(this.pedido).subscribe(me=>{
+      this.guardandoEnSap=false;
+      console.log(me);
+      if(me){
+        if(me.Error)
+          this.show(me.Error);
+        else{
+          this.bodegaService.entradaMercanciaCompraSave.next(this.tieneCantidadesPendientes()); //para que se actualice los pedidos y proveedores en la pagina anterior
+          this.sincronizarCatalogoProveedores();
+          this.show("Se Ingresó la mercancía en SAP correctamente");  
+        }
+      }
+    });
   }
 }

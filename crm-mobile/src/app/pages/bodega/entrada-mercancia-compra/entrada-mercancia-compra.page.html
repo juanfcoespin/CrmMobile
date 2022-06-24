@@ -1,5 +1,5 @@
 <ion-content>
-  <app-search-combo [data]="proveedores" (onSelectedItem)="onProveedorSelected($event)" label="Proveedor"></app-search-combo>
+  <app-search-combo [data]="proveedores" #searchProveedores (onSelectedItem)="onProveedorSelected($event, searchProveedores)" label="Proveedor"></app-search-combo>
   <app-loading [show]="cargandoPedidos" text="Cargando Pedidos ..."></app-loading>
   <div *ngIf="this.pedidos.length>0">
     <ion-item-divider>Pedidos:</ion-item-divider>
@@ -8,20 +8,20 @@
         <ion-item slot="header" color="light" style="font-size: 14px;">
           <b>Num.:</b>&nbsp;{{pedido.NumPedido}}&nbsp;&nbsp;<b>Fecha:</b>&nbsp;{{pedido.FechaPedido}}
         </ion-item>
-        <div slot="content" class="contenedorPedido">
-          <table class="lineasPedido" width="100%">
+        <div slot="content" class="tablaResumen">
+          <table align="center">
             <thead>
               <th>Codigo</th>
               <th>Artículo</th>
               <th>Pedido</th>
-              <th style="padding-left: 5px;">Pendiente</th>
+              <th>Pendiente</th>
             </thead>
             <tbody>
               <tr *ngFor="let linea of pedido.Lineas">
-                <td style="padding-left: 5px;">{{linea.CodArticulo}}</td>
-                <td style="padding-left: 10px; padding-right: 10px;">{{linea.Articulo}}</td>
-                <td style="padding-right: 5px;">{{linea.CantidadPedido}}</td>
-                <td style="padding-right: 5px;" align="right">{{linea.CantidadPendiente}}</td>
+                <td>{{linea.CodArticulo}}</td>
+                <td>{{linea.Articulo}}</td>
+                <td>{{linea.CantidadPedido}}</td>
+                <td align="right">{{linea.CantidadPendiente}}</td>
               </tr>
             </tbody>
           </table>

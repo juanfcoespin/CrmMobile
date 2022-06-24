@@ -49,6 +49,10 @@ const conf=[
             {
                 "endPointName": "bodega",
                 "url": "http://services.jbp.com.ec/api/bodega"
+            },
+            {
+                "endPointName": "entradaMercanciaCompra",
+                "url": "http://services.jbp.com.ec/api/EntradaMercanciaCompra"
             }
         ]
     }

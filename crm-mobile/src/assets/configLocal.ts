@@ -49,6 +49,10 @@ const conf=[
             {
                 "endPointName": "bodega",
                 "url": "http://localhost:53628/api/bodega"
+            },
+            {
+                "endPointName": "entradaMercanciaCompra",
+                "url": "http://localhost:53628/api/EntradaMercanciaCompra"
             }
         ]
     }

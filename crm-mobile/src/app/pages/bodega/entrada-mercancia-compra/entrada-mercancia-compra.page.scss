@@ -1,13 +1,30 @@
-.contenedorPedido{
-    padding-left: 10px; padding-right: 10px;
-    padding-top: 20px; padding-bottom: 20px;
+.tablaResumen{
+    padding-top:20px;
+    padding-bottom:10px;
 }
-.lineasPedido{
+.tablaResumen table{
+    padding-top: 20px;
     font-size: 12px;
-    border: solid 1px rgb(204, 200, 200);
+    border-bottom: solid 1px rgb(204, 200, 200);
+    border-right: solid 1px rgb(204, 200, 200);
 }
-.lineasPedido tr{
+.tablaResumen thead{
     font-size: 10px;
     border-top: solid 1px rgb(204, 200, 200);
+}
+.tablaResumen tr{
+    font-size: 10px;
+    border-top: solid 1px rgb(204, 200, 200);
+}
+
+.tablaResumen th{
+    padding-left: 5px;
+    padding-right: 5px;
+    border-left: solid 1px rgb(204, 200, 200);
+}
+.tablaResumen td{
+    padding-left: 5px;
+    padding-right: 5px;
+    border-left: solid 1px rgb(204, 200, 200);
 }
 

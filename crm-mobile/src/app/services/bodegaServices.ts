@@ -12,11 +12,20 @@ import { ReaccionesMsg } from '../msg/regReaccionesMsg';
 @Injectable()
 export class BodegaServices{
   static currentPedido: any;
+  public entradaMercanciaCompraSave: Subject<boolean>=new Subject<boolean>();
+  
   constructor(public http: HttpClient){}
+  onEntradaMercanciaCompraSaved():Observable<boolean>{
+    return this.entradaMercanciaCompraSave.asObservable();
+  }
   getPedidosByProveedor(codProveedor){
     let url = ConfigUtils.getUrlFromEndPointName('bodega');
     url+='/getPedidosPorProveedor/'+codProveedor;
     return this.http.get<any>(url);
+  }
+  guardarEntradaMercanciaPorCompra(pedido){
+    let url = ConfigUtils.getUrlFromEndPointName('entradaMercanciaCompra');
+    return this.http.post<any>(url,pedido)
   }
 }
 

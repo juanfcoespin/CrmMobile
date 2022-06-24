@@ -14,6 +14,8 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
   proveedores: any[]=[];
   cargandoPedidos: boolean=false;
   pedidos: any[]=[];
+  currentProveedor:any;
+  searchProveedor: any; //es el control de la vista que busca los proveedores
   constructor(ac:AlertController, private catalogService: CatalogServices, 
       private bodegaService: BodegaServices, private router: Router) {
     super(ac);
@@ -22,6 +24,14 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
       if(catalogName=='catalogProveedores'){
         this.setCatalogoProveedores();
         console.log("Actualizado Proveedores");
+      }
+    });
+    this.bodegaService.onEntradaMercanciaCompraSaved().subscribe(tieneCantidadesPendientes=>{
+      if(tieneCantidadesPendientes){
+        this.onProveedorSelected(this.currentProveedor);//para que se actualicen las cantidades pendientes
+      }else{
+        if(this.searchProveedor)
+          this.searchProveedor.showAll();
       }
     });
   }
@@ -42,7 +52,10 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
   setNameAtributeOnProveedores(proveedores){
     
   }
-  onProveedorSelected(proveedor){
+  onProveedorSelected(proveedor, searchProveedor=null){
+    if(searchProveedor && !this.searchProveedor)
+      this.searchProveedor=searchProveedor;
+    this.currentProveedor=proveedor;
     this.pedidos=[];
     if(proveedor && proveedor.Codigo){
       this.cargandoPedidos=true;
@@ -60,6 +73,7 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
   }
   ingresarMercancia(pedido){
     BodegaServices.currentPedido=pedido;
+    console.log(pedido);
     this.router.navigateByUrl('tabs/registroEm');
   }
 }

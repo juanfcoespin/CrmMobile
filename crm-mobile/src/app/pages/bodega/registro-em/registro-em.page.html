@@ -1,6 +1,6 @@
 <ion-content>
   <ion-list>
-    <ion-item color="primary">
+    <ion-item color="secondary">
       <b>{{this.pedido.proveedor}}</b>
     </ion-item>
     <ion-item>
@@ -10,7 +10,7 @@
       <b>Fecha:</b>{{this.pedido.FechaPedido}}<br>  
     </ion-item>
   </ion-list>
-  <ion-item-divider>Artículos:</ion-item-divider>
+  <ion-item-divider color="secondary">Artículos:</ion-item-divider>
   <ion-accordion-group>
     <ion-accordion *ngFor="let l of pedido.Lineas" [value]="l.CodArticulo">
       <ion-item slot="header" color="light" style="font-size: 14px;">
@@ -77,5 +77,8 @@
       </ion-list>
     </ion-accordion>
   </ion-accordion-group>
-  <ion-button expand="block" (click)="registrarEnSap()">Registrar en SAP</ion-button>
+  <ion-button expand="block" (click)="registrarEnSap()" *ngIf="!guardandoEnSap">Registrar en SAP</ion-button>
+  <ion-button expand="block" (click)="registrarEnSap()" disabled *ngIf="guardandoEnSap">
+    <ion-spinner  name="crescent"></ion-spinner> Guardando...
+  </ion-button>
 </ion-content>
