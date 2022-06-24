@@ -1,6 +1,6 @@
 <ion-content>
   <ion-list>
-    <ion-item>
+    <ion-item color="primary">
       <b>{{this.pedido.proveedor}}</b>
     </ion-item>
     <ion-item>
@@ -40,10 +40,10 @@
                 <td>{{al.FechaFabricacion.substring(0,10)}}</td>
                 <td>{{al.FechaVencimiento.substring(0,10)}}</td>
                 <td>
-                  <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editAsignacionLote(al.id)"></ion-icon>
+                  <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editAsignacionLote(l, al.id)"></ion-icon>
                 </td>
                 <td *ngIf="!this.editingMedicamento">
-                  <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteAsignacionLote(al.id)"></ion-icon>
+                  <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteAsignacionLote(l,al.id)"></ion-icon>
                 </td>
               </tr>
             </tbody>
@@ -55,15 +55,19 @@
           <ion-input [(ngModel)]="asignacionLote.Fabricante"></ion-input>
         </ion-item>
         <ion-item>
-          <ion-label position="floating">LoteFabricante:</ion-label>
-          <ion-input [(ngModel)]="asignacionLote.LoteFabricante"></ion-input>
+          <ion-label position="floating">LoteFabricante (*):</ion-label>
+          <ion-input [(ngModel)]="asignacionLote.LoteFabricante" (ionChange)="loteFabChange($event)"></ion-input>
         </ion-item>
+        <span class="error" *ngIf="errorLoteFabricante">{{errorLoteFabricante}}</span>
         <ion-item>
-          <ion-label position="floating">Cantidad:</ion-label>
-          <ion-input type="number" [(ngModel)]="asignacionLote.Cantidad"></ion-input>
+          <ion-label position="floating">Cantidad (*):</ion-label>
+          <ion-input type="number" [(ngModel)]="asignacionLote.Cantidad" (ionChange)="cantidadChange($event, l)"></ion-input>
         </ion-item>
-        <app-date label="Fecha Fabricación" [(dateValue)]="asignacionLote.FechaFabricacion"></app-date>
-        <app-date label="Fecha Vencimiento" [(dateValue)]="asignacionLote.FechaVencimiento"></app-date>
+        <span class="error" *ngIf="errorCantidad">{{errorCantidad}}</span>
+        <app-date label="Fecha Fabricación (*)" [(dateValue)]="asignacionLote.FechaFabricacion" (onChange)="fechaFabChange($event)"></app-date>
+        <span class="error" *ngIf="errorFechaFab">{{errorFechaFab}}</span>
+        <app-date label="Fecha Vencimiento (*)" [(dateValue)]="asignacionLote.FechaVencimiento" (onChange)="fechaVenChange($event)"></app-date>
+        <span class="error" *ngIf="errorFechaVen">{{errorFechaVen}}</span>
         <app-date label="Fecha Retest" [(dateValue)]="asignacionLote.FechaRetest"></app-date>
         <ion-list style="text-align: center;">
           <ion-button fill="clear" *ngIf="!this.editingAL" (click)="guardarAsignacionLote(l.id);" >Agregar</ion-button>

@@ -12,6 +12,9 @@
         [formControl]="control"
         (ionChange)="dateChanged(dateTime)"
         [showClearButton]="true"
+        locale="ec-ES"
+        displayFormat="MMMM YYYY"  max="2040-12-31"
+        presentation="date"
         >
       </ion-datetime>
       <ion-datetime *ngIf="!this.controlContainer"
@@ -19,6 +22,9 @@
         [value]="dateValue"
         (ionChange)="dateChanged(dateTime)"
         [showClearButton]="true"
+        locale="ec-ES"
+        displayFormat="MMMM YYYY"  max="2040-12-31"
+        presentation="date"
         >
       </ion-datetime>
     </ion-content>

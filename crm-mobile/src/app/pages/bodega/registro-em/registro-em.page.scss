@@ -1,5 +1,6 @@
 span{
     color: #3880ff;
+    padding-left: 5px;
 }
 b{
     padding-right: 5px;
@@ -25,9 +26,16 @@ b{
 
 .tablaResumen th{
     padding-left: 5px;
+    padding-right: 5px;
     border-left: solid 1px rgb(204, 200, 200);
 }
 .tablaResumen td{
     padding-left: 5px;
+    padding-right: 5px;
     border-left: solid 1px rgb(204, 200, 200);
+}
+.error{
+    color: red;
+    font-size: 12px;
+    padding-left: 15px;
 }

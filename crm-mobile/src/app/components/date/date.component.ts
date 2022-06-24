@@ -23,7 +23,7 @@ export class DateComponent implements OnInit, ControlValueAccessor {
 
   get formatedString(): string{
     if(this.dateValue){
-      return this.dateValue?format(parseISO(this.dateValue), 'MMM dd yyyy'):null;
+      return this.dateValue?format(parseISO(this.dateValue), 'yyyy-MM-dd'):null;
     }
       
     return null;
