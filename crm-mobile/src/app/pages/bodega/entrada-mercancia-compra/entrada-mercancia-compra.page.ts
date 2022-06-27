@@ -58,18 +58,26 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
     this.currentProveedor=proveedor;
     this.pedidos=[];
     if(proveedor && proveedor.Codigo){
-      this.cargandoPedidos=true;
-      this.bodegaService.getPedidosByProveedor(proveedor.Codigo).subscribe(me=>{
-        this.cargandoPedidos=false;
-        if(me.error){
-          this.show(me.error);
-          return;
-        }
-        this.pedidos=me.Pedidos;
-        this.pedidos.forEach(p=>p.proveedor=proveedor.name); //se asiga el proveedor al pedido para la pantalla de registro
-      });
+      this.getPedidos(proveedor)
     }
-    
+  }
+  getPedidos(proveedor){
+    this.cargandoPedidos=true;
+    this.bodegaService.getPedidosByProveedor(proveedor.Codigo).subscribe(me=>{
+      this.cargandoPedidos=false;
+      if(me.error){
+        this.show(me.error);
+        return;
+      }
+      this.pedidos=me.Pedidos;
+      this.pedidos.forEach(p=>p.proveedor=proveedor.name); //se asiga el proveedor al pedido para la pantalla de registro
+    },
+      error=>{
+        this.cargandoPedidos=false;
+        console.log(error);
+        this.show('Se produjo un error de conexión, al traer los pedidos');
+      }
+    );
   }
   ingresarMercancia(pedido){
     BodegaServices.currentPedido=pedido;
