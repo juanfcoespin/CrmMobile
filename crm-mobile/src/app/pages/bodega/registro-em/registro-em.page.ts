@@ -214,6 +214,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
           this.sincronizarCatalogoProveedores();
           this.show("Se Ingresó la mercancía en SAP correctamente con el numero: "+me.DocNumEntradaMercancia);
           this.pedidoGuardado=true;  
+          this.editingAL=false;
         }
       }
     });
