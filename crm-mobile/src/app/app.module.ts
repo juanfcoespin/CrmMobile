@@ -37,6 +37,8 @@ import { SearchClientPageModule } from './components/search-client/search-client
 import { ConfigVendorPageModule } from './pages/configPages/config-vendor/config-vendor.module';
 import { SyncCatalogsPageModule } from './pages/configPages/sync-catalogs/sync-catalogs.module';
 import { BodegaServices } from './services/bodegaServices';
+import { Printer } from '@awesome-cordova-plugins/printer/ngx';
+
 
 
 @NgModule({
@@ -79,7 +81,8 @@ import { BodegaServices } from './services/bodegaServices';
     CarteraServices,
     ReaccionServices,
     LoginServices,
-    BodegaServices
+    BodegaServices,
+    Printer
   ],
   bootstrap: [AppComponent]
 })

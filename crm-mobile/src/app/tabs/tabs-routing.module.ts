@@ -60,6 +60,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/bodega/registro-em/registro-em-routing.module').then(m => m.RegistroEMPageRoutingModule)
       },
       {
+        path: 'printQrEm',
+        loadChildren: () => import('../pages/bodega/print-qr-em/print-qr-em-routing.module').then(m => m.PrintQrEMPageRoutingModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'

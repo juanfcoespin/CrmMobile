@@ -20,7 +20,8 @@ export class HomePage extends BasePage implements OnInit {
     {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline', visible: this.userService.currentUser.ModulosAcceso.Ventas},
     {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline', visible: this.userService.currentUser.ModulosAcceso.Ventas},
     {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', visible: this.userService.currentUser.ModulosAcceso.FarmacoVigilancia},
-    {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: this.userService.currentUser.ModulosAcceso.Bodega}
+    {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: this.userService.currentUser.ModulosAcceso.Bodega},
+    {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: this.userService.currentUser.ModulosAcceso.Bodega}
   ]
   constructor(ac:AlertController, 
               private route: Router, 
@@ -55,6 +56,9 @@ export class HomePage extends BasePage implements OnInit {
       case 'Entrada Mercancias por Compra':
         path='tabs/emCompra';
         break;
+      case 'Imprimir QR Entrada Mercancía':
+          path='tabs/printQrEm';
+          break;
     }
     this.route.navigateByUrl(path);
   }

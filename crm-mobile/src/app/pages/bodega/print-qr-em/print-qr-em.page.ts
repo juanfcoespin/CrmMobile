@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Printer, PrintOptions } from '@awesome-cordova-plugins/printer/ngx';
 
 @Component({
   selector: 'app-print-qr-em',
@@ -7,9 +8,15 @@ import { Component, OnInit } from '@angular/core';
 })
 export class PrintQrEMPage implements OnInit {
 
-  constructor() { }
+  constructor(
+    private printer: Printer
+  ) { }
 
   ngOnInit() {
   }
-
+  printQr(){
+    console.log('print');
+    this.printer.print();
+  }
+  
 }
