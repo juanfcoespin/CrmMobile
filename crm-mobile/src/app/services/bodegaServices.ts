@@ -8,13 +8,14 @@ import { NotificationServices } from './notificationServices';
 import { StorageServices } from './storageService';
 import { ConfigUtils } from '../utils/configUtils';
 import { ReaccionesMsg } from '../msg/regReaccionesMsg';
+import { UserServices } from './userServices';
 
 @Injectable()
 export class BodegaServices{
   static currentPedido: any;
   public entradaMercanciaCompraSave: Subject<boolean>=new Subject<boolean>();
   
-  constructor(public http: HttpClient){}
+  constructor(public http: HttpClient, private userService: UserServices){}
   onEntradaMercanciaCompraSaved():Observable<boolean>{
     return this.entradaMercanciaCompraSave.asObservable();
   }
@@ -24,6 +25,8 @@ export class BodegaServices{
     return this.http.get<any>(url);
   }
   guardarEntradaMercanciaPorCompra(pedido){
+    if(this.userService.currentUser && this.userService.currentUser.UserName)
+      pedido.responsable=this.userService.currentUser.UserName;
     let url = ConfigUtils.getUrlFromEndPointName('entradaMercanciaCompra');
     return this.http.post<any>(url,pedido)
   }

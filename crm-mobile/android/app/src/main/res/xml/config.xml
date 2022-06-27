@@ -6,6 +6,13 @@
     <param name="android-package" value="org.apache.cordova.networkinformation.NetworkManager"/>
   </feature>
 
+<<<<<<< HEAD
+=======
+  <feature name="Printer">
+    <param name="android-package" value="de.appplant.cordova.plugin.printer.Printer"/>
+  </feature>
+
+>>>>>>> 6cfa98d9ac9385e3021c9c714a359445b638bd75
   
   <preference name="ScrollEnabled" value="false" />
   <preference name="BackupWebStorage" value="none" />

@@ -78,7 +78,11 @@ const routes: Routes = [
   {
     path: 'registro-em',
     loadChildren: () => import('./pages/bodega/registro-em/registro-em.module').then( m => m.RegistroEMPageModule)
+  },  {
+    path: 'print-qr-em',
+    loadChildren: () => import('./pages/bodega/print-qr-em/print-qr-em.module').then( m => m.PrintQrEMPageModule)
   }
+
 ];
 @NgModule({
   imports: [

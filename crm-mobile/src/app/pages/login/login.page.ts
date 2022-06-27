@@ -32,14 +32,13 @@ export class LoginPage extends BasePage implements OnInit {
     this.setCatalogServiceSubscriptions(); 
     this.checkPin();
   }
-  getVendorObjCache(){
+  setUserOnCache(){
     let call=this.storageService.onValueArrived().subscribe(obj=>{
       call.unsubscribe();
       if(obj){
         this.userService.currentUser=obj;
         this.userName=obj.Nombre;
-      }
-      
+       }
     });
     this.storageService.prepareGetObject('user');
   }
@@ -49,6 +48,7 @@ export class LoginPage extends BasePage implements OnInit {
       call.unsubscribe();
       if(!obj)
         this.goToFirstLoginPage();
+      this.setUserOnCache();
     });
     this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
   }
@@ -76,7 +76,7 @@ export class LoginPage extends BasePage implements OnInit {
       call4.unsubscribe();
       this.busy=false;
       this.goToHome();
-      this.getVendorObjCache();
+      this.setUserOnCache();
     });
   }
   ngOnInit() { }
@@ -107,11 +107,6 @@ export class LoginPage extends BasePage implements OnInit {
       }
     });
     this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
-  }
-  redondear(){
-    console.log(this.pin);
-    const resp=Number(this.pin).toFixed(4);//Math.round(this.pin);
-    console.log(resp);
   }
   valid(){
     if(!this.pin){

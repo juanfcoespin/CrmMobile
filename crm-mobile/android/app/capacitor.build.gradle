@@ -10,7 +10,11 @@ android {
 apply from: "../capacitor-cordova-android-plugins/cordova.variables.gradle"
 dependencies {
     implementation project(':capacitor-camera')
+<<<<<<< HEAD
 
+=======
+    implementation "com.android.support:support-v4:28.+"
+>>>>>>> 6cfa98d9ac9385e3021c9c714a359445b638bd75
 }
 
 
