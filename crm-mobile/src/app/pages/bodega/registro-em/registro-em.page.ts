@@ -21,7 +21,9 @@ export class RegistroEMPage extends BasePage implements OnInit {
   errorFechaFab: string;
   errorFechaVen: string;
   errorCantidad: string;
+  errorFechaRetest: string;
   guardandoEnSap: boolean=false;
+  pedidoGuardado: boolean=false;
   constructor(ac: AlertController, 
       private headerService: HeaderServices, private bodegaService: BodegaServices,
       private catalogService: CatalogServices) {
@@ -41,6 +43,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
       l.AsignacionesLote=[];
     });
     this.iniciarAsignacionLote();
+    this.pedidoGuardado=false;
   }
   iniciarAsignacionLote(){
     this.asignacionLote={
@@ -126,10 +129,14 @@ export class RegistroEMPage extends BasePage implements OnInit {
   }
   fechaVenChange(e){
     this.errorFechaVen=null;
-    console.log(this.asignacionLote.FechaFabricacion);
-    console.log(e);
     if(this.asignacionLote.FechaFabricacion>e.dateValue){
       this.errorFechaVen = "* La Fecha de Vencimiento debe ser mayor a la de Fabricación";
+    }
+  }
+  fechaRetestChange(e){
+    this.errorFechaRetest=null;
+    if(this.asignacionLote.FechaVencimiento>e.dateValue){
+      this.errorFechaRetest = "* La Fecha de Retest debe ser mayor a la de Vencimiento";
     }
   }
   datosEnCamposRequeridos(){
@@ -159,6 +166,8 @@ export class RegistroEMPage extends BasePage implements OnInit {
     if(this.errorFechaFab)
       return false;
     if(this.errorFechaVen)
+      return false;
+    if(this.errorFechaRetest)
       return false;
     return true;    
   }
@@ -200,9 +209,11 @@ export class RegistroEMPage extends BasePage implements OnInit {
         if(me.Error)
           this.show(me.Error);
         else{
+          this.pedido=me;
           this.bodegaService.entradaMercanciaCompraSave.next(this.tieneCantidadesPendientes()); //para que se actualice los pedidos y proveedores en la pagina anterior
           this.sincronizarCatalogoProveedores();
-          this.show("Se Ingresó la mercancía en SAP correctamente");  
+          this.show("Se Ingresó la mercancía en SAP correctamente con el numero: "+me.DocNumEntradaMercancia);
+          this.pedidoGuardado=true;  
         }
       }
     });
