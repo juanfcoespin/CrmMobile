@@ -6,6 +6,7 @@ import { CatalogServices } from 'src/app/services/catalogServices';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
+import { threadId } from 'worker_threads';
 import { BasePage } from '../../basePage';
 
 @Component({
@@ -24,6 +25,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   errorFechaRetest: string;
   guardandoEnSap: boolean=false;
   pedidoGuardado: boolean=false;
+  cantidadPendiente: number;
   constructor(ac: AlertController, 
       private headerService: HeaderServices, private bodegaService: BodegaServices,
       private catalogService: CatalogServices) {
@@ -37,6 +39,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   }
   iniciarPedido(){
     this.pedido=BodegaServices.currentPedido;
+    
     this.pedido.Lineas.forEach(l => {
       l.id=StringUtils.getUnicKey();
       //se inicializan los lotes
@@ -51,7 +54,6 @@ export class RegistroEMPage extends BasePage implements OnInit {
     };
   }
   ngOnInit() {}
-  
   guardarAsignacionLote(id){
     if(!this.asignacionLoteValida()){
       this.show("Por favor corriga los errores de registro antes de agregar!!");
@@ -64,38 +66,35 @@ export class RegistroEMPage extends BasePage implements OnInit {
           esNuevo=true;
           this.asignacionLote.id=StringUtils.getUnicKey();
         }
-        let obj=ObjectUtils.getObjectCopy(this.asignacionLote);
-        l.CantidadPendiente-=obj.Cantidad;
+        //let obj=ObjectUtils.getObjectCopy(this.asignacionLote);
+        console.log(this.asignacionLote);
+        l.CantidadPendiente-=this.asignacionLote.Cantidad;
         if(esNuevo)        
-          l.AsignacionesLote.push(obj);
+          l.AsignacionesLote.push(this.asignacionLote);
         else{
-          l.AsignacionesLote.forEach(al=>{
-            if(al.id==obj.id){
-              al=obj;
-              this.editingAL=false;
-            }
-          });
+          var index=l.AsignacionesLote.findIndex(al=>al.id==this.asignacionLote.id);
+          l.AsignacionesLote[index]=this.asignacionLote;
+          this.editingAL=false;
+          console.log(l.AsignacionesLote);
         }
         this.iniciarAsignacionLote();
       }
     });
-    console.log(this.pedido);
   }
  
-  cancelar(){
+  cancelar(linea){
     this.editingAL=false;
+    linea.CantidadPendiente-=this.asignacionLote.Cantidad;
     this.iniciarAsignacionLote();
   }
   editAsignacionLote(linea, idAsignacionLote){
     this.editingAL=true;
-    this.pedido.Lineas.forEach(l => {
-     l.AsignacionesLote.forEach(al => {
-       if(al.id==idAsignacionLote){
-        this.asignacionLote=al;
-        linea.CantidadPendiente+=al.Cantidad;
-       }
-     });
-    });
+    this.setAsignacionLote(linea, idAsignacionLote);
+    linea.CantidadPendiente += this.asignacionLote.Cantidad;
+  }
+  setAsignacionLote(linea, idAsignacionLote){
+    var tmpAL=linea.AsignacionesLote.find(al=>al.id==idAsignacionLote);
+    this.asignacionLote=ObjectUtils.getObjectCopy(tmpAL);
   }
   deleteAsignacionLote(linea, idAsignacionLote){
     console.log(idAsignacionLote);

@@ -81,7 +81,6 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
   }
   ingresarMercancia(pedido){
     BodegaServices.currentPedido=pedido;
-    console.log(pedido);
     this.router.navigateByUrl('tabs/registroEm');
   }
 }
