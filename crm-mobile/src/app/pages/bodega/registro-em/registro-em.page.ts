@@ -106,7 +106,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
       "Lote": al.Lote,
       "FechaFabricacion": al.FechaFabricacion.substring(0,10),
       "FechaVencimiento": al.FechaVencimiento.substring(0,10),
-      "FechaRetest": al.FechaRetest.substring(0,10),
+      "FechaRetest": (al.FechaRetest)?al.FechaRetest.substring(0,10):'',
       "Cantidad": al.Cantidad
     }
     this.mostrarQr=true;
