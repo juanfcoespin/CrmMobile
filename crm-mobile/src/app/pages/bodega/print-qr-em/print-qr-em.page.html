@@ -1,6 +1,39 @@
 <ion-content>
-  <div>
-    imprimir solo esto
-  </div>
-  <ion-button (click)="printQr()">Imprimir QR</ion-button>
+  <table align="center" width="170" cellpadding="0" cellspacing="0">
+    <tr>
+      <td style="padding-bottom: 5px; padding-top: 15px;" align="center">
+        <qrcode [qrdata]="stringData" [elementType]="svg" margin="0" width="160" errorCorrectionLevel="M"></qrcode>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <table cellpadding="0" cellspacing="0">
+          <tr>
+            <td colspan="2" align="center">{{data.Articulo}}</td>
+          </tr>
+          <tr>
+            <td colspan="2"><b>Fabricante</b></td>
+          </tr>
+          <tr>
+            <td colspan="2">{{data.Fabricante}}</td>
+          </tr>
+          <tr>
+            <td><b>CodArticulo</b>: {{data.CodArticulo}}</td>
+            <td><b>Lote</b>: {{data.Lote}}</td>
+          </tr>
+          <tr>
+            <td><b>Cant.</b>: {{data.Cantidad}}</td>
+            <td><b>FFab</b>: {{data.FechaFabricacion}}</td>
+          </tr>
+          <tr>
+            <td><b>FVen</b>: {{data.FechaVencimiento}}</td>
+            <td><b>FRetest</b>: {{data.FechaRetest}}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+  <ion-list style="text-align:center">
+    <ion-button (click)="printQr()">Imprimir QR</ion-button>
+  </ion-list>
 </ion-content>

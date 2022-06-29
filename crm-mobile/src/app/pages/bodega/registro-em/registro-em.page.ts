@@ -1,12 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
-import { link } from 'fs';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
-import { threadId } from 'worker_threads';
 import { BasePage } from '../../basePage';
 
 @Component({
@@ -25,10 +24,12 @@ export class RegistroEMPage extends BasePage implements OnInit {
   errorFechaRetest: string;
   guardandoEnSap: boolean=false;
   pedidoGuardado: boolean=false;
+  mostrarQr: boolean=false;
   cantidadPendiente: number;
+
   constructor(ac: AlertController, 
       private headerService: HeaderServices, private bodegaService: BodegaServices,
-      private catalogService: CatalogServices) {
+      private catalogService: CatalogServices, private route: Router) {
     super(ac);
     this.headerService.onPageChanged().subscribe(pageUrl=>{
       if(pageUrl=='/tabs/registroEm'){
@@ -36,6 +37,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
       }
     }); 
     this.iniciarPedido();
+    
   }
   iniciarPedido(){
     this.pedido=BodegaServices.currentPedido;
@@ -66,8 +68,6 @@ export class RegistroEMPage extends BasePage implements OnInit {
           esNuevo=true;
           this.asignacionLote.id=StringUtils.getUnicKey();
         }
-        //let obj=ObjectUtils.getObjectCopy(this.asignacionLote);
-        console.log(this.asignacionLote);
         l.CantidadPendiente-=this.asignacionLote.Cantidad;
         if(esNuevo)        
           l.AsignacionesLote.push(this.asignacionLote);
@@ -81,13 +81,13 @@ export class RegistroEMPage extends BasePage implements OnInit {
       }
     });
   }
- 
   cancelar(linea){
     this.editingAL=false;
     linea.CantidadPendiente-=this.asignacionLote.Cantidad;
     this.iniciarAsignacionLote();
   }
   editAsignacionLote(linea, idAsignacionLote){
+    console.log(linea);
     this.editingAL=true;
     this.setAsignacionLote(linea, idAsignacionLote);
     linea.CantidadPendiente += this.asignacionLote.Cantidad;
@@ -95,6 +95,24 @@ export class RegistroEMPage extends BasePage implements OnInit {
   setAsignacionLote(linea, idAsignacionLote){
     var tmpAL=linea.AsignacionesLote.find(al=>al.id==idAsignacionLote);
     this.asignacionLote=ObjectUtils.getObjectCopy(tmpAL);
+  }
+  printQr(linea, al){
+    if(!linea || !al)
+      return;
+    BodegaServices.currentQrEM={
+      "Articulo": linea.Articulo,
+      "CodArticulo": linea.CodArticulo,
+      "Fabricante": al.Fabricante,
+      "Lote": al.Lote,
+      "FechaFabricacion": al.FechaFabricacion.substring(0,10),
+      "FechaVencimiento": al.FechaVencimiento.substring(0,10),
+      "FechaRetest": al.FechaRetest.substring(0,10),
+      "Cantidad": al.Cantidad
+    }
+    this.mostrarQr=true;
+  }
+  closeModalQr(){
+    this.mostrarQr=false;
   }
   deleteAsignacionLote(linea, idAsignacionLote){
     console.log(idAsignacionLote);
@@ -109,30 +127,38 @@ export class RegistroEMPage extends BasePage implements OnInit {
       this.iniciarAsignacionLote();
     }
   }
-  loteFabChange(e){
+   loteFabChange(e){
     this.errorLoteFabricante=null;
   }
-  cantidadChange(e, linea){
+  cantidadChange(e, linea, codArticulo){
+    if(linea.CodArticulo!=codArticulo)
+      return;
     this.errorCantidad=null;
     const cantidad=e.detail.value;
     if(cantidad>linea.CantidadPendiente){
       this.errorCantidad="* La cantidad a ingresar no puede ser mayor que la pendiente";
     }
   }
-  fechaFabChange(e){
+  fechaFabChange(e, linea, codArticulo){
+    if(linea.CodArticulo!=codArticulo)
+      return;
     this.errorFechaFab=null;
     const hoy=this.getHoy();
     if(e.date>hoy){
       this.errorFechaFab="* La Fecha de fabricación no puede ser mayor a hoy";
     }
   }
-  fechaVenChange(e){
+  fechaVenChange(e, linea, codArticulo){
+    if(linea.CodArticulo!=codArticulo)
+      return;
     this.errorFechaVen=null;
     if(this.asignacionLote.FechaFabricacion>e.dateValue){
       this.errorFechaVen = "* La Fecha de Vencimiento debe ser mayor a la de Fabricación";
     }
   }
-  fechaRetestChange(e){
+  fechaRetestChange(e, linea, codArticulo){
+    if(linea.CodArticulo!=codArticulo)
+      return;
     this.errorFechaRetest=null;
     if(this.asignacionLote.FechaVencimiento>e.dateValue){
       this.errorFechaRetest = "* La Fecha de Retest debe ser mayor a la de Vencimiento";

@@ -1,4 +1,4 @@
-<ion-content>
+<ion-content class="ion-padding">
   <ion-list>
     <ion-item color="secondary">
       <b>{{this.pedido.proveedor}}</b>
@@ -7,20 +7,19 @@
       <b>Num Pedido:</b>{{this.pedido.NumPedido}}
     </ion-item>
     <ion-item>
-      <b>Fecha:</b>{{this.pedido.FechaPedido}}  
+      <b>Fecha:</b>{{this.pedido.FechaPedido}} 
     </ion-item>
     <ion-item *ngIf="this.pedido.DocNumEntradaMercancia" style="color: green;">
       <b>Nro. Entrada Mercancía:</b>{{this.pedido.DocNumEntradaMercancia}}
     </ion-item>
   </ion-list>
   <ion-item-divider color="secondary">Artículos:</ion-item-divider>
-  <ion-accordion-group>
-    <ion-accordion *ngFor="let l of pedido.Lineas" [value]="l.CodArticulo">
+  <ion-accordion-group #acArticulos>
+    <ion-accordion *ngFor="let l of pedido.Lineas"  [value]="l.CodArticulo">
       <ion-item slot="header" color="light" style="font-size: 14px;">
         ({{l.CodArticulo}}) {{l.Articulo}}
       </ion-item>
       <ion-list slot="content" class="contenedorPedido" >
-        
         <ion-item>
           <b>Cantidad Pedida:</b>{{l.CantidadPedido}}
         </ion-item>
@@ -48,6 +47,9 @@
                 <td *ngIf="pedidoGuardado">
                   <ion-icon name="eye-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="setAsignacionLote(l, al.id)"></ion-icon>
                 </td>
+                <td *ngIf="pedidoGuardado">
+                  <ion-icon name="print-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="printQr(l, al)"></ion-icon>
+                </td>
                 <td *ngIf="!pedidoGuardado && !this.editingAL">
                   <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editAsignacionLote(l, al.id)"></ion-icon>
                 </td>
@@ -69,14 +71,14 @@
         <span class="error" *ngIf="errorLoteFabricante">{{errorLoteFabricante}}</span>
         <ion-item>
           <ion-label position="floating">Cantidad (*):</ion-label>
-          <ion-input type="number" [(ngModel)]="asignacionLote.Cantidad" (ionChange)="cantidadChange($event, l)"></ion-input>
+          <ion-input type="number" [(ngModel)]="asignacionLote.Cantidad" (ionChange)="cantidadChange($event, l, acArticulos.value)"></ion-input>
         </ion-item>
         <span class="error" *ngIf="errorCantidad">{{errorCantidad}}</span>
-        <app-date label="Fecha Fabricación (*)" [(dateValue)]="asignacionLote.FechaFabricacion" (onChange)="fechaFabChange($event)"></app-date>
+        <app-date label="Fecha Fabricación (*)" [(dateValue)]="asignacionLote.FechaFabricacion" (onChange)="fechaFabChange($event, l, acArticulos.value)"></app-date>
         <span class="error" *ngIf="errorFechaFab">{{errorFechaFab}}</span>
-        <app-date label="Fecha Vencimiento (*)" [(dateValue)]="asignacionLote.FechaVencimiento" (onChange)="fechaVenChange($event)"></app-date>
+        <app-date label="Fecha Vencimiento (*)" [(dateValue)]="asignacionLote.FechaVencimiento" (onChange)="fechaVenChange($event, l, acArticulos.value)"></app-date>
         <span class="error" *ngIf="errorFechaVen">{{errorFechaVen}}</span>
-        <app-date label="Fecha Retest" [(dateValue)]="asignacionLote.FechaRetest" (onChange)="fechaRetestChange($event)"></app-date>
+        <app-date label="Fecha Retest" [(dateValue)]="asignacionLote.FechaRetest" (onChange)="fechaRetestChange($event, l, acArticulos.value)"></app-date>
         <span class="error" *ngIf="errorFechaRetest">{{errorFechaRetest}}</span>
         
         <ion-list style="text-align: center;" *ngIf="!guardandoEnSap && !pedidoGuardado">
@@ -87,11 +89,24 @@
       </ion-list>
     </ion-accordion>
   </ion-accordion-group>
+  
   <div *ngIf="!pedidoGuardado">
     <ion-button expand="block" (click)="registrarEnSap()" *ngIf="!guardandoEnSap">Registrar en SAP</ion-button>
     <ion-button expand="block" (click)="registrarEnSap()" disabled *ngIf="guardandoEnSap">
       <ion-spinner  name="crescent"></ion-spinner> Guardando...
     </ion-button>
   </div>
-  
+  <ion-modal [isOpen]="mostrarQr">
+    <ng-template>
+      <ion-content>
+        <ion-toolbar>
+          <ion-title>QR - Artículos</ion-title>
+          <ion-buttons slot="end">
+            <ion-button color="light" (click)="closeModalQr()">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+        <app-print-qr-em></app-print-qr-em>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

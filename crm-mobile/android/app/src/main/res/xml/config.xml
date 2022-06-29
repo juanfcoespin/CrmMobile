@@ -6,13 +6,24 @@
     <param name="android-package" value="org.apache.cordova.networkinformation.NetworkManager"/>
   </feature>
 
-<<<<<<< HEAD
-=======
   <feature name="Printer">
     <param name="android-package" value="de.appplant.cordova.plugin.printer.Printer"/>
   </feature>
 
->>>>>>> 6cfa98d9ac9385e3021c9c714a359445b638bd75
+  <feature name="Device">
+    <param name="android-package" value="org.apache.cordova.device.Device"/>
+  </feature>
+
+  <feature name="StatusBar">
+    <param name="android-package" value="org.apache.cordova.statusbar.StatusBar"/>
+    <param name="onload" value="true"/>
+  </feature>
+
+  <feature name="Whitelist">
+    <param name="android-package" value="org.apache.cordova.whitelist.WhitelistPlugin"/>
+    <param name="onload" value="true"/>
+  </feature>
+
   
   <preference name="ScrollEnabled" value="false" />
   <preference name="BackupWebStorage" value="none" />

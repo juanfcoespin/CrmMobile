@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular';
 import { PrintQrEMPageRoutingModule } from './print-qr-em-routing.module';
 
 import { PrintQrEMPage } from './print-qr-em.page';
+import { QRCodeModule } from 'angularx-qrcode';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    PrintQrEMPageRoutingModule
+    PrintQrEMPageRoutingModule,
+    QRCodeModule,
   ],
   declarations: [PrintQrEMPage]
 })

@@ -38,6 +38,8 @@ import { ConfigVendorPageModule } from './pages/configPages/config-vendor/config
 import { SyncCatalogsPageModule } from './pages/configPages/sync-catalogs/sync-catalogs.module';
 import { BodegaServices } from './services/bodegaServices';
 import { Printer } from '@awesome-cordova-plugins/printer/ngx';
+import { QRCodeModule } from 'angularx-qrcode';
+
 
 
 
@@ -55,6 +57,7 @@ import { Printer } from '@awesome-cordova-plugins/printer/ngx';
     ConfigVendorPageModule,
     SyncCatalogsPageModule,
     FormsModule,
+    QRCodeModule,
     ReactiveFormsModule,
     IonicModule.forRoot(), 
     IonicStorageModule.forRoot(),
