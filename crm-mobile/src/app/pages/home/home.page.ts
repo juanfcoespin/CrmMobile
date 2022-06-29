@@ -14,15 +14,7 @@ import { UserServices } from 'src/app/services/userServices';
   styleUrls: ['./home.page.scss'],
 })
 export class HomePage extends BasePage implements OnInit {
-  menu:any[]=[
-    {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline', visible: this.userService.currentUser.ModulosAcceso.Ventas},
-    {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search', visible: this.userService.currentUser.ModulosAcceso.Ventas},
-    {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline', visible: this.userService.currentUser.ModulosAcceso.Ventas},
-    {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline', visible: this.userService.currentUser.ModulosAcceso.Ventas},
-    {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', visible: this.userService.currentUser.ModulosAcceso.FarmacoVigilancia},
-    {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: this.userService.currentUser.ModulosAcceso.Bodega},
-    {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: this.userService.currentUser.ModulosAcceso.Bodega}
-  ]
+  menu:any[];
   constructor(ac:AlertController, 
               private route: Router, 
               private reaccionService: ReaccionServices,
@@ -30,8 +22,29 @@ export class HomePage extends BasePage implements OnInit {
               private tabService: TabServices,
               public userService: UserServices) { 
     super(ac);
+    this.inicializarModulos();
   }
-
+  inicializarModulos(){
+    let verVentas=false;
+    let verBodega=false;
+    let verFarmacoVigilancia=false;
+    if(this.userService.esUsuarioPublicoFarmacoVigilancia()){
+      verFarmacoVigilancia=true;
+    }else{
+      verVentas=this.userService.currentUser.ModulosAcceso.Ventas;
+      verFarmacoVigilancia=this.userService.currentUser.ModulosAcceso.FarmacoVigilancia;
+      verBodega=this.userService.currentUser.ModulosAcceso.Bodega;
+    }
+    this.menu==[
+      {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline', visible: verVentas},
+      {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search', visible: verVentas},
+      {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline', verVentas},
+      {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline', visible: verVentas},
+      {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', verFarmacoVigilancia},
+      {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: verBodega},
+      {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: verBodega}
+    ];
+  }
   ngOnInit() {}
   goToPage(menuItemName){
     let path='';

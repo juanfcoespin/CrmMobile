@@ -6,4 +6,9 @@ export class UserServices {
     pin: number;
     currentUser: any;
     constructor(){}
+    esUsuarioPublicoFarmacoVigilancia(){
+        if(!this.currentUser)
+            return true;
+        return false;
+    }
 }

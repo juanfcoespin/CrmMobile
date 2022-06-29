@@ -51,7 +51,6 @@ export class CatalogServices{
     onCatalogSyncronized():Observable<string>{
         return this.catalogSyncronized.asObservable();
     }
-    
     onCacheCatalogUpdated():Observable<string>{
         return this.cacheCatalogUpdated.asObservable();
     }
@@ -93,6 +92,9 @@ export class CatalogServices{
         this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
     }
     catalogoHabilitadoParaUsuarioLogeado(catalogName){
+        if(this.userService.esUsuarioPublicoFarmacoVigilancia() && catalogName=='catalogReacciones')
+             return true;
+            
         if(this.userService.currentUser.ModulosAcceso.Ventas){
             if(catalogName=="cartera" || catalogName=="clients" || catalogName=="products" 
             || catalogName=="banks" || catalogName=="syncOrders")
@@ -163,7 +165,6 @@ export class CatalogServices{
         
         this.sincronizandoCatalogo=true;
         this.sincronizandoCatalogos.next();
-        console.log('entro a traer del server');
         let cacheCatalog=this.catalogs.filter(c=>c.catalogName==catalogName).shift();
         this.syncMessage.next('Sincronizando '+cacheCatalog.name+'...');
         let url=ConfigUtils.getUrlFromEndPointName(catalogName);
