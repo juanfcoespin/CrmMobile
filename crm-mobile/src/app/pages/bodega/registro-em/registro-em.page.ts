@@ -242,6 +242,12 @@ export class RegistroEMPage extends BasePage implements OnInit {
           this.editingAL=false;
         }
       }
+    },error=>{
+      this.guardandoEnSap=false;
+      if(error && error.message)
+        this.show(error.message);
+      else
+        this.show('error de conexión');
     });
   }
 }

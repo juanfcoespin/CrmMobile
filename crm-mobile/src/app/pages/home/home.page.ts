@@ -35,12 +35,12 @@ export class HomePage extends BasePage implements OnInit {
       verFarmacoVigilancia=this.userService.currentUser.ModulosAcceso.FarmacoVigilancia;
       verBodega=this.userService.currentUser.ModulosAcceso.Bodega;
     }
-    this.menu==[
+    this.menu=[
       {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline', visible: verVentas},
       {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search', visible: verVentas},
       {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline', verVentas},
       {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline', visible: verVentas},
-      {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', verFarmacoVigilancia},
+      {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', visible: verFarmacoVigilancia},
       {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: verBodega},
       {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: verBodega}
     ];
