@@ -51,6 +51,10 @@ export class HeaderServices{
             title="Registrar Mercancía";
             subTitle="Por Compra";
             break;
+          case '/tabs/listadoEm':
+            title="Entradas de Mercancía Por Proveedor";
+            subTitle="";
+            break;
         }
         this.pageChange.next(pageUrl);
         let ms= {titulo: title, subtitulo: subTitle};

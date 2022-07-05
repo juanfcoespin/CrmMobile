@@ -51,9 +51,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.pedidoGuardado=false;
   }
   iniciarAsignacionLote(){
-    this.asignacionLote={
-      "Fabricante": this.pedido.proveedor
-    };
+    this.asignacionLote={};
   }
   ngOnInit() {}
   guardarAsignacionLote(id){
@@ -87,7 +85,6 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.iniciarAsignacionLote();
   }
   editAsignacionLote(linea, idAsignacionLote){
-    console.log(linea);
     this.editingAL=true;
     this.setAsignacionLote(linea, idAsignacionLote);
     linea.CantidadPendiente += this.asignacionLote.Cantidad;

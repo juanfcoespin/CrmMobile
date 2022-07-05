@@ -1,0 +1,33 @@
+<ion-content>
+  <app-search-combo [data]="proveedores" #searchProveedores (onSelectedItem)="onProveedorSelected($event, searchProveedores)" label="Proveedor"></app-search-combo>
+  <app-loading [show]="cargandoEM" text="Cargando Entradas ..."></app-loading>
+  <div *ngIf="this.entradas.length>0">
+    <ion-item-divider>Entradas de Mercancía:</ion-item-divider>
+    <ion-accordion-group>
+      <ion-accordion *ngFor="let entrada of this.entradas" [value]="entrada.Lote">
+        <ion-item slot="header" color="light">
+          <div class="entradaResumen" >
+            <table>
+              <thead>
+                <th>Articulo</th>
+                <th>F. Ingreso</th>
+                <th>Cant.</th>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{{entrada.Articulo}}</td>
+                  <td>{{entrada.FechaIngreso}}</td>
+                  <td>{{entrada.Cantidad}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        
+        </ion-item>
+        <div slot="content">
+          {{entrada.Fabricante}}
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div>
+</ion-content>

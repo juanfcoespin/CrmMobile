@@ -70,7 +70,7 @@ export class HomePage extends BasePage implements OnInit {
         path='tabs/emCompra';
         break;
       case 'Imprimir QR Entrada Mercancía':
-          path='tabs/printQrEm';
+          path='tabs/listadoEm';
           break;
     }
     this.route.navigateByUrl(path);

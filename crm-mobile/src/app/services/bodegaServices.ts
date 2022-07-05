@@ -25,6 +25,11 @@ export class BodegaServices{
     url+='/getPedidosPorProveedor/'+codProveedor;
     return this.http.get<any>(url);
   }
+  getEMByProveedor(codProveedor){
+    let url = ConfigUtils.getUrlFromEndPointName('bodega');
+    url+='/getEMPorProveedor/'+codProveedor;
+    return this.http.get<any>(url);
+  }
   guardarEntradaMercanciaPorCompra(pedido){
     if(this.userService.currentUser && this.userService.currentUser.UserName)
       pedido.responsable=this.userService.currentUser.UserName;

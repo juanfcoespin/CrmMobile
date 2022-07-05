@@ -41,12 +41,7 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
     this.setCatalogoProveedores();
   }
   setCatalogoProveedores(){
-    this.proveedores=this.catalogService.getCatalogByName('catalogProveedores');
-    if(this.proveedores){
-      this.proveedores.forEach(proveedor=>{
-        proveedor.name=(proveedor.Ruc)?proveedor.Nombre+' ('+proveedor.Ruc+')':proveedor.Nombre;
-      });
-    }
+    this.proveedores=this.catalogService.getCatalogByName('catalogProveedoresConPedidos');
   }
   //como este catálogo se va a instanciar en el componente "SearchCombo" requiere una propiedad name
   setNameAtributeOnProveedores(proveedores){

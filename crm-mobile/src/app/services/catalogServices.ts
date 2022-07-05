@@ -18,7 +18,8 @@ export class CatalogServices{
         {name: "Bancos", catalogName: 'banks', data:null, date: null, requireVendor:false, ver:false},
         {name: "Pedidos", catalogName: 'syncOrders', data:null, date: null, requireVendor:true, ver:false},
         {name: "Reacciones", catalogName: 'catalogReacciones', data:null, date: null, requireVendor:false, ver:false},
-        {name: "Proveedores", catalogName: 'catalogProveedores', data:null, date: null, requireVendor:false, ver:false}
+        {name: "Proveedores con Pedidos", catalogName: 'catalogProveedoresConPedidos', data:null, date: null, requireVendor:false, ver:false},
+        {name: "ProveedoresEM", catalogName: 'catalogProveedoresEM', data:null, date: null, requireVendor:false, ver:false}
       ];
     online: boolean=false;
     //syncOrders
@@ -105,7 +106,7 @@ export class CatalogServices{
                 return true;
         }
         if(this.userService.currentUser.ModulosAcceso.Bodega){
-            if(catalogName=="catalogProveedores")
+            if(catalogName=="catalogProveedoresConPedidos" || catalogName=="catalogProveedoresEM")
                 return true;
         }
         return false;
@@ -184,7 +185,11 @@ export class CatalogServices{
           });
           this.setLocalCatalog(catalogName, catalog);
         },error=>{
-          this.errorToSyncCatalog.next('Error de comunicacion, intente mas tarde!!');
+          console.log(error);
+          if(error && error.message)
+            this.errorToSyncCatalog.next(error.message);
+          else
+            this.errorToSyncCatalog.next('Error de comunicacion, intente mas tarde!!');
         });
     }
     

@@ -43,8 +43,12 @@ const conf=[
                 "url": "http://services.jbp.com.ec/api/reacciones/getCatalogos"
             },
             {
-                "endPointName": "catalogProveedores",
-                "url": "http://services.jbp.com.ec/api/socioNegocio/getProveedores"
+                "endPointName": "catalogProveedoresConPedidos",
+                "url": "http://services.jbp.com.ec/api/socioNegocio/getProveedoresConPedidos"
+            },
+            {
+                "endPointName": "catalogProveedoresEM",
+                "url": "http://services.jbp.com.ec/api/socioNegocio/getProveedoresEM"
             },
             {
                 "endPointName": "bodega",

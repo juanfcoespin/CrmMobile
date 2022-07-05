@@ -81,6 +81,10 @@ const routes: Routes = [
   },  {
     path: 'print-qr-em',
     loadChildren: () => import('./pages/bodega/print-qr-em/print-qr-em.module').then( m => m.PrintQrEMPageModule)
+  },
+  {
+    path: 'listado-em',
+    loadChildren: () => import('./pages/bodega/listado-em/listado-em.module').then( m => m.ListadoEMPageModule)
   }
 
 ];

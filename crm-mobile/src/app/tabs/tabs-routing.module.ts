@@ -64,6 +64,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/bodega/print-qr-em/print-qr-em-routing.module').then(m => m.PrintQrEMPageRoutingModule)
       },
       {
+        path: 'listadoEm',
+        loadChildren: () => import('../pages/bodega/listado-em/listado-em-routing.module').then(m => m.ListadoEMPageRoutingModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'
