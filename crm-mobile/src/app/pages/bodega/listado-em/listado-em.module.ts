@@ -9,6 +9,8 @@ import { ListadoEMPageRoutingModule } from './listado-em-routing.module';
 import { ListadoEMPage } from './listado-em.page';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 import { LoadingModule } from 'src/app/components/loading/loading.module';
+import { QRCodeModule } from 'angularx-qrcode';
+import { PrintQrEMPage } from '../print-qr-em/print-qr-em.page';
 
 @NgModule({
   imports: [
@@ -16,8 +18,9 @@ import { LoadingModule } from 'src/app/components/loading/loading.module';
     FormsModule,
     IonicModule,
     ListadoEMPageRoutingModule,
-    LoadingModule
+    LoadingModule,
+    QRCodeModule
   ],
-  declarations: [ListadoEMPage, SearchComboComponent]
+  declarations: [ListadoEMPage, SearchComboComponent, PrintQrEMPage]
 })
 export class ListadoEMPageModule {}

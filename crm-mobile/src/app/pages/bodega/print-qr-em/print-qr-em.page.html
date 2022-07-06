@@ -1,5 +1,5 @@
-<ion-content>
-  <table align="center" width="170" cellpadding="0" cellspacing="0">
+<div id="{{idComponent}}">
+  <table  align="center" width="170" cellpadding="0" cellspacing="0">
     <tr>
       <td style="padding-bottom: 5px; padding-top: 15px;" align="center">
         <qrcode [qrdata]="stringData" [elementType]="svg" margin="0" width="160" errorCorrectionLevel="M"></qrcode>
@@ -19,7 +19,7 @@
           </tr>
           <tr>
             <td><b>CodArticulo</b>: {{data.CodArticulo}}</td>
-            <td><b>Lote</b>: {{data.Lote}}</td>
+            <td width="100"><b>Lote</b>: {{data.Lote}}</td>
           </tr>
           <tr>
             <td><b>Cant.</b>: {{data.Cantidad}}</td>
@@ -33,7 +33,9 @@
       </td>
     </tr>
   </table>
-  <ion-list style="text-align:center">
-    <ion-button (click)="printQr()">Imprimir QR</ion-button>
-  </ion-list>
-</ion-content>
+</div>
+
+<ion-list style="text-align:center">
+  <ion-button (click)="printQr()">Imprimir QR</ion-button>
+</ion-list>
+

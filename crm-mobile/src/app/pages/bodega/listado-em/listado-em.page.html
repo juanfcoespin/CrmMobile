@@ -3,30 +3,38 @@
   <app-loading [show]="cargandoEM" text="Cargando Entradas ..."></app-loading>
   <div *ngIf="this.entradas.length>0">
     <ion-item-divider>Entradas de Mercancía:</ion-item-divider>
-    <ion-accordion-group>
+    <ion-accordion-group #acQREM>
       <ion-accordion *ngFor="let entrada of this.entradas" [value]="entrada.Lote">
         <ion-item slot="header" color="light">
           <div class="entradaResumen" >
-            <table>
+            <table cellpadding="0" cellspacing="0" width="100%">
               <thead>
                 <th>Articulo</th>
                 <th>F. Ingreso</th>
-                <th>Cant.</th>
+                <th align="center">Cant.</th>
+                <th>Lote</th>
               </thead>
               <tbody>
                 <tr>
                   <td>{{entrada.Articulo}}</td>
-                  <td>{{entrada.FechaIngreso}}</td>
+                  <td width="60">{{entrada.FechaIngreso}}</td>
                   <td>{{entrada.Cantidad}}</td>
+                  <td width="100">{{entrada.Lote}}</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        
         </ion-item>
         <div slot="content">
-          {{entrada.Fabricante}}
-        </div>
+          <table align="center">
+            <tr>
+              <td>
+                <app-print-qr-em [data]="entrada"></app-print-qr-em>
+              </td>
+            </tr>
+          </table>
+          
+        </div>  
       </ion-accordion>
     </ion-accordion-group>
   </div>

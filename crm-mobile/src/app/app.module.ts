@@ -40,9 +40,6 @@ import { BodegaServices } from './services/bodegaServices';
 import { Printer } from '@awesome-cordova-plugins/printer/ngx';
 import { QRCodeModule } from 'angularx-qrcode';
 
-
-
-
 @NgModule({
   declarations: [AppComponent, HeaderComponent],
   entryComponents: [],

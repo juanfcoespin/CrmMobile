@@ -26,6 +26,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   pedidoGuardado: boolean=false;
   mostrarQr: boolean=false;
   cantidadPendiente: number;
+  currentAsignacionLote: any={};
 
   constructor(ac: AlertController, 
       private headerService: HeaderServices, private bodegaService: BodegaServices,
@@ -94,19 +95,19 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.asignacionLote=ObjectUtils.getObjectCopy(tmpAL);
   }
   printQr(linea, al){
-    if(!linea || !al)
-      return;
-    BodegaServices.currentQrEM={
-      "Articulo": linea.Articulo,
-      "CodArticulo": linea.CodArticulo,
-      "Fabricante": al.Fabricante,
-      "Lote": al.Lote,
-      "FechaFabricacion": al.FechaFabricacion.substring(0,10),
-      "FechaVencimiento": al.FechaVencimiento.substring(0,10),
-      "FechaRetest": (al.FechaRetest)?al.FechaRetest.substring(0,10):'',
-      "Cantidad": al.Cantidad
-    }
+    this.currentAsignacionLote=al;
+    this.currentAsignacionLote.CodArticulo=linea.CodArticulo;
+    this.currentAsignacionLote.Articulo=linea.Articulo;
+    this.currentAsignacionLote.FechaFabricacion=this.getFechaLegible(this.currentAsignacionLote.FechaFabricacion);
+    this.currentAsignacionLote.FechaVencimiento=this.getFechaLegible(this.currentAsignacionLote.FechaVencimiento);
+    this.currentAsignacionLote.FechaRetest=this.getFechaLegible(this.currentAsignacionLote.FechaRetest);
     this.mostrarQr=true;
+  }
+  getFechaLegible(fecha){
+    if(fecha && fecha.length>=10){
+      fecha=fecha.substring(0,10);
+    }
+    return fecha;
   }
   closeModalQr(){
     this.mostrarQr=false;

@@ -8,6 +8,7 @@ import { PrintQrEMPageRoutingModule } from './print-qr-em-routing.module';
 
 import { PrintQrEMPage } from './print-qr-em.page';
 import { QRCodeModule } from 'angularx-qrcode';
+import { NgxPrintModule } from 'ngx-print';
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { QRCodeModule } from 'angularx-qrcode';
     IonicModule,
     PrintQrEMPageRoutingModule,
     QRCodeModule,
+    NgxPrintModule,
   ],
   declarations: [PrintQrEMPage]
 })

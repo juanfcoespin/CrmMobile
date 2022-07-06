@@ -47,7 +47,8 @@
                 <td *ngIf="pedidoGuardado">
                   <ion-icon name="eye-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="setAsignacionLote(l, al.id)"></ion-icon>
                 </td>
-                <td *ngIf="pedidoGuardado">
+                <!--td *ngIf="pedidoGuardado"-->
+                <td>
                   <ion-icon name="print-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="printQr(l, al)"></ion-icon>
                 </td>
                 <td *ngIf="!pedidoGuardado && !this.editingAL">
@@ -105,7 +106,7 @@
             <ion-button color="light" (click)="closeModalQr()">Cerrar</ion-button>
           </ion-buttons>
         </ion-toolbar>
-        <app-print-qr-em></app-print-qr-em>
+        <app-print-qr-em [data]="currentAsignacionLote"></app-print-qr-em>
       </ion-content>
     </ng-template>
   </ion-modal>

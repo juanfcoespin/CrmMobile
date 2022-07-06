@@ -52,8 +52,8 @@ export class HeaderServices{
             subTitle="Por Compra";
             break;
           case '/tabs/listadoEm':
-            title="Entradas de Mercancía Por Proveedor";
-            subTitle="";
+            title="Imprimir Etiqueta";
+            subTitle="Entrada de Mercancía Por Proveedor";
             break;
         }
         this.pageChange.next(pageUrl);

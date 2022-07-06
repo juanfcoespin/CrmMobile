@@ -28,7 +28,6 @@ export class ListadoEMPage extends BasePage implements OnInit {
   }
   setCatalog(){
     this.proveedores=this.catalogService.getCatalogByName('catalogProveedoresEM');
-    console.log(this.proveedores);
   }
   onProveedorSelected(e, searchProveedores){
     this.entradas=[];
@@ -42,7 +41,6 @@ export class ListadoEMPage extends BasePage implements OnInit {
           return;
         }
         this.entradas=me.EntradasMercancia;
-        console.log(this.entradas);
       },error=>{
         this.cargandoEM=false;
         if(error && error.message)

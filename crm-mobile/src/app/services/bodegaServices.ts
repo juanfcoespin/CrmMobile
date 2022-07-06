@@ -13,7 +13,6 @@ import { UserServices } from './userServices';
 @Injectable()
 export class BodegaServices{
   static currentPedido: any;
-  static currentQrEM:any = {};
   public entradaMercanciaCompraSave: Subject<boolean>=new Subject<boolean>();
   
   constructor(public http: HttpClient, private userService: UserServices){}

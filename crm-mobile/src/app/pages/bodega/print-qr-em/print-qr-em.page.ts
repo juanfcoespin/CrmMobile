@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Printer, PrintOptions } from '@awesome-cordova-plugins/printer/ngx';
-import { BodegaServices } from 'src/app/services/bodegaServices';
+import { StringUtils } from 'src/app/utils/stringUtils';
 
 @Component({
   selector: 'app-print-qr-em',
@@ -8,28 +8,25 @@ import { BodegaServices } from 'src/app/services/bodegaServices';
   styleUrls: ['./print-qr-em.page.scss'],
 })
 export class PrintQrEMPage implements OnInit {
-  data: any;
+  @Input()
+  data: any={};
+  idComponent: string;
+  _stringData: string=null;
   get stringData(): string {
-    return JSON.stringify(this.data);
+    if(!this._stringData)
+      this._stringData='http://app.jbp.com.ec/getInfoLote/'+this.data.Lote
+    return this._stringData;
   }
   
-  constructor(
-    private printer: Printer
-  ) { 
-    /*this.data={
-      "CodArticulo": '100001141',
-      "Articulo": 'ACEITE DE EUCALIPTO ACEITE DE EUCALIPTO ACEITE DE EUCALIPTO',
-      "Fabricante": 'AGRIPAC',
-      "Lote": 'Lote a',
-      "FechaFabricacion": '2022-01-25',
-      "FechaVencimiento": '2024-01-25'
-    };*/
-    this.data=BodegaServices.currentQrEM;
+  constructor(private printer: Printer) {
+    this.idComponent=StringUtils.getUnicKey();
   }
 
   ngOnInit() {}
   printQr(){
-    this.printer.print();
+    var printArea=document.getElementById(this.idComponent);
+    console.log(printArea);
+    this.printer.print(printArea);
   }
   
 }
