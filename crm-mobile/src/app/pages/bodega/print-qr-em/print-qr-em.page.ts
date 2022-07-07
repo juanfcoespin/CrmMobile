@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Printer, PrintOptions } from '@awesome-cordova-plugins/printer/ngx';
+import { PrintServices } from 'src/app/services/printServices';
 import { StringUtils } from 'src/app/utils/stringUtils';
 
 @Component({
@@ -18,15 +19,14 @@ export class PrintQrEMPage implements OnInit {
     return this._stringData;
   }
   
-  constructor(private printer: Printer) {
+  constructor(private printer: Printer, private printService: PrintServices) {
     this.idComponent=StringUtils.getUnicKey();
   }
 
   ngOnInit() {}
   printQr(){
     var printArea=document.getElementById(this.idComponent);
-    console.log(printArea);
-    this.printer.print(printArea);
+    this.printService.print(printArea.innerHTML);
   }
   
 }

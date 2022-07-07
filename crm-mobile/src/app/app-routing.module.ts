@@ -85,6 +85,10 @@ const routes: Routes = [
   {
     path: 'listado-em',
     loadChildren: () => import('./pages/bodega/listado-em/listado-em.module').then( m => m.ListadoEMPageModule)
+  },
+  {
+    path: 'printer',
+    loadChildren: () => import('./pages/printer/printer.module').then( m => m.PrinterPageModule)
   }
 
 ];

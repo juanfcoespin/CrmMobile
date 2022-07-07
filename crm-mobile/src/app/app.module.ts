@@ -39,9 +39,11 @@ import { SyncCatalogsPageModule } from './pages/configPages/sync-catalogs/sync-c
 import { BodegaServices } from './services/bodegaServices';
 import { Printer } from '@awesome-cordova-plugins/printer/ngx';
 import { QRCodeModule } from 'angularx-qrcode';
+import { PrintServices } from './services/printServices';
+import { SafePipe } from './pipes/safePipe';
 
 @NgModule({
-  declarations: [AppComponent, HeaderComponent],
+  declarations: [AppComponent, HeaderComponent, SafePipe],
   entryComponents: [],
   imports: [
     BrowserModule, 
@@ -59,7 +61,9 @@ import { QRCodeModule } from 'angularx-qrcode';
     IonicModule.forRoot(), 
     IonicStorageModule.forRoot(),
     AppRoutingModule],
-
+  exports:[
+    SafePipe
+  ],
   providers: [
     StatusBar,
     SplashScreen,
@@ -82,7 +86,8 @@ import { QRCodeModule } from 'angularx-qrcode';
     ReaccionServices,
     LoginServices,
     BodegaServices,
-    Printer
+    Printer,
+    PrintServices
   ],
   bootstrap: [AppComponent]
 })
