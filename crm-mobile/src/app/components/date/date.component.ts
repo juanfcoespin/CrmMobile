@@ -1,6 +1,8 @@
-import { Component, Input, OnInit, Output, EventEmitter, forwardRef, Optional } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, forwardRef, Optional, ViewChild, Injectable } from '@angular/core';
 import { AbstractControl, ControlContainer, ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { IonDatetime } from '@ionic/angular';
 import { format, parseISO } from 'date-fns';
+import { AppModule } from 'src/app/app.module';
 import { StringUtils } from 'src/app/utils/stringUtils';
 
 
@@ -17,6 +19,7 @@ import { StringUtils } from 'src/app/utils/stringUtils';
   ],
 })
 export class DateComponent implements OnInit, ControlValueAccessor {
+
   @Input()
   dateValue:any;
   @Output() dateValueChange = new EventEmitter();
@@ -35,21 +38,27 @@ export class DateComponent implements OnInit, ControlValueAccessor {
   label: any;
 
   @Input()
-  formControlName:string;
+  formControlName:any;
   
   @Output() onChange: EventEmitter<any> = new EventEmitter()
 
-  constructor(@Optional() public controlContainer: ControlContainer) {}
+  constructor(@Optional() public controlContainer: ControlContainer) {
+    
+  }
 
   ngOnInit() {
     if(this.controlContainer && this.formControlName){
       this.control = this.controlContainer.control.get(this.formControlName);
-      this.control.valueChanges.subscribe(e=>{
-        this.emitDateChanged(e);
-      })
+      if(this.control){
+        this.control.valueChanges.subscribe(e=>{
+          this.emitDateChanged(e);
+        })
+      }
     }
   }
   dateChanged(me){
+    if(this.control)
+      this.control.setValue(me.value);
     this.emitDateChanged(me.value);
     me.cancel(true); //cierra el popup
   }
@@ -66,7 +75,8 @@ export class DateComponent implements OnInit, ControlValueAccessor {
   registerOnChange(){}
   registerOnTouched(){}
   writeValue(){
-    this.dateValue=this.control.value;
+    if(this.control)
+      this.dateValue=this.control.value;
   }
   setDisabledState(){}
 }

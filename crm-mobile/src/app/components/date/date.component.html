@@ -1,3 +1,4 @@
+<!-- *ngIf="this.controlContainer" -->
 <ion-item id="open-modal{{id}}">
   <ion-label  slot="start">{{label}}</ion-label>
   <ion-text>{{formatedString}}</ion-text>
@@ -6,22 +7,10 @@
 <ion-modal trigger="open-modal{{id}}">
   <ng-template>
     <ion-content style="padding-left: 20px;">
-      <ion-datetime *ngIf="this.controlContainer"
-        #dateTime
+      <ion-datetime
+        #mydateTime
         [value]="dateValue"
-        [formControl]="control"
-        (ionChange)="dateChanged(dateTime)"
-        [showClearButton]="true"
-        locale="ec-ES"
-        displayFormat="MMMM YYYY"  max="2040-12-31"
-        presentation="date"
-        clear-text="Borrar"
-        >
-      </ion-datetime>
-      <ion-datetime *ngIf="!this.controlContainer"
-        #dateTime
-        [value]="dateValue"
-        (ionChange)="dateChanged(dateTime)"
+        (ionChange)="dateChanged(mydateTime)"
         [showClearButton]="true"
         locale="ec-ES"
         displayFormat="MMMM YYYY"  max="2040-12-31"
