@@ -11,6 +11,8 @@ import { StringUtils } from 'src/app/utils/stringUtils';
 export class PrintQrEMPage implements OnInit {
   @Input()
   data: any={};
+  
+  bultos: any[]=[];
   idComponent: string;
   _stringData: string=null;
   get stringData(): string {
@@ -23,10 +25,20 @@ export class PrintQrEMPage implements OnInit {
     this.idComponent=StringUtils.getUnicKey();
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    if(this.data){
+      if(this.data.Bultos==0)
+        this.data.Bultos=1;
+      for(let i=1;i<=this.data.Bultos;i++){
+        this.bultos.push(i);
+      }
+      console.log(this.bultos);
+    }
+  }
   printQr(){
-    var printArea=document.getElementById(this.idComponent);
-    this.printService.print(printArea.innerHTML);
+    var printArea=document.getElementById(this.idComponent).innerHTML;
+    this.printer.print(printArea);
+    //this.printService.print('<b>hola</b><br>chao');
   }
   
 }

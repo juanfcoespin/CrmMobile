@@ -41,6 +41,7 @@ export class ListadoEMPage extends BasePage implements OnInit {
           return;
         }
         this.entradas=me.EntradasMercancia;
+        console.log(this.entradas);
       },error=>{
         this.cargandoEM=false;
         if(error && error.message)

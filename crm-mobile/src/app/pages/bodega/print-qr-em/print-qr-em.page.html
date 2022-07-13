@@ -1,5 +1,8 @@
+<ion-list style="text-align:center">
+  <ion-button (click)="printQr()">Imprimir QR(s)</ion-button>
+</ion-list>
 <div id="{{idComponent}}">
-  <table  align="center" width="170" cellpadding="0" cellspacing="0">
+  <table *ngFor="let numBulto of bultos"  align="center" width="170" cellpadding="0" cellspacing="0">
     <tr>
       <td style="padding-bottom: 5px; padding-top: 15px;" align="center">
         <qrcode [qrdata]="stringData" [elementType]="svg" margin="0" width="160" errorCorrectionLevel="M"></qrcode>
@@ -29,13 +32,11 @@
             <td><b>FVen</b>: {{data.FechaVencimiento}}</td>
             <td><b>FRetest</b>: {{data.FechaRetest}}</td>
           </tr>
+          <tr>
+            <td colspan="2"><b>Bultos</b>: {{numBulto}} de {{data.Bultos}}</td>
+          </tr>
         </table>
       </td>
     </tr>
   </table>
 </div>
-
-<ion-list style="text-align:center">
-  <ion-button (click)="printQr()">Imprimir QR</ion-button>
-</ion-list>
-
