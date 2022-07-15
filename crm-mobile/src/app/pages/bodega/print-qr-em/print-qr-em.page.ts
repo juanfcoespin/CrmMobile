@@ -12,6 +12,7 @@ export class PrintQrEMPage implements OnInit {
   @Input()
   data: any={};
   
+  printerOption: PrintOptions;
   bultos: any[]=[];
   idComponent: string;
   _stringData: string=null;
@@ -23,8 +24,33 @@ export class PrintQrEMPage implements OnInit {
   
   constructor(private printer: Printer, private printService: PrintServices) {
     this.idComponent=StringUtils.getUnicKey();
+    this.setPrinterOption();    
   }
+  setPrinterOption(){
+    this.printerOption={};
+    this.printerOption.monochrome=true;
+    this.printerOption.paper={
+      width:'102',
+      height:'124',
+      name: null,
+      length: null
+    };
+    this.printerOption.orientation='portrait'; //horizontal
+    /*this.printerOption.font={
+      size: 9,
+      name: null,
+      italic: null,
+      bold: false,
+      align: null,
+      color: null
+    };*/
+    this.printerOption.autoFit=false;
+    this.printerOption.maxWidth='102';
+    this.printerOption.maxHeight='124';
+    this.printerOption.margin=false;
+    
 
+  }
   ngOnInit() {
     if(this.data){
       if(this.data.Bultos==0)
@@ -37,8 +63,6 @@ export class PrintQrEMPage implements OnInit {
   }
   printQr(){
     var printArea=document.getElementById(this.idComponent).innerHTML;
-    this.printer.print(printArea);
-    //this.printService.print('<b>hola</b><br>chao');
+    this.printer.print(printArea, this.printerOption);
   }
-  
 }

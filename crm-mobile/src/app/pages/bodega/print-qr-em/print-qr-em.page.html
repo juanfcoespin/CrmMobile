@@ -2,7 +2,7 @@
   <ion-button (click)="printQr()">Imprimir QR(s)</ion-button>
 </ion-list>
 <div id="{{idComponent}}">
-  <table *ngFor="let numBulto of bultos"  align="center" width="170" cellpadding="0" cellspacing="0">
+  <table *ngFor="let numBulto of bultos" style="font-size: 8px" align="center" width="170" cellpadding="0" cellspacing="0">
     <tr>
       <td style="padding-bottom: 5px; padding-top: 15px;" align="center">
         <qrcode [qrdata]="stringData" [elementType]="svg" margin="0" width="160" errorCorrectionLevel="M"></qrcode>

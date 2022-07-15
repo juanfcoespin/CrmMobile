@@ -32,7 +32,7 @@
         <tr>
           <td width="100%">
             <ion-label position="floating">Pin (4 números)</ion-label>
-            <ion-input [type]="hidePin ? 'password' : 'text'" formControlName="pin"></ion-input>
+            <ion-input [type]="hidePin ? 'password' : 'number'" formControlName="pin"></ion-input>
           </td>
           <td valign="bottom">
             <ion-button (click)="hidePin=!hidePin;" fill="clear">
@@ -47,7 +47,7 @@
         <tr>
           <td width="100%">
             <ion-label position="floating">Confirmación Pin (4 números)</ion-label>
-            <ion-input [type]="hideConfirmationPin ? 'password' : 'text'" formControlName="confirmationPin"></ion-input>
+            <ion-input [type]="hideConfirmationPin ? 'password' : 'number'" formControlName="confirmationPin"></ion-input>
           </td>
           <td valign="bottom">
             <ion-button (click)="hideConfirmationPin=!hideConfirmationPin;" fill="clear">
