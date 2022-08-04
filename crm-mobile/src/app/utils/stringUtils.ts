@@ -10,6 +10,11 @@ export class StringUtils {
         }
         return null;
     }
+    static contains(texto: string, textoBusqueda: string){
+        if(texto && texto.indexOf(textoBusqueda)==0)
+            return true;
+        return false;
+    }
     static quitarTildes(me: string): string {
         let ms = this.replace(me, 'á', 'a');
         ms = this.replace(ms, 'é', 'e');

@@ -1,7 +1,7 @@
 <ion-content>
   <ion-item>
     <ion-label position="floating">Articulo:</ion-label>
-    <ion-input type="number" [(ngModel)]="ms.LoteArticulo" (onChange)="loteArticuloChange($event)"></ion-input>
+    <ion-input [(ngModel)]="ms.LoteArticulo" (ionChange)="loteArticuloChange($event)"></ion-input>
   </ion-item>
   <ion-item>
     {{ms.InfoLoteArticulo}}
