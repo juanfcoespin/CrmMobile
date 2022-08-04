@@ -13,7 +13,7 @@
         (ionChange)="dateChanged(mydateTime)"
         [showClearButton]="true"
         locale="ec-ES"
-        displayFormat="MMMM YYYY"  max="2040-12-31"
+        displayFormat="MMMM YYYY"  [max]="maxDate"
         presentation="date"
         clear-text="Borrar"
         >

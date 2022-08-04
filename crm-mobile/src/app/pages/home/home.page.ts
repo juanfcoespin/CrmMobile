@@ -42,7 +42,8 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline', visible: verVentas},
       {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', visible: verFarmacoVigilancia},
       {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: verBodega},
-      {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: verBodega}
+      {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: verBodega},
+      {name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega', icon:'move-outline', visible: verBodega}
     ];
   }
   ngOnInit() {}
@@ -70,8 +71,11 @@ export class HomePage extends BasePage implements OnInit {
         path='tabs/emCompra';
         break;
       case 'Imprimir QR Entrada Mercancía':
-          path='tabs/listadoEm';
-          break;
+        path='tabs/listadoEm';
+        break;
+      case 'Mover Articulos':
+        path='tabs/moverArticulos';
+        break;
     }
     this.route.navigateByUrl(path);
   }

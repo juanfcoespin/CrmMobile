@@ -89,6 +89,10 @@ const routes: Routes = [
   {
     path: 'printer',
     loadChildren: () => import('./pages/printer/printer.module').then( m => m.PrinterPageModule)
+  },
+  {
+    path: 'mover-articulo',
+    loadChildren: () => import('./pages/bodega/mover-articulo/mover-articulo.module').then( m => m.MoverArticuloPageModule)
   }
 
 ];

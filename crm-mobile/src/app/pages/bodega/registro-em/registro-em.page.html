@@ -65,6 +65,7 @@
           <ion-label position="floating">Fabricante:</ion-label>
           <ion-input [(ngModel)]="asignacionLote.Fabricante"></ion-input>
         </ion-item>
+        <span class="error" *ngIf="errorFabricante">{{errorFabricante}}</span>
         <ion-item>
           <ion-label position="floating">LoteFabricante (*):</ion-label>
           <ion-input [(ngModel)]="asignacionLote.LoteFabricante" (ionChange)="loteFabChange($event)"></ion-input>
@@ -75,6 +76,11 @@
           <ion-input type="number" [(ngModel)]="asignacionLote.Cantidad" (ionChange)="cantidadChange($event, l, acArticulos.value)"></ion-input>
         </ion-item>
         <span class="error" *ngIf="errorCantidad">{{errorCantidad}}</span>
+        <ion-item>
+          <ion-label position="floating">Num Bultos:</ion-label>
+          <ion-input type="number" [(ngModel)]="asignacionLote.Bultos"></ion-input>
+        </ion-item>
+        <span class="error" *ngIf="errorBultos">{{errorBultos}}</span>
         <app-date label="Fecha Fabricación (*)" [(dateValue)]="asignacionLote.FechaFabricacion" (onChange)="fechaFabChange($event, l, acArticulos.value)"></app-date>
         <span class="error" *ngIf="errorFechaFab">{{errorFechaFab}}</span>
         <app-date label="Fecha Vencimiento (*)" [(dateValue)]="asignacionLote.FechaVencimiento" (onChange)="fechaVenChange($event, l, acArticulos.value)"></app-date>

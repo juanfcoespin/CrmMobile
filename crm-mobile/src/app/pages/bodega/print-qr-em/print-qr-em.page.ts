@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Printer, PrintOptions } from '@awesome-cordova-plugins/printer/ngx';
 import { PrintServices } from 'src/app/services/printServices';
+import { ConfigUtils } from 'src/app/utils/configUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 
 @Component({
@@ -15,16 +16,15 @@ export class PrintQrEMPage implements OnInit {
   printerOption: PrintOptions;
   bultos: any[]=[];
   idComponent: string;
-  _stringData: string=null;
-  get stringData(): string {
-    if(!this._stringData)
-      this._stringData='http://app.jbp.com.ec/getInfoLote/'+this.data.Lote
-    return this._stringData;
-  }
+  stringData: string=null;
+  
   
   constructor(private printer: Printer, private printService: PrintServices) {
     this.idComponent=StringUtils.getUnicKey();
-    this.setPrinterOption();    
+    this.setPrinterOption();   
+    if(this.data && this.data.Lote){
+      this.stringData=ConfigUtils.urlConsultaLoteArticulo + this.data.Lote;
+    } 
   }
   setPrinterOption(){
     this.printerOption={};

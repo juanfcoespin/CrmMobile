@@ -24,6 +24,8 @@ export class DateComponent implements OnInit, ControlValueAccessor {
   dateValue:any;
   @Output() dateValueChange = new EventEmitter();
 
+  maxDate: string;
+
   get formatedString(): string{
     if(this.dateValue){
       return this.dateValue?format(parseISO(this.dateValue), 'yyyy-MM-dd'):null;
@@ -43,7 +45,13 @@ export class DateComponent implements OnInit, ControlValueAccessor {
   @Output() onChange: EventEmitter<any> = new EventEmitter()
 
   constructor(@Optional() public controlContainer: ControlContainer) {
-    
+    this.setMaxDate();
+  }
+  setMaxDate(){
+    const year=new Date().getFullYear()+5; //5 años mas del año actual
+    const month= StringUtils.getTwoDigitNumber(new Date().getMonth()+1);
+    const day=StringUtils.getTwoDigitNumber(new Date().getDate());
+    this.maxDate= year+'-'+month+'-'+day;
   }
 
   ngOnInit() {

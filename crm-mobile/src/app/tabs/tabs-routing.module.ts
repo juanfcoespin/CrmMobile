@@ -68,6 +68,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/bodega/listado-em/listado-em-routing.module').then(m => m.ListadoEMPageRoutingModule)
       },
       {
+        path: 'moverArticulos',
+        loadChildren: () => import('../pages/bodega/mover-articulo/mover-articulo-routing.module').then(m => m.MoverArticuloPageRoutingModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'

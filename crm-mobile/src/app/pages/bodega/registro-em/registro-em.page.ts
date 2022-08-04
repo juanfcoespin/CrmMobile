@@ -17,10 +17,12 @@ export class RegistroEMPage extends BasePage implements OnInit {
   pedido: any;
   asignacionLote:any;
   editingAL: boolean=false;
+  errorFabricante: string;
   errorLoteFabricante: string;
   errorFechaFab: string;
   errorFechaVen: string;
   errorCantidad: string;
+  errorBultos: string;
   errorFechaRetest: string;
   guardandoEnSap: boolean=false;
   pedidoGuardado: boolean=false;
@@ -101,6 +103,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.currentAsignacionLote.FechaFabricacion=this.getFechaLegible(this.currentAsignacionLote.FechaFabricacion);
     this.currentAsignacionLote.FechaVencimiento=this.getFechaLegible(this.currentAsignacionLote.FechaVencimiento);
     this.currentAsignacionLote.FechaRetest=this.getFechaLegible(this.currentAsignacionLote.FechaRetest);
+    console.log(this.currentAsignacionLote);
     this.mostrarQr=true;
   }
   getFechaLegible(fecha){
@@ -163,22 +166,37 @@ export class RegistroEMPage extends BasePage implements OnInit {
     }
   }
   datosEnCamposRequeridos(){
-    if(!this.asignacionLote.LoteFabricante){
-      this.errorLoteFabricante="* El Lote del Farbricante es requerido"
+    this.errorFabricante=null;
+    this.errorLoteFabricante=null;
+    this.errorCantidad=null;
+    this.errorBultos=null;
+    this.errorFechaFab=null;
+    this.errorFechaVen=null;
+    if(!this.asignacionLote.Fabricante){
+      this.errorFabricante="* El Farbricante es requerido";
       return false;
     }
-    if(!this.asignacionLote.Cantidad){
-      this.errorCantidad="* La Cantidad es requerida"
+    if(!this.asignacionLote.LoteFabricante){
+      this.errorLoteFabricante="* El Lote del Farbricante es requerido";
+      return false;
+    }
+    if(!this.asignacionLote.Cantidad || this.asignacionLote.Cantidad<1){
+      this.errorCantidad="* La Cantidad debe se un valor superior a cero";
+      return false;
+    }
+    if(!this.asignacionLote.Bultos || this.asignacionLote.Bultos<1){
+      this.errorBultos="* La Cantidad de bultos debe se un valor superior a cero";
       return false;
     }
     if(!this.asignacionLote.FechaFabricacion){
-      this.errorFechaFab="* La Fecha de Fabricación es requerida"
+      this.errorFechaFab="* La Fecha de Fabricación es requerida";
       return false;
     }
     if(!this.asignacionLote.FechaVencimiento){
-      this.errorFechaVen="* La Fecha de Vencimiento es requerida"
+      this.errorFechaVen="* La Fecha de Vencimiento es requerida";
       return false;
     }
+    
     return true;
   }
   asignacionLoteValida(){
@@ -216,7 +234,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
     return false;
   }
   sincronizarCatalogoProveedores(){
-    const catalogName='catalogProveedores';
+    const catalogName='catalogProveedoresConPedidos';
     this.catalogService.syncCatalog(catalogName, [catalogName]);
   }
   registrarEnSap(){

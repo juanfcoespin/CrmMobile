@@ -3,6 +3,7 @@ import conf from '../../assets/configTest';
 //import conf from '../../assets/configLocal';
 
 export class ConfigUtils {
+    static urlConsultaLoteArticulo:string='http://app.jbp.com.ec/getInfoLote/';
     static getUrlFromEndPointName(endPointName){
         let endPoints= conf.filter(c=>c.name=='urlWebServices').shift();
         if(endPoints){
@@ -12,4 +13,5 @@ export class ConfigUtils {
         } 
         return null;
     }
+    
 }

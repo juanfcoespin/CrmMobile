@@ -55,6 +55,11 @@ export class HeaderServices{
             title="Imprimir Etiqueta";
             subTitle="Entrada de Mercancía Por Proveedor";
             break;
+          case '/tabs/moverArticulos':
+            title="Mover Articulos";
+            subTitle="Dentro de la bodega";
+            break;
+            
         }
         this.pageChange.next(pageUrl);
         let ms= {titulo: title, subtitulo: subTitle};
