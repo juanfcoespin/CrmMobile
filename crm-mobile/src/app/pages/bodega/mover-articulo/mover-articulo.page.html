@@ -3,7 +3,28 @@
     <ion-label position="floating">Articulo:</ion-label>
     <ion-input [(ngModel)]="ms.LoteArticulo" (ionChange)="loteArticuloChange($event)"></ion-input>
   </ion-item>
-  <ion-item>
-    {{ms.InfoLoteArticulo}}
-  </ion-item>
+  <ion-list *ngIf="ubicacionesYDetArticulo.CodArticulo">
+    <ion-list-header> Info del Lote </ion-list-header>
+    <ion-item>
+      <ion-label>Cod. Articulo</ion-label>
+      <ion-note slot="end">{{ubicacionesYDetArticulo.CodArticulo}}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-label>Articulo</ion-label>
+      <ion-note slot="end">{{ubicacionesYDetArticulo.Articulo}}</ion-note>
+    </ion-item>
+  </ion-list>
+  <ion-list *ngIf="ubicacionesYDetArticulo.UbicacionesCantidad">
+    <ion-radio-group>
+      <ion-list-header>
+        <ion-label>
+          Ubicaciones y Cantidades
+        </ion-label>
+      </ion-list-header>
+      <ion-item *ngFor="let uc of ubicacionesYDetArticulo.UbicacionesCantidad">
+        <ion-label>{{uc.Ubicacion}} ({{uc.Cantidad}})</ion-label>
+        <ion-radio [value]="uc.Ubicacion"></ion-radio>
+      </ion-item>
+    </ion-radio-group>
+  </ion-list>
 </ion-content>

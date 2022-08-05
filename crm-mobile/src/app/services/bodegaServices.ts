@@ -35,6 +35,11 @@ export class BodegaServices{
     let url = ConfigUtils.getUrlFromEndPointName('entradaMercanciaCompra');
     return this.http.post<any>(url,pedido)
   }
+  getUbicacionesYDetArticuloPorLote(lote){
+    let url = ConfigUtils.getUrlFromEndPointName('bodega');
+    url+='/getUbicacionesYDetArticuloPorLote/'+lote;
+    return this.http.get<any>(url);
+  }
 }
 
 
