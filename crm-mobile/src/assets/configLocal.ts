@@ -7,10 +7,6 @@ const conf=[
                 "url": "http://localhost:53628/api/vendor/getCarteraByCodVendedor"
             },
             {
-                "endPointName": "login",
-                "url": "http://localhost:53628/api/user/login"
-            },
-            {
                 "endPointName": "clients",
                 "url": "http://localhost:53628/api/socioNegocio/getBycodVendedor"
             },
@@ -57,7 +53,11 @@ const conf=[
             {
                 "endPointName": "entradaMercanciaCompra",
                 "url": "http://localhost:53628/api/EntradaMercanciaCompra"
-            }
+            },
+            {
+                "endPointName": "user",
+                "url": "http://localhost:53628/api/user"
+            },
         ]
     }
 ]

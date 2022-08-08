@@ -77,7 +77,9 @@ export class ReaccionesPage extends BasePage implements OnInit {
         se requiere que se carguen los catálogos
       */
       this.cargarCatalogo();
+      this.logLogin();
     }
+    
     reaccionServices.onClearReaccion().subscribe(()=>{
       console.log("clear");
       this.loadEditingItem();
@@ -95,6 +97,12 @@ export class ReaccionesPage extends BasePage implements OnInit {
     }
   }
   ngOnInit() {}
+  logLogin(){
+    UserServices.logMe.appName='Fármaco Vigilancia';
+    UserServices.logMe.userName='Usuario Público Farmaco Vigilancia';
+    UserServices.logMe.Obs='Login';
+    this.userService.log();
+  }
   setCatalogSubscribers(){
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       if(catalogName=='catalogReacciones'){

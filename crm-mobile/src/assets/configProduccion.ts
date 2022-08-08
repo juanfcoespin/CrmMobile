@@ -7,10 +7,6 @@ const conf=[
                 "url": "http://services.jbp.com.ec/api/vendor/getCarteraByCodVendedor"
             },
             {
-                "endPointName": "login",
-                "url": "http://services.jbp.com.ec/api/user/login"
-            },
-            {
                 "endPointName": "clients",
                 "url": "http://services.jbp.com.ec/api/socioNegocio/getBycodVendedor"
             },
@@ -57,7 +53,11 @@ const conf=[
             {
                 "endPointName": "entradaMercanciaCompra",
                 "url": "http://services.jbp.com.ec/api/EntradaMercanciaCompra"
-            }
+            },
+            {
+                "endPointName": "user",
+                "url": "http://services.jbp.com.ec/api/user"
+            },
         ]
     }
 ]

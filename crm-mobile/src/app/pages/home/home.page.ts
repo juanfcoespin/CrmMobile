@@ -28,6 +28,9 @@ export class HomePage extends BasePage implements OnInit {
     let verVentas=false;
     let verBodega=false;
     let verFarmacoVigilancia=false;
+    
+    UserServices.logMe.appName='Jb - Mobile';
+    
     if(this.userService.esUsuarioPublicoFarmacoVigilancia()){
       verFarmacoVigilancia=true;
     }else{
@@ -35,6 +38,7 @@ export class HomePage extends BasePage implements OnInit {
       verFarmacoVigilancia=this.userService.currentUser.ModulosAcceso.FarmacoVigilancia;
       verBodega=this.userService.currentUser.ModulosAcceso.Bodega;
     }
+    this.logLogin(verVentas, verFarmacoVigilancia, verBodega);
     this.menu=[
       {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline', visible: verVentas},
       {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search', visible: verVentas},
@@ -45,6 +49,22 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: verBodega},
       {name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega', icon:'move-outline', visible: verBodega}
     ];
+  }
+  logLogin(verVentas, verFarmacoVigilancia, verBodega){
+    if(verVentas && !verFarmacoVigilancia && !verBodega){
+      UserServices.logMe.appName='Toma de Pedidos Ventas';
+    }
+    if(!verVentas && verFarmacoVigilancia && !verBodega){
+      UserServices.logMe.appName='Fármaco Vigilancia';
+    }
+    if(!verVentas && !verFarmacoVigilancia && verBodega){
+      UserServices.logMe.appName='QR Bodega';
+    }
+    if(this.userService.currentUser){
+      UserServices.logMe.userName=this.userService.currentUser.Nombre;
+    }
+    UserServices.logMe.Obs="Login";
+    this.userService.log();
   }
   ngOnInit() {}
   goToPage(menuItemName){

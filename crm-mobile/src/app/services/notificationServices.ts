@@ -10,6 +10,7 @@ import { HttpClient } from '@angular/common/http';
 import { ConfigUtils } from '../utils/configUtils';
 import { CatalogServices } from './catalogServices';
 import { ReaccionServices } from './reaccionServices';
+import { UserServices } from './userServices';
 
 
 @Injectable()
@@ -46,6 +47,7 @@ export class NotificationServices{
     constructor(
         private storageService: StorageServices,
         public pagoService: PagoServices,
+        public userService: UserServices,
         public reaccionServices: ReaccionServices,
         private catalogService: CatalogServices,
         public route: Router,
@@ -239,6 +241,10 @@ export class NotificationServices{
             let sycronizedItems=items.filter(o=>o.synchronized);
             console.log('Items sincronizados:');
             console.log(sycronizedItems);
+            if(cacheName=='reacciones'){
+                UserServices.logMe.Obs='Sincronizada Notificación de Fármaco vigilancia';
+                this.userService.log();
+            }
             if(cacheName=='pagos'){
                 this.updateCartera(sycronizedItems);
             }
