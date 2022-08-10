@@ -58,6 +58,11 @@ const conf=[
                 "endPointName": "user",
                 "url": "http://localhost:53628/api/user"
             },
+            {
+                "endPointName": "bodegasConUbicaciones",
+                "url": "http://localhost:53628/api/bodega/getBodegasConUbicaciones"
+            },
+
         ]
     }
 ]

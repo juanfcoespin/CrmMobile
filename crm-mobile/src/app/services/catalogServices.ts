@@ -19,6 +19,7 @@ export class CatalogServices{
         {name: "Pedidos", catalogName: 'syncOrders', data:null, date: null, requireVendor:true, ver:false},
         {name: "Reacciones", catalogName: 'catalogReacciones', data:null, date: null, requireVendor:false, ver:false},
         {name: "Proveedores con Pedidos", catalogName: 'catalogProveedoresConPedidos', data:null, date: null, requireVendor:false, ver:false},
+        {name: "Bodegas con Ubicaciones", catalogName: 'bodegasConUbicaciones', data:null, date: null, requireVendor:false, ver:false},
         {name: "ProveedoresEM", catalogName: 'catalogProveedoresEM', data:null, date: null, requireVendor:false, ver:false}
       ];
     online: boolean=false;
@@ -106,7 +107,9 @@ export class CatalogServices{
                 return true;
         }
         if(this.userService.currentUser.ModulosAcceso.Bodega){
-            if(catalogName=="catalogProveedoresConPedidos" || catalogName=="catalogProveedoresEM")
+            if(catalogName=="bodegasConUbicaciones" 
+                || catalogName=="catalogProveedoresEM"
+                || catalogName=="catalogProveedoresConPedidos")
                 return true;
         }
         return false;
