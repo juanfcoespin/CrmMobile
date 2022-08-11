@@ -20,6 +20,7 @@ export class CatalogServices{
         {name: "Reacciones", catalogName: 'catalogReacciones', data:null, date: null, requireVendor:false, ver:false},
         {name: "Proveedores con Pedidos", catalogName: 'catalogProveedoresConPedidos', data:null, date: null, requireVendor:false, ver:false},
         {name: "Bodegas con Ubicaciones", catalogName: 'bodegasConUbicaciones', data:null, date: null, requireVendor:false, ver:false},
+        {name: "Ubicaciones", catalogName: 'ubicaciones', data:null, date: null, requireVendor:false, ver:false},
         {name: "ProveedoresEM", catalogName: 'catalogProveedoresEM', data:null, date: null, requireVendor:false, ver:false}
       ];
     online: boolean=false;
@@ -109,6 +110,7 @@ export class CatalogServices{
         if(this.userService.currentUser.ModulosAcceso.Bodega){
             if(catalogName=="bodegasConUbicaciones" 
                 || catalogName=="catalogProveedoresEM"
+                || catalogName=="ubicaciones"
                 || catalogName=="catalogProveedoresConPedidos")
                 return true;
         }

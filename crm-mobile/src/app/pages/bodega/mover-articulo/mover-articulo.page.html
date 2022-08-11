@@ -30,37 +30,36 @@
         </ion-item>
       </ion-radio-group>
     </ion-list>
+    <ion-list *ngIf="ubicacionSeleccionada">
+      <ion-item-divider>Mover:</ion-item-divider>
+      <ion-item>
+        <ion-label position="floating">Cant. a mover</ion-label>
+        <ion-input type="number" [(ngModel)]="ms.CantMover" (ionChange)="cantidadChange($event)"></ion-input>
+        <span class="error" *ngIf="errorCant">
+          * {{errorCant}}
+        </span>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Bodega Destino</ion-label>
+        <ion-select interface="popover" [(ngModel)]="ms.BodegaDestino">
+          <ion-select-option *ngFor="let bodega of this.bodegasDestino" value="{{bodega}}">{{bodega}}</ion-select-option>
+        </ion-select>
+        <span class="error" *ngIf="errorBodegaDestino">
+          * {{errorBodegaDestino}}
+        </span>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Ubicación Destino:</ion-label>
+        <ion-input [(ngModel)]="ms.UbicacionDestino" (ionChange)="ubicacionDestinoChange($event)"></ion-input>
+        <span class="error" *ngIf="errorUbicacionDestino">
+          * {{errorUbicacionDestino}}
+        </span>
+      </ion-item>
+      <!--guardado-->
+      <ion-button expand="block" (click)="transferir()">Transferir</ion-button>
+      <!--ion-button expand="block" (click)="registrarEnSap()" disabled *ngIf="guardandoEnSap">
+        <ion-spinner  name="crescent"></ion-spinner> Guardando...
+      </ion-button-->
+    </ion-list>
   </ion-list>
-  <ion-list *ngIf="ubicacionSeleccionada">
-    <ion-item-divider>Mover:</ion-item-divider>
-    <ion-item>
-      <ion-label position="floating">Cant. a mover</ion-label>
-      <ion-input type="number" [(ngModel)]="ms.CantMover" (ionChange)="cantidadChange($event)"></ion-input>
-      <span class="error" *ngIf="errorCant">
-        * {{errorCant}}
-      </span>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Ubicación Destino:</ion-label>
-      <ion-input [(ngModel)]="ms.UbicacionDestino" (ionChange)="ubicacionDestinoChange($event)"></ion-input>
-      <span class="error" *ngIf="errorUbicacionDestino">
-        * {{errorUbicacionDestino}}
-      </span>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Bodega Destino</ion-label>
-      <ion-select interface="popover" [(ngModel)]="ms.BodegaDestino">
-        <ion-select-option *ngFor="let bodega of this.bodegasDestino" value="{{bodega}}">{{bodega}}</ion-select-option>
-      </ion-select>
-      <span class="error" *ngIf="errorBodegaDestino">
-        * {{errorBodegaDestino}}
-      </span>
-    </ion-item>
-    <!--guardado-->
-    <ion-button expand="block" (click)="transferir()">Transferir</ion-button>
-    <!--ion-button expand="block" (click)="registrarEnSap()" disabled *ngIf="guardandoEnSap">
-      <ion-spinner  name="crescent"></ion-spinner> Guardando...
-    </ion-button-->
-  </ion-list>
-
 </ion-content>

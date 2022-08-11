@@ -62,7 +62,10 @@ const conf=[
                 "endPointName": "bodegasConUbicaciones",
                 "url": "http://localhost:53628/api/bodega/getBodegasConUbicaciones"
             },
-
+            {
+                "endPointName": "ubicaciones",
+                "url": "http://localhost:53628/api/bodega/getUbicaciones"
+            },
         ]
     }
 ]
