@@ -22,9 +22,8 @@ export class PrintQrEMPage implements OnInit {
   constructor(private printer: Printer, private printService: PrintServices) {
     this.idComponent=StringUtils.getUnicKey();
     this.setPrinterOption();   
-    if(this.data && this.data.Lote){
-      this.stringData=ConfigUtils.urlConsultaLoteArticulo + this.data.Lote;
-    } 
+    console.log(this.data);
+    
   }
   setPrinterOption(){
     this.printerOption={};
@@ -48,17 +47,17 @@ export class PrintQrEMPage implements OnInit {
     this.printerOption.maxWidth='102';
     this.printerOption.maxHeight='124';
     this.printerOption.margin=false;
-    
-
   }
   ngOnInit() {
     if(this.data){
+      if(this.data.Lote){
+        this.stringData=ConfigUtils.urlConsultaLoteArticulo + this.data.Lote;
+      } 
       if(this.data.Bultos==0)
         this.data.Bultos=1;
       for(let i=1;i<=this.data.Bultos;i++){
         this.bultos.push(i);
       }
-      console.log(this.bultos);
     }
   }
   printQr(){

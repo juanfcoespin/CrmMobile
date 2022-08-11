@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { ControlValueAccessor } from '@angular/forms';
 import { ArrayUtils } from 'src/app/utils/arrayUtils';
 
 @Component({
@@ -14,9 +15,26 @@ export class SearchComboComponent implements OnInit {
   label: string;
 
   @Input()
+  selectedProperty: string;
+
+  @Input()
   formControlName:string;
   
-  @Output() onSelectedItem: EventEmitter<any> = new EventEmitter()
+  @Output() selectedItemChange = new EventEmitter<any>();
+
+  _selectedItem:any;
+  @Input()
+  get selectedItem():any{
+    return this._selectedItem;
+  }
+  set selectedItem(val) {
+    this._selectedItem = val;
+    if(this.selectedProperty=='name'){
+      this.selectItem({"name": val})
+    }else{
+      this.selectItem(val); // es un objeto
+    }
+  }
 
   dataResp: any[]=[];
   
@@ -58,9 +76,16 @@ export class SearchComboComponent implements OnInit {
     }
     return  ms;
   }
+  
   selectItem(item){
     this.dataResp=[];
-    this.dataResp.push(item)
-    this.onSelectedItem.emit(item);
+    this.dataResp.push(item);//para que que el listado de items solo aparezca el seleccionado
+    if(this.selectedProperty){
+      if(this.selectedProperty=='name' && item.name)
+        this._selectedItem=item.name;
+    }else{
+      this._selectedItem=item;
+    }
+    this.selectedItemChange.emit(this._selectedItem);
   }
 }

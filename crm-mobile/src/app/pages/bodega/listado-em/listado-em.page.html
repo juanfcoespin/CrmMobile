@@ -1,5 +1,5 @@
 <ion-content>
-  <app-search-combo [data]="proveedores" #searchProveedores (onSelectedItem)="onProveedorSelected($event, searchProveedores)" label="Proveedor"></app-search-combo>
+  <app-search-combo [data]="proveedores" #searchProveedores (selectedItemChange)="onProveedorSelected($event, searchProveedores)" label="Proveedor"></app-search-combo>
   <app-loading [show]="cargandoEM" text="Cargando Entradas ..."></app-loading>
   <div *ngIf="this.entradas.length>0">
     <ion-item-divider>Entradas de Mercancía:</ion-item-divider>

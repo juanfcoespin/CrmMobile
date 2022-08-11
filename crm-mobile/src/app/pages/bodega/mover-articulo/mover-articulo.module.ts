@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { MoverArticuloPageRoutingModule } from './mover-articulo-routing.module';
 
 import { MoverArticuloPage } from './mover-articulo.page';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 
 @NgModule({
   imports: [
@@ -15,6 +16,6 @@ import { MoverArticuloPage } from './mover-articulo.page';
     IonicModule,
     MoverArticuloPageRoutingModule
   ],
-  declarations: [MoverArticuloPage]
+  declarations: [MoverArticuloPage, SearchComboComponent]
 })
 export class MoverArticuloPageModule {}

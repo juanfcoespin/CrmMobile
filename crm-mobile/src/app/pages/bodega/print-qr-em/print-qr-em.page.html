@@ -5,7 +5,7 @@
   <table *ngFor="let numBulto of bultos" style="font-size: 8px" align="center" width="170" cellpadding="0" cellspacing="0">
     <tr>
       <td style="padding-bottom: 5px; padding-top: 15px;" align="center">
-        <qrcode [qrdata]="stringData" [elementType]="svg" margin="0" width="160" errorCorrectionLevel="M"></qrcode>
+        <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg" margin="0" width="160" errorCorrectionLevel="M"></qrcode>
       </td>
     </tr>
     <tr>

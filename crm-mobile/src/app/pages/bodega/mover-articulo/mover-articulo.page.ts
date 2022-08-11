@@ -13,6 +13,7 @@ import { BasePage } from '../../basePage';
 })
 export class MoverArticuloPage extends BasePage implements OnInit {
   ms: any={};
+  bodegas: any[]=[];
   errorCant: string=null;
   errorBodegaDestino: string=null;
   errorUbicacionDestino: string=null;
@@ -48,6 +49,11 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       this.show('Error: catalogo bodegas '+me.Error);
     }else{
       this.bodegasDestino=me.Bodegas;
+      me.Bodegas.forEach(bodega=>{
+        this.bodegas.push({
+          "name": bodega
+        });
+      });
     }
   }
   setCatalogoUbicaciones(){
@@ -68,7 +74,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
         this.getUbicacionesYDetArticuloPorLote(this.ms.LoteArticulo);
       }
     }
-    console.log(this.ms);
   }
   getUbicacionesYDetArticuloPorLote(lote){
     this.bodegaService.getUbicacionesYDetArticuloPorLote(lote).subscribe(me=>{
@@ -88,9 +93,9 @@ export class MoverArticuloPage extends BasePage implements OnInit {
   }
   validarCantidad(cant){
     if(!cant || cant<=0)
-      this.errorCant="La Cantidad debe ser > 0";
+      this.errorCant="La Cantidad debe ser mayor 0";
     if(this.ubicacionSeleccionada && cant > this.ubicacionSeleccionada.Cantidad){
-      this.errorCant="La Cantidad no puede > a la existente ("+this.ubicacionSeleccionada.Cantidad+") en la ubicación seleccionada";
+      this.errorCant="La Cantidad no puede mayor a la existente ("+this.ubicacionSeleccionada.Cantidad+") en la ubicación seleccionada";
     }
   }
   ubicacionDestinoChange(e){
