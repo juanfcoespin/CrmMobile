@@ -6,12 +6,10 @@ import { ClientServices } from 'src/app/services/clientServices';
 import { Router } from '@angular/router';
 import { OrderServices } from 'src/app/services/orderServices';
 import { StorageServices } from 'src/app/services/storageService';
-import { Plugins } from '@capacitor/core';
 import { CarteraServices } from 'src/app/services/carteraServices';
 import { Browser } from 'protractor';
 import { UserServices } from 'src/app/services/userServices';
 
-const { Geolocation } = Plugins;
 
 @Component({
   selector: 'app-client',
@@ -91,15 +89,16 @@ export class ClientPage extends BasePage implements OnInit {
     this.sendLocation();
   }
   sendLocation(){
-    this.getCurrentPosition()  
+    //TO DO: traer posición geografica
+    //this.getCurrentPosition()  
   }
   async getCurrentPosition() {
-    const coordinates = await Geolocation.getCurrentPosition();
+    /*const coordinates = await Geolocation.getCurrentPosition();
     if(coordinates && coordinates.coords){
       this.lat = coordinates.coords.latitude;
       this.lon = coordinates.coords.longitude;
-    }
-    console.log('Client GeoPosition', coordinates);
+    }*/
+    //console.log('Client GeoPosition', coordinates);
   }
 
   goTo(url, pageTitle){

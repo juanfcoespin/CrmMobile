@@ -41,6 +41,7 @@ import { Printer } from '@awesome-cordova-plugins/printer/ngx';
 import { QRCodeModule } from 'angularx-qrcode';
 import { PrintServices } from './services/printServices';
 import { SafePipe } from './pipes/safePipe';
+import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx';
 
 @NgModule({
   declarations: [AppComponent, HeaderComponent, SafePipe],
@@ -87,7 +88,8 @@ import { SafePipe } from './pipes/safePipe';
     LoginServices,
     BodegaServices,
     Printer,
-    PrintServices
+    PrintServices,
+    LocationAccuracy
   ],
   bootstrap: [AppComponent]
 })
