@@ -31,6 +31,8 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       }
       if(catalogName=='ubicaciones'){
         this.setCatalogoUbicaciones();
+        if(this.ms && this.ms.LoteArticulo)
+          this.getUbicacionesYDetArticuloPorLote(this.ms.LoteArticulo);
         console.log("Actualizado Ubicaciones");
       }
     });

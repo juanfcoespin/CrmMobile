@@ -9,6 +9,7 @@ import { StorageServices } from 'src/app/services/storageService';
 import { CarteraServices } from 'src/app/services/carteraServices';
 import { Browser } from 'protractor';
 import { UserServices } from 'src/app/services/userServices';
+import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx';
 
 
 @Component({
@@ -37,7 +38,8 @@ export class ClientPage extends BasePage implements OnInit {
               private route: Router,
               public storageService: StorageServices,
               public userService: UserServices,
-              public clientService: ClientServices
+              public clientService: ClientServices,
+              private locationAcc: LocationAccuracy
               ) { 
     super(ac);
     var catalogClients=catalogServices.getCatalogByName('clients');
@@ -100,6 +102,7 @@ export class ClientPage extends BasePage implements OnInit {
     }*/
     //console.log('Client GeoPosition', coordinates);
   }
+  
 
   goTo(url, pageTitle){
     switch(pageTitle){
