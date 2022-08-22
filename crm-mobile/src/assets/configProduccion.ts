@@ -66,6 +66,10 @@ const conf=[
                 "endPointName": "ubicaciones",
                 "url": "http://services.jbp.com.ec/api/bodega/getUbicaciones"
             },
+            {
+                "endPointName": "transferenciaStock",
+                "url": "http://services.jbp.com.ec/api/transferenciaStock"
+            },
         ]
     }
 ]

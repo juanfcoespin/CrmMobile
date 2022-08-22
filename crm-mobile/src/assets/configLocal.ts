@@ -66,6 +66,10 @@ const conf=[
                 "endPointName": "ubicaciones",
                 "url": "http://localhost:53628/api/bodega/getUbicaciones"
             },
+            {
+                "endPointName": "transferenciaStock",
+                "url": "http://localhost:53628/api/transferenciaStock"
+            },
         ]
     }
 ]
