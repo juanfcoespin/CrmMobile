@@ -1,7 +1,10 @@
 <ion-content>
   <ion-item>
     <ion-label position="floating">QR Articulo:</ion-label>
-    <ion-input [(ngModel)]="ms.LoteArticulo" (ionChange)="loteArticuloChange($event)"></ion-input>
+    <ion-input [(ngModel)]="ms.Lote" (ionChange)="loteArticuloChange($event)"></ion-input>
+    <ion-button slot="end" *ngIf="ms.Lote" (click)="deleteLote()">
+      <ion-icon name="trash-outline"></ion-icon>
+    </ion-button>
   </ion-item>
   <ion-list *ngIf="ubicacionesYDetArticulo.CodArticulo">
     <ion-item-divider>Info del Lote:</ion-item-divider>
@@ -33,25 +36,51 @@
   </ion-list>
   <ion-list *ngIf="ubicacionCantidadDesde">
     <ion-item-divider>Mover:</ion-item-divider>
-    <ion-item>
-      <ion-label position="floating">Cant. a mover</ion-label>
-      <ion-input type="number" [(ngModel)]="ms.CantMover" (ionChange)="cantidadChange($event)"></ion-input>
-      <span class="error" *ngIf="errorCant">
-        * {{errorCant}}
-      </span>
-    </ion-item>
-
     <app-search-combo [data]="bodegas" [(selectedItem)]="ms.CodBodegaHasta" selectedProperty="name" label="Bodega Destino"></app-search-combo>
     <span class="error" *ngIf="errorBodegaDestino">
       * {{errorBodegaDestino}}
     </span>
     <ion-item>
       <ion-label position="floating">Ubicación Destino:</ion-label>
-      <ion-input [(ngModel)]="ms.UbicacionHasta" (ionChange)="ubicacionDestinoChange($event)"></ion-input>
+      <ion-input [(ngModel)]="currentUbicacionCantidadHasta.Ubicacion" (ionChange)="ubicacionDestinoChange($event)"></ion-input>
       <span class="error" *ngIf="errorUbicacionDestino">
         * {{errorUbicacionDestino}}
       </span>
     </ion-item>
+    <ion-item>
+      <ion-label position="floating">Cant. a mover</ion-label>
+      <ion-input type="number" [(ngModel)]="currentUbicacionCantidadHasta.Cantidad" (ionChange)="cantidadChange($event)"></ion-input>
+      <span class="error" *ngIf="errorCant">
+        * {{errorCant}}
+      </span>
+    </ion-item>
+    <!-- agregar ubicacion cantidad -->
+    <ion-list style="text-align: center;" *ngIf="currentUbicacionCantidadHasta">
+      <ion-button fill="clear" *ngIf="!this.editingUbicacionCantidadHasta" (click)="guardarUbicacionCantidadHasta();" >Agregar</ion-button>
+      <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="guardarUbicacionCantidadHasta();" >Aceptar</ion-button>
+      <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="cancelarUbicacionCantidadHasta();" >Cancelar</ion-button>
+    </ion-list>
+    <div class="tablaResumen" *ngIf="this.ms.UbicacionesCantidadHasta">
+      <table  align="center">
+        <thead>
+          <th>Ubicación</th>
+          <th>Cantidad</th>
+        </thead>
+        <tbody>
+          <tr *ngFor="let uch of this.ms.UbicacionesCantidadHasta">
+            <td>{{uch.Ubicacion}}</td>
+            <td>{{uch.Cantidad}}</td>
+            <td>
+              <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editUbicacionCantidadHasta(uch.key)"></ion-icon>
+            </td>
+            <td *ngIf="!this.editingAL && !pedidoGuardado">
+              <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteAsignacionLote(l,al.id)"></ion-icon>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+   
     <!--transferir-->
     <ion-button expand="block" *ngIf="!transfiriendo" (click)="transferir()">Transferir</ion-button>
     <ion-button expand="block"  disabled *ngIf="transfiriendo">

@@ -68,7 +68,7 @@ const conf=[
             },
             {
                 "endPointName": "transferenciaStock",
-                "url": "http://localhost:53628/api/transferenciaStock"
+                "url": "http://localhost:53628/api/tsUbicaciones"
             },
         ]
     }

@@ -68,7 +68,7 @@ const conf=[
             },
             {
                 "endPointName": "transferenciaStock",
-                "url": "http://test.jbp.com.ec/api/transferenciaStock"
+                "url": "http://test.jbp.com.ec/api/tsUbicaciones"
             },
         ]
     }
