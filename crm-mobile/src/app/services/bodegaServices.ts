@@ -40,6 +40,10 @@ export class BodegaServices{
     url+='/getUbicacionesYDetArticuloPorLote/'+lote;
     return this.http.get<any>(url);
   }
+  transferirEntreUbicaciones(me){
+    let url = ConfigUtils.getUrlFromEndPointName('transferenciaStock');
+    return this.http.post<any>(url,me)
+  }
 }
 
 

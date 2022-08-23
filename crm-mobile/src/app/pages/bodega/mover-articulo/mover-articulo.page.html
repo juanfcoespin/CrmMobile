@@ -18,10 +18,10 @@
       <ion-note slot="end">{{ubicacionesYDetArticulo.Lote}}</ion-note>
     </ion-item>
     <ion-list *ngIf="ubicacionesYDetArticulo.UbicacionesCantidad">
-      <ion-radio-group [(ngModel)]="ubicacionSeleccionada">
+      <ion-radio-group [(ngModel)]="ubicacionCantidadDesde" (ionChange)="ubicacionCantDesdeChange($event)">
         <ion-list-header>
           <ion-label>
-            Ubicaciones y Cantidades
+            Seleccione la ubicación de donde quiere transferir el artículo:
           </ion-label>
         </ion-list-header>
         <ion-item *ngFor="let uc of ubicacionesYDetArticulo.UbicacionesCantidad">
@@ -31,7 +31,7 @@
       </ion-radio-group>
     </ion-list>
   </ion-list>
-  <ion-list *ngIf="ubicacionSeleccionada">
+  <ion-list *ngIf="ubicacionCantidadDesde">
     <ion-item-divider>Mover:</ion-item-divider>
     <ion-item>
       <ion-label position="floating">Cant. a mover</ion-label>
@@ -40,30 +40,22 @@
         * {{errorCant}}
       </span>
     </ion-item>
-    <!--ion-item>
-      <ion-label position="floating">Bodega Destino</ion-label>
-      <ion-select interface="popover" [(ngModel)]="ms.BodegaDestino">
-        <ion-select-option *ngFor="let bodega of this.bodegasDestino" value="{{bodega}}">{{bodega}}</ion-select-option>
-      </ion-select>
-      <span class="error" *ngIf="errorBodegaDestino">
-        * {{errorBodegaDestino}}
-      </span>
-    </ion-item-->
-    <app-search-combo [data]="bodegas" [(selectedItem)]="ms.BodegaDestino" selectedProperty="name" label="Bodega Destino"></app-search-combo>
+
+    <app-search-combo [data]="bodegas" [(selectedItem)]="ms.CodBodegaHasta" selectedProperty="name" label="Bodega Destino"></app-search-combo>
     <span class="error" *ngIf="errorBodegaDestino">
       * {{errorBodegaDestino}}
     </span>
     <ion-item>
       <ion-label position="floating">Ubicación Destino:</ion-label>
-      <ion-input [(ngModel)]="ms.UbicacionDestino" (ionChange)="ubicacionDestinoChange($event)"></ion-input>
+      <ion-input [(ngModel)]="ms.UbicacionHasta" (ionChange)="ubicacionDestinoChange($event)"></ion-input>
       <span class="error" *ngIf="errorUbicacionDestino">
         * {{errorUbicacionDestino}}
       </span>
     </ion-item>
-    <!--guardado-->
-    <ion-button expand="block" (click)="transferir()">Transferir</ion-button>
-    <!--ion-button expand="block" (click)="registrarEnSap()" disabled *ngIf="guardandoEnSap">
-      <ion-spinner  name="crescent"></ion-spinner> Guardando...
-    </ion-button-->
+    <!--transferir-->
+    <ion-button expand="block" *ngIf="!transfiriendo" (click)="transferir()">Transferir</ion-button>
+    <ion-button expand="block"  disabled *ngIf="transfiriendo">
+      <ion-spinner  name="crescent"></ion-spinner> Transfiriendo...
+    </ion-button>
   </ion-list>
 </ion-content>
