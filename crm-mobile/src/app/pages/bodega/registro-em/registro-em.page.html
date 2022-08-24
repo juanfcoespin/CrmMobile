@@ -96,7 +96,9 @@
       </ion-list>
     </ion-accordion>
   </ion-accordion-group>
-  
+  <ion-item>
+    <ion-textarea [(ngModel)]="pedido.Comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
+  </ion-item>
   <div *ngIf="!pedidoGuardado">
     <ion-button expand="block" (click)="registrarEnSap()" *ngIf="!guardandoEnSap">Registrar en SAP</ion-button>
     <ion-button expand="block" (click)="registrarEnSap()" disabled *ngIf="guardandoEnSap">

@@ -145,6 +145,12 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     this.currentUbicacionCantidadHasta=ObjectUtils.getObjectCopy(this.ms.UbicacionesCantidadHasta[index]);
     this.editingUbicacionCantidadHasta=true;
   }
+  deleteUbicacionCantidadHasta(key){
+    console.log(key)
+    var index=this.ms.UbicacionesCantidadHasta.findIndex(p=>p.key==key);
+    console.log(index);
+    this.ms.UbicacionesCantidadHasta.splice(index,1);
+  }
   validarCantidad(cant){
     if(!cant || cant<=0){
       this.errorCant="La Cantidad debe ser mayor 0";
@@ -238,6 +244,7 @@ export class MoverArticuloPage extends BasePage implements OnInit {
   clearLote(){
     this.ms={};
     this.ubicacionesYDetArticulo={};
+    this.ubicacionCantidadDesde={};
   }
   transferir(){
     if(!this.valid()){

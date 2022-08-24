@@ -34,7 +34,7 @@
       </ion-radio-group>
     </ion-list>
   </ion-list>
-  <ion-list *ngIf="ubicacionCantidadDesde">
+  <ion-list *ngIf="ubicacionCantidadDesde && ubicacionCantidadDesde.Ubicacion">
     <ion-item-divider>Mover:</ion-item-divider>
     <app-search-combo [data]="bodegas" [(selectedItem)]="ms.CodBodegaHasta" selectedProperty="name" label="Bodega Destino"></app-search-combo>
     <span class="error" *ngIf="errorBodegaDestino">
@@ -77,7 +77,7 @@
               <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editUbicacionCantidadHasta(uch.key)"></ion-icon>
             </td>
             <td *ngIf="!this.editingAL && !pedidoGuardado">
-              <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteAsignacionLote(l,al.id)"></ion-icon>
+              <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteUbicacionCantidadHasta(uch.key)"></ion-icon>
             </td>
           </tr>
         </tbody>
