@@ -7,6 +7,7 @@ import { UserServices } from 'src/app/services/userServices';
 import { ConfigUtils } from 'src/app/utils/configUtils';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
+import { threadId } from 'worker_threads';
 import { BasePage } from '../../basePage';
 
 @Component({
@@ -38,8 +39,8 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       }
       if(catalogName=='ubicaciones'){
         this.setCatalogoUbicaciones();
-        if(this.ms && this.ms.LoteArticulo)
-          this.getUbicacionesYDetArticuloPorLote(this.ms.LoteArticulo);
+        if(this.ms && this.ms.Lote)
+          this.getUbicacionesYDetArticuloPorLote(this.ms.Lote);
         console.log("Actualizado Ubicaciones");
       }
     });
@@ -79,8 +80,8 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       const me=e.detail.value;
        //si tiene la url se hace la consulta del servicio web para traer el detalle del QR
       if(StringUtils.contains(me, ConfigUtils.urlConsultaLoteArticulo)){
-        this.ms.LoteArticulo = StringUtils.replace(me, ConfigUtils.urlConsultaLoteArticulo,'');
-        this.getUbicacionesYDetArticuloPorLote(this.ms.LoteArticulo);
+        this.ms.Lote = StringUtils.replace(me, ConfigUtils.urlConsultaLoteArticulo,'');
+        this.getUbicacionesYDetArticuloPorLote(this.ms.Lote);
       }
     }
   }
@@ -90,14 +91,9 @@ export class MoverArticuloPage extends BasePage implements OnInit {
         this.show(me.Error);
       }else{
         this.ubicacionesYDetArticulo=me;
+        this.ms.CodArticulo=this.ubicacionesYDetArticulo.CodArticulo;
       }
     });
-  }
-  cantidadChange(e){
-    this.errorCant=null;
-    const cant=e.detail.value;
-    this.validarCantidad(cant);
-
   }
   guardarUbicacionCantidadHasta(){
     if(this.ms && this.validCurrentUbicacionCantHasta()){
@@ -107,31 +103,73 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       const uch=ObjectUtils.getObjectCopy(this.currentUbicacionCantidadHasta);
       console.log(uch); 
       if(!uch.key){//nuevo
-        this.currentUbicacionCantidadHasta.key=StringUtils.getUnicKey();
+        uch.key=StringUtils.getUnicKey();
         this.ms.UbicacionesCantidadHasta.push(uch);
       }else{//actualizar
         var index=this.ms.UbicacionesCantidadHasta.findIndex(p=>p.key==uch.key);
         this.ms.UbicacionesCantidadHasta[index]=uch;
       }
       console.log(this.ms);
-      this.currentUbicacionCantidadHasta={};
-      this.editingUbicacionCantidadHasta=false;
+      this.cancelEditUbicacionCantHasta();
     }
   }
+  cancelEditUbicacionCantHasta(){
+    this.errorBodegaDestino=null;
+    this.errorCant=null;
+    this.errorUbicacionDestino=null;
+
+    this.currentUbicacionCantidadHasta={};
+    this.editingUbicacionCantidadHasta=false;
+  }
   validCurrentUbicacionCantHasta(){
+    this.errorBodegaDestino=null;
+    this.errorCant=null;
+    this.errorUbicacionDestino=null;
+       
+    if(this.ms && !this.ms.CodBodegaHasta){
+      this.errorBodegaDestino="La Bodega destino es requerida";
+      return false;
+    }
+    if(!this.validarUbicacion()){
+      return false;
+    }
+    if(!this.validarCantidad(this.currentUbicacionCantidadHasta.Cantidad))
+      return false;
+    
     return true;
   }
   editUbicacionCantidadHasta(key){
+    console.log(key)
     var index=this.ms.UbicacionesCantidadHasta.findIndex(p=>p.key==key);
-    this.currentUbicacionCantidadHasta=this.ms.UbicacionesCantidadHasta[index];
+    console.log(index);
+    this.currentUbicacionCantidadHasta=ObjectUtils.getObjectCopy(this.ms.UbicacionesCantidadHasta[index]);
     this.editingUbicacionCantidadHasta=true;
   }
   validarCantidad(cant){
-    if(!cant || cant<=0)
+    if(!cant || cant<=0){
       this.errorCant="La Cantidad debe ser mayor 0";
-    if(this.ubicacionCantidadDesde && cant > this.ubicacionCantidadDesde.Cantidad){
-      this.errorCant="La Cantidad no puede mayor a la existente ("+this.ubicacionCantidadDesde.Cantidad+") en la ubicación seleccionada";
+      return false
     }
+    const cantEnOtrasUbicaciones = this.getCantEnOtrasUbicaciones();
+    if(this.ubicacionCantidadDesde && (cant+cantEnOtrasUbicaciones) > this.ubicacionCantidadDesde.Cantidad){
+      this.errorCant="La suma de las Cantidades no puede mayor de la ubicación seleccionada ("+this.ubicacionCantidadDesde.Cantidad+")";
+      return false;
+    }
+    return true;
+  }
+  clearUbicacionHasta(){
+    this.errorUbicacionDestino=null;
+    this.currentUbicacionCantidadHasta.Ubicacion=null;
+  }
+  getCantEnOtrasUbicaciones(){
+    var ms=0;
+    if(this.ms && this.ms.UbicacionesCantidadHasta && this.currentUbicacionCantidadHasta){
+      this.ms.UbicacionesCantidadHasta.forEach(uch=>{
+        if(uch.key!=this.currentUbicacionCantidadHasta.key)
+         ms+=uch.Cantidad;
+      });
+    }
+    return ms;
   }
   ubicacionDestinoChange(e){
     if(e && e.detail){
@@ -143,45 +181,43 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     }
   }
   valid(){
-    let ms=true;
-    this.errorCant=null;
-    this.errorUbicacionDestino=null;
-    this.errorBodegaDestino=null;
-    this.validarCantidad(this.ms.CantMover);
-    if(this.errorCant){
-      console.log('cantidad');
-      ms= false;
+    console.log(this.ms);
+    if(!this.ms.Lote){
+      this.show("Lote Requerido!!");
+      return false;
     }
-    if(this.ms && !this.ms.CodBodegaHasta){
-      this.errorBodegaDestino="La Bodega destino es requerida";
-      console.log('bodega');
-      ms= false;
+    if(!this.ms.CodArticulo){
+      this.show("Artículo Requerido!!");
+      return false;
     }
-    if(!this.validarUbicacion()){
-      console.log('ubicacion');
-      ms= false;
+    if(!this.ms.CodBodegaDesde){
+      this.show("Bodega de origen Requerida!!");
+      return false;
+    } 
+    if(!this.ms.UbicacionDesde){
+      this.show("Ubicacion de origen Requerida!!");
+      return false;
     }
-    if(!ms)
-      this.show("Existen campos por validar!!");
-    return ms;
+    if(!this.ms.UbicacionesCantidadHasta || this.ms.UbicacionesCantidadHasta.length==0){
+      this.show("Debe registrar la(s) ubicacion(es) de destino!!");
+      return false;
+    }
+    return true;
   }
   validarUbicacion(){
-    if(this.ms && !this.ms.UbicacionHasta){
+    const ubicacionHasta=this.currentUbicacionCantidadHasta.Ubicacion;
+    if(!ubicacionHasta){
       this.errorUbicacionDestino="La ubicación destino es requerida";
       return false;
     }
-    if(!this.existeUbicacion(this.ms.UbicacionHasta)){
+    if(!this.existeUbicacion(ubicacionHasta)){
       this.errorUbicacionDestino="La ubicación registrada no existe en SAP";
       return false;
     }
-    if(this.ubicacionCantidadDesde){
-      if(this.ubicacionCantidadDesde.Ubicacion == this.ms.UbicacionHasta){
-        this.errorUbicacionDestino="La ubicación destino no puede ser igual a la de origen!!";
-        return false;
-      }
-      
+    if(this.ubicacionCantidadDesde.Ubicacion == ubicacionHasta){
+      this.errorUbicacionDestino="La ubicación destino no puede ser igual a la de origen!!";
+      return false;
     }
-    
     return true;
   }
   existeUbicacion(ubicacion){
@@ -199,21 +235,18 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       this.ms.CodBodegaDesde=matriz[0];
     this.ms.UbicacionDesde=uc.Ubicacion;
   }
-  deleteLote(){
-    console.log("delete lote");
+  clearLote(){
     this.ms={};
     this.ubicacionesYDetArticulo={};
   }
   transferir(){
-    console.log(this.ms);
     if(!this.valid()){
       return;
     }
-    let ms2=this.translateToServer(this.ms);
-    
-    console.log(ms2);
+    this.ms.Responsable=this.userService.currentUser.Nombre;
+    console.log(this.ms);
     this.transfiriendo=true;
-    this.bodegaService.transferirEntreUbicaciones(ms2).subscribe(me=>{
+    this.bodegaService.transferirEntreUbicaciones(this.ms).subscribe(me=>{
       this.transfiriendo=false;
       if(me){ 
         if(me.Error){
@@ -222,32 +255,11 @@ export class MoverArticuloPage extends BasePage implements OnInit {
           this.show("Transferencia Exitosa ver en SAP registro TS Num: "+me.DocNum);
           this.ms={};
           this.ubicacionCantidadDesde={};
+          this.ubicacionesYDetArticulo={};
         }
       }else{
         this.show("ups... algo salió mal");
       }
     });
   }
-  translateToServer(me){
-    let ms:any={};
-    ms.CodBodegaDesde=me.CodBodegaDesde;
-    ms.CodBodegaHasta=me.CodBodegaHasta;
-    ms.UbicacionHasta=me.UbicacionHasta;
-    ms.Responsable=this.userService.currentUser.Nombre;
-    ms.Lineas=[];
-    let linea:any={};
-    linea.CodArticulo=this.ubicacionesYDetArticulo.CodArticulo;
-    linea.Lotes=[];
-    let lote:any={};
-    lote.Lote=me.LoteArticulo;
-    lote.UbicacionesCantidadDesde=[];
-    let ucd:any={};
-    ucd.Ubicacion=me.UbicacionDesde;
-    ucd.Cantidad=me.CantMover;
-    lote.UbicacionesCantidadDesde.push(ucd);
-    linea.Lotes.push(lote);
-    ms.Lineas.push(linea);
-    return ms;
-  }
-  
 }

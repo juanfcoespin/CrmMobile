@@ -2,7 +2,7 @@
   <ion-item>
     <ion-label position="floating">QR Articulo:</ion-label>
     <ion-input [(ngModel)]="ms.Lote" (ionChange)="loteArticuloChange($event)"></ion-input>
-    <ion-button slot="end" *ngIf="ms.Lote" (click)="deleteLote()">
+    <ion-button slot="end" *ngIf="ms.Lote" (click)="clearLote()">
       <ion-icon name="trash-outline"></ion-icon>
     </ion-button>
   </ion-item>
@@ -43,13 +43,16 @@
     <ion-item>
       <ion-label position="floating">Ubicación Destino:</ion-label>
       <ion-input [(ngModel)]="currentUbicacionCantidadHasta.Ubicacion" (ionChange)="ubicacionDestinoChange($event)"></ion-input>
+      <ion-button slot="end" *ngIf="ms.Lote" (click)="clearUbicacionHasta()">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
       <span class="error" *ngIf="errorUbicacionDestino">
         * {{errorUbicacionDestino}}
       </span>
     </ion-item>
     <ion-item>
       <ion-label position="floating">Cant. a mover</ion-label>
-      <ion-input type="number" [(ngModel)]="currentUbicacionCantidadHasta.Cantidad" (ionChange)="cantidadChange($event)"></ion-input>
+      <ion-input type="number" [(ngModel)]="currentUbicacionCantidadHasta.Cantidad"></ion-input>
       <span class="error" *ngIf="errorCant">
         * {{errorCant}}
       </span>
@@ -58,7 +61,7 @@
     <ion-list style="text-align: center;" *ngIf="currentUbicacionCantidadHasta">
       <ion-button fill="clear" *ngIf="!this.editingUbicacionCantidadHasta" (click)="guardarUbicacionCantidadHasta();" >Agregar</ion-button>
       <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="guardarUbicacionCantidadHasta();" >Aceptar</ion-button>
-      <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="cancelarUbicacionCantidadHasta();" >Cancelar</ion-button>
+      <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="cancelEditUbicacionCantHasta();" >Cancelar</ion-button>
     </ion-list>
     <div class="tablaResumen" *ngIf="this.ms.UbicacionesCantidadHasta">
       <table  align="center">
