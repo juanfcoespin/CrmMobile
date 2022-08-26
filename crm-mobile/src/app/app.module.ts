@@ -38,10 +38,12 @@ import { ConfigVendorPageModule } from './pages/configPages/config-vendor/config
 import { SyncCatalogsPageModule } from './pages/configPages/sync-catalogs/sync-catalogs.module';
 import { BodegaServices } from './services/bodegaServices';
 import { Printer } from '@awesome-cordova-plugins/printer/ngx';
+
 import { QRCodeModule } from 'angularx-qrcode';
 import { PrintServices } from './services/printServices';
 import { SafePipe } from './pipes/safePipe';
 import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx';
+
 
 @NgModule({
   declarations: [AppComponent, HeaderComponent, SafePipe],
@@ -87,9 +89,10 @@ import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx
     ReaccionServices,
     LoginServices,
     BodegaServices,
-    Printer,
     PrintServices,
-    LocationAccuracy
+    LocationAccuracy,
+    Printer,
+    
   ],
   bootstrap: [AppComponent]
 })

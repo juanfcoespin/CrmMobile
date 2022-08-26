@@ -82,10 +82,6 @@ export class LoginPage extends BasePage implements OnInit {
     });
   }
   ngOnInit() { }
-  ionViewWillEnter(){
-    //set autofocus on ionInput "inputPin"
-    setTimeout(() => this.inputPin.setFocus(), 300);
-  }
   // se valida con el pin guardado en caché
   async login(){
     let call=this.storageService.onValueArrived().subscribe(cachePin=>{

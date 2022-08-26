@@ -13,6 +13,7 @@ export class ListadoEMPage extends BasePage implements OnInit {
   proveedores: any[]=[];
   entradas: any[]=[];
   cargandoEM: boolean=false;
+  cargandoProveedores: boolean=false;
   constructor(ac:AlertController, private catalogService: CatalogServices, private bodegaService: BodegaServices) {
     super(ac);
     this.setCatalog();
@@ -27,7 +28,9 @@ export class ListadoEMPage extends BasePage implements OnInit {
   ngOnInit() {
   }
   setCatalog(){
+    this.cargandoProveedores=true;
     this.proveedores=this.catalogService.getCatalogByName('catalogProveedoresEM');
+    this.cargandoProveedores=false;
   }
   onProveedorSelected(e, searchProveedores){
     this.entradas=[];
@@ -41,7 +44,6 @@ export class ListadoEMPage extends BasePage implements OnInit {
           return;
         }
         this.entradas=me.EntradasMercancia;
-        console.log(this.entradas);
       },error=>{
         this.cargandoEM=false;
         if(error && error.message)
