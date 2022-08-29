@@ -77,13 +77,6 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   }
   printQr(){
     const printArea=document.getElementById(this.idComponent).innerHTML;
-    let printHandler = document.createElement('div');
-    printHandler.innerHTML=printArea;
-    toJpeg(printHandler).then(base64Img=>{
-      let imgSrc= "data:image/jpeg;base64,"+base64Img;
-      const html="<img src='"+imgSrc+"'/>";
-      console.log(html);
-      this.printer.print(html);
-    })
+    this.printer.print(printArea,this.printerOption);
   }
 }

@@ -3,10 +3,10 @@
 </ion-list>
 <div id="{{idComponent}}" style="padding-top: 15px;">
   <div style="padding-bottom: 10px;" *ngFor="let numBulto of bultos">
-    <table align="center" width="300" cellpadding="0" cellspacing="0">
+    <table align="center" cellpadding="0" cellspacing="0">
       <tr>
-        <td>
-          <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" errorCorrectionLevel="M"></qrcode>
+        <td align="right">
+          <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" width="90" errorCorrectionLevel="M"></qrcode>
         </td>
         <td style="padding-left: 10px; font-size: 8px; 
           border-top: solid 1px #000; border-bottom: solid 1px #000; border-right: solid 1px #000">
