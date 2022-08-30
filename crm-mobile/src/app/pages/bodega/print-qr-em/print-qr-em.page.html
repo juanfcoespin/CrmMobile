@@ -1,41 +1,49 @@
 <ion-list style="text-align:center">
-  <ion-button (click)="printQr()">Imprimir QR(s)</ion-button>
+  <ion-button expand="block" (click)="printQr()" *ngIf="!cargandoVistaPrevia">Imprimir QR(s)</ion-button>
+  <ion-button expand="block" disabled *ngIf="cargandoVistaPrevia">
+    <ion-spinner  name="crescent"></ion-spinner> Cargando Vista Previa...
+  </ion-button>
 </ion-list>
 <div id="{{idComponent}}" style="padding-top: 15px;">
-  <div style="padding-bottom: 10px;" *ngFor="let numBulto of bultos">
-    <table align="center" cellpadding="0" cellspacing="0">
+  <div style="padding-bottom:10px" *ngFor="let numBulto of bultos">
+    <table cellpadding="0" cellspacing="0">
       <tr>
-        <td align="right">
+        <td>
           <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" width="90" errorCorrectionLevel="M"></qrcode>
         </td>
-        <td style="padding-left: 10px; font-size: 8px; 
-          border-top: solid 1px #000; border-bottom: solid 1px #000; border-right: solid 1px #000">
-          <table cellpadding="0" cellspacing="0">
-            <tr>
-              <td colspan="2" align="center">{{data.Articulo}}</td>
-            </tr>
-            <tr>
-              <td colspan="2"><b>Fabricante</b></td>
-            </tr>
-            <tr>
-              <td colspan="2">{{data.Fabricante}}</td>
-            </tr>
-            <tr>
-              <td><b>CodArticulo</b>: {{data.CodArticulo}}</td>
-              <td width="100"><b>Lote</b>: {{data.Lote}}</td>
-            </tr>
-            <tr>
-              <td><b>Cant.</b>: {{data.Cantidad}}</td>
-              <td><b>FFab</b>: {{data.FechaFabricacion}}</td>
-            </tr>
-            <tr>
-              <td><b>FVen</b>: {{data.FechaVencimiento}}</td>
-              <td><b>FRetest</b>: {{data.FechaRetest}}</td>
-            </tr>
-            <tr>
-              <td colspan="2"><b>Bultos</b>: {{numBulto}} de {{data.Bultos}}</td>
-            </tr>
-          </table>
+        <td id="image-section{{idComponent}}_{{numBulto}}">
+          <div style="padding: 10px; border:solid 1px #000000">
+            <table cellpadding="0" cellspacing="0">
+              <tr>
+                <td colspan="2" align="center">{{data.Articulo}}</td>
+              </tr>
+              <tr>
+                <td colspan="2"><b>Fabricante</b></td>
+              </tr>
+              <tr>
+                <td colspan="2">{{data.Fabricante}}</td>
+              </tr>
+              <tr>
+                <td><b>CodArticulo</b>: {{data.CodArticulo}}</td>
+                <td width="100"><b>Lote</b>: {{data.Lote}}</td>
+              </tr>
+              <tr>
+                <td><b>Cant.</b>: {{data.Cantidad}}</td>
+                <td><b>FFab</b>: {{data.FechaFabricacion}}</td>
+              </tr>
+              <tr>
+                <td><b>FVen</b>: {{data.FechaVencimiento}}</td>
+                <td><b>FRetest</b>: {{data.FechaRetest}}</td>
+              </tr>
+              <tr>
+                <td colspan="2"><b>Bultos</b>: {{numBulto}} de {{data.Bultos}}</td>
+              </tr>
+            </table>
+          </div>
+          
+        </td>
+        <td id="target{{idComponent}}_{{numBulto}}">
+
         </td>
       </tr>
     </table>

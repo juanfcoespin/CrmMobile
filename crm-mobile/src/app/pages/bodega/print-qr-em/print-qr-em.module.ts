@@ -5,6 +5,8 @@ import { IonicModule } from '@ionic/angular';
 import { PrintQrEMPageRoutingModule } from './print-qr-em-routing.module';
 import { PrintQrEMPage } from './print-qr-em.page';
 import { QRCodeModule } from 'angularx-qrcode';
+import { LoadingModule } from 'src/app/components/loading/loading.module';
+import { LoadingComponent } from 'src/app/components/loading/loading.component';
 
 @NgModule({
   imports: [

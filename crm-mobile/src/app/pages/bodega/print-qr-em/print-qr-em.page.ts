@@ -1,11 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { PDFGenerator} from '@awesome-cordova-plugins/pdf-generator';
 import { Printer, PrintOptions } from '@awesome-cordova-plugins/printer/ngx';
-import { AlertController } from '@ionic/angular';
+import { AlertController, AngularDelegate } from '@ionic/angular';
 import { ConfigUtils } from 'src/app/utils/configUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { BasePage } from '../../basePage';
-import { toPng, toJpeg, toBlob, toPixelData, toSvg } from 'html-to-image';
+import html2canvas from 'html2canvas';
 
 
 @Component({
@@ -20,14 +19,12 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   bultos: any[]=[];
   idComponent: string;
   stringData: string=null;
-  
+  cargandoVistaPrevia: boolean=false;
   
   constructor(ac: AlertController, private printer: Printer) {
     super(ac);
     this.idComponent=StringUtils.getUnicKey();
     this.setPrinterOption();   
-    console.log(this.data);
-    
   }
 
   setPrinterOption(){
@@ -45,6 +42,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
     };
     
   }
+  
   ngOnInit() {
     if(this.data){
       if(this.data.Lote){
@@ -57,25 +55,22 @@ export class PrintQrEMPage extends BasePage implements OnInit {
       }
     }
   }
-  printQr2(){
-    const printArea=document.getElementById(this.idComponent).innerHTML;
-    let printHandler = document.createElement('div');
-    printHandler.innerHTML=printArea;
-    printHandler.style.font='size: 8px';
-    /*PDFGenerator.fromData(printArea, options).then(base64String =>{
-      console.log(base64String);
-      //this.printer.print('base64://'+base64String);
-      //this.printer.print("base64://"+base64String.split('base64,')[1])
-    }).catch(err=>this.show(err));*/
-    //console.log(printArea);
-    let html="<div style='font: size: 6 px'>hola</div>";
-    html+="<div style='font: size: 8 px'>hola2</div>";
-    html+="<div style='font: size: 10 px'>hola3</div>";
-    //this.printer.print(html, this.printerOption);
-    this.printer.print(html);
-    
+  async generateImageDataQr(){
+    for(let numBulto of this.bultos){
+      var node=document.getElementById('image-section'+this.idComponent+'_'+numBulto);
+      var canvas= await html2canvas(node); 
+      //html2canvas(node).then(canvas=>{
+        var target=document.getElementById('target'+this.idComponent+'_'+numBulto);
+        target.append(canvas);
+        node.style.display='none';
+        console.log(target);
+      //});
+    }
   }
-  printQr(){
+  async printQr(){
+    this.cargandoVistaPrevia=true;
+    await this.generateImageDataQr();
+    this.cargandoVistaPrevia=false;
     const printArea=document.getElementById(this.idComponent).innerHTML;
     this.printer.print(printArea,this.printerOption);
   }
