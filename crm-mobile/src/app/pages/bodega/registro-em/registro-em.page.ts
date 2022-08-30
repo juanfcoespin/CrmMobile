@@ -34,6 +34,11 @@ export class RegistroEMPage extends BasePage implements OnInit {
       private headerService: HeaderServices, private bodegaService: BodegaServices,
       private catalogService: CatalogServices, private route: Router) {
     super(ac);
+    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='catalogProveedoresEM'){
+        this.sincronizarCatalogo('catalogProveedores'); //en la pagina del listado de proveedores con pedidos, se actualiza
+      }
+    });
     this.headerService.onPageChanged().subscribe(pageUrl=>{
       if(pageUrl=='/tabs/registroEm'){
         this.iniciarPedido();
@@ -233,8 +238,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
     }
     return false;
   }
-  sincronizarCatalogoProveedores(){
-    const catalogName='catalogProveedoresConPedidos';
+  sincronizarCatalogo(catalogName){
     this.catalogService.syncCatalog(catalogName, [catalogName]);
   }
   registrarEnSap(){
@@ -252,7 +256,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
         else{
           this.pedido=me;
           this.bodegaService.entradaMercanciaCompraSave.next(this.tieneCantidadesPendientes()); //para que se actualice los pedidos y proveedores en la pagina anterior
-          this.sincronizarCatalogoProveedores();
+          this.sincronizarCatalogo('catalogProveedoresEM');
           this.show("Se Ingresó la mercancía en SAP correctamente con el numero: "+me.DocNumEntradaMercancia);
           this.pedidoGuardado=true;  
           this.editingAL=false;
