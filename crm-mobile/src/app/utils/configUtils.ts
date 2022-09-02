@@ -4,7 +4,7 @@ import conf from '../../assets/configTest';
 
 export class ConfigUtils {
     static urlConsultaLoteArticulo:string = 'http://app.jbp.com.ec/getInfoLote/';
-    static urlConsultaUbicacion:string = 'http://app.jbp.com.ec/consultaubicacion/';
+    static urlConsultaUbicacion:string = 'http://app.jbp.com.ec/consultaUbicacion?ubicacion=';
     static getUrlFromEndPointName(endPointName){
         let endPoints= conf.filter(c=>c.name=='urlWebServices').shift();
         if(endPoints){
