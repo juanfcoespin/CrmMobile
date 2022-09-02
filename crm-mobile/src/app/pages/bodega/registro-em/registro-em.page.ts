@@ -49,6 +49,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   }
   iniciarPedido(){
     this.pedido=BodegaServices.currentPedido;
+    console.log(this.pedido);
     
     this.pedido.Lineas.forEach(l => {
       l.id=StringUtils.getUnicKey();

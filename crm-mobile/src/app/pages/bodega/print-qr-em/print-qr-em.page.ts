@@ -30,6 +30,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
     super(ac);
     this.idComponent=StringUtils.getUnicKey();
     this.setPrinterOption();   
+    
   }
 
   setPrinterOption(){
@@ -41,6 +42,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   
   ngOnInit() {
     if(this.data){
+      console.log(this.data);
       if(this.data.Lote){
         this.stringData=ConfigUtils.urlConsultaLoteArticulo + this.data.Lote;
       } 

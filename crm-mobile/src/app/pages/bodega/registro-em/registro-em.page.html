@@ -21,10 +21,10 @@
       </ion-item>
       <ion-list slot="content" class="contenedorPedido" >
         <ion-item>
-          <b>Cantidad Pedida:</b>{{l.CantidadPedido}}
+          <b>Cantidad Pedida ({{l.UnidadMedida}}):</b>{{l.CantidadPedido}}
         </ion-item>
         <ion-item>
-          <b>Cantidad Pendiente:</b>{{l.CantidadPendiente}}
+          <b>Cantidad Pendiente ({{l.UnidadMedida}}):</b>{{l.CantidadPendiente}}
         </ion-item>
         <ion-item-divider color="tertiary">Info Lote(s) (1 ó +):</ion-item-divider>
         
@@ -39,7 +39,7 @@
         </ion-item>
         <span class="error" *ngIf="errorLoteFabricante">{{errorLoteFabricante}}</span>
         <ion-item>
-          <ion-label position="floating">Cantidad (*):</ion-label>
+          <ion-label position="floating">Cantidad ({{l.UnidadMedida}}):</ion-label>
           <ion-input type="number" [(ngModel)]="asignacionLote.Cantidad" (ionChange)="cantidadChange($event, l, acArticulos.value)"></ion-input>
         </ion-item>
         <span class="error" *ngIf="errorCantidad">{{errorCantidad}}</span>

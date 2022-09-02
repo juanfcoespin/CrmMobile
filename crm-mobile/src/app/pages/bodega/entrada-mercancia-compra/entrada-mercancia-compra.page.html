@@ -20,8 +20,8 @@
               <tr *ngFor="let linea of pedido.Lineas">
                 <td>{{linea.CodArticulo}}</td>
                 <td>{{linea.Articulo}}</td>
-                <td>{{linea.CantidadPedido}}</td>
-                <td align="right">{{linea.CantidadPendiente}}</td>
+                <td>{{linea.CantidadPedido}}({{linea.UnidadMedida}})</td>
+                <td align="right">{{linea.CantidadPendiente}}({{linea.UnidadMedida}})</td>
               </tr>
             </tbody>
           </table>
