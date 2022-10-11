@@ -24,13 +24,13 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   stringData: string=null;
   cargandoVistaPrevia: boolean=false;
   textoBtn:string='Imprimir QR(s)';
-  altoEtiqueta: number=95;
+  altoEtiqueta:number;
   
   constructor(ac: AlertController, private printer: Printer) {
     super(ac);
     this.idComponent=StringUtils.getUnicKey();
     this.setPrinterOption();   
-    
+    this.altoEtiqueta=ConfigUtils.altoEtiqueta;
   }
 
   setPrinterOption(){

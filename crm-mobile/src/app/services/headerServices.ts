@@ -53,13 +53,16 @@ export class HeaderServices{
             break;
           case '/tabs/listadoEm':
             title="Imprimir Etiqueta";
-            subTitle="Entrada de Mercancía Por Proveedor";
+            subTitle="Entradas de Mercancía con stock por Proveedor";
             break;
           case '/tabs/moverArticulos':
             title="Mover Articulos";
             subTitle="Dentro de la bodega";
             break;
-            
+          case '/tabs/pickingProduccion':
+            title="Picking Producción";
+            subTitle="Materia Prima - Material de Empaque";
+            break;
         }
         this.pageChange.next(pageUrl);
         let ms= {titulo: title, subtitulo: subTitle};

@@ -72,6 +72,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/bodega/mover-articulo/mover-articulo-routing.module').then(m => m.MoverArticuloPageRoutingModule)
       },
       {
+        path: 'pickingProduccion',
+        loadChildren: () => import('../pages/bodega/picking-produccion/picking-produccion-routing.module').then(m => m.PickingProduccionPageRoutingModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'

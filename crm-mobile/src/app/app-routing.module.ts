@@ -93,6 +93,10 @@ const routes: Routes = [
   {
     path: 'mover-articulo',
     loadChildren: () => import('./pages/bodega/mover-articulo/mover-articulo.module').then( m => m.MoverArticuloPageModule)
+  },
+  {
+    path: 'picking-produccion',
+    loadChildren: () => import('./pages/bodega/picking-produccion/picking-produccion.module').then( m => m.PickingProduccionPageModule)
   }
 
 ];

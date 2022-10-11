@@ -47,8 +47,9 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', visible: verFarmacoVigilancia},
       {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: verBodega},
       {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: verBodega},
-      {name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega', icon:'move-outline', visible: verBodega}
-    ];
+      {name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega', icon:'move-outline', visible: verBodega},
+      {name: 'Picking Producción', description: 'Picking de Materia Prima y material de empaque para producción', icon:'cart', visible: verBodega}
+    ]
   }
   logLogin(verVentas, verFarmacoVigilancia, verBodega){
     if(verVentas && !verFarmacoVigilancia && !verBodega){
@@ -96,6 +97,10 @@ export class HomePage extends BasePage implements OnInit {
       case 'Mover Articulos':
         path='tabs/moverArticulos';
         break;
+      case 'Picking Producción':
+          path='tabs/pickingProduccion';
+          break;
+        
     }
     this.route.navigateByUrl(path);
   }
