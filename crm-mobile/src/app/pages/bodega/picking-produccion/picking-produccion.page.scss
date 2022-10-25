@@ -1,0 +1,40 @@
+.leyenda{
+    font-size: 12px;
+    color: rgb(0, 76, 255);
+}
+.tablaResumen{
+    padding-top:20px;
+    padding-bottom:10px;
+}
+.tablaResumen table{
+    padding-top: 20px;
+    border-bottom: solid 1px rgb(204, 200, 200);
+    border-right: solid 1px rgb(204, 200, 200);
+}
+.tablaResumen caption{
+    font-weight: bold;
+    font-size: 12px;
+    color: rgb(49, 49, 49);
+}
+
+.tablaResumen thead{
+    font-size: 10px;
+    border-top: solid 1px rgb(204, 200, 200);
+}
+.tablaResumen tr{
+    font-size: 10px;
+    border-top: solid 1px rgb(204, 200, 200);
+}
+
+.tablaResumen th{
+    padding-left: 5px;
+    padding-right: 5px;
+    border-left: solid 1px rgb(204, 200, 200);
+    background-color: rgb(49, 49, 49);
+    color: #fff;
+}
+.tablaResumen td{
+    padding-left: 5px;
+    padding-right: 5px;
+    border-left: solid 1px rgb(204, 200, 200);
+}

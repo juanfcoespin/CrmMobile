@@ -70,6 +70,10 @@ const conf=[
                 "endPointName": "transferenciaStock",
                 "url": "http://test.jbp.com.ec/api/tsUbicaciones"
             },
+            {
+                "endPointName": "solicitudTransferencia",
+                "url": "http://test.jbp.com.ec/api/st"
+            },
         ]
     }
 ]

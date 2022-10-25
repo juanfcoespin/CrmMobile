@@ -43,6 +43,7 @@ import { QRCodeModule } from 'angularx-qrcode';
 import { PrintServices } from './services/printServices';
 import { SafePipe } from './pipes/safePipe';
 import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx';
+import { SolicitudTrasladoServices } from './services/solicitudTrasladoService';
 
 
 @NgModule({
@@ -87,6 +88,7 @@ import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx
     ObjectUtils,
     CarteraServices,
     ReaccionServices,
+    SolicitudTrasladoServices,
     LoginServices,
     BodegaServices,
     PrintServices,

@@ -1,1 +1,51 @@
-pi prod
+<ion-content>
+    <ion-item>
+        <table>
+            <tr>
+                <td class="leyenda"><b>ST:</b> Solicitudes de Transferencia</td>
+            </tr>
+            <tr>
+                <td class="leyenda"><b>OF:</b> Orden de Fabricación</td>
+            </tr>
+        </table>
+        <br>
+    </ion-item>
+    <ion-button expand="block" *ngIf="!procesando" (click)="getSt_OfLiberadas()">
+        Traer ST de OF liberadas
+    </ion-button>
+    <ion-button expand="block"  disabled *ngIf="procesando">
+      <ion-spinner  name="crescent"></ion-spinner> Procesando ...
+    </ion-button>
+    <ion-item *ngIf="this.numSts>0">
+        <b>{{this.numSts}}</b> &nbsp;Solicitudes Encontradas
+    </ion-item>
+    <ion-accordion-group *ngIf="this.numSts>0">
+        <ion-accordion *ngFor="let st of this.sts" [value]="st.NumST">
+            <ion-item slot="header">
+                <ion-label>
+                  <h3>{{st.Articulo}}</h3>
+                  <p>Cant. Planif.: {{st.CantidadPlanificada}} {{st.UnidadMedida}}</p>
+                  <p>Num OF.: {{st.NumOF}} Num ST.: {{st.NumST}} </p>
+                  <p>Fecha Inicio.: {{st.FechaInicioOf}}</p>
+                </ion-label>
+              </ion-item>
+            <div slot="content" class="tablaResumen">
+                <table align="center">
+                    <caption>Componentes</caption>
+                    <thead>
+                        <th>Cod</th>
+                        <th>Componente</th>
+                        <th>Cant</th>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let c of st.Componentes">
+                            <td>{{c.CodArticulo}}</td>
+                            <td>{{c.Articulo}}</td>
+                            <td>{{c.CantidadTotal}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </ion-accordion>
+    </ion-accordion-group>
+</ion-content>

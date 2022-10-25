@@ -70,6 +70,10 @@ const conf=[
                 "endPointName": "transferenciaStock",
                 "url": "http://localhost:53628/api/tsUbicaciones"
             },
+            {
+                "endPointName": "solicitudTransferencia",
+                "url": "http://localhost:53628/api/st"
+            },
         ]
     }
 ]
