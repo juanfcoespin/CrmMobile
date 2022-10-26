@@ -15,7 +15,7 @@ import { Subscriber, Subscription } from 'rxjs';
   styleUrls: ['./login.page.scss'],
 })
 export class LoginPage extends BasePage implements OnInit {
-  hide:boolean=false;
+  hide:boolean=true;
   pin:number;
   catalogMessage: string='Preparando Sincronización de catálogos';
   busy:boolean=false;

@@ -28,7 +28,7 @@
                   <p>Num OF.: {{st.NumOF}} Num ST.: {{st.NumST}} </p>
                   <p>Fecha Inicio.: {{st.FechaInicioOf}}</p>
                 </ion-label>
-              </ion-item>
+            </ion-item>
             <div slot="content" class="tablaResumen">
                 <table align="center">
                     <caption>Componentes</caption>
@@ -41,10 +41,14 @@
                         <tr *ngFor="let c of st.Componentes">
                             <td>{{c.CodArticulo}}</td>
                             <td>{{c.Articulo}}</td>
-                            <td>{{c.CantidadTotal}}</td>
+                            <td>{{c.Cantidad}} {{c.UnidadMedida}}</td>
                         </tr>
                     </tbody>
                 </table>
+                <ion-button fill="outline" *ngIf="!procesando" (click)="procesarPicking(st)">
+                    <ion-icon slot="start" name="cart-outline"></ion-icon>
+                    Procesar Picking
+                </ion-button>
             </div>
         </ion-accordion>
     </ion-accordion-group>

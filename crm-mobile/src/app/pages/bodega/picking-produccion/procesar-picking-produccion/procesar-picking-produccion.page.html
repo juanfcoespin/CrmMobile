@@ -1,0 +1,14 @@
+<ion-content>
+  <app-loading [show]="cargandoLotes" text="Cargando Lotes ..."></app-loading>
+  <ion-item>{{st.Articulo}}</ion-item>
+  <ion-item>Num ST: {{st.NumST}}</ion-item>
+  <ion-item>Num OF: {{st.NumOF}}</ion-item>
+  <ion-item>
+    <ion-label>
+      <h3>{{st.Articulo}}</h3>
+      <p>Cant. Planif.: {{st.CantidadPlanificada}} {{st.UnidadMedida}}</p>
+      <p>Num OF.: {{st.NumOF}} Num ST.: {{st.NumST}} </p>
+      <p>Fecha Inicio.: {{st.FechaInicioOf}}</p>
+    </ion-label>
+</ion-item>
+</ion-content>

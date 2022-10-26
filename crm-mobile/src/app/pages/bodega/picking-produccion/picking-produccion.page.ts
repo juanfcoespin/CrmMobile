@@ -1,18 +1,23 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { AlertController } from '@ionic/angular';
 import { SolicitudTrasladoServices } from 'src/app/services/solicitudTrasladoService';
+import { BasePage } from '../../basePage';
 
 @Component({
   selector: 'app-picking-produccion',
   templateUrl: './picking-produccion.page.html',
   styleUrls: ['./picking-produccion.page.scss'],
 })
-export class PickingProduccionPage implements OnInit {
+export class PickingProduccionPage extends BasePage implements OnInit {
 
   procesando: boolean=false;
   sts: any[];
   numSts: number=0;
 
-  constructor(private stService: SolicitudTrasladoServices) { }
+  constructor(ac:AlertController, private stService: SolicitudTrasladoServices, private route: Router) {
+    super(ac);
+   }
 
   ngOnInit() {
   }
@@ -21,12 +26,20 @@ export class PickingProduccionPage implements OnInit {
     this.numSts=0;
     this.procesando=true;
     this.stService.getSts_OfLiberadas().subscribe(sts=>{
-      console.log(sts);
       this.sts=sts;
       this.numSts=this.sts.length;
       this.procesando=false;
+    }, error=>{
+      if(error){
+        console.log(error);
+        this.show(error.message);
+        this.procesando=false;
+      }
     })
-
+  }
+  procesarPicking(st){
+    SolicitudTrasladoServices.currentST=st;
+    this.route.navigateByUrl('tabs/procesarPickingProduccion');
   }
 
 }

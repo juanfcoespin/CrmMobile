@@ -63,6 +63,10 @@ export class HeaderServices{
             title="Picking Producción";
             subTitle="Materia Prima - Material de Empaque";
             break;
+          case '/tabs/procesarPickingProduccion':
+            title="Procesar Picking";
+            subTitle="Producción";
+            break;
         }
         this.pageChange.next(pageUrl);
         let ms= {titulo: title, subtitulo: subTitle};

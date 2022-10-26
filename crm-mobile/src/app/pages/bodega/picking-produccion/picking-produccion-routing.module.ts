@@ -7,6 +7,10 @@ const routes: Routes = [
   {
     path: '',
     component: PickingProduccionPage
+  },
+  {
+    path: 'procesar-picking-produccion',
+    loadChildren: () => import('./procesar-picking-produccion/procesar-picking-produccion.module').then( m => m.ProcesarPickingProduccionPageModule)
   }
 ];
 

@@ -1,0 +1,45 @@
+import { Component, OnInit } from '@angular/core';
+import { AlertController } from '@ionic/angular';
+import { isThisSecond } from 'date-fns';
+import { BasePage } from 'src/app/pages/basePage';
+import { HeaderServices } from 'src/app/services/headerServices';
+import { SolicitudTrasladoServices } from 'src/app/services/solicitudTrasladoService';
+
+@Component({
+  selector: 'app-procesar-picking-produccion',
+  templateUrl: './procesar-picking-produccion.page.html',
+  styleUrls: ['./procesar-picking-produccion.page.scss'],
+})
+export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
+  st:any={};
+  cargandoLotes: boolean=false;
+  constructor(ac:AlertController, headerService: HeaderServices, private stService:SolicitudTrasladoServices) {
+    super(ac);
+    headerService.onPageChanged().subscribe(title=>{
+      if(title=='/tabs/procesarPickingProduccion'){
+        this.st=SolicitudTrasladoServices.currentST;
+        this.cargarLotes();
+      }
+    })
+  }
+  ngOnInit() {}
+  cargarLotes(){
+    if(this.st.Id){
+      this.cargandoLotes=true;
+      this.stService.getComponetesConLotesById(this.st.Id).subscribe(componentes=>{
+        console.log(componentes);
+        this.st.Componentes=componentes;
+        console.log(this.st);
+        this.cargandoLotes=false;
+      }, error=>{
+        if(error){
+          console.log(error);
+          this.show(error.message);
+        }
+        this.cargandoLotes=false;
+      }
+      );
+    }
+
+  }
+}
