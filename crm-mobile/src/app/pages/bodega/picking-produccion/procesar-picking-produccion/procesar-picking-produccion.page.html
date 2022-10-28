@@ -7,5 +7,21 @@
       <p>Num OF.: {{st.NumOF}} Num ST.: {{st.NumST}} </p>
       <p>Fecha Inicio.: {{st.FechaInicioOf}}</p>
     </ion-label>
-</ion-item>
+  </ion-item>
+  <ion-list>
+    <ion-item-group>
+      <ion-item-divider>
+        <ion-label>
+          Componentes
+        </ion-label>
+      </ion-item-divider>
+      <ion-item *ngFor="let c of st.Componentes"> 
+        <ion-label>
+          <h4>{{c.Articulo}}</h4>  
+          <p *ngIf="c.Lote" style="color: green;">Lote: {{c.Lote}}</p>
+          <p>Cant: {{c.Cantidad}} {{c.UnidadMedida}}</p>
+        </ion-label>
+      </ion-item>
+    </ion-item-group> 
+  </ion-list>
 </ion-content>

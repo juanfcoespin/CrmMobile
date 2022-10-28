@@ -4,6 +4,7 @@ import { isThisSecond } from 'date-fns';
 import { BasePage } from 'src/app/pages/basePage';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { SolicitudTrasladoServices } from 'src/app/services/solicitudTrasladoService';
+import { ObjectUtils } from 'src/app/utils/objectUtils';
 
 @Component({
   selector: 'app-procesar-picking-produccion',
@@ -17,7 +18,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     super(ac);
     headerService.onPageChanged().subscribe(title=>{
       if(title=='/tabs/procesarPickingProduccion'){
-        this.st=SolicitudTrasladoServices.currentST;
+        this.st= ObjectUtils.getObjectCopy(SolicitudTrasladoServices.currentST);
         this.cargarLotes();
       }
     })
@@ -27,9 +28,11 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     if(this.st.Id){
       this.cargandoLotes=true;
       this.stService.getComponetesConLotesById(this.st.Id).subscribe(componentes=>{
-        console.log(componentes);
-        this.st.Componentes=componentes;
-        console.log(this.st);
+        if(componentes && componentes.length>0){ //solo si hay lotes se los carga
+          console.log(componentes);
+          this.st.Componentes=componentes;
+          console.log(this.st);
+        }
         this.cargandoLotes=false;
       }, error=>{
         if(error){
