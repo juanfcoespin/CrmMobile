@@ -20,7 +20,16 @@
           <h4>{{c.Articulo}}</h4>  
           <p *ngIf="c.Lote" style="color: green;">Lote: {{c.Lote}}</p>
           <p>Cant: {{c.Cantidad}} {{c.UnidadMedida}}</p>
+          <p>{{message}}</p>
         </ion-label>
+        <ion-button *ngIf="c.UnidadMedida!='Und'" (click)="fraccionar(c)" fill="outline" color="warning" slot="end">
+          <ion-icon name="color-fill-outline"></ion-icon>
+          Franccionar
+        </ion-button>
+        <ion-button *ngIf="c.UnidadMedida=='Und'" fill="outline" color="success" slot="end">
+          <ion-icon slot="start" name="cart-outline"></ion-icon>
+          Transferir
+        </ion-button>
       </ion-item>
     </ion-item-group> 
   </ion-list>

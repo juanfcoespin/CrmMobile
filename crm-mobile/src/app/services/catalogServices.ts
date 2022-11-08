@@ -178,8 +178,8 @@ export class CatalogServices{
             url+='/'+this.userService.currentUser.IdVendor;
         console.log(url);
         let call=this.http.get<any>(url).subscribe(catalog=>{
-          console.log(catalogName);
-          console.log(catalog);
+          //console.log(catalogName);
+          //console.log(catalog);
           call.unsubscribe();
           let call2=this.storageService.onObjSetted().subscribe(()=>{
             call2.unsubscribe();

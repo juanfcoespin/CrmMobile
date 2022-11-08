@@ -44,10 +44,12 @@ import { PrintServices } from './services/printServices';
 import { SafePipe } from './pipes/safePipe';
 import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx';
 import { SolicitudTrasladoServices } from './services/solicitudTrasladoService';
+import { PickingLoteComponent } from './pages/bodega/picking-produccion/procesar-picking-produccion/picking-lote/picking-lote.component';
+import { ProcesarPickingProduccionPageModule } from './pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion.module';
 
 
 @NgModule({
-  declarations: [AppComponent, HeaderComponent, SafePipe],
+  declarations: [AppComponent, HeaderComponent, SafePipe, PickingLoteComponent],
   entryComponents: [],
   imports: [
     BrowserModule, 

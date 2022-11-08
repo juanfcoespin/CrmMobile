@@ -1,0 +1,18 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button color="medium" (click)="cancel()">Cancel</ion-button>
+    </ion-buttons>
+    <ion-title>Welcome</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="confirm()">Confirm</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Cantidad Enviada</ion-label>
+    <ion-input type="number" [(ngModel)]="cantidad" placeholder="Cantidad Enviada"></ion-input>
+  </ion-item>
+  <ion-button (click)="check()">check</ion-button>
+</ion-content>

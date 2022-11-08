@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { AlertController } from '@ionic/angular';
+import { AlertController, ModalController } from '@ionic/angular';
 import { isThisSecond } from 'date-fns';
 import { BasePage } from 'src/app/pages/basePage';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { SolicitudTrasladoServices } from 'src/app/services/solicitudTrasladoService';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
+import { PickingLoteComponent } from './picking-lote/picking-lote.component';
 
 @Component({
   selector: 'app-procesar-picking-produccion',
@@ -13,8 +14,11 @@ import { ObjectUtils } from 'src/app/utils/objectUtils';
 })
 export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
   st:any={};
+  message = 'This modal example';
   cargandoLotes: boolean=false;
-  constructor(ac:AlertController, headerService: HeaderServices, private stService:SolicitudTrasladoServices) {
+  constructor(ac:AlertController, headerService: HeaderServices,
+    private modalCtrl: ModalController,
+    private stService:SolicitudTrasladoServices) {
     super(ac);
     headerService.onPageChanged().subscribe(title=>{
       if(title=='/tabs/procesarPickingProduccion'){
@@ -44,5 +48,21 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
       );
     }
 
+  }
+  async fraccionar(componente) {
+    const modal = await this.modalCtrl.create({
+      component: PickingLoteComponent,
+    });
+    modal.present();
+
+    const { data, role } = await modal.onWillDismiss();
+
+    if (role === 'confirm') {
+      this.message = 'Hello, ${data}!';
+      console.log(this.message);
+      console.log(data);
+      componente.cantEnviada = data;
+      console.log(componente);
+    }
   }
 }
