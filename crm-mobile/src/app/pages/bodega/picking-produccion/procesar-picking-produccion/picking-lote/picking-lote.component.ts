@@ -1,24 +1,44 @@
 import { Component } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { AlertController, ModalController } from '@ionic/angular';
+import { BasePage } from 'src/app/pages/basePage';
+import { PickingServices } from 'src/app/services/pickingServices';
 
 @Component({
   selector: 'app-picking-lote',
   templateUrl: './picking-lote.component.html',
   styleUrls: ['./picking-lote.component.scss'],
 })
-export class PickingLoteComponent{
+export class PickingLoteComponent extends BasePage{
   cantidad: number;
-  constructor(private modalCtrl: ModalController) { }
+  current:any;
+  constructor(ac:AlertController,private modalCtrl: ModalController) { 
+    super(ac);
+    this.current=PickingServices.currentComponent;
+    console.log(PickingServices.currentComponent);
+  }
 
   cancel() {
     return this.modalCtrl.dismiss(null, 'cancel');
   }
 
   confirm() {
-    console.log(this.cantidad);
-    return this.modalCtrl.dismiss(this.cantidad, 'confirm');
+    this.current.cantidadEnviada
+    if(this.valid())
+      return this.modalCtrl.dismiss(this.current, 'confirm');
   }
-  check(){
-    console.log(this.cantidad)
+  valid(){
+    if(this.current.Ubicacion!==this.current.ubicacionSeleccionada){
+      this.show("La ubicación seleccionada no corresponde con lo solicitado")
+      return false;
+    }
+    if(this.current.Lote!==this.current.loteSeleccionado){
+      this.show("El lote seleccionado no corresponde con lo solicitado")
+      return false;
+    }
+    if(!this.current.cantidadEnviada || this.current.cantidadEnviada<this.current.Cantidad){
+      this.show("La cantidad enviada no puede ser menor a la solicitada")
+      return false;
+    }
+    return true;
   }
 }

@@ -8,6 +8,9 @@
       <p>Fecha Inicio.: {{st.FechaInicioOf}}</p>
     </ion-label>
   </ion-item>
+  <div style="text-align: center;">
+    <ion-button [disabled]="true">Efectuar Transferencia</ion-button>
+  </div>
   <ion-list>
     <ion-item-group>
       <ion-item-divider>
@@ -15,18 +18,20 @@
           Componentes
         </ion-label>
       </ion-item-divider>
-      <ion-item *ngFor="let c of st.Componentes"> 
-        <ion-label>
+      <ion-item *ngFor="let c of st.Componentes" > 
+        <ion-label [ngClass]="{'component-bg-compleated' : c.cantidadEnviada}">
           <h4>{{c.Articulo}}</h4>  
+          <p>Cant. Requerida: {{c.Cantidad}} {{c.UnidadMedida}}</p>
           <p *ngIf="c.Lote" style="color: green;">Lote: {{c.Lote}}</p>
-          <p>Cant: {{c.Cantidad}} {{c.UnidadMedida}}</p>
-          <p>{{message}}</p>
+          <p *ngIf="c.Ubicaciones" style="color: rgb(0, 81, 128);">
+            Ubicaciones:<br>
+            <span *ngFor="let u of c.Ubicaciones">
+               <b>{{u.Ubicacion}}</b> ({{u.Cantidad}} {{c.UnidadMedida}}) <br>
+            </span>
+          </p>
+          <p style="color: black; font-weight: bold;" *ngIf="c.cantidadEnviada">Cant. Enviada: {{c.cantidadEnviada}} {{c.UnidadMedida}}</p>
         </ion-label>
-        <ion-button *ngIf="c.UnidadMedida!='Und'" (click)="fraccionar(c)" fill="outline" color="warning" slot="end">
-          <ion-icon name="color-fill-outline"></ion-icon>
-          Franccionar
-        </ion-button>
-        <ion-button *ngIf="c.UnidadMedida=='Und'" fill="outline" color="success" slot="end">
+        <ion-button  (click)="transferir(c)" fill="outline" color="success" slot="end">
           <ion-icon slot="start" name="cart-outline"></ion-icon>
           Transferir
         </ion-button>

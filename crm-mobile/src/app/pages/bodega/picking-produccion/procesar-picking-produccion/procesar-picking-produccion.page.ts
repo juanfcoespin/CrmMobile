@@ -3,6 +3,7 @@ import { AlertController, ModalController } from '@ionic/angular';
 import { isThisSecond } from 'date-fns';
 import { BasePage } from 'src/app/pages/basePage';
 import { HeaderServices } from 'src/app/services/headerServices';
+import { PickingServices } from 'src/app/services/pickingServices';
 import { SolicitudTrasladoServices } from 'src/app/services/solicitudTrasladoService';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { PickingLoteComponent } from './picking-lote/picking-lote.component';
@@ -14,7 +15,6 @@ import { PickingLoteComponent } from './picking-lote/picking-lote.component';
 })
 export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
   st:any={};
-  message = 'This modal example';
   cargandoLotes: boolean=false;
   constructor(ac:AlertController, headerService: HeaderServices,
     private modalCtrl: ModalController,
@@ -49,7 +49,8 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     }
 
   }
-  async fraccionar(componente) {
+  async transferir(componente) {
+    PickingServices.currentComponent=componente;
     const modal = await this.modalCtrl.create({
       component: PickingLoteComponent,
     });
@@ -58,10 +59,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     const { data, role } = await modal.onWillDismiss();
 
     if (role === 'confirm') {
-      this.message = 'Hello, ${data}!';
-      console.log(this.message);
-      console.log(data);
-      componente.cantEnviada = data;
+      componente=data;
       console.log(componente);
     }
   }

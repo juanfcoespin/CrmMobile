@@ -46,6 +46,7 @@ import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx
 import { SolicitudTrasladoServices } from './services/solicitudTrasladoService';
 import { PickingLoteComponent } from './pages/bodega/picking-produccion/procesar-picking-produccion/picking-lote/picking-lote.component';
 import { ProcesarPickingProduccionPageModule } from './pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion.module';
+import { PickingServices } from './services/pickingServices';
 
 
 @NgModule({
@@ -96,7 +97,7 @@ import { ProcesarPickingProduccionPageModule } from './pages/bodega/picking-prod
     PrintServices,
     LocationAccuracy,
     Printer,
-    
+    PickingServices,
   ],
   bootstrap: [AppComponent]
 })
