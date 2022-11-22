@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-button color="medium" (click)="cancel()">Cancelar</ion-button>
     </ion-buttons>
-    <ion-title>Welcome</ion-title>
+    <ion-title>Picking</ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="confirm()">Confirmar</ion-button>
     </ion-buttons>
@@ -12,7 +12,7 @@
 <ion-content class="ion-padding">
   <ion-list>
     <ion-item-group>
-      <ion-item-divider>
+      <ion-item-divider color="primary">
         <ion-label>
           Solicitado
         </ion-label>
@@ -22,29 +22,29 @@
           <h4>{{current.Articulo}}</h4>  
           <p *ngIf="current.Lote" style="color: green;">Lote: {{current.Lote}}</p>
           <p>Cant. Solicitada: {{current.Cantidad}} {{current.UnidadMedida}}</p>
-          <p *ngIf="c.Ubicaciones" style="color: rgb(0, 81, 128);">
-            Ubicaciones:<br>
-            <span *ngFor="let u of c.Ubicaciones">
-               <b>{{u.Ubicacion}}</b> ({{u.Cantidad}} {{c.UnidadMedida}}) <br>
+          <p *ngIf="current.Ubicaciones" style="color: rgb(0, 81, 128);">
+            Ubicaciones Disponibles:<br>
+            <span *ngFor="let u of current.Ubicaciones">
+               <b>{{u.Ubicacion}}</b> ({{u.Cantidad}} {{current.UnidadMedida}}) <br>
             </span>
           </p>
         </ion-label>
       </ion-item>
-      <ion-item-divider>
+      <ion-item-divider color="success">
         <ion-label>
           Enviado
         </ion-label>
       </ion-item-divider>
       <ion-item>
-        <ion-label position="stacked">Ubicación Seleccionada</ion-label>
+        <ion-label position="floating">Ubicación Seleccionada</ion-label>
         <ion-input [(ngModel)]="current.ubicacionSeleccionada" placeholder="Ubicación Seleccionada"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label position="stacked">Lote Seleccionado</ion-label>
+        <ion-label position="floating">Lote Seleccionado</ion-label>
         <ion-input [(ngModel)]="current.loteSeleccionado" placeholder="Lote Seleccionado"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label position="stacked">Cantidad Enviada</ion-label>
+        <ion-label position="floating">Cantidad Enviada</ion-label>
         <ion-input type="number" [(ngModel)]="current.cantidadEnviada" placeholder="Cantidad Enviada"></ion-input>
       </ion-item>
     </ion-item-group>

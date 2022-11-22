@@ -27,6 +27,7 @@ export class BodegaServices{
   getEMByProveedor(codProveedor){
     let url = ConfigUtils.getUrlFromEndPointName('bodega');
     url+='/getEMPorProveedor/'+codProveedor;
+    console.log(url);
     return this.http.get<any>(url);
   }
   guardarEntradaMercanciaPorCompra(pedido){

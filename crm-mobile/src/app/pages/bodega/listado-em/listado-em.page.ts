@@ -10,6 +10,7 @@ import { BasePage } from '../../basePage';
   styleUrls: ['./listado-em.page.scss'],
 })
 export class ListadoEMPage extends BasePage implements OnInit {
+  estado:string;
   proveedores: any[]=[];
   entradas: any[]=[];
   cargandoEM: boolean=false;

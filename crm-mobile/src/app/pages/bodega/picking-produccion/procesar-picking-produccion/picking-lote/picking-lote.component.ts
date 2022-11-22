@@ -27,8 +27,8 @@ export class PickingLoteComponent extends BasePage{
       return this.modalCtrl.dismiss(this.current, 'confirm');
   }
   valid(){
-    if(this.current.Ubicacion!==this.current.ubicacionSeleccionada){
-      this.show("La ubicación seleccionada no corresponde con lo solicitado")
+    if(!this.ubicacionCorrecta(this.current.ubicacionSeleccionada)){
+      this.show("El producto no se encuentra en la ubicación seleccionada, Elija una ubicación correcta!!")
       return false;
     }
     if(this.current.Lote!==this.current.loteSeleccionado){
@@ -40,5 +40,12 @@ export class PickingLoteComponent extends BasePage{
       return false;
     }
     return true;
+  }
+  ubicacionCorrecta(ubicacion){
+    for(let u of this.current.Ubicaciones){
+      if(u.Ubicacion==ubicacion)
+        return true;
+    }
+    return false;
   }
 }

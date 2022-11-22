@@ -2,32 +2,24 @@ import { Injectable } from '@angular/core';
 
 @Injectable()
 export class StringUtils {
-    
-    static replace(texto: string, textoBusqueda: string, textoRemplazo: string): string {
-        if (texto && texto !== '') {
-            const re = new RegExp(textoBusqueda);
-            return texto.replace(re, textoRemplazo);
-        }
-        return null;
-    }
     static contains(texto: string, textoBusqueda: string){
         if(texto && texto.indexOf(textoBusqueda)==0)
             return true;
         return false;
     }
     static quitarTildes(me: string): string {
-        let ms = this.replace(me, 'á', 'a');
-        ms = this.replace(ms, 'é', 'e');
-        ms = this.replace(ms, 'í', 'i');
-        ms = this.replace(ms, 'ó', 'o');
-        ms = this.replace(ms, 'ú', 'u');
-        ms = this.replace(ms, 'ñ', 'n');
-        ms = this.replace(ms, 'Á', 'A');
-        ms = this.replace(ms, 'É', 'E');
-        ms = this.replace(ms, 'Í', 'I');
-        ms = this.replace(ms, 'Ó', 'O');
-        ms = this.replace(ms, 'Ú', 'U');
-        ms = this.replace(ms, 'Ñ', 'N');
+        let ms = me.replace('á', 'a');
+        ms = me.replace('é', 'e');
+        ms = me.replace('í', 'i');
+        ms = me.replace('ó', 'o');
+        ms = me.replace('ú', 'u');
+        ms = me.replace('ñ', 'n');
+        ms = me.replace('Á', 'A');
+        ms = me.replace('É', 'E');
+        ms = me.replace('Í', 'I');
+        ms = me.replace('Ó', 'O');
+        ms = me.replace('Ú', 'U');
+        ms = me.replace('Ñ', 'N');
         return ms;
     }
     static getTwoDigitNumber(me: number) {

@@ -117,6 +117,18 @@ export class LoginPage extends BasePage implements OnInit {
     this.route.navigateByUrl('tabs');
   }
   test(){
+    //var txt = "http://apptest.jbp.com.ec/consultaLote?lote";
+    var txt = "http://apptest.jbp.com.ec/consultaLote?lote=";
+    console.log(txt);
+    //var re=new RegExp(txt);
+    
+    //var str = "http://apptest.jbp.com.ec/consultaLote?lote=JB-220506152354";
+    var str = "http://apptest.jbp.com.ec/consultaLote?lote=JB-220506152354";
+    console.log(str);
+    var newstr = str.replace(txt, ""); 
+    console.log(newstr)
+  }
+  test2(){
     var resp=this.fibonacci3(this.pin);
     console.log("Fibonacci de "+this.pin+": ",resp);
   }

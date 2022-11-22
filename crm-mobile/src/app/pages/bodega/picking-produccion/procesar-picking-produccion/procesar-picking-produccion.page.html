@@ -31,9 +31,13 @@
           </p>
           <p style="color: black; font-weight: bold;" *ngIf="c.cantidadEnviada">Cant. Enviada: {{c.cantidadEnviada}} {{c.UnidadMedida}}</p>
         </ion-label>
-        <ion-button  (click)="transferir(c)" fill="outline" color="success" slot="end">
+        <ion-button *ngIf="!c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="success" slot="end">
           <ion-icon slot="start" name="cart-outline"></ion-icon>
           Transferir
+        </ion-button>
+        <ion-button *ngIf="c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="warning" slot="end">
+          <ion-icon slot="start" name="cart-outline"></ion-icon>
+          Editar
         </ion-button>
       </ion-item>
     </ion-item-group> 
