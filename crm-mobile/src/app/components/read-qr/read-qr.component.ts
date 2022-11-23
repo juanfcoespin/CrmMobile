@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { CatalogServices } from 'src/app/services/catalogServices';
 import { ConfigUtils } from 'src/app/utils/configUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 
@@ -9,24 +10,73 @@ import { StringUtils } from 'src/app/utils/stringUtils';
 })
 export class ReadQRComponent implements OnInit {
   @Input()
-  valor:any;
+  valor:string;
+
+  @Input()
+  label:string;
+
+  @Input()
+  tipo:string; //lote o ubicacion
 
   @Output() valorChange = new EventEmitter();
-  constructor() { }
+  @Output() valorClear = new EventEmitter();
 
-  ngOnInit() {}
+  bodegas: any[]=[];
+  bodegaSeleccionada:string;
+  bodegaSeleccionadaAnt:string;
+
+  constructor(private catalogService:CatalogServices) { }
+
+  ngOnInit() {
+    if(this.tipo=='ubicacion')
+      this.setCatalogoBodega();
+  }
+  setCatalogoBodega(){
+    let me=this.catalogService.getCatalogByName('bodegasConUbicaciones');
+    if(me && me.Error){
+      console.log('Error: catalogo bodegas '+me.Error);
+    }else{
+      me.Bodegas.forEach(bodega=>{
+        this.bodegas.push({
+          "name": bodega
+        });
+      });
+    }
+  }
   loteArticuloChange(e){
     if(e && e.detail){
       const me=e.detail.value;
        //si tiene la url se hace la consulta del servicio web para traer el detalle del QR
-      console.log(ConfigUtils.urlConsultaLoteArticulo);
-      if(StringUtils.contains(me, ConfigUtils.urlConsultaLoteArticulo)){
-        console.log(me);
-        //this.ms.Lote = StringUtils.replace(me, ConfigUtils.urlConsultaLoteArticulo,'');
-        this.valor = me.replace(ConfigUtils.urlConsultaLoteArticulo,'');
-        console.log(this.valor);
+      let tokenBusqueda=null;
+      switch(this.tipo){
+        case 'lote':
+          tokenBusqueda=ConfigUtils.urlConsultaLoteArticulo;
+          break;
+        case 'ubicacion':
+          tokenBusqueda=ConfigUtils.urlConsultaUbicacion;
+          break;
+      }
+      if(tokenBusqueda && StringUtils.contains(me, tokenBusqueda)){
+        this.valor = me.replace(tokenBusqueda,'');
+        if(this.tipo=='ubicacion' && this.bodegaSeleccionada){
+          this.valor=this.bodegaSeleccionada+'-'+this.valor;
+          this.bodegaSeleccionadaAnt=this.bodegaSeleccionada;
+        }
+
+          
         this.valorChange.emit(this.valor);
       }
+    }
+  }
+  clearLote(){
+    this.valor=null;
+    this.valorClear.emit();
+  }
+  onBodegaChange(bodega){
+    if(this.valor){
+      const tmp=this.valor;
+      this.valor=tmp.replace(this.bodegaSeleccionadaAnt,bodega);
+      this.bodegaSeleccionadaAnt=bodega;
     }
   }
 

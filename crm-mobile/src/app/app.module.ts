@@ -47,10 +47,11 @@ import { SolicitudTrasladoServices } from './services/solicitudTrasladoService';
 import { PickingLoteComponent } from './pages/bodega/picking-produccion/procesar-picking-produccion/picking-lote/picking-lote.component';
 import { ProcesarPickingProduccionPageModule } from './pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion.module';
 import { PickingServices } from './services/pickingServices';
+import { ReadQRComponent } from './components/read-qr/read-qr.component';
 
 
 @NgModule({
-  declarations: [AppComponent, HeaderComponent, SafePipe, PickingLoteComponent],
+  declarations: [AppComponent, HeaderComponent, SafePipe, PickingLoteComponent, ReadQRComponent],
   entryComponents: [],
   imports: [
     BrowserModule, 

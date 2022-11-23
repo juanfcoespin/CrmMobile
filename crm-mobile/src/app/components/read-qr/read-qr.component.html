@@ -1,1 +1,10 @@
-<ion-input [(ngModel)]="valor" (ionChange)="loteArticuloChange($event)"></ion-input>
+<app-search-combo *ngIf="tipo=='ubicacion'" [data]="bodegas" (selectedItemChange)="onBodegaChange($event)"
+[(selectedItem)]="bodegaSeleccionada" selectedProperty="name" label="Bodega"></app-search-combo>
+<ion-item>
+    <ion-label position="floating">{{label}}:</ion-label>
+    <ion-input [(ngModel)]="valor" (ionChange)="loteArticuloChange($event)"></ion-input>
+    <ion-button slot="end" *ngIf="valor" (click)="clearLote()">
+        <ion-icon name="trash-outline"></ion-icon>
+    </ion-button>
+    <!--p *ngIf="tipo=='ubicacion' && valor" class="ubicacion">Ubicacion: {{valor}}</p-->
+ </ion-item>

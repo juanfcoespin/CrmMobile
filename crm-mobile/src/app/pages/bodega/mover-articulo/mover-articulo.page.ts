@@ -75,19 +75,10 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       this.catalogUbicaciones=me.Ubicaciones;
     }
   }
-  loteArticuloChange(e){
-    if(e && e.detail){
-      const me=e.detail.value;
-       //si tiene la url se hace la consulta del servicio web para traer el detalle del QR
-      console.log(ConfigUtils.urlConsultaLoteArticulo);
-      if(StringUtils.contains(me, ConfigUtils.urlConsultaLoteArticulo)){
-        console.log(me);
-        //this.ms.Lote = StringUtils.replace(me, ConfigUtils.urlConsultaLoteArticulo,'');
-        this.ms.Lote = me.replace(ConfigUtils.urlConsultaLoteArticulo,'');
-        console.log(this.ms.Lote);
-        this.getUbicacionesYDetArticuloPorLote(this.ms.Lote);
-      }
-    }
+  loteArticuloChange(lote){
+    console.log(lote);
+    this.getUbicacionesYDetArticuloPorLote(lote);
+    
   }
   getUbicacionesYDetArticuloPorLote(lote){
     console.log(lote);
@@ -170,7 +161,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
   }
   clearUbicacionHasta(){
     this.errorUbicacionDestino=null;
-    this.currentUbicacionCantidadHasta.Ubicacion=null;
   }
   getCantEnOtrasUbicaciones(){
     var ms=0;
@@ -182,14 +172,10 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     }
     return ms;
   }
-  ubicacionDestinoChange(e){
-    if(e && e.detail){
-      const me=e.detail.value;
-      if(StringUtils.contains(me, ConfigUtils.urlConsultaUbicacion)){
-        this.currentUbicacionCantidadHasta.Ubicacion=me.replace(ConfigUtils.urlConsultaUbicacion,'');
-        this.currentUbicacionCantidadHasta.Ubicacion=this.ms.CodBodegaHasta+"-"+this.currentUbicacionCantidadHasta.Ubicacion;
-      }
-    }
+  ubicacionDestinoChange(ubicacion){
+    //console.log(this.ms.CodBodegaHasta);
+    //this.currentUbicacionCantidadHasta.Ubicacion=this.ms.CodBodegaHasta+"-"+ubicacion;
+    //console.log(this.currentUbicacionCantidadHasta.Ubicacion);
   }
   valid(){
     console.log(this.ms);
@@ -247,7 +233,7 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     this.ms.UbicacionDesde=uc.Ubicacion;
   }
   clearLote(){
-    this.ms={};
+    console.log('clear');
     this.ubicacionesYDetArticulo={};
     this.ubicacionCantidadDesde={};
   }

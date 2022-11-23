@@ -35,14 +35,8 @@
           Enviado
         </ion-label>
       </ion-item-divider>
-      <ion-item>
-        <ion-label position="floating">Ubicación Seleccionada</ion-label>
-        <ion-input [(ngModel)]="current.ubicacionSeleccionada" placeholder="Ubicación Seleccionada"></ion-input>
-      </ion-item>
-      <ion-item>
-        <ion-label position="floating">Lote Seleccionado</ion-label>
-        <ion-input [(ngModel)]="current.loteSeleccionado" placeholder="Lote Seleccionado"></ion-input>
-      </ion-item>
+      <app-read-qr label="Ubicación Seleccionada" [(valor)]="current.ubicacionSeleccionada" tipo="ubicacion"></app-read-qr>
+      <app-read-qr label="Lote Seleccionado" [(valor)]="current.loteSeleccionado" tipo="lote"></app-read-qr>
       <ion-item>
         <ion-label position="floating">Cantidad Enviada</ion-label>
         <ion-input type="number" [(ngModel)]="current.cantidadEnviada" placeholder="Cantidad Enviada"></ion-input>

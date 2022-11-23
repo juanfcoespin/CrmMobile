@@ -22,7 +22,7 @@ export class PickingLoteComponent extends BasePage{
   }
 
   confirm() {
-    this.current.cantidadEnviada
+    console.log(this.current);
     if(this.valid())
       return this.modalCtrl.dismiss(this.current, 'confirm');
   }
