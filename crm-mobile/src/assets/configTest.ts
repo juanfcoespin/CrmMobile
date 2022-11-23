@@ -63,6 +63,10 @@ const conf=[
                 "url": "http://test.jbp.com.ec/api/bodega/getBodegasConUbicaciones"
             },
             {
+                "endPointName": "bodegas",
+                "url": "http://test.jbp.com.ec/api/bodega/getBodegas"
+            },
+            {
                 "endPointName": "ubicaciones",
                 "url": "http://test.jbp.com.ec/api/bodega/getUbicaciones"
             },

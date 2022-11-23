@@ -8,6 +8,19 @@ import { ArrayUtils } from 'src/app/utils/arrayUtils';
   styleUrls: ['./search-combo.component.scss'],
 })
 export class SearchComboComponent implements OnInit {
+  /*_searchValue:string;
+  @Input()
+  get searchValue(){
+    return this._searchValue
+  }
+  set searchValue(value){
+    if(value && value!=this._searchValue){
+      console.log(value);
+      this._searchValue=value;
+      this.searchValueChange.emit(value);
+    }
+  }
+  @Output() searchValueChange = new EventEmitter();*/
   @Input()
   data: any[]=[]; //el arreglo debe tener un miembro name sino da error
 
@@ -15,30 +28,33 @@ export class SearchComboComponent implements OnInit {
   label: string;
 
   @Input()
-  selectedProperty: string;
-
-  @Input()
   formControlName:string;
   
-  @Output() selectedItemChange = new EventEmitter<any>();
+  
 
-  _selectedItem:any;
+  _selectedItem:any={};
   @Input()
+  
   get selectedItem():any{
     return this._selectedItem;
   }
-  set selectedItem(val) {
-    this._selectedItem = val;
-    if(this.selectedProperty=='name'){
-      this.selectItem({"name": val})
-    }else{
-      this.selectItem(val); // es un objeto
-    }
+  set selectedItem(value){
+    if(!value)
+      return;
+    if(this._selectedItem && this._selectedItem.name==value.name)
+      return;
+    this.selectItem(value);
   }
+  @Output() selectedItemChange = new EventEmitter<any>();
 
   dataResp: any[]=[];
   
   constructor() { }
+  selectItem(item){
+    this._selectedItem=item;
+    this.dataResp=[];
+    this.selectedItemChange.emit(item);
+  }
   
   ngOnInit() {}
 
@@ -77,15 +93,5 @@ export class SearchComboComponent implements OnInit {
     return  ms;
   }
   
-  selectItem(item){
-    this.dataResp=[];
-    this.dataResp.push(item);//para que que el listado de items solo aparezca el seleccionado
-    if(this.selectedProperty){
-      if(this.selectedProperty=='name' && item.name)
-        this._selectedItem=item.name;
-    }else{
-      this._selectedItem=item;
-    }
-    this.selectedItemChange.emit(this._selectedItem);
-  }
+  
 }

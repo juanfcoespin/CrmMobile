@@ -48,10 +48,14 @@ import { PickingLoteComponent } from './pages/bodega/picking-produccion/procesar
 import { ProcesarPickingProduccionPageModule } from './pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion.module';
 import { PickingServices } from './services/pickingServices';
 import { ReadQRComponent } from './components/read-qr/read-qr.component';
+import { BuscaBodegaComponent } from './components/busca-bodega/busca-bodega.component';
+import { SearchComboComponent } from './components/search-combo/search-combo.component';
 
 
 @NgModule({
-  declarations: [AppComponent, HeaderComponent, SafePipe, PickingLoteComponent, ReadQRComponent],
+  declarations: [
+    AppComponent, HeaderComponent, SafePipe, PickingLoteComponent, 
+    ReadQRComponent, BuscaBodegaComponent, SearchComboComponent],
   entryComponents: [],
   imports: [
     BrowserModule, 

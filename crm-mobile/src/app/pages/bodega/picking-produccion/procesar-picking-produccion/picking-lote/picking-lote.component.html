@@ -41,6 +41,7 @@
         <ion-label position="floating">Cantidad Enviada</ion-label>
         <ion-input type="number" [(ngModel)]="current.cantidadEnviada" placeholder="Cantidad Enviada"></ion-input>
       </ion-item>
+      <app-busca-bodega label="Bodega Destino" [(bodega)]="current.bodegaDestino"></app-busca-bodega>
     </ion-item-group>
   </ion-list>
 </ion-content>

@@ -81,7 +81,17 @@ export class LoginPage extends BasePage implements OnInit {
       this.setUserOnCache();
     });
   }
-  ngOnInit() { }
+  data: any[]=[];
+  item: any={};
+  ngOnInit() { 
+    this.setTestData();
+  }
+  setTestData(){
+    this.data.push({"name":'Item1'});
+    this.data.push({"name":'Item2'});
+    this.data.push({"name":'Item12'});
+    this.data.push({"name":'Item13'});
+  }
   // se valida con el pin guardado en caché
   async login(){
     let call=this.storageService.onValueArrived().subscribe(cachePin=>{

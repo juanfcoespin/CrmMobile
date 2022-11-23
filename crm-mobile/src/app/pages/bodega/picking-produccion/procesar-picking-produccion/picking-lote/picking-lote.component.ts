@@ -39,6 +39,10 @@ export class PickingLoteComponent extends BasePage{
       this.show("La cantidad enviada no puede ser menor a la solicitada")
       return false;
     }
+    if(!this.current.bodegaDestino){
+      this.show("Debe indicar la bodega destino!!")
+      return false;
+    }
     return true;
   }
   ubicacionCorrecta(ubicacion){

@@ -3,13 +3,14 @@
     <td style="padding-top: 10px; padding-left: 10px;">{{label}}:</td>
   </tr>
   <tr>
+    <!-- [value]="selectedItem.name" -->
     <td>
-      <ion-searchbar #clientInput *ngIf="this.data.length>0" class="search-combo" (click)="showAll()"  placeholder="Buscar" animated
+      <ion-searchbar #clientInput *ngIf="this.data.length>0" [value]="selectedItem.name" class="search-combo" (click)="showAll()"  placeholder="Buscar" animated
         (ionChange)="search($event);" (ionClear)="cancel($event)"></ion-searchbar>    
     </td>
   </tr>
 </table>
-<ion-list>
+<ion-list *ngIf="dataResp && dataResp.length>1">
   <ion-item *ngFor="let item of dataResp" (click)="selectItem(item);">
     <ion-label class="ion-text-wrap">
       <ion-text color="primary">

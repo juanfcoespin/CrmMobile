@@ -22,8 +22,8 @@ export class ReadQRComponent implements OnInit {
   @Output() valorClear = new EventEmitter();
 
   bodegas: any[]=[];
-  bodegaSeleccionada:string;
-  bodegaSeleccionadaAnt:string;
+  bodegaSeleccionada:any;
+  bodegaSeleccionadaAnt:any;
 
   constructor(private catalogService:CatalogServices) { }
 
@@ -59,11 +59,9 @@ export class ReadQRComponent implements OnInit {
       if(tokenBusqueda && StringUtils.contains(me, tokenBusqueda)){
         this.valor = me.replace(tokenBusqueda,'');
         if(this.tipo=='ubicacion' && this.bodegaSeleccionada){
-          this.valor=this.bodegaSeleccionada+'-'+this.valor;
+          this.valor=this.bodegaSeleccionada.name+'-'+this.valor;
           this.bodegaSeleccionadaAnt=this.bodegaSeleccionada;
         }
-
-          
         this.valorChange.emit(this.valor);
       }
     }
@@ -75,7 +73,7 @@ export class ReadQRComponent implements OnInit {
   onBodegaChange(bodega){
     if(this.valor){
       const tmp=this.valor;
-      this.valor=tmp.replace(this.bodegaSeleccionadaAnt,bodega);
+      this.valor=tmp.replace(this.bodegaSeleccionadaAnt.name,bodega.name);
       this.bodegaSeleccionadaAnt=bodega;
     }
   }
