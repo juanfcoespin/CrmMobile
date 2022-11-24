@@ -21,7 +21,9 @@
         <ion-label>
           <h4>{{current.Articulo}}</h4>  
           <p *ngIf="current.Lote" style="color: green;">Lote: {{current.Lote}}</p>
-          <p>Cant. Solicitada: {{current.Cantidad}} {{current.UnidadMedida}}</p>
+          <p class="resaltado">Cant. Solicitada: {{current.Cantidad}} {{current.UnidadMedida}}</p>
+          <p class="resaltado">Bodega Origen: {{current.BodegaOrigen}}</p>
+          <p class="resaltado">Bodega Destino: {{current.BodegaDestino}}</p>
           <p *ngIf="current.Ubicaciones" style="color: rgb(0, 81, 128);">
             Ubicaciones Disponibles:<br>
             <span *ngFor="let u of current.Ubicaciones">
@@ -41,7 +43,6 @@
         <ion-label position="floating">Cantidad Enviada</ion-label>
         <ion-input type="number" [(ngModel)]="current.cantidadEnviada" placeholder="Cantidad Enviada"></ion-input>
       </ion-item>
-      <app-busca-bodega label="Bodega Destino" [(bodega)]="current.bodegaDestino"></app-busca-bodega>
     </ion-item-group>
   </ion-list>
 </ion-content>

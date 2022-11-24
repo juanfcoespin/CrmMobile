@@ -76,12 +76,9 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     }
   }
   loteArticuloChange(lote){
-    console.log(lote);
     this.getUbicacionesYDetArticuloPorLote(lote);
-    
   }
   getUbicacionesYDetArticuloPorLote(lote){
-    console.log(lote);
     this.bodegaService.getUbicacionesYDetArticuloPorLote(lote).subscribe(me=>{
       if(me.Error){
         this.show(me.Error);
@@ -93,6 +90,7 @@ export class MoverArticuloPage extends BasePage implements OnInit {
   }
   guardarUbicacionCantidadHasta(){
     if(this.ms && this.validCurrentUbicacionCantHasta()){
+
       if(!this.ms.UbicacionesCantidadHasta){
         this.ms.UbicacionesCantidadHasta=[];
       }
@@ -121,11 +119,7 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     this.errorBodegaDestino=null;
     this.errorCant=null;
     this.errorUbicacionDestino=null;
-       
-    if(this.ms && !this.ms.CodBodegaHasta){
-      this.errorBodegaDestino="La Bodega destino es requerida";
-      return false;
-    }
+    console.log(this.ms);   
     if(!this.validarUbicacion()){
       return false;
     }
@@ -178,7 +172,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     //console.log(this.currentUbicacionCantidadHasta.Ubicacion);
   }
   valid(){
-    console.log(this.ms);
     if(!this.ms.Lote){
       this.show("Lote Requerido!!");
       return false;
@@ -203,6 +196,7 @@ export class MoverArticuloPage extends BasePage implements OnInit {
   }
   validarUbicacion(){
     const ubicacionHasta=this.currentUbicacionCantidadHasta.Ubicacion;
+    console.log(this.currentUbicacionCantidadHasta);
     if(!ubicacionHasta){
       this.errorUbicacionDestino="La ubicación destino es requerida";
       return false;
@@ -237,6 +231,14 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     this.ubicacionesYDetArticulo={};
     this.ubicacionCantidadDesde={};
   }
+  onUbicacionDestinoChange(ubicacion){
+    //extraigo el código de la bodega
+    if(!ubicacion)
+      return;
+    let matriz=ubicacion.split('-')
+    if(matriz.length>0)
+      this.ms.CodBodegaHasta=matriz[0];
+  }
   transferir(){
     if(!this.valid()){
       return;
@@ -258,6 +260,9 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       }else{
         this.show("ups... algo salió mal");
       }
+    },error=>{
+      this.transfiriendo=false;
+      this.show(error.message);
     });
   }
 }

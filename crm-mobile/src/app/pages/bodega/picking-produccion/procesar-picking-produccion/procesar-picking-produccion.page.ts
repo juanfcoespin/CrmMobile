@@ -2,9 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { AlertController, ModalController } from '@ionic/angular';
 import { isThisSecond } from 'date-fns';
 import { BasePage } from 'src/app/pages/basePage';
+import { BodegaServices } from 'src/app/services/bodegaServices';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { PickingServices } from 'src/app/services/pickingServices';
 import { SolicitudTrasladoServices } from 'src/app/services/solicitudTrasladoService';
+import { UserServices } from 'src/app/services/userServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { PickingLoteComponent } from './picking-lote/picking-lote.component';
 
@@ -16,13 +18,18 @@ import { PickingLoteComponent } from './picking-lote/picking-lote.component';
 export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
   st:any={};
   cargandoLotes: boolean=false;
+  transfiriendo: boolean=false;
+  readyToTransfer: boolean=false;
   constructor(ac:AlertController, headerService: HeaderServices,
     private modalCtrl: ModalController,
+    private userService: UserServices,
+    private bodegaService: BodegaServices,
     private stService:SolicitudTrasladoServices) {
     super(ac);
     headerService.onPageChanged().subscribe(title=>{
       if(title=='/tabs/procesarPickingProduccion'){
         this.st= ObjectUtils.getObjectCopy(SolicitudTrasladoServices.currentST);
+        console.log(this.st);
         this.cargarLotes();
       }
     })
@@ -33,9 +40,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
       this.cargandoLotes=true;
       this.stService.getComponetesConLotesById(this.st.Id).subscribe(componentes=>{
         if(componentes && componentes.length>0){ //solo si hay lotes se los carga
-          console.log(componentes);
           this.st.Componentes=componentes;
-          console.log(this.st);
         }
         this.cargandoLotes=false;
       }, error=>{
@@ -60,7 +65,35 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
 
     if (role === 'confirm') {
       componente=data;
-      console.log(componente);
+      this.isReadyToTransfer();
     }
+  }
+  isReadyToTransfer(){
+    this.readyToTransfer=true;
+    this.st.Componentes.forEach(c => {
+      if(!c.cantidadEnviada)
+        this.readyToTransfer=false;
+    });
+  }
+  transferirTodo(){
+    console.log(this.st);
+    this.st.Responsable=this.userService.currentUser.Nombre;
+    
+    this.transfiriendo=true;
+    this.bodegaService.transferirFromST(this.st).subscribe(me=>{
+      this.transfiriendo=false;
+      if(me){ 
+        if(me.Error){
+          this.show("Error: "+me.Error);
+        }else{
+          this.show("Transferencia Exitosa ver en SAP registro TS Num: "+me.DocNum);
+        }
+      }else{
+        this.show("ups... algo salió mal");
+      }
+    },error=>{
+      this.transfiriendo=false;
+      this.show(error.message);
+    });
   }
 }

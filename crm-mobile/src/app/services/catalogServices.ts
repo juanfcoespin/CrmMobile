@@ -178,7 +178,7 @@ export class CatalogServices{
         let url=ConfigUtils.getUrlFromEndPointName(catalogName);
         if(cacheCatalog.requireVendor)
             url+='/'+this.userService.currentUser.IdVendor;
-        console.log(url);
+        //console.log(url);
         let call=this.http.get<any>(url).subscribe(catalog=>{
           //console.log(catalogName);
           //console.log(catalog);

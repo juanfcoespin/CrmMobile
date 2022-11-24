@@ -75,6 +75,11 @@ const conf=[
                 "url": "http://test.jbp.com.ec/api/tsUbicaciones"
             },
             {
+                "endPointName": "tsFromST",
+                "url": "http://test.jbp.com.ec/api/tsFromST"
+            },
+
+            {
                 "endPointName": "solicitudTransferencia",
                 "url": "http://test.jbp.com.ec/api/st"
             },

@@ -57,7 +57,6 @@ export class LoginPage extends BasePage implements OnInit {
   }
   setCatalogServiceSubscriptions(){
     let call1=this.catalogService.onSyncMessage().subscribe(msg=>{
-      console.log(msg);
       this.catalogMessage=msg;
     });
     

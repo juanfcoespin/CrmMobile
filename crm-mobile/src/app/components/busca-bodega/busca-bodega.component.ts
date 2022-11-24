@@ -13,10 +13,15 @@ export class BuscaBodegaComponent implements OnInit {
     return this._bodega
   }
   set bodega(value){
-    if(value){
-      this._bodega=value;
-      this.bodegaChange.emit(value);
-    }
+    
+    if(!value)
+      return;
+    if(this._bodega && this._bodega.name && value.name && (this._bodega.name == value.name))
+      return;
+    this._bodega=value;
+    console.log(value);
+    console.log('emit');
+    this.bodegaChange.emit(value);
   }
   @Output() bodegaChange = new EventEmitter();
 

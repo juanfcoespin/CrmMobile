@@ -39,6 +39,7 @@ export class PickingProduccionPage extends BasePage implements OnInit {
   }
   procesarPicking(st){
     SolicitudTrasladoServices.currentST=st;
+    //console.log(SolicitudTrasladoServices.currentST);
     this.route.navigateByUrl('tabs/procesarPickingProduccion');
   }
 

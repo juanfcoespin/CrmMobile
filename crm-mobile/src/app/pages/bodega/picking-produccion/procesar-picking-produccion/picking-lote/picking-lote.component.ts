@@ -11,18 +11,15 @@ import { PickingServices } from 'src/app/services/pickingServices';
 export class PickingLoteComponent extends BasePage{
   cantidad: number;
   current:any;
+  bodegaDestino:any={name:'PROD2'}
   constructor(ac:AlertController,private modalCtrl: ModalController) { 
     super(ac);
     this.current=PickingServices.currentComponent;
-    console.log(PickingServices.currentComponent);
   }
-
   cancel() {
     return this.modalCtrl.dismiss(null, 'cancel');
   }
-
   confirm() {
-    console.log(this.current);
     if(this.valid())
       return this.modalCtrl.dismiss(this.current, 'confirm');
   }
@@ -39,7 +36,7 @@ export class PickingLoteComponent extends BasePage{
       this.show("La cantidad enviada no puede ser menor a la solicitada")
       return false;
     }
-    if(!this.current.bodegaDestino){
+    if(!this.current.BodegaDestino){
       this.show("Debe indicar la bodega destino!!")
       return false;
     }

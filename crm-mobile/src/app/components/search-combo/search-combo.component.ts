@@ -8,19 +8,6 @@ import { ArrayUtils } from 'src/app/utils/arrayUtils';
   styleUrls: ['./search-combo.component.scss'],
 })
 export class SearchComboComponent implements OnInit {
-  /*_searchValue:string;
-  @Input()
-  get searchValue(){
-    return this._searchValue
-  }
-  set searchValue(value){
-    if(value && value!=this._searchValue){
-      console.log(value);
-      this._searchValue=value;
-      this.searchValueChange.emit(value);
-    }
-  }
-  @Output() searchValueChange = new EventEmitter();*/
   @Input()
   data: any[]=[]; //el arreglo debe tener un miembro name sino da error
 
@@ -30,8 +17,6 @@ export class SearchComboComponent implements OnInit {
   @Input()
   formControlName:string;
   
-  
-
   _selectedItem:any={};
   @Input()
   
@@ -64,6 +49,9 @@ export class SearchComboComponent implements OnInit {
   search(e){
     if(!this.data)
       return;
+    //si ya se selecciono el item no busa
+    if(this._selectedItem.name)
+      return;
     let token = e.detail.value;
     if(token && token!=''){
       this.dataResp=this.filter(token);
@@ -76,6 +64,7 @@ export class SearchComboComponent implements OnInit {
       this.showAll();
   }
   cancel(e){
+    this._selectedItem={};
     this.showAll();
   }
   filter(token){

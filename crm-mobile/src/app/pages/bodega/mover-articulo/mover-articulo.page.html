@@ -2,7 +2,7 @@
   <app-read-qr label="QR Articulo" [(valor)]="ms.Lote" tipo="lote" 
     (valorChange)="loteArticuloChange($event)" (valorClear)="clearLote()"></app-read-qr>
   <ion-list *ngIf="ubicacionesYDetArticulo.CodArticulo">
-    <ion-item-divider>Info del Lote:</ion-item-divider>
+    <ion-item-divider color="primary">Info del Lote:</ion-item-divider>
     <ion-item>
       <ion-label>Cod. Articulo</ion-label>
       <ion-note slot="end">{{ubicacionesYDetArticulo.CodArticulo}}</ion-note>
@@ -30,13 +30,9 @@
     </ion-list>
   </ion-list>
   <ion-list *ngIf="ubicacionCantidadDesde && ubicacionCantidadDesde.Ubicacion">
-    <ion-item-divider>Mover:</ion-item-divider>
-    <!--app-search-combo [data]="bodegas" [(selectedItem)]="ms.CodBodegaHasta" selectedProperty="name" label="Bodega Destino"></app-search-combo>
-    <span class="error" *ngIf="errorBodegaDestino">
-      * {{errorBodegaDestino}}
-    </span-->
+    <ion-item-divider color="success">Mover a:</ion-item-divider>
     <app-read-qr label="Ubicación Destino" [(valor)]="currentUbicacionCantidadHasta.Ubicacion" tipo="ubicacion" 
-       (valorClear)="clearUbicacionHasta()">
+       (valorClear)="clearUbicacionHasta()" (valorChange)="onUbicacionDestinoChange($event)">
     </app-read-qr>
     <span style="padding-left: 15px;" class="error" *ngIf="errorUbicacionDestino">
       * {{errorUbicacionDestino}}

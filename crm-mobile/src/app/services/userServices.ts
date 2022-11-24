@@ -18,7 +18,7 @@ export class UserServices {
     log(){
         const url = ConfigUtils.getUrlFromEndPointName('user')+'/log';
         this.http.post<any>(url,UserServices.logMe).subscribe(resp=>{
-            console.log('Log: ', UserServices.logMe);
+            //console.log('Log: ', UserServices.logMe);
             console.log("Respuesta Log:",resp);
         })
     }
