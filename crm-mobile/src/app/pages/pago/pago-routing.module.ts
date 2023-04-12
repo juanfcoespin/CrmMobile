@@ -7,7 +7,11 @@ const routes: Routes = [
   {
     path: '',
     component: PagoPage
+  },  {
+    path: 'print-recibo',
+    loadChildren: () => import('./print-recibo/print-recibo.module').then( m => m.PrintReciboPageModule)
   }
+
 ];
 
 @NgModule({

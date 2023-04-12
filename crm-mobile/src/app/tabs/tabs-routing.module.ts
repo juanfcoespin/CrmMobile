@@ -28,6 +28,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/pago/pago.module').then(m => m.PagoPageModule)
       },
       {
+        path: 'printPago',
+        loadChildren: () => import('../pages/pago/print-recibo/print-recibo.module').then(m => m.PrintReciboPageModule)
+      },
+      {
         path: 'order',
         loadChildren: () => import('../pages/order/order.module').then(m => m.OrderPageModule)
       },

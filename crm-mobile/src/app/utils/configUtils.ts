@@ -8,6 +8,7 @@ export class ConfigUtils {
     static urlConsultaLoteArticulo:string = 'http://apptest.jbp.com.ec/consultaLote?lote=';
     static urlConsultaUbicacion:string = 'http://apptest.jbp.com.ec/consultaUbicacion?ubicacion=';
     static altoEtiqueta:number=95;
+    static appName:string='JB - Mobile';
     static getUrlFromEndPointName(endPointName){
         let endPoints= conf.filter(c=>c.name=='urlWebServices').shift();
         if(endPoints){

@@ -260,4 +260,11 @@ export class PagoPage extends BasePage implements OnInit {
     this.route.navigateByUrl('tabs/client');
     console.log(this.pagoServices.pago);
   }
+  imprimirRecibo(){
+    this.route.navigateByUrl('tabs/printPago').then(()=>{
+      console.log('navego');
+      this.pagoServices.printRecibo();
+    });
+    
+  }
 }

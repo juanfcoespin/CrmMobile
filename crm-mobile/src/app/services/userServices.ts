@@ -8,18 +8,38 @@ export class UserServices {
     pin: number;
     currentUser: any;
     public static logMe:any={};
+    moduloAutorizado:string;
+    private moduloAutorizadoSubject: Subject<string>=new Subject<string>();
     constructor(public http: HttpClient){}
+    onModuloAutorizado():Observable<string>{
+        return this.moduloAutorizadoSubject.asObservable();
+    }
+    setModuloAutorizado(modulo){
+        this.moduloAutorizado=modulo;
+        this.moduloAutorizadoSubject.next(modulo);
+    }
+    
     esUsuarioPublicoFarmacoVigilancia(){
         if(!this.currentUser)
             return true;
         return false;
     }
     //se registra en el log el usuario logeado con la observacion puesta en UserServices.logMe.Obs
-    log(){
+    log(msg:string=null){
         const url = ConfigUtils.getUrlFromEndPointName('user')+'/log';
+        if(this.currentUser){
+            UserServices.logMe.userName=this.currentUser.Nombre;
+        }
+        UserServices.logMe.AppName=ConfigUtils.appName;
+        if(msg)
+            UserServices.logMe.Obs=msg;
+        console.log('Log: ', UserServices.logMe);
         this.http.post<any>(url,UserServices.logMe).subscribe(resp=>{
-            //console.log('Log: ', UserServices.logMe);
-            console.log("Respuesta Log:",resp);
-        })
+                console.log("Respuesta Log:",resp);
+            }, error=>{
+                if(error)
+                   console.log(error);
+            }
+        )
     }
 }

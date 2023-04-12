@@ -132,7 +132,7 @@ export class OrderServices{
             error=>{
                 console.log(error);
                 this.busy.next(false);
-                this.showMessage.next('Error de comunicación, intente mas tarde!');
+                this.showMessage.next('Error de comunicación, intente mas tarde! ' + error);
             }
         );
         

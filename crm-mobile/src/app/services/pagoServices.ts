@@ -10,11 +10,18 @@ import { ConfigUtils } from '../utils/configUtils';
 
 export class PagoServices{
   pago: PagoMsg;
+  private _printRecibo:Subject<any>=new Subject<any>();
   constructor(){
     this.clearPago();
   }
   clearPago(){
     this.pago=new PagoMsg();
+  }
+  printRecibo(){
+    this._printRecibo.next();
+  }
+  onPrintRecibo():Observable<any>{
+    return this._printRecibo.asObservable();
   }
 }
 

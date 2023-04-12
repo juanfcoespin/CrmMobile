@@ -31,6 +31,10 @@ export class LoginPage extends BasePage implements OnInit {
     super(ac);
     this.setCatalogServiceSubscriptions(); 
     this.checkPin();
+    this.userService.onModuloAutorizado().subscribe(modulo=>{
+      let msg='Se inicio sesion en el modulo: '+ modulo;
+      this.userService.log(msg);
+    });
   }
   setUserOnCache(){
     let call=this.storageService.onValueArrived().subscribe(obj=>{
@@ -104,7 +108,9 @@ export class LoginPage extends BasePage implements OnInit {
               this.userService.currentUser=currentUser;
               //Esta función dispara el proceso de sincronizacion de catálogos
               //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
+              console.log(currentUser);
               this.catalogService.prepareCacheCatalogs();
+              
             });
             this.storageService.prepareGetObject('user'); //traigo al usuario logeado porque se necesita para establecer niveles de acceso        
           }

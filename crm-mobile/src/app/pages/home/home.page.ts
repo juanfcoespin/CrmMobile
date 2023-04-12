@@ -38,7 +38,7 @@ export class HomePage extends BasePage implements OnInit {
       verFarmacoVigilancia=this.userService.currentUser.ModulosAcceso.FarmacoVigilancia;
       verBodega=this.userService.currentUser.ModulosAcceso.Bodega;
     }
-    this.logLogin(verVentas, verFarmacoVigilancia, verBodega);
+    this.setModuloAutorizado(verVentas, verFarmacoVigilancia, verBodega);
     this.menu=[
       {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline', visible: verVentas},
       {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search', visible: verVentas},
@@ -51,21 +51,18 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Picking Producción', description: 'Picking de Materia Prima y material de empaque para producción', icon:'cart', visible: verBodega}
     ]
   }
-  logLogin(verVentas, verFarmacoVigilancia, verBodega){
+  setModuloAutorizado(verVentas, verFarmacoVigilancia, verBodega){
+    var modulo='';
     if(verVentas && !verFarmacoVigilancia && !verBodega){
-      UserServices.logMe.appName='Toma de Pedidos Ventas';
+      modulo='Toma de Pedidos Ventas';
     }
     if(!verVentas && verFarmacoVigilancia && !verBodega){
-      UserServices.logMe.appName='Fármaco Vigilancia';
+      modulo='Fármaco Vigilancia';
     }
     if(!verVentas && !verFarmacoVigilancia && verBodega){
-      UserServices.logMe.appName='QR Bodega';
+      modulo='QR Bodega';
     }
-    if(this.userService.currentUser){
-      UserServices.logMe.userName=this.userService.currentUser.Nombre;
-    }
-    UserServices.logMe.Obs="Login";
-    this.userService.log();
+    this.userService.setModuloAutorizado(modulo);
   }
   ngOnInit() {}
   goToPage(menuItemName){
