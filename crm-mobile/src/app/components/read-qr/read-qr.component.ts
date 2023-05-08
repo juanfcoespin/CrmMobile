@@ -22,7 +22,10 @@ export class ReadQRComponent implements OnInit {
   @Output() valorClear = new EventEmitter();
 
   bodegas: any[]=[];
+  
+  @Input()
   bodegaSeleccionada:any;
+  
   bodegaSeleccionadaAnt:any;
 
   constructor(private catalogService:CatalogServices) { }

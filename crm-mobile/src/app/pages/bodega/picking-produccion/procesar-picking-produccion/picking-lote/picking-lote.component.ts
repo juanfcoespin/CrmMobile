@@ -11,10 +11,17 @@ import { PickingServices } from 'src/app/services/pickingServices';
 export class PickingLoteComponent extends BasePage{
   cantidad: number;
   current:any;
-  bodegaDestino:any={name:'PROD2'}
+  //bodegaDestino:any={name:'PROD2'}
+  bodegaOrigen:any={};
   constructor(ac:AlertController,private modalCtrl: ModalController) { 
     super(ac);
     this.current=PickingServices.currentComponent;
+    console.log(this.current);
+    if(this.current && this.current.BodegaOrigen){
+      this.bodegaOrigen={name: this.current.BodegaOrigen};
+      console.log(this.bodegaOrigen);
+    }
+    
   }
   cancel() {
     return this.modalCtrl.dismiss(null, 'cancel');
