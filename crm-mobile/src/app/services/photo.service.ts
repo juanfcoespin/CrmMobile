@@ -20,26 +20,21 @@ export class PhotoService {
   private _photoTaked: Subject<any>=new Subject<any>();
   constructor() { }
 
-  public async takePhoto() {
 
-
-    // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Base64,
-      source: CameraSource.Camera,
-      quality: 100
+  public async takePhoto(){
+    const image = await Camera.getPhoto({
+      quality: 90,
+      allowEditing: true,
+      resultType: CameraResultType.Base64
     });
-    
-    /*const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Base64, 
-      source: CameraSource.Camera, 
-      quality: 25 
-    });*/
-    console.log(capturedPhoto);
-    this.urlPhoto=capturedPhoto.webPath;
-    this.photoData=capturedPhoto.base64String;
-    this._photoTaked.next(this.photoData);
-  }
+  
+    var data = image.base64String;
+    if(data){
+      console.log(data);
+      this._photoTaked.next(data);
+    }
+  };
+
   onPhotoTaked():Observable<any>{
     return this._photoTaked.asObservable();
   }

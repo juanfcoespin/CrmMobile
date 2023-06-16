@@ -34,16 +34,14 @@ export class ConfigVendorPage implements OnInit {
   
   async confirmarCambioUsuario() {
     const alert = await this.alertController.create({
-      header: 'Está seguro que desea cambiar de usuario?',
+      header: 'Está seguro que desea cambiar de usuario? Si hacer esto se borrará toda la información sin sincronizar',
       buttons: [
         {
           text: 'No',
-          role: 'cancel',
           handler: () => {},
         },
         {
           text: 'Si',
-          role: 'confirm',
           handler: () => {
             this.changeUser();
           },
@@ -51,8 +49,6 @@ export class ConfigVendorPage implements OnInit {
       ],
     });
     await alert.present();
-    //const { role } = await alert.onDidDismiss();
-    //this.roleMessage = `Dismissed with role: ${role}`;
   }
 
   changeUser(){
