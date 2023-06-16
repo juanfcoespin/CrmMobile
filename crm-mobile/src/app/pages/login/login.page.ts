@@ -20,7 +20,9 @@ export class LoginPage extends BasePage implements OnInit {
   catalogMessage: string='Preparando Sincronización de catálogos';
   busy:boolean=false;
   userName:string;
-  //@ViewChild("inputPin") inputPin;
+  data: any[]=[];
+  item: any={};
+  
   @ViewChild('inputPin', { static: false }) inputPin: IonInput;
 
   constructor(ac:AlertController, private storageService: StorageServices,
@@ -29,30 +31,41 @@ export class LoginPage extends BasePage implements OnInit {
               private router: Router,
               ) { 
     super(ac);
-    this.setCatalogServiceSubscriptions(); 
-    this.checkPin();
-    this.userService.onModuloAutorizado().subscribe(modulo=>{
-      let msg='Se inicio sesion en el modulo: '+ modulo;
-      this.userService.log(msg);
+    this.login(true);// para que cargue el pin del cache
+    this.userService.onChangeUser().subscribe(user=>{
+      // se dispara cuando se cambia el usuario
+      console.log(user);
+      this.userName=user.Nombre;
     });
   }
-  setUserOnCache(){
-    let call=this.storageService.onValueArrived().subscribe(obj=>{
+
+  setUserOnCache(cachePin, iniciadoDesdeConstructor){
+    let call=this.storageService.onValueArrived().subscribe(currentUser=>{
       call.unsubscribe();
-      if(obj){
-        this.userService.currentUser=obj;
-        this.userName=obj.Nombre;
+      if(currentUser){
+        this.userService.currentUser=currentUser;
+        this.userName=currentUser.Nombre;
+        if(!iniciadoDesdeConstructor && this.valid()){
+          if(this.pin==cachePin){
+            //Esta función dispara el proceso de sincronizacion de catálogos
+            //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
+            console.log(currentUser);
+            this.catalogService.prepareCacheCatalogs();
+          }
+          else
+            this.show('El pin ingresado es incorrecto!!');
+        }   
        }
     });
-    this.storageService.prepareGetObject('user');
+    this.storageService.prepareGetObject('user');//traigo al usuario logeado porque se necesita para establecer niveles de acceso        
   }
   //valida si es la primera vez que se ingresa al sistema
-  checkPin(){
-    let call=this.storageService.onValueArrived().subscribe(obj=>{
+  checkPin(iniciadoDesdeConstructor){
+    let call=this.storageService.onValueArrived().subscribe(cachePin=>{
       call.unsubscribe();
-      if(!obj)
+      if(!cachePin)
         this.goToFirstLoginPage();
-      this.setUserOnCache();
+      this.setUserOnCache(cachePin, iniciadoDesdeConstructor);
     });
     this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
   }
@@ -65,8 +78,8 @@ export class LoginPage extends BasePage implements OnInit {
     });
     
     let call2=this.catalogService.onErrorToSyncCatalog().subscribe(err=>{
-      
       call2.unsubscribe();
+      console.log(err);
       this.show(err);
       this.busy=false;
     });
@@ -76,16 +89,12 @@ export class LoginPage extends BasePage implements OnInit {
       call3.unsubscribe();
       this.busy=true;
     });
-    let call4=this.catalogService.onCatalogLoaded().subscribe(()=>{
+    this.catalogService.onCatalogLoaded().subscribe(()=>{
       call1.unsubscribe();
-      call4.unsubscribe();
       this.busy=false;
       this.goToHome();
-      this.setUserOnCache();
     });
   }
-  data: any[]=[];
-  item: any={};
   ngOnInit() { 
     this.setTestData();
   }
@@ -96,30 +105,14 @@ export class LoginPage extends BasePage implements OnInit {
     this.data.push({"name":'Item13'});
   }
   // se valida con el pin guardado en caché
-  async login(){
-    let call=this.storageService.onValueArrived().subscribe(cachePin=>{
-      call.unsubscribe();
-      if(cachePin){ 
-        if(this.valid()){
-          if(this.pin==cachePin){
-            
-            let call2=this.storageService.onValueArrived().subscribe(currentUser=>{
-              call2.unsubscribe();
-              this.userService.currentUser=currentUser;
-              //Esta función dispara el proceso de sincronizacion de catálogos
-              //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
-              console.log(currentUser);
-              this.catalogService.prepareCacheCatalogs();
-              
-            });
-            this.storageService.prepareGetObject('user'); //traigo al usuario logeado porque se necesita para establecer niveles de acceso        
-          }
-          else
-            this.show('El pin ingresado es incorrecto!!');
-        }    
-      }
+  async login(iniciadoDesdeConstructor){
+    console.log('init');
+    this.setCatalogServiceSubscriptions(); 
+    this.checkPin(iniciadoDesdeConstructor);
+    this.userService.onModuloAutorizado().subscribe(modulo=>{
+      let msg='Se inicio sesion en el modulo: '+ modulo;
+      this.userService.log(msg);
     });
-    this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
   }
   valid(){
     if(!this.pin){

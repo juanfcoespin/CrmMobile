@@ -96,6 +96,7 @@ export class FirstLoginPage extends BasePage implements OnInit {
       call.unsubscribe();
       this.loged=true;
       this.show('Registre su pin para futuros accesos','Mensaje','Bienvenid@ '+user.Nombre);
+      this.userService.setNewUser(user);
     });
     this.userService.currentUser=user;
     this.storageService.setObject('user',user);

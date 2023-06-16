@@ -5,12 +5,19 @@ import { ConfigUtils } from '../utils/configUtils';
 
 @Injectable()
 export class UserServices {
+    private changeUser: Subject<any>=new Subject<any>();
     pin: number;
     currentUser: any;
     public static logMe:any={};
     moduloAutorizado:string;
     private moduloAutorizadoSubject: Subject<string>=new Subject<string>();
     constructor(public http: HttpClient){}
+    onChangeUser():Observable<any>{
+        return this.changeUser.asObservable();
+    }
+    setNewUser(user){
+        this.changeUser.next(user);
+    }
     onModuloAutorizado():Observable<string>{
         return this.moduloAutorizadoSubject.asObservable();
     }
