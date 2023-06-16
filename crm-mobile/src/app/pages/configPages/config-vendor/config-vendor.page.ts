@@ -4,6 +4,7 @@ import { CatalogServices } from 'src/app/services/catalogServices';
 import { StorageServices } from 'src/app/services/storageService';
 import { UserServices } from 'src/app/services/userServices';
 import { ClientServices } from 'src/app/services/clientServices';
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-config-vendor',
@@ -22,6 +23,7 @@ export class ConfigVendorPage implements OnInit {
     private catalogService: CatalogServices, 
     private storageService: StorageServices,
     private userServices: UserServices,
+    private alertController: AlertController,
     private clientService: ClientServices) {
 
   }
@@ -29,7 +31,31 @@ export class ConfigVendorPage implements OnInit {
   ngOnInit() {
     console.log('entro a config vendor');
   }
-  changeVendor(){
+  
+  async confirmarCambioUsuario() {
+    const alert = await this.alertController.create({
+      header: 'Está seguro que desea cambiar de usuario?',
+      buttons: [
+        {
+          text: 'No',
+          role: 'cancel',
+          handler: () => {},
+        },
+        {
+          text: 'Si',
+          role: 'confirm',
+          handler: () => {
+            this.changeUser();
+          },
+        },
+      ],
+    });
+    await alert.present();
+    //const { role } = await alert.onDidDismiss();
+    //this.roleMessage = `Dismissed with role: ${role}`;
+  }
+
+  changeUser(){
     this.userServices.pin=null;
     this.userServices.currentUser=null;
     this.clientService.selectedClient=null;

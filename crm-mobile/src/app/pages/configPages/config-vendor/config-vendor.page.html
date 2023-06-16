@@ -1,6 +1,6 @@
 <ion-item-group>
   <ion-item-divider>
-    <ion-label>Configuraciones Vendedor</ion-label>
+    <ion-label>Configuraciones Usuario</ion-label>
   </ion-item-divider>
   <ion-item>
     <ion-label>
@@ -8,7 +8,7 @@
       <p>Para que otro usuario use el aplicativo</p>
     </ion-label>
   
-    <ion-button expand="block" fill="clear" (click)="changeVendor();" [attr.disabled]="catalogsDeleting">
+    <ion-button expand="block" fill="clear" (click)="confirmarCambioUsuario();" [attr.disabled]="catalogsDeleting">
       <ion-spinner *ngIf="catalogsDeleting" name="crescent"></ion-spinner>
       {{catalogsDeleting?'Procesando...':'Cambiar'}}
     </ion-button>
