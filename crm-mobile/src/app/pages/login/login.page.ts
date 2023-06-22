@@ -110,6 +110,7 @@ export class LoginPage extends BasePage implements OnInit {
     this.setCatalogServiceSubscriptions(); 
     this.checkPin(iniciadoDesdeConstructor);
     this.userService.onModuloAutorizado().subscribe(modulo=>{
+      UserServices.moduloAutorizado = modulo;
       let msg='Se inicio sesion en el modulo: '+ modulo;
       this.userService.log(msg);
     });

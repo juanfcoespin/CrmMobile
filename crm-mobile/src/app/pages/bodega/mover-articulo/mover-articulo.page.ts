@@ -252,7 +252,9 @@ export class MoverArticuloPage extends BasePage implements OnInit {
         if(me.Error){
           this.show("Error: "+me.Error);
         }else{
-          this.show("Transferencia Exitosa ver en SAP registro TS Num: "+me.DocNum);
+          const msg="Transferencia Exitosa ver en SAP registro TS Num: "+me.DocNum;
+          this.show(msg);
+          this.userService.log(msg);
           this.ms={};
           this.ubicacionCantidadDesde={};
           this.ubicacionesYDetArticulo={};

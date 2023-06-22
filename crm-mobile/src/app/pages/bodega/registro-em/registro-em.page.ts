@@ -4,6 +4,7 @@ import { AlertController } from '@ionic/angular';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { HeaderServices } from 'src/app/services/headerServices';
+import { UserServices } from 'src/app/services/userServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { BasePage } from '../../basePage';
@@ -32,7 +33,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
 
   constructor(ac: AlertController, 
       private headerService: HeaderServices, private bodegaService: BodegaServices,
-      private catalogService: CatalogServices, private route: Router) {
+      private catalogService: CatalogServices, private route: Router, private userservice: UserServices) {
     super(ac);
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       if(catalogName=='catalogProveedoresEM'){
@@ -63,13 +64,13 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.asignacionLote={};
   }
   ngOnInit() {}
-  guardarAsignacionLote(id){
-    if(!this.asignacionLoteValida()){
+  guardarAsignacionLote(lote){
+    if(!this.asignacionLoteValida(lote)){
       this.show("Por favor corriga los errores de registro antes de agregar!!");
       return;
     }
     this.pedido.Lineas.forEach(l=>{
-      if(l.id==id){ // si corresponde al articulo a editarse
+      if(l.id==lote.id){ // si corresponde al articulo a editarse
         let esNuevo=false;
         if(!this.asignacionLote.id){
           esNuevo=true;
@@ -106,6 +107,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.currentAsignacionLote=al;
     this.currentAsignacionLote.CodArticulo=linea.CodArticulo;
     this.currentAsignacionLote.Articulo=linea.Articulo;
+    this.currentAsignacionLote.UnidadMedida=linea.UnidadMedida;
     this.currentAsignacionLote.FechaFabricacion=this.getFechaLegible(this.currentAsignacionLote.FechaFabricacion);
     this.currentAsignacionLote.FechaVencimiento=this.getFechaLegible(this.currentAsignacionLote.FechaVencimiento);
     this.currentAsignacionLote.FechaRetest=this.getFechaLegible(this.currentAsignacionLote.FechaRetest);
@@ -171,7 +173,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
       this.errorFechaRetest = "* La Fecha de Retest debe ser mayor a la de Vencimiento";
     }
   }
-  datosEnCamposRequeridos(){
+  datosEnCamposRequeridos(lote){
     this.errorFabricante=null;
     this.errorLoteFabricante=null;
     this.errorCantidad=null;
@@ -198,15 +200,34 @@ export class RegistroEMPage extends BasePage implements OnInit {
       this.errorFechaFab="* La Fecha de Fabricación es requerida";
       return false;
     }
-    if(!this.asignacionLote.FechaVencimiento){
-      this.errorFechaVen="* La Fecha de Vencimiento es requerida";
+    
+    if(new Date(this.asignacionLote.FechaFabricacion) > new Date(StringUtils.getCurrentDate())){
+      this.errorFechaFab="* La Fecha de Fabricación no puede ser superior a la fecha actual!!";
       return false;
     }
-    
+    if(this.esMateriaPrima(lote)){
+      if(!this.asignacionLote.FechaVencimiento){
+        this.errorFechaVen="* La Fecha de Vencimiento es requerida";
+        return false;
+      }
+      if(new Date(this.asignacionLote.FechaFabricacion)>new Date(this.asignacionLote.FechaVencimiento)){
+        this.errorFechaVen = "* La Fecha de Vencimiento debe ser mayor a la de Fabricación";
+        return false;
+      }
+    }
     return true;
   }
-  asignacionLoteValida(){
-    if(!this.datosEnCamposRequeridos())
+  esMateriaPrima(lote){
+    if(lote && lote.CodArticulo){
+      const prefijo=lote.CodArticulo.substring(0,3);
+      console.log(prefijo);
+      if(prefijo=='105' || prefijo=='110' || prefijo=='106' || prefijo=='111')
+        return true; 
+    }
+    return false;
+  }
+  asignacionLoteValida(lote){
+    if(!this.datosEnCamposRequeridos(lote))
       return false;
     if(this.errorCantidad)
       return false;  
@@ -258,7 +279,9 @@ export class RegistroEMPage extends BasePage implements OnInit {
           this.pedido=me;
           this.bodegaService.entradaMercanciaCompraSave.next(this.tieneCantidadesPendientes()); //para que se actualice los pedidos y proveedores en la pagina anterior
           this.sincronizarCatalogo('catalogProveedoresEM');
-          this.show("Se Ingresó la mercancía en SAP correctamente con el numero: "+me.DocNumEntradaMercancia);
+          const msg="Se Ingresó la mercancía en SAP correctamente con el numero: "+me.DocNumEntradaMercancia;
+          this.show(msg);
+          this.userservice.log(msg);
           this.pedidoGuardado=true;  
           this.editingAL=false;
         }

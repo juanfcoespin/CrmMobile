@@ -124,6 +124,7 @@ export class CarteraPage extends BasePage implements OnInit {
   docChek(){
     //para que facturaChecked solo se dispare con el checkbox no al dar click en range
     this.docChecked=true;
+    console.log('check factura');
   }
   facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex){
     if(!this.docChecked){ //cuando se da click en el rango por alguna rara razón entra a esta función

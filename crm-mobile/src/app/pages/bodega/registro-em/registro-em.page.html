@@ -20,44 +20,46 @@
         ({{l.CodArticulo}}) {{l.Articulo}}
       </ion-item>
       <ion-list slot="content" class="contenedorPedido" >
-        <ion-item>
-          <b>Cantidad Pedida ({{l.UnidadMedida}}):</b>{{l.CantidadPedido}}
-        </ion-item>
-        <ion-item>
-          <b>Cantidad Pendiente ({{l.UnidadMedida}}):</b>{{l.CantidadPendiente}}
-        </ion-item>
-        <ion-item-divider color="tertiary">Info Lote(s) (1 ó +):</ion-item-divider>
+        <div *ngIf="!pedidoGuardado">
+          <ion-item>
+            <b>Cantidad Pedida ({{l.UnidadMedida}}):</b>{{l.CantidadPedido}}
+          </ion-item>
+          <ion-item>
+            <b>Cantidad Pendiente ({{l.UnidadMedida}}):</b>{{l.CantidadPendiente}}
+          </ion-item>
+          <ion-item-divider color="tertiary">Info Lote(s) (1 ó +):</ion-item-divider>
+          <ion-item>
+            <ion-label position="floating">Fabricante:</ion-label>
+            <ion-input [(ngModel)]="asignacionLote.Fabricante"></ion-input>
+          </ion-item>
+          <span class="error" *ngIf="errorFabricante">{{errorFabricante}}</span>
+          <ion-item>
+            <ion-label position="floating">LoteFabricante (*):</ion-label>
+            <ion-input [(ngModel)]="asignacionLote.LoteFabricante" (ionChange)="loteFabChange($event)"></ion-input>
+          </ion-item>
+          <span class="error" *ngIf="errorLoteFabricante">{{errorLoteFabricante}}</span>
+          <ion-item>
+            <ion-label position="floating">Cantidad ({{l.UnidadMedida}}):</ion-label>
+            <ion-input type="number" [(ngModel)]="asignacionLote.Cantidad" (ionChange)="cantidadChange($event, l, acArticulos.value)"></ion-input>
+          </ion-item>
+          <span class="error" *ngIf="errorCantidad">{{errorCantidad}}</span>
+          <ion-item>
+            <ion-label position="floating">Num Bultos:</ion-label>
+            <ion-input type="number" [(ngModel)]="asignacionLote.Bultos"></ion-input>
+          </ion-item>
+          <span class="error" *ngIf="errorBultos">{{errorBultos}}</span>
+          <app-date label="Fecha Fabricación (*)" [(dateValue)]="asignacionLote.FechaFabricacion" (onChange)="fechaFabChange($event, l, acArticulos.value)"></app-date>
+          <span class="error" *ngIf="errorFechaFab">{{errorFechaFab}}</span>
+          <app-date label="Fecha Vencimiento (*)" [(dateValue)]="asignacionLote.FechaVencimiento" (onChange)="fechaVenChange($event, l, acArticulos.value)"></app-date>
+          <span class="error" *ngIf="errorFechaVen">{{errorFechaVen}}</span>
+          <app-date label="Fecha Retest" [(dateValue)]="asignacionLote.FechaRetest" (onChange)="fechaRetestChange($event, l, acArticulos.value)"></app-date>
+          <span class="error" *ngIf="errorFechaRetest">{{errorFechaRetest}}</span>
+        </div>
         
-        <ion-item>
-          <ion-label position="floating">Fabricante:</ion-label>
-          <ion-input [(ngModel)]="asignacionLote.Fabricante"></ion-input>
-        </ion-item>
-        <span class="error" *ngIf="errorFabricante">{{errorFabricante}}</span>
-        <ion-item>
-          <ion-label position="floating">LoteFabricante (*):</ion-label>
-          <ion-input [(ngModel)]="asignacionLote.LoteFabricante" (ionChange)="loteFabChange($event)"></ion-input>
-        </ion-item>
-        <span class="error" *ngIf="errorLoteFabricante">{{errorLoteFabricante}}</span>
-        <ion-item>
-          <ion-label position="floating">Cantidad ({{l.UnidadMedida}}):</ion-label>
-          <ion-input type="number" [(ngModel)]="asignacionLote.Cantidad" (ionChange)="cantidadChange($event, l, acArticulos.value)"></ion-input>
-        </ion-item>
-        <span class="error" *ngIf="errorCantidad">{{errorCantidad}}</span>
-        <ion-item>
-          <ion-label position="floating">Num Bultos:</ion-label>
-          <ion-input type="number" [(ngModel)]="asignacionLote.Bultos"></ion-input>
-        </ion-item>
-        <span class="error" *ngIf="errorBultos">{{errorBultos}}</span>
-        <app-date label="Fecha Fabricación (*)" [(dateValue)]="asignacionLote.FechaFabricacion" (onChange)="fechaFabChange($event, l, acArticulos.value)"></app-date>
-        <span class="error" *ngIf="errorFechaFab">{{errorFechaFab}}</span>
-        <app-date label="Fecha Vencimiento (*)" [(dateValue)]="asignacionLote.FechaVencimiento" (onChange)="fechaVenChange($event, l, acArticulos.value)"></app-date>
-        <span class="error" *ngIf="errorFechaVen">{{errorFechaVen}}</span>
-        <app-date label="Fecha Retest" [(dateValue)]="asignacionLote.FechaRetest" (onChange)="fechaRetestChange($event, l, acArticulos.value)"></app-date>
-        <span class="error" *ngIf="errorFechaRetest">{{errorFechaRetest}}</span>
         
-        <ion-list style="text-align: center;" *ngIf="!guardandoEnSap && !pedidoGuardado">
-          <ion-button fill="clear" *ngIf="!this.editingAL" (click)="guardarAsignacionLote(l.id);" >Agregar</ion-button>
-          <ion-button fill="clear" *ngIf="this.editingAL" (click)="guardarAsignacionLote(l.id);" >Aceptar</ion-button>
+        <ion-list style="text-align: center;" *ngIf="!guardandoEnSap && !pedidoGuardado ">
+          <ion-button fill="clear" *ngIf="!this.editingAL" (click)="guardarAsignacionLote(l);" >Agregar</ion-button>
+          <ion-button fill="clear" *ngIf="this.editingAL" (click)="guardarAsignacionLote(l);" >Aceptar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingAL" (click)="cancelar(l);" >Cancelar</ion-button>
         </ion-list>
         <div class="tablaResumen" *ngIf="this.l.AsignacionesLote.length>0">
@@ -75,13 +77,13 @@
                 <td>{{al.LoteFabricante}}</td>
                 <td>{{al.Cantidad}}</td>
                 <td>{{al.FechaFabricacion.substring(0,10)}}</td>
-                <td>{{al.FechaVencimiento.substring(0,10)}}</td>
+                <td>{{al.FechaVencimiento?al.FechaVencimiento.substring(0,10):''}}</td>
                 
                 <td *ngIf="pedidoGuardado">
                   <ion-icon name="eye-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="setAsignacionLote(l, al.id)"></ion-icon>
                 </td>
                 <!--td *ngIf="pedidoGuardado"-->
-                <td>
+                <td *ngIf="pedidoGuardado">
                   <ion-icon name="print-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="printQr(l, al)"></ion-icon>
                 </td>
                 <td *ngIf="!pedidoGuardado && !this.editingAL">

@@ -9,7 +9,7 @@ export class UserServices {
     pin: number;
     currentUser: any;
     public static logMe:any={};
-    moduloAutorizado:string;
+    public static moduloAutorizado:string;
     private moduloAutorizadoSubject: Subject<string>=new Subject<string>();
     constructor(public http: HttpClient){}
     onChangeUser():Observable<any>{
@@ -22,7 +22,7 @@ export class UserServices {
         return this.moduloAutorizadoSubject.asObservable();
     }
     setModuloAutorizado(modulo){
-        this.moduloAutorizado=modulo;
+        UserServices.moduloAutorizado = modulo;
         this.moduloAutorizadoSubject.next(modulo);
     }
     
@@ -33,6 +33,8 @@ export class UserServices {
     }
     //se registra en el log el usuario logeado con la observacion puesta en UserServices.logMe.Obs
     log(msg:string=null){
+        if(UserServices.moduloAutorizado)
+            msg='Modulo '+UserServices.moduloAutorizado+': '+msg;
         const url = ConfigUtils.getUrlFromEndPointName('user')+'/log';
         if(this.currentUser){
             UserServices.logMe.userName=this.currentUser.Nombre;
