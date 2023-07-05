@@ -42,9 +42,8 @@ export class UserServices {
         UserServices.logMe.AppName=ConfigUtils.appName;
         if(msg)
             UserServices.logMe.Obs=msg;
-        console.log('Log: ', UserServices.logMe);
         this.http.post<any>(url,UserServices.logMe).subscribe(resp=>{
-                console.log("Respuesta Log:",resp);
+               // console.log("Respuesta Log:",resp);
             }, error=>{
                 if(error)
                    console.log(error);

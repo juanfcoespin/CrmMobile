@@ -17,8 +17,14 @@
   <tr>
     <td class="subTitle">Código: {{product.id}}</td>
   </tr>
+  <tr>
+    <td class="subTitle">Lista Precio: {{product.priceList}}</td>
+  </tr>
+  <tr>
+    <td class="subTitle">Desc. Fin: {{this.porcentajeDescFin}}%</td>
+  </tr>
   <tr *ngIf="priceObj">
-    <td class="subTitle">Precio Unitario: USD {{product.price}} ({{product.priceList}})</td>
+    <td class="subTitle">Precio Unitario: USD {{product.price}}</td>
   </tr>
   <tr>
     <td [class]="product.stock>0?'stockOk':'noStock'">Stock: {{product.stock}}</td>

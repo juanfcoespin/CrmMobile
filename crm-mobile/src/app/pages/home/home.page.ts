@@ -42,7 +42,7 @@ export class HomePage extends BasePage implements OnInit {
     this.menu=[
       {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline', visible: verVentas},
       {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search', visible: verVentas},
-      {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline', verVentas},
+      {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline', visible: verVentas},
       {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline', visible: verVentas},
       {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', visible: verFarmacoVigilancia},
       {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: verBodega},

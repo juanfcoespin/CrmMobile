@@ -23,6 +23,7 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
   product: any;
   
   priceObj: any;
+  porcentajeDescFin: number;
   products: any[]=[];
   productsResp: any[]=[];
   showList:boolean=false;
@@ -116,9 +117,19 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
     if(this.product && this.product.prices && this.cs.selectedClient){
       this.priceObj=this.product.prices.filter(p=>p.id==this.cs.selectedClient.priceListId).shift();
       if(!this.priceObj){
+        this.porcentajeDescFin=0;
         this.setEmtyPriceObj();
         this.show("El cliente no tiene asignado lista de precio para este producto");
         return;
+      }else{
+        this.porcentajeDescFin=this.cs.selectedClient.porcentajeDescuentoFinanciero;
+        console.log(this.priceObj.price);
+        if(this.porcentajeDescFin){
+          const descuentoFinanciero=this.priceObj.price*(this.porcentajeDescFin/100);
+          this.priceObj.price=this.priceObj.price-descuentoFinanciero;
+          console.log(this.priceObj.price);
+        }
+          
       }
     }
   }

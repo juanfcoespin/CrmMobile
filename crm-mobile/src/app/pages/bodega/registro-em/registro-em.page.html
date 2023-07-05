@@ -54,6 +54,13 @@
           <span class="error" *ngIf="errorFechaVen">{{errorFechaVen}}</span>
           <app-date label="Fecha Retest" [(dateValue)]="asignacionLote.FechaRetest" (onChange)="fechaRetestChange($event, l, acArticulos.value)"></app-date>
           <span class="error" *ngIf="errorFechaRetest">{{errorFechaRetest}}</span>
+          <ion-item-divider color="success">Ingresar a:</ion-item-divider>
+          <app-read-qr label="Ubicación Destino" [(valor)]="asignacionLote.Ubicacion" tipo="ubicacion" 
+            (valorClear)="clearUbicacionHasta()" (valorChange)="onUbicacionDestinoChange($event, l)">
+          </app-read-qr>
+          <span style="padding-left: 15px;" class="error" *ngIf="errorUbicacionDestino">
+            * {{errorUbicacionDestino}}
+          </span>
         </div>
         
         
@@ -65,20 +72,21 @@
         <div class="tablaResumen" *ngIf="this.l.AsignacionesLote.length>0">
           <table  align="center">
             <thead>
-              <th>Lote JB</th>
+              <th *ngIf="pedidoGuardado">Lote JB</th>
               <th>Lote Fabricante</th>
               <th>Cant</th>
               <th>Fecha Fab</th>
               <th>Fecha Ven</th>
+              <th>Ubicacion</th>
             </thead>
             <tbody>
               <tr *ngFor="let al of this.l.AsignacionesLote">
-                <td style="color: green;">{{al.Lote}}</td>
+                <td *ngIf="pedidoGuardado" style="color: green;">{{al.Lote}}</td>
                 <td>{{al.LoteFabricante}}</td>
                 <td>{{al.Cantidad}}</td>
                 <td>{{al.FechaFabricacion.substring(0,10)}}</td>
                 <td>{{al.FechaVencimiento?al.FechaVencimiento.substring(0,10):''}}</td>
-                
+                <td>{{al.Ubicacion}}</td>
                 <td *ngIf="pedidoGuardado">
                   <ion-icon name="eye-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="setAsignacionLote(l, al.id)"></ion-icon>
                 </td>

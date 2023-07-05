@@ -120,8 +120,8 @@ export class OrderPage extends BasePage implements OnInit {
     this.editing=true;
   }
   initOrderItemBySelectedProduct(product){
+    console.log(product);
     this.orderItem.CodArticulo=product.id;
-    console.log('antes del error');
     this.orderItem.productName=product.name;
     this.orderItem.price=product.price;
     this.orderItem.stock=product.stock;

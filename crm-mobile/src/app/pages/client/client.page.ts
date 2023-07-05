@@ -12,6 +12,7 @@ import { UserServices } from 'src/app/services/userServices';
 import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx';
 
 
+
 @Component({
   selector: 'app-client',
   templateUrl: './client.page.html',
@@ -60,12 +61,12 @@ export class ClientPage extends BasePage implements OnInit {
   ngOnInit() {}
   setUrlPlanPuntos(){
     this.clientService.onSelectedClient().subscribe(c=>{
+      console.log(c);
       //se asigna la url para el plan puntos
       this.urlPlanPuntos = 'http://app.jbp.com.ec/participantesPuntos?idVendedor=';
       //this.urlPlanPuntos = 'http://localhost:4200/participantesPuntos?idVendedor=';
       this.urlPlanPuntos+= this.userService.currentUser.IdVendor;
       this.urlPlanPuntos+="&rucCliente="+c.ruc;
-      console.log(this.urlPlanPuntos);
     });
   }
   
@@ -92,15 +93,16 @@ export class ClientPage extends BasePage implements OnInit {
   }
   sendLocation(){
     //TO DO: traer posición geografica
-    //this.getCurrentPosition()  
+    this.getCurrentPosition()  
   }
-  async getCurrentPosition() {
+  getCurrentPosition() {
     /*const coordinates = await Geolocation.getCurrentPosition();
     if(coordinates && coordinates.coords){
       this.lat = coordinates.coords.latitude;
       this.lon = coordinates.coords.longitude;
-    }*/
-    //console.log('Client GeoPosition', coordinates);
+    }
+    console.log('Client GeoPosition', coordinates);*/
+    console.log('por implementar');
   }
   
 

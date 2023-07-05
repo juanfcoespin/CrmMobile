@@ -25,6 +25,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   errorCantidad: string;
   errorBultos: string;
   errorFechaRetest: string;
+  errorUbicacionDestino: string;
   guardandoEnSap: boolean=false;
   pedidoGuardado: boolean=false;
   mostrarQr: boolean=false;
@@ -93,6 +94,9 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.editingAL=false;
     linea.CantidadPendiente-=this.asignacionLote.Cantidad;
     this.iniciarAsignacionLote();
+  }
+  clearUbicacionHasta(){
+    this.errorUbicacionDestino=null;
   }
   editAsignacionLote(linea, idAsignacionLote){
     this.editingAL=true;
@@ -173,6 +177,14 @@ export class RegistroEMPage extends BasePage implements OnInit {
       this.errorFechaRetest = "* La Fecha de Retest debe ser mayor a la de Vencimiento";
     }
   }
+  onUbicacionDestinoChange(ubicacion, linea){
+    //extraigo el código de la bodega
+    if(!ubicacion)
+      return;
+    let matriz=ubicacion.split('-')
+    if(matriz.length>0)
+      linea.CodBodega=matriz[0];
+  }
   datosEnCamposRequeridos(lote){
     this.errorFabricante=null;
     this.errorLoteFabricante=null;
@@ -180,6 +192,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.errorBultos=null;
     this.errorFechaFab=null;
     this.errorFechaVen=null;
+    this.errorUbicacionDestino=null;
     if(!this.asignacionLote.Fabricante){
       this.errorFabricante="* El Farbricante es requerido";
       return false;
@@ -205,6 +218,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
       this.errorFechaFab="* La Fecha de Fabricación no puede ser superior a la fecha actual!!";
       return false;
     }
+
     if(this.esMateriaPrima(lote)){
       if(!this.asignacionLote.FechaVencimiento){
         this.errorFechaVen="* La Fecha de Vencimiento es requerida";
@@ -214,6 +228,10 @@ export class RegistroEMPage extends BasePage implements OnInit {
         this.errorFechaVen = "* La Fecha de Vencimiento debe ser mayor a la de Fabricación";
         return false;
       }
+    }
+    if(!this.asignacionLote.Ubicacion){
+      this.errorUbicacionDestino="La ubicación es requerida!!";
+      return false;
     }
     return true;
   }
@@ -264,7 +282,6 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.catalogService.syncCatalog(catalogName, [catalogName]);
   }
   registrarEnSap(){
-    console.log('entro a guardar sap');
     if(!this.validoParaRegistrarEnSap())
       return;
     console.log(this.pedido);

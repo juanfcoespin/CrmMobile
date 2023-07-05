@@ -36,13 +36,13 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   setPrinterOption(){
     this.printerOption.monochrome=true;
     this.printerOption.orientation='landscape'; //horizontal
-    this.printerOption.autoFit=true;
+    this.printerOption.autoFit=false;
     this.printerOption.margin=false;
   }
   
   ngOnInit() {
     if(this.data){
-      console.log(this.data);
+      //console.log(this.data);
       if(this.data.Lote){
         this.stringData=ConfigUtils.urlConsultaLoteArticulo + this.data.Lote;
       } 
@@ -65,6 +65,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
     var imprimir=false;
     this.bultos.forEach(b=>{
       var node=document.getElementById('image-section'+this.idComponent+'_'+b.numBulto);
+      console.log(node);
       if(!b.base64Img){
         htmlToImage.toPng(node).then(dataUrl=> {
           //console.log(dataUrl)

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController, ModalController } from '@ionic/angular';
 import { isThisSecond } from 'date-fns';
+import { TouchSequence } from 'selenium-webdriver';
 import { BasePage } from 'src/app/pages/basePage';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { HeaderServices } from 'src/app/services/headerServices';
@@ -83,10 +84,15 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     this.bodegaService.transferirFromST(this.st).subscribe(me=>{
       this.transfiriendo=false;
       if(me){ 
+        let msg='';
         if(me.Error){
-          this.show("Error: "+me.Error);
+          msg="Error: "+me.Error;
+          this.show(msg);
+          this.userService.log(msg);
         }else{
-          this.show("Transferencia Exitosa ver en SAP registro TS Num: "+me.DocNum);
+          msg="Transferencia Exitosa ver en SAP registro TS Num: "+me.DocNum;
+          this.show(msg);
+          this.userService.log(msg);
         }
       }else{
         this.show("ups... algo salió mal");

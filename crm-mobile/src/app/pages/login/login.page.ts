@@ -34,7 +34,6 @@ export class LoginPage extends BasePage implements OnInit {
     this.login(true);// para que cargue el pin del cache
     this.userService.onChangeUser().subscribe(user=>{
       // se dispara cuando se cambia el usuario
-      console.log(user);
       this.userName=user.Nombre;
     });
   }
@@ -49,7 +48,6 @@ export class LoginPage extends BasePage implements OnInit {
           if(this.pin==cachePin){
             //Esta función dispara el proceso de sincronizacion de catálogos
             //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
-            console.log(currentUser);
             this.catalogService.prepareCacheCatalogs();
           }
           else
