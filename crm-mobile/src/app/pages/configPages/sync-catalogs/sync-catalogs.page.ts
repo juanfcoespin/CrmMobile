@@ -16,9 +16,10 @@ export class SyncCatalogsPage extends BasePage implements OnInit {
   public syncMsg:string='Sincronizar';
   constructor(ac: AlertController, public catalogService: CatalogServices) { 
     super(ac);
+  }
+  ngOnInit() {
     
   }
-  ngOnInit() {}
   syncCatalog(catalogName){
     /**
      * Se requiere desuscribir cada observable porque este control es
@@ -26,6 +27,9 @@ export class SyncCatalogsPage extends BasePage implements OnInit {
      */
     let call1=this.catalogService.onErrorToSyncCatalog().subscribe(msg=>{
       call1.unsubscribe();
+      this.sincronizando=false;
+      this.syncMsg='Sincronizar';
+      console.log(msg);
       this.show(msg);
     });
     let call2=this.catalogService.onSincronizandoCatalogos().subscribe(()=>{

@@ -46,6 +46,7 @@ export class CatalogServices{
                 this.online=online;
             });
     }
+   
     onSincronizandoCatalogos():Observable<string>{
         return this.sincronizandoCatalogos.asObservable();
     }
@@ -183,15 +184,23 @@ export class CatalogServices{
           //console.log(catalogName);
           //console.log(catalog);
           call.unsubscribe();
-          let call2=this.storageService.onObjSetted().subscribe(()=>{
-            call2.unsubscribe();
-            this.syncMessage.next('');
+          if(catalog){
             this.removeCatalogToProcess(catalogName, catalogsToProcess);
-            this.catalogSyncronized.next();
-            this.sincronizandoCatalogo=false;
-          });
-          this.setLocalCatalog(catalogName, catalog);
+            if(catalog.length==1 && catalog[0].error){ //si hay un error interno
+                this.sincronizandoCatalogo=false;
+                this.errorToSyncCatalog.next(catalog[0].error);
+            }else{
+                let call2=this.storageService.onObjSetted().subscribe(()=>{
+                    call2.unsubscribe();
+                    this.syncMessage.next('');
+                    this.catalogSyncronized.next();
+                    this.sincronizandoCatalogo=false;
+                });
+                this.setLocalCatalog(catalogName, catalog);
+            }
+          }
         },error=>{
+          this.sincronizandoCatalogo=false;
           console.log(error);
           if(error && error.message)
             this.errorToSyncCatalog.next(error.message);

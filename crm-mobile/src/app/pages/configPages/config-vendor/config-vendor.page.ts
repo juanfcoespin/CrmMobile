@@ -29,7 +29,6 @@ export class ConfigVendorPage implements OnInit {
   }
 
   ngOnInit() {
-    console.log('entro a config vendor');
   }
   
   async confirmarCambioUsuario() {

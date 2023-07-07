@@ -38,7 +38,7 @@ export class LoginPage extends BasePage implements OnInit {
     });
   }
 
-  setUserOnCache(cachePin, iniciadoDesdeConstructor){
+  setUserOnCacheAndSetCatalogs(cachePin, iniciadoDesdeConstructor){
     let call=this.storageService.onValueArrived().subscribe(currentUser=>{
       call.unsubscribe();
       if(currentUser){
@@ -63,7 +63,7 @@ export class LoginPage extends BasePage implements OnInit {
       call.unsubscribe();
       if(!cachePin)
         this.goToFirstLoginPage();
-      this.setUserOnCache(cachePin, iniciadoDesdeConstructor);
+      this.setUserOnCacheAndSetCatalogs(cachePin, iniciadoDesdeConstructor);
     });
     this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
   }
@@ -88,7 +88,9 @@ export class LoginPage extends BasePage implements OnInit {
       this.busy=true;
     });
     this.catalogService.onCatalogLoaded().subscribe(()=>{
-      call1.unsubscribe();
+      /*call1.unsubscribe();
+      call2.unsubscribe();
+      call3.unsubscribe();*/
       this.busy=false;
       this.goToHome();
     });
@@ -104,7 +106,6 @@ export class LoginPage extends BasePage implements OnInit {
   }
   // se valida con el pin guardado en caché
   async login(iniciadoDesdeConstructor){
-    console.log('init');
     this.setCatalogServiceSubscriptions(); 
     this.checkPin(iniciadoDesdeConstructor);
     this.userService.onModuloAutorizado().subscribe(modulo=>{

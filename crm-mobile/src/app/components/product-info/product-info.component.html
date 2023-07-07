@@ -24,7 +24,7 @@
     <td class="subTitle">Desc. Fin: {{this.porcentajeDescFin}}%</td>
   </tr>
   <tr *ngIf="priceObj">
-    <td class="subTitle">Precio Unitario: USD {{product.price}}</td>
+    <td class="subTitle">Precio Unitario: USD {{product.price.toFixed(2)}}</td>
   </tr>
   <tr>
     <td [class]="product.stock>0?'stockOk':'noStock'">Stock: {{product.stock}}</td>
