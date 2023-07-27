@@ -10,6 +10,8 @@ import { NetworkServices } from './services/networkServices';
 import { TabServices } from './services/tabServices';
 import { filter } from 'rxjs/operators';
 import { HeaderServices } from './services/headerServices';
+import { ConfigPage } from './pages/config/config.page';
+import { ConfigUtils } from './utils/configUtils';
 
 @Component({
   selector: 'app-root',
@@ -22,6 +24,7 @@ export class AppComponent {
   viewBackButton:boolean;
   online:boolean=false;
   statusMessage:string=null;
+  esBddPruebas=false;
   
   private _previousUrl: string;
   private _currentUrl: string;
@@ -41,6 +44,10 @@ export class AppComponent {
     this.appTitle='JB - Mobile';
     this.viewBackButton=false;
     this.orderService.onShowStatusMessage().subscribe(msg=>this.statusMessage=msg);
+    this.checkSiEsBddPruebas();
+  }
+  checkSiEsBddPruebas(){
+    this.esBddPruebas=ConfigUtils.urlConsultaLoteArticulo.includes('apptest');
   }
   initNavigation(){
     this._routeHistory = [];
