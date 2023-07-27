@@ -39,7 +39,7 @@
           <p *ngIf="c.Ubicaciones" style="color: rgb(0, 81, 128);">
             Ubicaciones:<br>
             <span *ngFor="let u of c.Ubicaciones">
-               <b>{{u.Ubicacion}}</b> ({{u.Cantidad}} {{c.UnidadMedida}}) <br>
+               <b>{{u.Ubicacion}}</b><br> ({{u.Cantidad}} {{c.UnidadMedida}}) <br>
             </span>
           </p>
           <p style="color: black; font-weight: bold;" *ngIf="c.cantidadEnviada">Cant. Enviada: {{c.cantidadEnviada}} {{c.UnidadMedida}}</p>
