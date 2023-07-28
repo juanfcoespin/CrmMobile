@@ -91,7 +91,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
           this.userService.log(msg);
         }else{
           this.readyToTransfer=false;
-          this.stService.getSts_OfLiberadas(); //actualiza las ofs pendientes de picking
+          this.stService.setTransferirComponentesCompleated(); //actualiza las ofs pendientes de picking
           msg="Transferencia Exitosa ver en SAP registro TS Num: "+me.DocNum;
           this.show(msg);
           this.userService.log(msg);

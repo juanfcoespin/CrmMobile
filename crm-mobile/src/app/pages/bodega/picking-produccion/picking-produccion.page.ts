@@ -17,6 +17,11 @@ export class PickingProduccionPage extends BasePage implements OnInit {
 
   constructor(ac:AlertController, private stService: SolicitudTrasladoServices, private route: Router) {
     super(ac);
+    //cuando se finaliza el picking
+    this.stService.onTransferirComponentesCompleated().subscribe(p=>{
+      console.log('actualizar lista de OFs!!');
+      this.getSt_OfLiberadas();
+    });
    }
 
   ngOnInit() {

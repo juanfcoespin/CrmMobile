@@ -6,7 +6,14 @@ import { ConfigUtils } from '../utils/configUtils';
 @Injectable()
 export class SolicitudTrasladoServices {
     public static currentST:any={};
+    private subTransferirComponentesCompleated: Subject<any>=new Subject<any>();
     constructor(public http: HttpClient){}
+    onTransferirComponentesCompleated():Observable<string>{
+        return this.subTransferirComponentesCompleated.asObservable();
+    }
+    setTransferirComponentesCompleated(){
+        this.subTransferirComponentesCompleated.next();
+    }
     getSts_OfLiberadas(){
         const url = ConfigUtils.getUrlFromEndPointName('solicitudTransferencia')+'/getST_OF_Liberadas';
         return this.http.get<any>(url);
