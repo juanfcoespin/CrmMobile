@@ -1,51 +1,79 @@
-<ion-button expand="block" (click)="generateImageDataQr()" *ngIf="!cargandoVistaPrevia">
+<div>Bultos: {{this.data.Bultos}}</div>
+<div>Paginas: {{this.paginas}}</div>
+
+<ion-button expand="block" (click)="generateImageDataQr()" *ngIf="!this.base64Img">
+  Cargar Vista Previa 
+</ion-button>
+
+<ion-button expand="block" color="warning" (click)="printQr()" *ngIf="this.base64Img">
   Imprimir QR(s)
 </ion-button>
 <div *ngIf="cargandoVistaPrevia">
-  <ion-spinner name="crescent"></ion-spinner> Cargando Vista Previa...
+  <ion-spinner name="crescent" ></ion-spinner> Cargando Vista Previa...
 </div>
-
-<div id="{{idComponent}}" style="padding-top: 15px">
-  <div style="padding-bottom:10px" *ngFor="let b of bultos">
+<table *ngIf="!this.base64Img" cellpadding="0" cellspacing="0" >
+  <tr>
+    <td>
+      <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" [width]="altoEtiqueta" errorCorrectionLevel="M"></qrcode>
+    </td>
+    <td id="image-section{{idComponent}}" class="contornoData" [height]="altoEtiqueta">
+      <table cellpadding="0" cellspacing="0" >
+        <tr>
+          <td colspan="2" align="center"><b>{{data.Articulo}}</b></td>
+        </tr>
+        <tr>
+          <td><b>Fabricante</b></td>
+          <td><b>Lote Fabricante</b></td>
+        </tr>
+        <tr>
+          <td>{{data.Fabricante}}</td>
+          <td>{{data.LoteFabricante}}</td>
+        </tr>
+        <tr>
+          <td><b>CodArticulo</b>: {{data.CodArticulo}}</td>
+          <td width="100" style="padding-left: 5px; font-size: 8px;"><b>Lote</b>: {{data.Lote}}</td>
+        </tr>
+        <tr>
+          <td><b>Cant.</b>: {{data.Cantidad+' '+data.UnidadMedida}}</td>
+          <td style="padding-left: 5px;"><b>FFab</b>: {{data.FechaFabricacion}}</td>
+        </tr>
+        <tr>
+          <td><b>FVen</b>: {{data.FechaVencimiento}}</td>
+          <td style="padding-left: 5px;"><b>FRetest</b>: {{data.FechaRetest}}</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<!-- Se utiliza para generar la imagen de los bultos -->
+<table>
+  <tr>
+    <td id="{{idComponent}}Tmp"></td>
+  </tr>
+</table>
+<div id="{{idComponent}}" *ngIf="this.base64Img">
+  <div *ngFor="let b of this.bultos"  style="padding-bottom: 15px;">
     <table cellpadding="0" cellspacing="0">
       <tr>
-        <td style="border-bottom: solid 1px #000;">
+        <td>
           <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" [width]="altoEtiqueta" errorCorrectionLevel="M"></qrcode>
         </td>
-        <td id="image-section{{idComponent}}_{{b.numBulto}}" class="contornoData">
-          <table cellpadding="0" cellspacing="0" [height]="altoEtiqueta">
+        <td [height]="altoEtiqueta">
+          <table>
             <tr>
-              <td colspan="2" align="center"><b>{{data.Articulo}}</b></td>
+              <td>
+                <img [src]="this.base64Img" >
+              </td>
             </tr>
             <tr>
-              <td><b>Fabricante</b></td>
-              <td><b>Lote Fabricante</b></td>
-            </tr>
-            <tr>
-              <td>{{data.Fabricante}}</td>
-              <td>{{data.LoteFabricante}}</td>
-            </tr>
-            <tr>
-              <td><b>CodArticulo</b>: {{data.CodArticulo}}</td>
-              <td width="100" style="padding-left: 5px; font-size: 8px;"><b>Lote</b>: {{data.Lote}}</td>
-            </tr>
-            <tr>
-              <td><b>Cant.</b>: {{data.Cantidad+' '+data.UnidadMedida}}</td>
-              <td style="padding-left: 5px;"><b>FFab</b>: {{data.FechaFabricacion}}</td>
-            </tr>
-            <tr>
-              <td><b>FVen</b>: {{data.FechaVencimiento}}</td>
-              <td style="padding-left: 5px;"><b>FRetest</b>: {{data.FechaRetest}}</td>
-            </tr>
-            <tr>
-              <td colspan="2"><b>Bultos</b>: {{b.numBulto}} de {{data.Bultos}}</td>
+              <td align="right">
+                <img [src]="this.imgBultos[b-1]" height="10">
+              </td>
             </tr>
           </table>
-        </td>
-        <td [height]="altoEtiqueta">
-          <img [height]="altoEtiqueta" [src]="b.base64Img">
         </td>
       </tr>
     </table>
   </div>
 </div>
+

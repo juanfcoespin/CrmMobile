@@ -35,7 +35,7 @@ export class ListadoEMPage extends BasePage implements OnInit {
   }
   onProveedorSelected(e, searchProveedores){
     this.entradas=[];
-    console.log(e);
+    //console.log(e);
     if(e && e.Codigo){
       this.cargandoEM=true;
       this.bodegaService.getEMByProveedor(e.Codigo).subscribe(me=>{

@@ -4,10 +4,7 @@ import { AlertController, AngularDelegate } from '@ionic/angular';
 import { ConfigUtils } from 'src/app/utils/configUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { BasePage } from '../../basePage';
-import html2canvas from 'html2canvas';
-
 import * as htmlToImage from 'html-to-image';
-import { toPng, toJpeg, toBlob, toPixelData, toSvg } from 'html-to-image';
 
 
 @Component({
@@ -20,11 +17,15 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   data: any={};
   printerOption: PrintOptions={};
   bultos: any[]=[];
+  imgBultos: any[]=[]; // para poner en número de bulto
+  base64Img: any;
   idComponent: string;
   stringData: string=null;
   cargandoVistaPrevia: boolean=false;
   textoBtn:string='Imprimir QR(s)';
   altoEtiqueta:number;
+  numEtiquetasPorPagina:number=200;
+  paginas:number=0;
   
   constructor(ac: AlertController, private printer: Printer) {
     super(ac);
@@ -46,87 +47,69 @@ export class PrintQrEMPage extends BasePage implements OnInit {
       if(this.data.Lote){
         this.stringData=ConfigUtils.urlConsultaLoteArticulo + this.data.Lote;
       } 
-      if(this.data.Bultos==0)
+      const cantBultos=this.data.Bultos;
+      if(cantBultos==0)
         this.data.Bultos=1;
-      for(let i=1;i<=this.data.Bultos;i++){
-        //this.bultos.push(i);
-        this.bultos.push({
-          numBulto: i,
-          base64Img: null
-        });
+      for(let i=1;i<=cantBultos;i++){
+        this.bultos.push(i);
       }
+      this.paginas=cantBultos / this.numEtiquetasPorPagina;
+      this.setPaginas();    
     }
   }
-  
+  setPaginas(){
+    if(this.paginas<1)
+        this.paginas=1;
+    if(this.paginas>1 && this.paginas<2)
+      this.paginas=2;
+    if(this.paginas>2 && this.paginas<3)
+      this.paginas=3;
+    if(this.paginas>3 && this.paginas<4)
+      this.paginas=4;
+    if(this.paginas>4 && this.paginas<5)
+      this.paginas=5;
+  }  
   generateImageDataQr(){
     this.cargandoVistaPrevia=true;
-    console.log('cargandoVistaPrevia',this.cargandoVistaPrevia);
-    var procesado=0;
-    var imprimir=false;
-    this.bultos.forEach(b=>{
-      var node=document.getElementById('image-section'+this.idComponent+'_'+b.numBulto);
-      console.log(node);
-      if(!b.base64Img){
-        htmlToImage.toPng(node).then(dataUrl=> {
-          //console.log(dataUrl)
-          b.base64Img=dataUrl;
-          node.style.display='none';
-          procesado++;
-          if(procesado==this.bultos.length){
-            console.log(procesado);
-            this.delay(500).then(()=>{ //por tiempos de procesamiento la ultima etiqueta no se carga sin esto
-              this.printQr();
-              this.cargandoVistaPrevia=false;
-              console.log('cargandoVistaPrevia',this.cargandoVistaPrevia);
-            });
-          }
-        }).catch(error=> {
-          console.error('error en la generacion de la imagen base64', error);
-        });
-      }else
-        imprimir=true;
-    });
-    if(imprimir){ // para que se manda una sola orde de impresion cuando previamente se ha seteado todas la imgbase64
-      this.cargandoVistaPrevia=false;
-      console.log('cargandoVistaPrevia',this.cargandoVistaPrevia);
-      this.printQr();
+    var node=document.getElementById('image-section'+this.idComponent);
+    if(!this.base64Img){
+      htmlToImage.toPng(node).then(dataUrl=> {
+        this.base64Img=dataUrl;
+        this.cargandoVistaPrevia=false;
+      }).catch(error=> {
+        console.error('error en la generacion de la imagen base64', error);
+      });
     }
+    this.generateImgBultos();
+    console.log(this.imgBultos);
   }
-  generateImageDataQr_canvas(){
-    this.cargandoVistaPrevia=true;
-    var procesado=0;
-    var imprimir=false;
-    this.bultos.forEach(b=>{
-      var node=document.getElementById('image-section'+this.idComponent+'_'+b.numBulto);
-      if(!b.base64Img){
-        html2canvas(node).then(canvas=>{
-          console.log('entro');
-          b.base64Img=canvas.toDataURL();
-          node.style.display='none';
-          procesado++;
-          if(procesado==this.bultos.length){
-            console.log(procesado);
-            this.cargandoVistaPrevia=false;
-            this.delay(500).then(()=>{ //por tiempos de procesamiento la ultima etiqueta no se carga sin esto
-              this.printQr();
-            });
-          }
-        });
-      }else
-        imprimir=true;
-    });
-    if(imprimir){ // para que se manda una sola orde de impresion cuando previamente se ha seteado todas la imgbase64
+  async generateImgBultos(){
+    try{
+      if(this.imgBultos.length==0){
+        this.cargandoVistaPrevia=true;
+        const cantBultos=this.data.Bultos;
+        var node=document.getElementById(this.idComponent+'Tmp');
+        for(let i=1;i<=cantBultos;i++){
+          var strHtml="<b>Bulto</b>: "+i+" de "+cantBultos;
+          console.log(strHtml);
+          node.innerHTML = strHtml;
+          var base64Img = await htmlToImage.toPng(node);
+          this.imgBultos.push(base64Img);
+        }
+        node.style.display='none';
+        this.cargandoVistaPrevia=false;
+      }
+    }catch(error){
+      console.log(error);
       this.cargandoVistaPrevia=false;
-      this.printQr();
     }
+    
   }
   delay(ms: number) {
     return new Promise( resolve => setTimeout(resolve, ms) );
   }
   printQr(){
-    console.log('print');
     const printArea=document.getElementById(this.idComponent).innerHTML;
-    //console.log(printArea);
     this.printer.print(printArea,this.printerOption);
   }
 }

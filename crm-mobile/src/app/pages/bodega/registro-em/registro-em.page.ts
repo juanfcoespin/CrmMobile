@@ -209,7 +209,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
       this.errorBultos="* La Cantidad de bultos debe se un valor superior a cero";
       return false;
     }
-    if(!this.asignacionLote.FechaFabricacion){
+    if(this.esMateriaPrima(lote) && !this.asignacionLote.FechaFabricacion){
       this.errorFechaFab="* La Fecha de Fabricación es requerida";
       return false;
     }

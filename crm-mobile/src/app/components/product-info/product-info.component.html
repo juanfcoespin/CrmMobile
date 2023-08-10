@@ -35,6 +35,7 @@
         <thead>
           <th>Lote</th>
           <th>Cant.</th>
+          <th>Bodega</th>
           <th>Fecha Fab.</th>
           <th class="horSpace">Fecha Ven.</th>
         </thead>
@@ -42,6 +43,7 @@
           <tr class="lote" *ngFor="let item of product.lotes">
             <td class="horSpace">{{item.lote}}</td>
             <td class="horSpace">{{item.cantidad}}</td>
+            <td class="horSpace">{{item.codBodega }}</td>
             <td class="horSpace">{{item.fechaFabricacion}}</td>
             <td class="horSpace">{{item.fechaVencimiento}}</td>
           </tr>
