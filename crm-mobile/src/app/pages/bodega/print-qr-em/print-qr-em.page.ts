@@ -25,13 +25,22 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   textoBtn:string='Imprimir QR(s)';
   altoEtiqueta:number;
   numEtiquetasPorPagina:number=200;
-  paginas:number=0;
+  
+  pageStart = 0;
+  records=5;
   
   constructor(ac: AlertController, private printer: Printer) {
     super(ac);
     this.idComponent=StringUtils.getUnicKey();
     this.setPrinterOption();   
     this.altoEtiqueta=ConfigUtils.altoEtiqueta;
+  }
+  next() {
+    this.pageStart += this.records; 
+  }
+
+  prev() {
+    this.pageStart -= this.records;
   }
 
   setPrinterOption(){
@@ -53,22 +62,10 @@ export class PrintQrEMPage extends BasePage implements OnInit {
       for(let i=1;i<=cantBultos;i++){
         this.bultos.push(i);
       }
-      this.paginas=cantBultos / this.numEtiquetasPorPagina;
-      this.setPaginas();    
+      
     }
   }
-  setPaginas(){
-    if(this.paginas<1)
-        this.paginas=1;
-    if(this.paginas>1 && this.paginas<2)
-      this.paginas=2;
-    if(this.paginas>2 && this.paginas<3)
-      this.paginas=3;
-    if(this.paginas>3 && this.paginas<4)
-      this.paginas=4;
-    if(this.paginas>4 && this.paginas<5)
-      this.paginas=5;
-  }  
+    
   generateImageDataQr(){
     this.cargandoVistaPrevia=true;
     var node=document.getElementById('image-section'+this.idComponent);

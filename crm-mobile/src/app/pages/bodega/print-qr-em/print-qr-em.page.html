@@ -1,5 +1,23 @@
 <div>Bultos: {{this.data.Bultos}}</div>
-<div>Paginas: {{this.paginas}}</div>
+<div>Pagina Final: {{pageStart+records}}</div>
+
+<table align="center" *ngIf="this.base64Img">
+  <tr>
+    <td colspan="2" style="padding-top: 10px;"></td>
+  </tr>
+  <tr>
+    <td>
+      <button [disabled]="pageStart < records" (click)="prev()">
+        <ion-icon class="paginator" name="caret-back-outline"></ion-icon>
+      </button>
+    </td>
+    <td>
+      <button [disabled]="pageStart >= this.bultos.length" (click)="next()">
+        <ion-icon class="paginator" name="caret-forward-outline"></ion-icon>
+      </button>
+    </td>
+  </tr>
+</table>
 
 <ion-button expand="block" (click)="generateImageDataQr()" *ngIf="!this.base64Img">
   Cargar Vista Previa 
@@ -45,6 +63,7 @@
     </td>
   </tr>
 </table>
+<br>
 <!-- Se utiliza para generar la imagen de los bultos -->
 <table>
   <tr>
@@ -52,28 +71,32 @@
   </tr>
 </table>
 <div id="{{idComponent}}" *ngIf="this.base64Img">
-  <div *ngFor="let b of this.bultos"  style="padding-bottom: 15px;">
-    <table cellpadding="0" cellspacing="0">
-      <tr>
-        <td>
-          <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" [width]="altoEtiqueta" errorCorrectionLevel="M"></qrcode>
-        </td>
-        <td [height]="altoEtiqueta">
-          <table>
-            <tr>
-              <td>
-                <img [src]="this.base64Img" >
-              </td>
-            </tr>
-            <tr>
-              <td align="right">
-                <img [src]="this.imgBultos[b-1]" height="10">
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-    </table>
-  </div>
+  <ion-item-sliding #slidingItem *ngFor="let b of this.bultos | slice:pageStart:pageStart+records">
+    <ion-item>
+      <table cellpadding="0" cellspacing="0">
+        <tr>
+          <td>
+            <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" [width]="altoEtiqueta" errorCorrectionLevel="M"></qrcode>
+          </td>
+          <td>
+            <table>
+              <tr>
+                <td>
+                  <img [src]="this.base64Img" [height]="altoEtiqueta-10">
+                </td>
+              </tr>
+              <tr>
+                <td align="right">
+                  <img [src]="this.imgBultos[b-1]" height="10">
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </ion-item>
+  </ion-item-sliding>
 </div>
+
+
 
