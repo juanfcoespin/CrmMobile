@@ -24,10 +24,10 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   cargandoVistaPrevia: boolean=false;
   textoBtn:string='Imprimir QR(s)';
   altoEtiqueta:number;
-  numEtiquetasPorPagina:number=200;
+  //numEtiquetasPorPagina:number=200;
   
   pageStart = 0;
-  records=5;
+  records=200;
   
   constructor(ac: AlertController, private printer: Printer) {
     super(ac);
@@ -88,7 +88,6 @@ export class PrintQrEMPage extends BasePage implements OnInit {
         var node=document.getElementById(this.idComponent+'Tmp');
         for(let i=1;i<=cantBultos;i++){
           var strHtml="<b>Bulto</b>: "+i+" de "+cantBultos;
-          console.log(strHtml);
           node.innerHTML = strHtml;
           var base64Img = await htmlToImage.toPng(node);
           this.imgBultos.push(base64Img);

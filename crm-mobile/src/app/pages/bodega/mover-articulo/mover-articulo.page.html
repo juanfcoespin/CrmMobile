@@ -1,6 +1,8 @@
 <ion-content>
+  
   <app-read-qr label="QR Articulo" [(valor)]="ms.Lote" tipo="lote" 
     (valorChange)="loteArticuloChange($event)" (valorClear)="clearLote()"></app-read-qr>
+  <div *ngIf="cargando">Cargando...</div>
   <ion-list *ngIf="ubicacionesYDetArticulo.CodArticulo">
     <ion-item-divider color="primary">Info del Lote:</ion-item-divider>
     <ion-item>
@@ -23,7 +25,7 @@
           </ion-label>
         </ion-list-header>
         <ion-item *ngFor="let uc of ubicacionesYDetArticulo.UbicacionesCantidad">
-          <ion-label>{{uc.Ubicacion}} ({{uc.Cantidad}} Und)</ion-label>
+          <ion-label>{{uc.Ubicacion}}<br>({{uc.CantUbicacion}} Und)</ion-label>
           <ion-radio [value]="uc"></ion-radio>
         </ion-item>
       </ion-radio-group>

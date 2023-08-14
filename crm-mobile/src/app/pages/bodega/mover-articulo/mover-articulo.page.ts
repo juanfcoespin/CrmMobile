@@ -17,6 +17,7 @@ import { BasePage } from '../../basePage';
 })
 export class MoverArticuloPage extends BasePage implements OnInit {
   ms: any={};
+  cargando: boolean=false;
   bodegas: any[]=[];
   errorCant: string=null;
   errorBodegaDestino: string=null;
@@ -79,13 +80,16 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     this.getUbicacionesYDetArticuloPorLote(lote);
   }
   getUbicacionesYDetArticuloPorLote(lote){
+    this.cargando=true;
     this.bodegaService.getUbicacionesYDetArticuloPorLote(lote).subscribe(me=>{
+      console.log(me);
       if(me.Error){
         this.show(me.Error);
       }else{
         this.ubicacionesYDetArticulo=me;
         this.ms.CodArticulo=this.ubicacionesYDetArticulo.CodArticulo;
       }
+      this.cargando=false;
     });
   }
   guardarUbicacionCantidadHasta(){
