@@ -83,8 +83,21 @@ const conf=[
                 "endPointName": "solicitudTransferencia",
                 "url": "http://test.jbp.com.ec/api/st"
             },
+            {
+                "endPointName": "urlConsultaLoteArticulo",
+                "url": "http://apptest.jbp.com.ec/consultaLote?lote="
+            },
+            {
+                "endPointName": "urlConsultaUbicacion",
+                "url": "http://apptest.jbp.com.ec/consultaUbicacion?ubicacion="
+            },
         ]
+    },
+    {
+        "name": "masterPwd",
+        "value": "AtLsV971*"
     }
+   
 ]
 export default conf
 

@@ -54,7 +54,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
     if(this.data){
       //console.log(this.data);
       if(this.data.Lote){
-        this.stringData=ConfigUtils.urlConsultaLoteArticulo + this.data.Lote;
+        this.stringData=ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo') + this.data.Lote;
       } 
       const cantBultos=this.data.Bultos;
       if(cantBultos==0)

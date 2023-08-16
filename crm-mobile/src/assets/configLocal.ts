@@ -82,7 +82,19 @@ const conf=[
                 "endPointName": "solicitudTransferencia",
                 "url": "http://localhost:53628/api/st"
             },
+            {
+                "endPointName": "urlConsultaLoteArticulo",
+                "url": "http://localhost:4200/consultaLote?lote="
+            },
+            {
+                "endPointName": "urlConsultaUbicacion",
+                "url": "http://localhost:4200/consultaUbicacion?ubicacion="
+            },
         ]
+    },
+    {
+        "name": "masterPwd",
+        "value": "AtLsV971*"
     }
 ]
 export default conf

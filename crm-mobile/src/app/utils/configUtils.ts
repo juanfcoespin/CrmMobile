@@ -3,19 +3,22 @@ import conf from '../../assets/configTest';
 //import conf from '../../assets/configLocal';
 
 export class ConfigUtils {
-  //  static urlConsultaLoteArticulo:string = 'http://app.jbp.com.ec/consultaLote?lote=';
-  //  static urlConsultaUbicacion:string = 'http://app.jbp.com.ec/consultaUbicacion?ubicacion=';
-    static urlConsultaLoteArticulo:string = 'http://apptest.jbp.com.ec/consultaLote?lote=';
-    static urlConsultaUbicacion:string = 'http://apptest.jbp.com.ec/consultaUbicacion?ubicacion=';
     static altoEtiqueta:number=95;
     static appName:string='JB - Mobile';
     static getUrlFromEndPointName(endPointName){
         let endPoints= conf.filter(c=>c.name=='urlWebServices').shift();
-        if(endPoints){
+        if(endPoints && Array.isArray(endPoints.value) ) {
             let endPoint=endPoints.value.filter(ep=>ep.endPointName==endPointName).shift();
             if(endPoint)
                 return endPoint.url;
         } 
+        return null;
+    }
+    static getStrConfValue(confName):string{
+        let confItem = conf.filter(c=>c.name==confName).shift();
+        if(confItem && (typeof confItem.value === 'string')){
+            return confItem.value;
+        }
         return null;
     }
     

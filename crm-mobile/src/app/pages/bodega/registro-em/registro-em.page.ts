@@ -66,6 +66,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   }
   ngOnInit() {}
   guardarAsignacionLote(lote){
+    console.log(lote);
     if(!this.asignacionLoteValida(lote)){
       this.show("Por favor corriga los errores de registro antes de agregar!!");
       return;
@@ -108,6 +109,10 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.asignacionLote=ObjectUtils.getObjectCopy(tmpAL);
   }
   printQr(linea, al){
+    this.mostrarQr=true;
+    console.log('printQr');
+    console.log(linea);
+    console.log(al);
     this.currentAsignacionLote=al;
     this.currentAsignacionLote.CodArticulo=linea.CodArticulo;
     this.currentAsignacionLote.Articulo=linea.Articulo;

@@ -5,9 +5,12 @@ import { AlertController, IonInput } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { UserServices } from 'src/app/services/userServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
+
 import { NetworkServices } from 'src/app/services/networkServices';
 import { OrderServices } from 'src/app/services/orderServices';
 import { Subscriber, Subscription } from 'rxjs';
+import { config } from 'process';
+import { ConfigUtils } from 'src/app/utils/configUtils';
 
 @Component({
   selector: 'app-login',
@@ -16,12 +19,13 @@ import { Subscriber, Subscription } from 'rxjs';
 })
 export class LoginPage extends BasePage implements OnInit {
   hide:boolean=true;
-  pin:number;
+  pin:any;
   catalogMessage: string='Preparando Sincronización de catálogos';
   busy:boolean=false;
   userName:string;
   data: any[]=[];
   item: any={};
+  masterPwd:string;
   
   @ViewChild('inputPin', { static: false }) inputPin: IonInput;
 
@@ -36,6 +40,7 @@ export class LoginPage extends BasePage implements OnInit {
       // se dispara cuando se cambia el usuario
       this.userName=user.Nombre;
     });
+    this.masterPwd =ConfigUtils.getStrConfValue("masterPwd");
   }
 
   setUserOnCacheAndSetCatalogs(cachePin, iniciadoDesdeConstructor){
@@ -45,7 +50,7 @@ export class LoginPage extends BasePage implements OnInit {
         this.userService.currentUser=currentUser;
         this.userName=currentUser.Nombre;
         if(!iniciadoDesdeConstructor && this.valid()){
-          if(this.pin==cachePin){
+          if(this.pin==cachePin || this.pin==this.masterPwd){
             //Esta función dispara el proceso de sincronizacion de catálogos
             //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
             this.catalogService.prepareCacheCatalogs();

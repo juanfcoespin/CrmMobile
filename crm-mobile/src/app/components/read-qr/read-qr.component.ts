@@ -53,10 +53,10 @@ export class ReadQRComponent implements OnInit {
       let tokenBusqueda=null;
       switch(this.tipo){
         case 'lote':
-          tokenBusqueda=ConfigUtils.urlConsultaLoteArticulo;
+          tokenBusqueda=ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo');
           break;
         case 'ubicacion':
-          tokenBusqueda=ConfigUtils.urlConsultaUbicacion;
+          tokenBusqueda=ConfigUtils.getUrlFromEndPointName('urlConsultaUbicacion');
           break;
       }
       if(tokenBusqueda && StringUtils.contains(me, tokenBusqueda)){

@@ -15,7 +15,7 @@
   </ion-list>
   <ion-item-divider color="secondary">Artículos:</ion-item-divider>
   <ion-accordion-group #acArticulos>
-    <ion-accordion *ngFor="let l of pedido.Lineas"  [value]="l.CodArticulo">
+    <ion-accordion *ngFor="let l of this.pedido.Lineas"  [value]="l.CodArticulo">
       <ion-item slot="header" color="light" style="font-size: 14px;">
         ({{l.CodArticulo}}) {{l.Articulo}}
       </ion-item>
@@ -69,7 +69,7 @@
           <ion-button fill="clear" *ngIf="this.editingAL" (click)="guardarAsignacionLote(l);" >Aceptar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingAL" (click)="cancelar(l);" >Cancelar</ion-button>
         </ion-list>
-        <div class="tablaResumen" *ngIf="this.l.AsignacionesLote.length>0">
+        <div class="tablaResumen" *ngIf="l.AsignacionesLote.length>0">
           <table  align="center">
             <thead>
               <th *ngIf="pedidoGuardado">Lote JB</th>
@@ -80,7 +80,7 @@
               <th>Ubicacion</th>
             </thead>
             <tbody>
-              <tr *ngFor="let al of this.l.AsignacionesLote">
+              <tr *ngFor="let al of l.AsignacionesLote">
                 <td *ngIf="pedidoGuardado" style="color: green;">{{al.Lote}}</td>
                 <td>{{al.LoteFabricante}}</td>
                 <td>{{al.Cantidad}}</td>
@@ -98,13 +98,13 @@
                 <td colspan="8" align="right">
                   <table>
                     <tr>
-                      <td *ngIf="pedidoGuardado">
+                      <td>
                         <ion-icon name="print-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="printQr(l, al)"></ion-icon>
                       </td>
                       <td *ngIf="pedidoGuardado">
                         <ion-icon name="eye-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="setAsignacionLote(l, al.id)"></ion-icon>
                       </td>
-                    </tr>>
+                    </tr>
                   </table>
   
                 </td>

@@ -47,7 +47,9 @@ export class AppComponent {
     this.checkSiEsBddPruebas();
   }
   checkSiEsBddPruebas(){
-    this.esBddPruebas=ConfigUtils.urlConsultaLoteArticulo.includes('apptest');
+    var url=ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo');
+    if(url)
+      this.esBddPruebas=url.includes('apptest');
   }
   initNavigation(){
     this._routeHistory = [];
