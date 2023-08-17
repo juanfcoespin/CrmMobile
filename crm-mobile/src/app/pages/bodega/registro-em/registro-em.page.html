@@ -73,7 +73,7 @@
           <table  align="center">
             <thead>
               <th *ngIf="pedidoGuardado">Lote JB</th>
-              <th>Lote Fabricante</th>
+              <th>Lote Fab</th>
               <th>Cant</th>
               <th>Fecha Fab</th>
               <th>Fecha Ven</th>
@@ -87,26 +87,16 @@
                 <td>{{al.FechaFabricacion.substring(0,10)}}</td>
                 <td>{{al.FechaVencimiento?al.FechaVencimiento.substring(0,10):''}}</td>
                 <td>{{al.Ubicacion}}</td>
-                <td *ngIf="!pedidoGuardado && !this.editingAL">
-                  <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editAsignacionLote(l, al.id)"></ion-icon>
-                </td>
-                <td *ngIf="!this.editingAL && !pedidoGuardado">
-                  <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteAsignacionLote(l,al.id)"></ion-icon>
-                </td>
-              </tr>
-              <tr>
-                <td colspan="8" align="right">
-                  <table>
-                    <tr>
-                      <td>
-                        <ion-icon name="print-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="printQr(l, al)"></ion-icon>
-                      </td>
-                      <td *ngIf="pedidoGuardado">
-                        <ion-icon name="eye-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="setAsignacionLote(l, al.id)"></ion-icon>
-                      </td>
-                    </tr>
-                  </table>
-  
+                <td>
+                  <div *ngIf="!pedidoGuardado && !this.editingAL">
+                    <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editAsignacionLote(l, al.id)"></ion-icon>
+                  </div>
+                  <div *ngIf="!this.editingAL && !pedidoGuardado">
+                    <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deseaBorrar(l,al.id)"></ion-icon>
+                  </div>
+                  <div *ngIf="pedidoGuardado">
+                    <ion-icon name="print-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="printQr(l, al)"></ion-icon>
+                  </div>
                 </td>
               </tr>
             </tbody>

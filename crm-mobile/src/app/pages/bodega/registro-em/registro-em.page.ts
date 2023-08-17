@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController } from '@ionic/angular';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { HeaderServices } from 'src/app/services/headerServices';
@@ -8,6 +7,7 @@ import { UserServices } from 'src/app/services/userServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { BasePage } from '../../basePage';
+import { ActionSheetController, AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-registro-em',
@@ -33,6 +33,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   currentAsignacionLote: any={};
 
   constructor(ac: AlertController, 
+      public actionSheetController: ActionSheetController,
       private headerService: HeaderServices, private bodegaService: BodegaServices,
       private catalogService: CatalogServices, private route: Router, private userservice: UserServices) {
     super(ac);
@@ -65,14 +66,14 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.asignacionLote={};
   }
   ngOnInit() {}
-  guardarAsignacionLote(lote){
-    console.log(lote);
-    if(!this.asignacionLoteValida(lote)){
+  guardarAsignacionLote(linea){
+    console.log(linea);
+    if(!this.asignacionLoteValida(linea)){
       this.show("Por favor corriga los errores de registro antes de agregar!!");
       return;
     }
     this.pedido.Lineas.forEach(l=>{
-      if(l.id==lote.id){ // si corresponde al articulo a editarse
+      if(l.id==linea.id){ // si corresponde al articulo a editarse
         let esNuevo=false;
         if(!this.asignacionLote.id){
           esNuevo=true;
@@ -85,11 +86,12 @@ export class RegistroEMPage extends BasePage implements OnInit {
           var index=l.AsignacionesLote.findIndex(al=>al.id==this.asignacionLote.id);
           l.AsignacionesLote[index]=this.asignacionLote;
           this.editingAL=false;
-          console.log(l.AsignacionesLote);
         }
+        console.log(l.AsignacionesLote);
         this.iniciarAsignacionLote();
       }
     });
+    console.log(this.pedido);
   }
   cancelar(linea){
     this.editingAL=false;
@@ -131,6 +133,33 @@ export class RegistroEMPage extends BasePage implements OnInit {
   }
   closeModalQr(){
     this.mostrarQr=false;
+  }
+  deseaBorrar(linea, idAsignacionLote){
+    this.presentActionSheet(linea, idAsignacionLote);
+  }
+  async presentActionSheet(linea, idAsignacionLote) {
+    if(!linea)
+      return;
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Esta Seguro de borrar?',
+      cssClass: 'my-custom-class',
+      buttons: [{
+        text: 'Borrar',
+        role: 'destructive',
+        icon: 'trash',
+        handler: () => {
+          
+          console.log('delete');
+          this.deleteAsignacionLote(linea, idAsignacionLote);
+        }
+      }, {
+        text: 'Cancel',
+        icon: 'close',
+        role: 'cancel',
+        handler: () => {}
+      }]
+    });
+    await actionSheet.present();
   }
   deleteAsignacionLote(linea, idAsignacionLote){
     console.log(idAsignacionLote);
