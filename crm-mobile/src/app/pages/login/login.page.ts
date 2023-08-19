@@ -139,13 +139,13 @@ export class LoginPage extends BasePage implements OnInit {
   getRaiz(){
     var n1=this.getNodo(1,false);
     var n2=this.getNodo(2,false);
-    var n3=this.getNodo(3,false);
+    var n3=this.getNodo(3,true);
     var n4=this.getNodo(4,false);
     var n5=this.getNodo(5,false);
     var n6=this.getNodo(6,false);
     var n7=this.getNodo(7,false);
     var n8=this.getNodo(8,false);
-    var n9=this.getNodo(9,true);
+    var n9=this.getNodo(9,false);
     var n10=this.getNodo(10,false);
     
     n1.hijos.push(n2);
@@ -183,12 +183,16 @@ export class LoginPage extends BasePage implements OnInit {
     if(nodo.esGranel)
       return 'granel: '+nodo.lote;
     else{
+      
       nodo.procesado=true;
       for(let hijo of nodo.hijos){
         if(!hijo.procesado)
           return this.getLoteGranel(hijo);
       }
-      return this.getLoteGranel(nodo.nodoPadre);
+      if(!nodo.nodoPadre)
+        return "No se encontro granel!!";
+      else
+        return this.getLoteGranel(nodo.nodoPadre);
     }
   }
   getLoteGranel2(nodo){
@@ -202,8 +206,13 @@ export class LoginPage extends BasePage implements OnInit {
           exitFor=true;
         }
       }
-      if(!exitFor)
-        nodo=nodo.nodoPadre;
+      if(!exitFor){
+        if(!nodo.nodoPadre)
+          return "No se encontro granel!!";
+        else
+          nodo=nodo.nodoPadre;
+      }
+        
     }
     return 'granel: '+nodo.lote;
   }
