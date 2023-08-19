@@ -9,7 +9,7 @@ import { CatalogServices } from 'src/app/services/catalogServices';
 import { NetworkServices } from 'src/app/services/networkServices';
 import { OrderServices } from 'src/app/services/orderServices';
 import { Subscriber, Subscription } from 'rxjs';
-import { config } from 'process';
+import { config, rawListeners } from 'process';
 import { ConfigUtils } from 'src/app/utils/configUtils';
 
 @Component({
@@ -130,16 +130,82 @@ export class LoginPage extends BasePage implements OnInit {
     this.route.navigateByUrl('tabs');
   }
   test(){
-    //var txt = "http://apptest.jbp.com.ec/consultaLote?lote";
-    var txt = "http://apptest.jbp.com.ec/consultaLote?lote=";
-    console.log(txt);
-    //var re=new RegExp(txt);
+    let raiz=this.getRaiz();
+    console.log(raiz);
+    const loteGranel=this.getLoteGranel2(raiz);
+    console.log(loteGranel);
+  }
+  
+  getRaiz(){
+    var n1=this.getNodo(1,false);
+    var n2=this.getNodo(2,false);
+    var n3=this.getNodo(3,false);
+    var n4=this.getNodo(4,false);
+    var n5=this.getNodo(5,false);
+    var n6=this.getNodo(6,false);
+    var n7=this.getNodo(7,false);
+    var n8=this.getNodo(8,false);
+    var n9=this.getNodo(9,true);
+    var n10=this.getNodo(10,false);
     
-    //var str = "http://apptest.jbp.com.ec/consultaLote?lote=JB-220506152354";
-    var str = "http://apptest.jbp.com.ec/consultaLote?lote=JB-220506152354";
-    console.log(str);
-    var newstr = str.replace(txt, ""); 
-    console.log(newstr)
+    n1.hijos.push(n2);
+    n2.nodoPadre=n1;
+    n1.hijos.push(n3);
+    n3.nodoPadre=n1;
+    n1.hijos.push(n4);
+    n4.nodoPadre=n1;
+
+    n2.hijos.push(n5);
+    n5.nodoPadre=n2;
+    n2.hijos.push(n6);
+    n6.nodoPadre=n2;
+    n2.hijos.push(n7);
+    n7.nodoPadre=n2;
+
+    n6.hijos.push(n8);
+    n8.nodoPadre=n6;
+    n6.hijos.push(n9);
+    n9.nodoPadre=n6;
+    n6.hijos.push(n10);
+    n10.nodoPadre=n6;
+    return n1;
+  }
+  getNodo(lote, esGranel){
+    var ms:any={};
+    ms.lote=lote;
+    ms.procesado=false;
+    ms.esGranel=esGranel;
+    ms.hijos=[];
+    return ms;
+  }
+  getLoteGranel(nodo){
+    console.log(nodo.lote);
+    if(nodo.esGranel)
+      return 'granel: '+nodo.lote;
+    else{
+      nodo.procesado=true;
+      for(let hijo of nodo.hijos){
+        if(!hijo.procesado)
+          return this.getLoteGranel(hijo);
+      }
+      return this.getLoteGranel(nodo.nodoPadre);
+    }
+  }
+  getLoteGranel2(nodo){
+    while(!nodo.esGranel){
+      console.log(nodo.lote);
+      let exitFor=false;
+      nodo.procesado=true;
+      for(let hijo of nodo.hijos){
+        if(!hijo.procesado && !exitFor){
+          nodo=hijo;
+          exitFor=true;
+        }
+      }
+      if(!exitFor)
+        nodo=nodo.nodoPadre;
+    }
+    return 'granel: '+nodo.lote;
   }
   test2(){
     var resp=this.fibonacci3(this.pin);
