@@ -15,6 +15,27 @@ export class ReadQRComponent implements OnInit {
   @Input()
   label:string;
 
+  
+  _bodegaSeleccionada:any;
+  @Input()
+  get bodegaSeleccionada():any{
+    return this._bodegaSeleccionada;
+  }
+  set bodegaSeleccionada(value){
+    if(!value)
+      return;
+    if(this._bodegaSeleccionada && this._bodegaSeleccionada.name==value.name)
+      return;
+    this._bodegaSeleccionada=value;
+    this.bodegaSeleccionadaChange.emit(value);
+    this.onBodegaChange(this._bodegaSeleccionada);
+  }
+  @Input()
+  codBodegaSeleccionada:string;
+  @Output() bodegaSeleccionadaChange = new EventEmitter<string>();
+  @Output() codBodegaSeleccionadaChange = new EventEmitter<string>();
+
+
   @Input()
   tipo:string; //lote o ubicacion
 
@@ -22,17 +43,29 @@ export class ReadQRComponent implements OnInit {
   @Output() valorClear = new EventEmitter();
 
   bodegas: any[]=[];
-  
-  @Input()
-  bodegaSeleccionada:any;
-  
-  bodegaSeleccionadaAnt:any;
+  catalogUbicaciones: any[]=[];
+  errorUbicacion: string=null;
+  bodegaSeleccionadaTieneUbicaciones: boolean;
+  mostrarQr: boolean=true;
 
-  constructor(private catalogService:CatalogServices) { }
+  constructor(private catalogService:CatalogServices) { 
+    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='bodegasConUbicaciones'){
+        this.setCatalogoBodega();
+      }
+      if(catalogName=='ubicaciones'){
+        this.setCatalogoUbicaciones();
+      }
+    });
+  }
 
   ngOnInit() {
-    if(this.tipo=='ubicacion')
+    if(this.tipo=='ubicacion'){
+      this.mostrarQr=false;
       this.setCatalogoBodega();
+      this.setCatalogoUbicaciones();
+    }
+      
   }
   setCatalogoBodega(){
     let me=this.catalogService.getCatalogByName('bodegasConUbicaciones');
@@ -46,7 +79,41 @@ export class ReadQRComponent implements OnInit {
       });
     }
   }
-  loteArticuloChange(e){
+  setCatalogoUbicaciones(){
+    this.catalogUbicaciones=[];
+    let me=this.catalogService.getCatalogByName('ubicaciones');
+    if(me && me.Error){
+      console.log('Error: catalogo bodegas '+me.Error);
+    }else{
+      this.catalogUbicaciones=me.Ubicaciones;
+    }
+  }
+  validarUbicacion(){
+    const ubicacionHasta=this.valor;
+    this.errorUbicacion=null;
+    if(!this.existeUbicacion(ubicacionHasta)){
+      this.errorUbicacion="La ubicación selecccionada no esta registrada en SAP";
+      return false;
+    }
+    return true;
+  }
+  bodegaTieneUbicaciones(codBodega){
+    if(this.catalogUbicaciones){
+      let ubicaciones=this.catalogUbicaciones.find(u=>u.includes(codBodega));
+      if(ubicaciones)
+        return true; 
+    }
+    return false;
+  }
+  existeUbicacion(ubicacion){
+    for(let item of this.catalogUbicaciones){
+      if(item==ubicacion)
+        return true;
+    }
+    return false;
+  }
+  
+  qrValChange(e){
     if(e && e.detail){
       const me=e.detail.value;
        //si tiene la url se hace la consulta del servicio web para traer el detalle del QR
@@ -61,24 +128,23 @@ export class ReadQRComponent implements OnInit {
       }
       if(tokenBusqueda && StringUtils.contains(me, tokenBusqueda)){
         this.valor = me.replace(tokenBusqueda,'');
-        if(this.tipo=='ubicacion' && this.bodegaSeleccionada){
-          this.valor=this.bodegaSeleccionada.name+'-'+this.valor;
-          this.bodegaSeleccionadaAnt=this.bodegaSeleccionada;
+        if(this.tipo=='ubicacion' && this.codBodegaSeleccionada){
+          this.valor=this.codBodegaSeleccionada+'-'+this.valor;
+          this.validarUbicacion();
         }
         this.valorChange.emit(this.valor);
       }
     }
   }
-  clearLote(){
+  clearQr(){
     this.valor=null;
     this.valorClear.emit();
   }
   onBodegaChange(bodega){
-    if(this.valor){
-      const tmp=this.valor;
-      this.valor=tmp.replace(this.bodegaSeleccionadaAnt.name,bodega.name);
-      this.bodegaSeleccionadaAnt=bodega;
-    }
+    console.log('change');
+    this.bodegaSeleccionadaTieneUbicaciones=this.bodegaTieneUbicaciones(bodega.name);
+    this.mostrarQr=this.bodegaSeleccionadaTieneUbicaciones;
+    console.log(this.bodegaSeleccionada);
+    this.codBodegaSeleccionadaChange.emit(bodega.name);
   }
-
 }

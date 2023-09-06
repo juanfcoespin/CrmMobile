@@ -109,6 +109,13 @@ export class CatalogServices{
             if(catalogName=="catalogReacciones")
                 return true;
         }
+        if(this.userService.currentUser.ModulosAcceso.ControlCalidad){
+            if(catalogName=="bodegasConUbicaciones" 
+                || catalogName=="bodegas"    
+                || catalogName=="ubicaciones"
+            )
+            return true;
+        }
         if(this.userService.currentUser.ModulosAcceso.Bodega){
             if(catalogName=="bodegasConUbicaciones" 
                 || catalogName=="bodegas"    

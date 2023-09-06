@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { listeners } from 'process';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { UserServices } from 'src/app/services/userServices';
+import { HeaderServices } from 'src/app/services/headerServices';
 import { ConfigUtils } from 'src/app/utils/configUtils';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
@@ -15,67 +16,35 @@ import { BasePage } from '../../basePage';
   templateUrl: './mover-articulo.page.html',
   styleUrls: ['./mover-articulo.page.scss'],
 })
+
 export class MoverArticuloPage extends BasePage implements OnInit {
+  @ViewChild("qrArticulo") input: ElementRef;
   ms: any={};
   cargando: boolean=false;
   bodegas: any[]=[];
   errorCant: string=null;
   errorBodegaDestino: string=null;
-  errorUbicacionDestino: string=null;
+  
   ubicacionCantidadDesde: any=null;
   ubicacionesYDetArticulo: any={};
   bodegasDestino: any[]=[];
-  catalogUbicaciones: any[]=[];
+  
   transfiriendo:boolean=false;
   currentUbicacionCantidadHasta:any={};
   editingUbicacionCantidadHasta:boolean=false;
-  constructor(ac: AlertController, public bodegaService: BodegaServices, 
-    public catalogService: CatalogServices, public userService:UserServices) {
+  constructor(ac: AlertController, 
+    public bodegaService: BodegaServices, 
+    public catalogService: CatalogServices, 
+    public userService:UserServices) {
     super(ac);
-    this.setCatalogos();
-    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
-      if(catalogName=='bodegasConUbicaciones'){
-        this.setCatalogoBodega();
-        console.log("Actualizado Bodegas");
-      }
-      if(catalogName=='ubicaciones'){
-        this.setCatalogoUbicaciones();
-        if(this.ms && this.ms.Lote)
-          this.getUbicacionesYDetArticuloPorLote(this.ms.Lote);
-        console.log("Actualizado Ubicaciones");
-      }
-    });
+    
+    
    }
 
   ngOnInit() {
+    
   }
-  setCatalogos(){
-    this.setCatalogoBodega();
-    this.setCatalogoUbicaciones();
-  }
-  setCatalogoBodega(){
-    this.bodegasDestino=[];
-    let me=this.catalogService.getCatalogByName('bodegasConUbicaciones');
-    if(me && me.Error){
-      this.show('Error: catalogo bodegas '+me.Error);
-    }else{
-      this.bodegasDestino=me.Bodegas;
-      me.Bodegas.forEach(bodega=>{
-        this.bodegas.push({
-          "name": bodega
-        });
-      });
-    }
-  }
-  setCatalogoUbicaciones(){
-    this.catalogUbicaciones=[];
-    let me=this.catalogService.getCatalogByName('ubicaciones');
-    if(me && me.Error){
-      this.show('Error: catalogo bodegas '+me.Error);
-    }else{
-      this.catalogUbicaciones=me.Ubicaciones;
-    }
-  }
+ 
   loteArticuloChange(lote){
     this.getUbicacionesYDetArticuloPorLote(lote);
   }
@@ -99,7 +68,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
         this.ms.UbicacionesCantidadHasta=[];
       }
       const uch=ObjectUtils.getObjectCopy(this.currentUbicacionCantidadHasta);
-      console.log(uch); 
       if(!uch.key){//nuevo
         uch.key=StringUtils.getUnicKey();
         this.ms.UbicacionesCantidadHasta.push(uch);
@@ -107,23 +75,18 @@ export class MoverArticuloPage extends BasePage implements OnInit {
         var index=this.ms.UbicacionesCantidadHasta.findIndex(p=>p.key==uch.key);
         this.ms.UbicacionesCantidadHasta[index]=uch;
       }
-      console.log(this.ms);
       this.cancelEditUbicacionCantHasta();
     }
   }
   cancelEditUbicacionCantHasta(){
     this.errorBodegaDestino=null;
     this.errorCant=null;
-    this.errorUbicacionDestino=null;
-
     this.currentUbicacionCantidadHasta={};
     this.editingUbicacionCantidadHasta=false;
   }
   validCurrentUbicacionCantHasta(){
     this.errorBodegaDestino=null;
     this.errorCant=null;
-    this.errorUbicacionDestino=null;
-    console.log(this.ms);   
     if(!this.validarUbicacion()){
       return false;
     }
@@ -132,11 +95,18 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     
     return true;
   }
+  validarUbicacion(){
+    const ubicacionHasta=this.currentUbicacionCantidadHasta.Ubicacion;
+    if(this.ubicacionCantidadDesde.Ubicacion == ubicacionHasta){
+      this.show("La ubicación destino no puede ser igual a la de origen!!");
+      return false;
+    }
+    return true;
+  }
   editUbicacionCantidadHasta(key){
-    console.log(key)
     var index=this.ms.UbicacionesCantidadHasta.findIndex(p=>p.key==key);
-    console.log(index);
     this.currentUbicacionCantidadHasta=ObjectUtils.getObjectCopy(this.ms.UbicacionesCantidadHasta[index]);
+    console.log(this.currentUbicacionCantidadHasta);
     this.editingUbicacionCantidadHasta=true;
   }
   deleteUbicacionCantidadHasta(key){
@@ -157,9 +127,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     }
     return true;
   }
-  clearUbicacionHasta(){
-    this.errorUbicacionDestino=null;
-  }
   getCantEnOtrasUbicaciones(){
     var ms=0;
     if(this.ms && this.ms.UbicacionesCantidadHasta && this.currentUbicacionCantidadHasta){
@@ -169,11 +136,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       });
     }
     return ms;
-  }
-  ubicacionDestinoChange(ubicacion){
-    //console.log(this.ms.CodBodegaHasta);
-    //this.currentUbicacionCantidadHasta.Ubicacion=this.ms.CodBodegaHasta+"-"+ubicacion;
-    //console.log(this.currentUbicacionCantidadHasta.Ubicacion);
   }
   valid(){
     if(!this.ms.Lote){
@@ -192,36 +154,11 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       this.show("Ubicacion de origen Requerida!!");
       return false;
     }
-    if(!this.ms.UbicacionesCantidadHasta || this.ms.UbicacionesCantidadHasta.length==0){
+    /*if(!this.ms.UbicacionesCantidadHasta || this.ms.UbicacionesCantidadHasta.length==0){
       this.show("Debe registrar la(s) ubicacion(es) de destino!!");
       return false;
-    }
+    }*/
     return true;
-  }
-  validarUbicacion(){
-    const ubicacionHasta=this.currentUbicacionCantidadHasta.Ubicacion;
-    console.log(this.currentUbicacionCantidadHasta);
-    if(!ubicacionHasta){
-      this.errorUbicacionDestino="La ubicación destino es requerida";
-      return false;
-    }
-    if(!this.existeUbicacion(ubicacionHasta)){
-      this.errorUbicacionDestino="La ubicación registrada no existe en SAP";
-      return false;
-    }
-    if(this.ubicacionCantidadDesde.Ubicacion == ubicacionHasta){
-      this.errorUbicacionDestino="La ubicación destino no puede ser igual a la de origen!!";
-      return false;
-    }
-    return true;
-  }
-  existeUbicacion(ubicacion){
-    for(let item of this.catalogUbicaciones){
-      if(item==ubicacion)
-        return true;
-    }
-    //TODO: validar contra el catálogo de ubicaciones
-    return false;
   }
   ubicacionCantDesdeChange(e){
     const uc=e.detail.value;
@@ -248,7 +185,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       return;
     }
     this.ms.Responsable=this.userService.currentUser.Nombre;
-    console.log(this.ms);
     this.transfiriendo=true;
     this.bodegaService.transferirEntreUbicaciones(this.ms).subscribe(me=>{
       this.transfiriendo=false;

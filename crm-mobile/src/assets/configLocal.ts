@@ -84,11 +84,11 @@ const conf=[
             },
             {
                 "endPointName": "urlConsultaLoteArticulo",
-                "url": "http://localhost:4200/consultaLote?lote="
+                "url": "http://apptest.jbp.com.ec/consultaLote?lote="
             },
             {
                 "endPointName": "urlConsultaUbicacion",
-                "url": "http://localhost:4200/consultaUbicacion?ubicacion="
+                "url": "http://apptest.jbp.com.ec/consultaUbicacion?ubicacion="
             },
         ]
     },

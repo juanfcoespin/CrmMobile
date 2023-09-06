@@ -129,6 +129,8 @@ export class LoginPage extends BasePage implements OnInit {
   goToHome(){
     this.route.navigateByUrl('tabs');
   }
+
+  //Funciones y algoritmos de pruebas de desarrollo de software
   test(){
     let raiz=this.getRaiz();
     console.log(raiz);
@@ -139,13 +141,13 @@ export class LoginPage extends BasePage implements OnInit {
   getRaiz(){
     var n1=this.getNodo(1,false);
     var n2=this.getNodo(2,false);
-    var n3=this.getNodo(3,true);
+    var n3=this.getNodo(3,false);
     var n4=this.getNodo(4,false);
     var n5=this.getNodo(5,false);
     var n6=this.getNodo(6,false);
     var n7=this.getNodo(7,false);
     var n8=this.getNodo(8,false);
-    var n9=this.getNodo(9,false);
+    var n9=this.getNodo(9,true);
     var n10=this.getNodo(10,false);
     
     n1.hijos.push(n2);
@@ -199,9 +201,9 @@ export class LoginPage extends BasePage implements OnInit {
     while(!nodo.esGranel){
       console.log(nodo.lote);
       let exitFor=false;
-      nodo.procesado=true;
       for(let hijo of nodo.hijos){
         if(!hijo.procesado && !exitFor){
+          hijo.procesado=true;
           nodo=hijo;
           exitFor=true;
         }
@@ -212,7 +214,6 @@ export class LoginPage extends BasePage implements OnInit {
         else
           nodo=nodo.nodoPadre;
       }
-        
     }
     return 'granel: '+nodo.lote;
   }

@@ -1,0 +1,40 @@
+3.4.0 (06Sep2023):
+- Crear el perfil de usuario de control de calidad que solo tenga acceso al movimiento de articulos
+- Bodega
+	- movimiento de artículos 
+		- Que permita transferir a una bodega sin ubicaciones
+		- Que permita escanear la ubicacion origen
+	- Impresion Qr Articulos 
+		- Que permita imprimir qr de artículos no relacionados a un proveedor (terceros)
+
+3.3.11 (16Ago2023):
+- Inclución de una clave maestra para entrar al aplicativo
+- Bodega:
+	- que aparezca 4 decimales en las cantidades a ingresar y mover
+	- que se pueda imprimir con mejor visualizacion los QR resultado de las entradas de mercancía
+3.3.10 (14Ago2023):
+- Bodega:
+	- que permita imprimir mas de 400 etiquetas
+	- optimización del algoritmo de previsualización de etiquetas
+3.3.6 (28Jul2023):
+- bodega
+	- que se oculte el boton de procesar transferencia en el picking despues de efectuar la TS
+	- que automáticamente se actualice la lista de OF pendientes de picking despues de efectual la TS
+	- que aparezca un banner indicando que se está en ambiente pruebas
+3.3.3:
+- ventas 
+	- envio de cobros
+	- calculo de precio por descuento financiero de cliente
+1.3.1:
+- visualización de pedidos sincronizados
+- Mejoras Técnicas
+  - creación componente search-client
+- mejora en el registro y sincronización de pedidos
+  -cada que se agrega un producto, ya hace un guardado en caché para prevenir pérdida de data
+- implementación del botón de atras para cada página
+1.2.0:
+- registro / sincronización pedidos a sap
+- ver cartera
+- ver productos
+- sincronizar catálogos
+

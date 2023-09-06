@@ -43,6 +43,8 @@ export class BodegaServices{
   }
   transferirEntreUbicaciones(me){
     let url = ConfigUtils.getUrlFromEndPointName('transferenciaStock');
+    console.log(url);
+    console.log(me);
     return this.http.post<any>(url,me)
   }
   transferirFromST(me){

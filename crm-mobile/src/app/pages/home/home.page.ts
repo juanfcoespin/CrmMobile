@@ -28,6 +28,7 @@ export class HomePage extends BasePage implements OnInit {
     let verVentas=false;
     let verBodega=false;
     let verFarmacoVigilancia=false;
+    let verControlCalidad=false;
     
     UserServices.logMe.appName='Jb - Mobile';
     
@@ -37,6 +38,7 @@ export class HomePage extends BasePage implements OnInit {
       verVentas=this.userService.currentUser.ModulosAcceso.Ventas;
       verFarmacoVigilancia=this.userService.currentUser.ModulosAcceso.FarmacoVigilancia;
       verBodega=this.userService.currentUser.ModulosAcceso.Bodega;
+      verControlCalidad=this.userService.currentUser.ModulosAcceso.ControlCalidad;
     }
     this.setModuloAutorizado(verVentas, verFarmacoVigilancia, verBodega);
     this.menu=[
@@ -47,7 +49,7 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', visible: verFarmacoVigilancia},
       {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: verBodega},
       {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: verBodega},
-      {name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega', icon:'move-outline', visible: verBodega},
+      {name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega o hacer muestreos de control de calidad', icon:'move-outline', visible: verBodega || verControlCalidad},
       {name: 'Picking Producción', description: 'Picking de Materia Prima y material de empaque para producción', icon:'cart', visible: verBodega}
     ]
   }

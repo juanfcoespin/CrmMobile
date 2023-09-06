@@ -1,6 +1,5 @@
 <ion-content>
-  
-  <app-read-qr label="QR Articulo" [(valor)]="ms.Lote" tipo="lote" 
+  <app-read-qr label="QR Articulo"  [(valor)]="ms.Lote" tipo="lote" 
     (valorChange)="loteArticuloChange($event)" (valorClear)="clearLote()"></app-read-qr>
   <div *ngIf="cargando">Cargando...</div>
   <ion-list *ngIf="ubicacionesYDetArticulo.CodArticulo">
@@ -17,6 +16,11 @@
       <ion-label>Lote</ion-label>
       <ion-note slot="end">{{ubicacionesYDetArticulo.Lote}}</ion-note>
     </ion-item>
+    <ion-item>
+      <ion-label>Unidad</ion-label>
+      <ion-note slot="end">{{ubicacionesYDetArticulo.UnidadMedida}}</ion-note>
+    </ion-item>
+    <ion-item-divider color="success">Mover de:</ion-item-divider>
     <ion-list *ngIf="ubicacionesYDetArticulo.UbicacionesCantidad">
       <ion-radio-group [(ngModel)]="ubicacionCantidadDesde" (ionChange)="ubicacionCantDesdeChange($event)">
         <ion-list-header>
@@ -25,7 +29,7 @@
           </ion-label>
         </ion-list-header>
         <ion-item *ngFor="let uc of ubicacionesYDetArticulo.UbicacionesCantidad">
-          <ion-label>{{uc.Ubicacion}}<br>({{uc.CantUbicacion}} Und)</ion-label>
+          <ion-label>{{uc.Ubicacion}}<br>({{uc.CantUbicacion}} {{ubicacionesYDetArticulo.UnidadMedida}})</ion-label>
           <ion-radio [value]="uc"></ion-radio>
         </ion-item>
       </ion-radio-group>
@@ -33,14 +37,16 @@
   </ion-list>
   <ion-list *ngIf="ubicacionCantidadDesde && ubicacionCantidadDesde.Ubicacion">
     <ion-item-divider color="success">Mover a:</ion-item-divider>
-    <app-read-qr label="Ubicación Destino" [(valor)]="currentUbicacionCantidadHasta.Ubicacion" tipo="ubicacion" 
-       (valorClear)="clearUbicacionHasta()" (valorChange)="onUbicacionDestinoChange($event)">
+    <app-read-qr label="Ubicación Destino" 
+        tipo="ubicacion" 
+        [(valor)]="currentUbicacionCantidadHasta.Ubicacion" 
+        (valorChange)="onUbicacionDestinoChange($event)" 
+        [(bodegaSeleccionada)]="currentUbicacionCantidadHasta.BodegaHasta"
+        [(codBodegaSeleccionada)]="currentUbicacionCantidadHasta.CodBodegaHasta">
     </app-read-qr>
-    <span style="padding-left: 15px;" class="error" *ngIf="errorUbicacionDestino">
-      * {{errorUbicacionDestino}}
-    </span>
+    
     <ion-item>
-      <ion-label position="floating">Cant. a mover</ion-label>
+      <ion-label position="floating">Cant. a mover ({{ubicacionesYDetArticulo.UnidadMedida}})</ion-label>
       <ion-input type="number" [(ngModel)]="currentUbicacionCantidadHasta.Cantidad"></ion-input>
       <span class="error" *ngIf="errorCant">
         * {{errorCant}}
@@ -55,11 +61,13 @@
     <div class="tablaResumen" *ngIf="this.ms.UbicacionesCantidadHasta">
       <table  align="center">
         <thead>
+          <th>Bodega</th>
           <th>Ubicación</th>
           <th>Cantidad</th>
         </thead>
         <tbody>
           <tr *ngFor="let uch of this.ms.UbicacionesCantidadHasta">
+            <td>{{uch.CodBodegaHasta}}</td>
             <td>{{uch.Ubicacion}}</td>
             <td>{{uch.Cantidad}}</td>
             <td>
