@@ -68,8 +68,16 @@ const routes: Routes = [
         loadChildren: () => import('../pages/bodega/print-qr-em/print-qr-em-routing.module').then(m => m.PrintQrEMPageRoutingModule)
       },
       {
-        path: 'listadoEm',
+        path: 'listadoEmPorProveedor',
         loadChildren: () => import('../pages/bodega/listado-em/listado-em-routing.module').then(m => m.ListadoEMPageRoutingModule)
+      },
+      {
+        path: 'listadoEmPorArticulo',
+        loadChildren: () => import('../pages/bodega/listado-em-por-articulo/listado-em-por-articulo-routing.module').then(m => m.ListadoEmPorArticuloPageRoutingModule)
+      },
+      {
+        path: 'tipoEm',
+        loadChildren: () => import('../pages/bodega/tipo-em/tipo-em-routing.module').then(m => m.TipoEMPageRoutingModule)
       },
       {
         path: 'moverArticulos',

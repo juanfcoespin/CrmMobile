@@ -1,0 +1,46 @@
+<ion-content>
+  <app-loading [show]="cargandoArticulos" text="Cargando Articulos ..."></app-loading>
+  <app-search-combo 
+    #searchArticulo   
+    *ngIf="this.articulos.length>0"  
+    [data]="articulos" 
+    (selectedItemChange)="onArticuloSelected($event, searchArticulo)"
+    label="Articulo con stock"></app-search-combo>
+  <app-loading [show]="cargandoLotes" text="Cargando Lotes ..."></app-loading>
+  <div *ngIf="this.lotes.length>0">
+    <ion-item-divider>Lotes:</ion-item-divider>
+    <ion-accordion-group #acQREM>
+      <ion-accordion *ngFor="let l of this.lotes" [value]="l.Lote">
+        <ion-item slot="header" color="light">
+          <div class="entradaResumen" >
+            <table cellpadding="0" cellspacing="0" width="100%">
+              <thead>
+                <th>Fabricante</th>
+                <th>Lote</th>
+                <th>F. Ingreso</th>
+                <th align="center">Cant.</th>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{{l.Fabricante}}</td>
+                  <td width="100">{{l.Lote}}</td>
+                  <td width="60">{{l.FechaIngreso}}</td>
+                  <td>{{l.Cantidad}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ion-item>
+        <div slot="content">
+          <table align="center">
+            <tr>
+              <td>
+                <app-print-qr-em [data]="l"></app-print-qr-em>
+              </td>
+            </tr>
+          </table>
+        </div>  
+      </ion-accordion>
+    </ion-accordion-group>
+  </div>
+</ion-content>

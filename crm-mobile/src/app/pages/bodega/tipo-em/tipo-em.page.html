@@ -1,0 +1,18 @@
+<ion-content>
+  <ion-radio-group [(ngModel)]="tipoEm">
+    <ion-list-header>
+      <ion-label>
+        Seleccione el tipo de entrada de mercancía para imprimir el QR
+      </ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-label>Por Proveedor</ion-label>
+      <ion-radio value="porProveedor"></ion-radio>
+    </ion-item>
+    <ion-item>
+      <ion-label>Por Articulo con stock</ion-label>
+      <ion-radio value="porArticulo"></ion-radio>
+    </ion-item>
+  </ion-radio-group>
+  <ion-button *ngIf="tipoEm" expand="block" (click)="ir()">Ir</ion-button>
+</ion-content>

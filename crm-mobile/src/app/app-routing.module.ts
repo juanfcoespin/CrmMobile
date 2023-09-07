@@ -97,6 +97,14 @@ const routes: Routes = [
   {
     path: 'picking-produccion',
     loadChildren: () => import('./pages/bodega/picking-produccion/picking-produccion.module').then( m => m.PickingProduccionPageModule)
+  },
+  {
+    path: 'tipo-em',
+    loadChildren: () => import('./pages/bodega/tipo-em/tipo-em.module').then( m => m.TipoEMPageModule)
+  },
+  {
+    path: 'listado-em-por-articulo',
+    loadChildren: () => import('./pages/bodega/listado-em-por-articulo/listado-em-por-articulo.module').then( m => m.ListadoEmPorArticuloPageModule)
   }
 
 ];

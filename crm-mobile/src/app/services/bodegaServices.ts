@@ -27,7 +27,16 @@ export class BodegaServices{
   getEMByProveedor(codProveedor){
     let url = ConfigUtils.getUrlFromEndPointName('bodega');
     url+='/getEMPorProveedor/'+codProveedor;
-    console.log(url);
+    return this.http.get<any>(url);
+  }
+  getArticulosConStock(){
+    let url = ConfigUtils.getUrlFromEndPointName('bodega');
+    url+='/getArticulosConStock';
+    return this.http.get<any>(url);
+  }
+  getLotesConStockByCodArticulo(codArticulo){
+    let url = ConfigUtils.getUrlFromEndPointName('bodega');
+    url+='/getLotesConStockByCodArticulo/'+codArticulo;
     return this.http.get<any>(url);
   }
   guardarEntradaMercanciaPorCompra(pedido){

@@ -91,7 +91,8 @@ export class HomePage extends BasePage implements OnInit {
         path='tabs/emCompra';
         break;
       case 'Imprimir QR Entrada Mercancía':
-        path='tabs/listadoEm';
+        //path='tabs/listadoEm';
+        path='tabs/tipoEm';
         break;
       case 'Mover Articulos':
         path='tabs/moverArticulos';
