@@ -22,9 +22,9 @@ export class ReadQRComponent implements OnInit {
     return this._bodegaSeleccionada;
   }
   set bodegaSeleccionada(value){
-    if(!value)
-      return;
-    if(this._bodegaSeleccionada && this._bodegaSeleccionada.name==value.name)
+    /*if(!value)
+      return;*/
+    if(this._bodegaSeleccionada && value && this._bodegaSeleccionada.name==value.name)
       return;
     this._bodegaSeleccionada=value;
     this.bodegaSeleccionadaChange.emit(value);
@@ -137,14 +137,15 @@ export class ReadQRComponent implements OnInit {
     }
   }
   clearQr(){
+    this.bodegaSeleccionada={}; //para que se encere el searchBar de bodega
     this.valor=null;
     this.valorClear.emit();
   }
   onBodegaChange(bodega){
-    console.log('change');
-    this.bodegaSeleccionadaTieneUbicaciones=this.bodegaTieneUbicaciones(bodega.name);
-    this.mostrarQr=this.bodegaSeleccionadaTieneUbicaciones;
-    console.log(this.bodegaSeleccionada);
-    this.codBodegaSeleccionadaChange.emit(bodega.name);
+    if(bodega){
+      this.bodegaSeleccionadaTieneUbicaciones=this.bodegaTieneUbicaciones(bodega.name);
+      this.mostrarQr=this.bodegaSeleccionadaTieneUbicaciones;
+      this.codBodegaSeleccionadaChange.emit(bodega.name);
+    }
   }
 }

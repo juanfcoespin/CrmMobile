@@ -1,3 +1,7 @@
+3.4.1 (07Sep2023):
+- Se mejora el rendimiento del componente search-combo
+- Se permite hacer transferencias de mas de una ubicacion origen a n bodegas y ubicaciones destino
+
 3.4.0 (06Sep2023):
 - Crear el perfil de usuario de control de calidad que solo tenga acceso al movimiento de articulos
 - Bodega

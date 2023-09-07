@@ -42,10 +42,7 @@ export class SearchComboComponent implements OnInit {
   }
   
   ngOnInit() {}
-
-  public showAll(){
-    this.dataResp = this.data; 
-  }
+  
   search(e){
     if(!this.data)
       return;
@@ -60,12 +57,10 @@ export class SearchComboComponent implements OnInit {
           return 1;
         return -1;
       });
-    }else
-      this.showAll();
+    }
   }
   cancel(e){
     this._selectedItem={};
-    this.showAll();
   }
   filter(token){
     let ms=[];

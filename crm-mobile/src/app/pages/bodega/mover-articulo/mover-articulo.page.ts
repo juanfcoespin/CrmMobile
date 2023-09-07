@@ -61,7 +61,7 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       this.cargando=false;
     });
   }
-  guardarUbicacionCantidadHasta(){
+  guardarUbicacionCantidadHasta(rqr){
     if(this.ms && this.validCurrentUbicacionCantHasta()){
 
       if(!this.ms.UbicacionesCantidadHasta){
@@ -75,14 +75,15 @@ export class MoverArticuloPage extends BasePage implements OnInit {
         var index=this.ms.UbicacionesCantidadHasta.findIndex(p=>p.key==uch.key);
         this.ms.UbicacionesCantidadHasta[index]=uch;
       }
-      this.cancelEditUbicacionCantHasta();
+      this.cancelEditUbicacionCantHasta(rqr);
     }
   }
-  cancelEditUbicacionCantHasta(){
+  cancelEditUbicacionCantHasta(rqr){
     this.errorBodegaDestino=null;
     this.errorCant=null;
     this.currentUbicacionCantidadHasta={};
     this.editingUbicacionCantidadHasta=false;
+    rqr.clearQr();
   }
   validCurrentUbicacionCantHasta(){
     this.errorBodegaDestino=null;
@@ -186,7 +187,8 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     }
     this.ms.Responsable=this.userService.currentUser.Nombre;
     this.transfiriendo=true;
-    this.bodegaService.transferirEntreUbicaciones(this.ms).subscribe(me=>{
+    console.log(this.ms);
+    /*this.bodegaService.transferirEntreUbicaciones(this.ms).subscribe(me=>{
       this.transfiriendo=false;
       if(me){ 
         if(me.Error){
@@ -204,7 +206,11 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       }
     },error=>{
       this.transfiriendo=false;
-      this.show(error.message);
-    });
+      if(error)
+        this.show(error.message);
+      else{
+        this.show("Error relacionado con la red o el servicio de TS");
+      }
+    });*/
   }
 }

@@ -50,7 +50,6 @@ export class ListadoEmPorArticuloPage extends BasePage implements OnInit {
           return;
         }
         this.lotes=me.Lotes;
-        console.log(this.lotes);
       },error=>{
         this.cargandoLotes=false;
         if(error && error.message)

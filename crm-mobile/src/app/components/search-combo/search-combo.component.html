@@ -3,10 +3,9 @@
     <td style="padding-top: 10px; padding-left: 10px;">{{label}}:</td>
   </tr>
   <tr>
-    <!-- [value]="selectedItem.name" -->
     <td>
-      <ion-searchbar #clientInput *ngIf="this.data.length>0" [value]="selectedItem.name" class="search-combo" (click)="showAll()"  placeholder="Buscar" animated
-        (ionChange)="search($event);" (ionClear)="cancel($event)"></ion-searchbar>    
+      <ion-searchbar #clientInput #sb *ngIf="this.data.length>0" [value]="selectedItem.name" class="search-combo" placeholder="Buscar" animated="true"
+        (ionChange)="search($event);" (ionClear)="cancel($event)"></ion-searchbar>   
     </td>
   </tr>
 </table>

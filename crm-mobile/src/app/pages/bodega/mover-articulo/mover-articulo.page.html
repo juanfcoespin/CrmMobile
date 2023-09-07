@@ -37,7 +37,9 @@
   </ion-list>
   <ion-list *ngIf="ubicacionCantidadDesde && ubicacionCantidadDesde.Ubicacion">
     <ion-item-divider color="success">Mover a:</ion-item-divider>
-    <app-read-qr label="Ubicación Destino" 
+    <app-read-qr 
+        #rqr
+        label="Ubicación Destino" 
         tipo="ubicacion" 
         [(valor)]="currentUbicacionCantidadHasta.Ubicacion" 
         (valorChange)="onUbicacionDestinoChange($event)" 
@@ -54,9 +56,9 @@
     </ion-item>
     <!-- agregar ubicacion cantidad -->
     <ion-list style="text-align: center;" *ngIf="currentUbicacionCantidadHasta">
-      <ion-button fill="clear" *ngIf="!this.editingUbicacionCantidadHasta" (click)="guardarUbicacionCantidadHasta();" >Agregar</ion-button>
-      <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="guardarUbicacionCantidadHasta();" >Aceptar</ion-button>
-      <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="cancelEditUbicacionCantHasta();" >Cancelar</ion-button>
+      <ion-button fill="clear" *ngIf="!this.editingUbicacionCantidadHasta" (click)="guardarUbicacionCantidadHasta(rqr);" >Agregar</ion-button>
+      <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="guardarUbicacionCantidadHasta(rqr);" >Aceptar</ion-button>
+      <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="cancelEditUbicacionCantHasta(rqr);" >Cancelar</ion-button>
     </ion-list>
     <div class="tablaResumen" *ngIf="this.ms.UbicacionesCantidadHasta">
       <table  align="center">
