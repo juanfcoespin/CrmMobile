@@ -52,8 +52,6 @@ export class RegistroEMPage extends BasePage implements OnInit {
   }
   iniciarPedido(){
     this.pedido=BodegaServices.currentPedido;
-    console.log(this.pedido);
-    
     this.pedido.Lineas.forEach(l => {
       l.id=StringUtils.getUnicKey();
       //se inicializan los lotes
@@ -67,7 +65,6 @@ export class RegistroEMPage extends BasePage implements OnInit {
   }
   ngOnInit() {}
   guardarAsignacionLote(linea){
-    console.log(linea);
     if(!this.asignacionLoteValida(linea)){
       this.show("Por favor corriga los errores de registro antes de agregar!!");
       return;
@@ -87,11 +84,9 @@ export class RegistroEMPage extends BasePage implements OnInit {
           l.AsignacionesLote[index]=this.asignacionLote;
           this.editingAL=false;
         }
-        console.log(l.AsignacionesLote);
         this.iniciarAsignacionLote();
       }
     });
-    console.log(this.pedido);
   }
   cancelar(linea){
     this.editingAL=false;
@@ -112,9 +107,6 @@ export class RegistroEMPage extends BasePage implements OnInit {
   }
   printQr(linea, al){
     this.mostrarQr=true;
-    console.log('printQr');
-    console.log(linea);
-    console.log(al);
     this.currentAsignacionLote=al;
     this.currentAsignacionLote.CodArticulo=linea.CodArticulo;
     this.currentAsignacionLote.Articulo=linea.Articulo;
@@ -122,7 +114,6 @@ export class RegistroEMPage extends BasePage implements OnInit {
     this.currentAsignacionLote.FechaFabricacion=this.getFechaLegible(this.currentAsignacionLote.FechaFabricacion);
     this.currentAsignacionLote.FechaVencimiento=this.getFechaLegible(this.currentAsignacionLote.FechaVencimiento);
     this.currentAsignacionLote.FechaRetest=this.getFechaLegible(this.currentAsignacionLote.FechaRetest);
-    console.log(this.currentAsignacionLote);
     this.mostrarQr=true;
   }
   getFechaLegible(fecha){
@@ -211,14 +202,6 @@ export class RegistroEMPage extends BasePage implements OnInit {
       this.errorFechaRetest = "* La Fecha de Retest debe ser mayor a la de Vencimiento";
     }
   }
-  onUbicacionDestinoChange(ubicacion, linea){
-    //extraigo el código de la bodega
-    if(!ubicacion)
-      return;
-    let matriz=ubicacion.split('-')
-    if(matriz.length>0)
-      linea.CodBodega=matriz[0];
-  }
   datosEnCamposRequeridos(lote){
     this.errorFabricante=null;
     this.errorLoteFabricante=null;
@@ -272,7 +255,6 @@ export class RegistroEMPage extends BasePage implements OnInit {
   esMateriaPrima(lote){
     if(lote && lote.CodArticulo){
       const prefijo=lote.CodArticulo.substring(0,3);
-      console.log(prefijo);
       if(prefijo=='105' || prefijo=='110' || prefijo=='106' || prefijo=='111')
         return true; 
     }

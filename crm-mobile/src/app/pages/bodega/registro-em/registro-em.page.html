@@ -55,8 +55,12 @@
           <app-date label="Fecha Retest" [(dateValue)]="asignacionLote.FechaRetest" (onChange)="fechaRetestChange($event, l, acArticulos.value)"></app-date>
           <span class="error" *ngIf="errorFechaRetest">{{errorFechaRetest}}</span>
           <ion-item-divider color="success">Ingresar a:</ion-item-divider>
-          <app-read-qr label="Ubicación Destino" [(valor)]="asignacionLote.Ubicacion" tipo="ubicacion" 
-            (valorClear)="clearUbicacionHasta()" (valorChange)="onUbicacionDestinoChange($event, l)">
+          <app-read-qr 
+            label="Ubicación Destino" 
+            [(valor)]="asignacionLote.Ubicacion" 
+            tipo="ubicacion" 
+            [(codBodegaSeleccionada)]="l.CodBodega"
+            (valorClear)="clearUbicacionHasta()" >
           </app-read-qr>
           <span style="padding-left: 15px;" class="error" *ngIf="errorUbicacionDestino">
             * {{errorUbicacionDestino}}

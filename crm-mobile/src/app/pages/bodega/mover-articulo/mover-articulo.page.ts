@@ -1,5 +1,5 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { AlertController } from '@ionic/angular';
+import { ActionSheetController, AlertController } from '@ionic/angular';
 import { listeners } from 'process';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
@@ -10,6 +10,7 @@ import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { threadId } from 'worker_threads';
 import { BasePage } from '../../basePage';
+import { renderHiddenInput } from '@ionic/core/dist/types/utils/helpers';
 
 @Component({
   selector: 'app-mover-articulo',
@@ -20,30 +21,24 @@ import { BasePage } from '../../basePage';
 export class MoverArticuloPage extends BasePage implements OnInit {
   @ViewChild("qrArticulo") input: ElementRef;
   ms: any={};
+  desde: any={};
   cargando: boolean=false;
   bodegas: any[]=[];
-  errorCant: string=null;
-  errorBodegaDestino: string=null;
-  
-  ubicacionCantidadDesde: any=null;
   ubicacionesYDetArticulo: any={};
   bodegasDestino: any[]=[];
-  
   transfiriendo:boolean=false;
-  currentUbicacionCantidadHasta:any={};
-  editingUbicacionCantidadHasta:boolean=false;
-  constructor(ac: AlertController, 
+  currentMovimiento:any={};
+  editingMovimiento:boolean=false;
+  constructor(
+    ac: AlertController, 
+    public actionSheetController: ActionSheetController,
     public bodegaService: BodegaServices, 
     public catalogService: CatalogServices, 
     public userService:UserServices) {
     super(ac);
-    
-    
    }
 
-  ngOnInit() {
-    
-  }
+  ngOnInit() {}
  
   loteArticuloChange(lote){
     this.getUbicacionesYDetArticuloPorLote(lote);
@@ -51,7 +46,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
   getUbicacionesYDetArticuloPorLote(lote){
     this.cargando=true;
     this.bodegaService.getUbicacionesYDetArticuloPorLote(lote).subscribe(me=>{
-      console.log(me);
       if(me.Error){
         this.show(me.Error);
       }else{
@@ -61,78 +55,104 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       this.cargando=false;
     });
   }
-  guardarUbicacionCantidadHasta(rqr){
-    if(this.ms && this.validCurrentUbicacionCantHasta()){
-
-      if(!this.ms.UbicacionesCantidadHasta){
-        this.ms.UbicacionesCantidadHasta=[];
-      }
-      const uch=ObjectUtils.getObjectCopy(this.currentUbicacionCantidadHasta);
-      if(!uch.key){//nuevo
-        uch.key=StringUtils.getUnicKey();
-        this.ms.UbicacionesCantidadHasta.push(uch);
-      }else{//actualizar
-        var index=this.ms.UbicacionesCantidadHasta.findIndex(p=>p.key==uch.key);
-        this.ms.UbicacionesCantidadHasta[index]=uch;
-      }
-      this.cancelEditUbicacionCantHasta(rqr);
-    }
-  }
-  cancelEditUbicacionCantHasta(rqr){
-    this.errorBodegaDestino=null;
-    this.errorCant=null;
-    this.currentUbicacionCantidadHasta={};
-    this.editingUbicacionCantidadHasta=false;
-    rqr.clearQr();
-  }
-  validCurrentUbicacionCantHasta(){
-    this.errorBodegaDestino=null;
-    this.errorCant=null;
-    if(!this.validarUbicacion()){
-      return false;
-    }
-    if(!this.validarCantidad(this.currentUbicacionCantidadHasta.Cantidad))
-      return false;
-    
-    return true;
-  }
   validarUbicacion(){
-    const ubicacionHasta=this.currentUbicacionCantidadHasta.Ubicacion;
-    if(this.ubicacionCantidadDesde.Ubicacion == ubicacionHasta){
+    if(this.desde.Ubicacion == this.currentMovimiento.UbicacionHasta){
       this.show("La ubicación destino no puede ser igual a la de origen!!");
       return false;
     }
     return true;
   }
-  editUbicacionCantidadHasta(key){
-    var index=this.ms.UbicacionesCantidadHasta.findIndex(p=>p.key==key);
-    this.currentUbicacionCantidadHasta=ObjectUtils.getObjectCopy(this.ms.UbicacionesCantidadHasta[index]);
-    console.log(this.currentUbicacionCantidadHasta);
-    this.editingUbicacionCantidadHasta=true;
-  }
-  deleteUbicacionCantidadHasta(key){
-    console.log(key)
-    var index=this.ms.UbicacionesCantidadHasta.findIndex(p=>p.key==key);
-    console.log(index);
-    this.ms.UbicacionesCantidadHasta.splice(index,1);
-  }
-  validarCantidad(cant){
-    if(!cant || cant<=0){
-      this.errorCant="La Cantidad debe ser mayor 0";
-      return false
-    }
-    const cantEnOtrasUbicaciones = this.getCantEnOtrasUbicaciones();
-    if(this.ubicacionCantidadDesde && (cant+cantEnOtrasUbicaciones) > this.ubicacionCantidadDesde.Cantidad){
-      this.errorCant="La suma de las Cantidades no puede mayor de la ubicación seleccionada ("+this.ubicacionCantidadDesde.Cantidad+")";
+  cantMovimientoCorrecta(){
+    let cantEnMovimientos=0;
+    this.ms.movimientos.filter(p=>p.UbicacionDesde==this.desde.Ubicacion).forEach(m=>cantEnMovimientos+=m.Cantidad);
+    cantEnMovimientos+=this.currentMovimiento.Cantidad;
+    if(cantEnMovimientos>this.desde.CantUbicacion){
+      const msg='La cantidad seleccionada y sus movimientos no puede ser mayor a la cantidad origen: '+this.desde.Ubicacion+': ('+this.desde.CantUbicacion+')';
+      this.show(msg);
       return false;
     }
     return true;
   }
+  movimientoValido(){
+    if(!this.ms.movimientos){
+      this.ms.movimientos=[];
+    }
+    if(!this.validarUbicacion()){
+      return false;
+    }
+    if(!this.cantMovimientoCorrecta())
+      return false;
+    return true;
+  }
+  guardarUbicacionCantidadHasta(rqr){
+    if(this.ms && this.movimientoValido()){
+      const movimiento=ObjectUtils.getObjectCopy(this.currentMovimiento);
+      movimiento.CodBodegaDesde = this.desde.CodBodegaDesde;
+      movimiento.UbicacionDesde = this.desde.Ubicacion;
+      if(!movimiento.key){//nuevo
+        movimiento.key=StringUtils.getUnicKey();
+        this.ms.movimientos.push(movimiento);
+      }else{//actualizar
+        var index=this.ms.movimientos.findIndex(p=>p.key==movimiento.key);
+        this.ms.movimientos[index]=movimiento;
+      }
+      this.cancelEditUbicacionCantHasta(rqr);
+    }
+  }
+  cancelEditUbicacionCantHasta(rqr){
+    this.currentMovimiento={};
+    this.editingMovimiento=false;
+    rqr.clearQr();
+  }
+  editUbicacionCantidadHasta(key){
+    var index=this.ms.movimientos.findIndex(p=>p.key==key);
+    this.currentMovimiento=ObjectUtils.getObjectCopy(this.ms.movimientos[index]);
+    this.editingMovimiento=true;
+    this.seleccionarDesde(this.currentMovimiento.UbicacionDesde);
+  }
+  seleccionarDesde(ubicacion){
+    if(this.ubicacionesYDetArticulo && this.ubicacionesYDetArticulo.UbicacionesCantidad &&  this.ubicacionesYDetArticulo.UbicacionesCantidad.length>0){
+      this.desde=this.ubicacionesYDetArticulo.UbicacionesCantidad.filter(p=>p.Ubicacion==ubicacion)[0];
+    }
+  }
+  deseaBorrar(key){
+    this.presentActionSheet(key);
+  }
+  async presentActionSheet(key) {
+    if(!key)
+      return;
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Esta Seguro de borrar?',
+      cssClass: 'my-custom-class',
+      buttons: [{
+        text: 'Borrar',
+        role: 'destructive',
+        icon: 'trash',
+        handler: () => {
+          
+          console.log('delete');
+          this.deleteUbicacionCantidadHasta(key);
+        }
+      }, {
+        text: 'Cancelar',
+        icon: 'close',
+        role: 'cancel',
+        handler: () => {}
+      }]
+    });
+    await actionSheet.present();
+  }
+  deleteUbicacionCantidadHasta(key){
+    console.log(key)
+    var index=this.ms.movimientos.findIndex(p=>p.key==key);
+    console.log(index);
+    this.ms.movimientos.splice(index,1);
+  }
   getCantEnOtrasUbicaciones(){
     var ms=0;
-    if(this.ms && this.ms.UbicacionesCantidadHasta && this.currentUbicacionCantidadHasta){
-      this.ms.UbicacionesCantidadHasta.forEach(uch=>{
-        if(uch.key!=this.currentUbicacionCantidadHasta.key)
+    if(this.ms && this.ms.movimientos && this.currentMovimiento){
+      this.ms.movimientos.forEach(uch=>{
+        if(uch.key!=this.currentMovimiento.key)
          ms+=uch.Cantidad;
       });
     }
@@ -147,39 +167,25 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       this.show("Artículo Requerido!!");
       return false;
     }
-    if(!this.ms.CodBodegaDesde){
-      this.show("Bodega de origen Requerida!!");
-      return false;
-    } 
-    if(!this.ms.UbicacionDesde){
-      this.show("Ubicacion de origen Requerida!!");
+    if(!this.ms.movimientos){
+      this.show("Debe registrar algún movimiento!!");
       return false;
     }
-    /*if(!this.ms.UbicacionesCantidadHasta || this.ms.UbicacionesCantidadHasta.length==0){
-      this.show("Debe registrar la(s) ubicacion(es) de destino!!");
-      return false;
-    }*/
+    if(!this.ms || !this.ms.movimientos || this.ms.movimientos.length==0){
+      this.show("Debe registrar al menos un movimiento")
+    }
     return true;
   }
   ubicacionCantDesdeChange(e){
     const uc=e.detail.value;
     const matriz=uc.Ubicacion.split('-');
     if(matriz)
-      this.ms.CodBodegaDesde=matriz[0];
-    this.ms.UbicacionDesde=uc.Ubicacion;
-  }
+      this.desde.CodBodegaDesde=matriz[0];
+    }
   clearLote(){
     console.log('clear');
     this.ubicacionesYDetArticulo={};
-    this.ubicacionCantidadDesde={};
-  }
-  onUbicacionDestinoChange(ubicacion){
-    //extraigo el código de la bodega
-    if(!ubicacion)
-      return;
-    let matriz=ubicacion.split('-')
-    if(matriz.length>0)
-      this.ms.CodBodegaHasta=matriz[0];
+    this.desde={};
   }
   transferir(){
     if(!this.valid()){
@@ -188,7 +194,7 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     this.ms.Responsable=this.userService.currentUser.Nombre;
     this.transfiriendo=true;
     console.log(this.ms);
-    /*this.bodegaService.transferirEntreUbicaciones(this.ms).subscribe(me=>{
+    this.bodegaService.transferirEntreUbicaciones(this.ms).subscribe(me=>{
       this.transfiriendo=false;
       if(me){ 
         if(me.Error){
@@ -198,7 +204,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
           this.show(msg);
           this.userService.log(msg);
           this.ms={};
-          this.ubicacionCantidadDesde={};
           this.ubicacionesYDetArticulo={};
         }
       }else{
@@ -211,6 +216,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       else{
         this.show("Error relacionado con la red o el servicio de TS");
       }
-    });*/
+    });
   }
 }

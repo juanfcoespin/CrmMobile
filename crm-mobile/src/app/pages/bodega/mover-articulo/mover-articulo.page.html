@@ -22,7 +22,7 @@
     </ion-item>
     <ion-item-divider color="success">Mover de:</ion-item-divider>
     <ion-list *ngIf="ubicacionesYDetArticulo.UbicacionesCantidad">
-      <ion-radio-group [(ngModel)]="ubicacionCantidadDesde" (ionChange)="ubicacionCantDesdeChange($event)">
+      <ion-radio-group [(ngModel)]="desde" (ionChange)="ubicacionCantDesdeChange($event)">
         <ion-list-header>
           <ion-label>
             Seleccione la ubicación de donde quiere transferir el artículo:
@@ -35,48 +35,48 @@
       </ion-radio-group>
     </ion-list>
   </ion-list>
-  <ion-list *ngIf="ubicacionCantidadDesde && ubicacionCantidadDesde.Ubicacion">
+  <ion-list *ngIf="desde && desde.Ubicacion">
     <ion-item-divider color="success">Mover a:</ion-item-divider>
     <app-read-qr 
         #rqr
         label="Ubicación Destino" 
         tipo="ubicacion" 
-        [(valor)]="currentUbicacionCantidadHasta.Ubicacion" 
-        (valorChange)="onUbicacionDestinoChange($event)" 
-        [(bodegaSeleccionada)]="currentUbicacionCantidadHasta.BodegaHasta"
-        [(codBodegaSeleccionada)]="currentUbicacionCantidadHasta.CodBodegaHasta">
+        [(valor)]="currentMovimiento.UbicacionHasta" 
+        [(bodegaSeleccionada)]="currentMovimiento.BodegaHasta"
+        [(codBodegaSeleccionada)]="currentMovimiento.CodBodegaHasta">
     </app-read-qr>
     
     <ion-item>
       <ion-label position="floating">Cant. a mover ({{ubicacionesYDetArticulo.UnidadMedida}})</ion-label>
-      <ion-input type="number" [(ngModel)]="currentUbicacionCantidadHasta.Cantidad"></ion-input>
-      <span class="error" *ngIf="errorCant">
-        * {{errorCant}}
-      </span>
+      <ion-input type="number" [(ngModel)]="currentMovimiento.Cantidad"></ion-input>
     </ion-item>
     <!-- agregar ubicacion cantidad -->
-    <ion-list style="text-align: center;" *ngIf="currentUbicacionCantidadHasta">
-      <ion-button fill="clear" *ngIf="!this.editingUbicacionCantidadHasta" (click)="guardarUbicacionCantidadHasta(rqr);" >Agregar</ion-button>
-      <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="guardarUbicacionCantidadHasta(rqr);" >Aceptar</ion-button>
-      <ion-button fill="clear" *ngIf="this.editingUbicacionCantidadHasta" (click)="cancelEditUbicacionCantHasta(rqr);" >Cancelar</ion-button>
+    <ion-list style="text-align: center;" *ngIf="currentMovimiento">
+      <ion-button fill="clear" *ngIf="!this.editingMovimiento" (click)="guardarUbicacionCantidadHasta(rqr);" >Agregar</ion-button>
+      <ion-button fill="clear" *ngIf="this.editingMovimiento" (click)="guardarUbicacionCantidadHasta(rqr);" >Aceptar</ion-button>
+      <ion-button fill="clear" (click)="cancelEditUbicacionCantHasta(rqr);" >Cancelar</ion-button>
     </ion-list>
-    <div class="tablaResumen" *ngIf="this.ms.UbicacionesCantidadHasta">
+    <div class="tablaResumen" *ngIf="this.ms.movimientos && this.ms.movimientos.length>0">
       <table  align="center">
         <thead>
-          <th>Bodega</th>
-          <th>Ubicación</th>
+          <th>Bodega Desde</th>
+          <th>Ubicación Desde</th>
           <th>Cantidad</th>
+          <th>Bodega Hasta</th>
+          <th>Ubicación Hasta</th>
         </thead>
         <tbody>
-          <tr *ngFor="let uch of this.ms.UbicacionesCantidadHasta">
-            <td>{{uch.CodBodegaHasta}}</td>
-            <td>{{uch.Ubicacion}}</td>
-            <td>{{uch.Cantidad}}</td>
+          <tr *ngFor="let mov of this.ms.movimientos">
+            <td>{{mov.CodBodegaDesde}}</td>
+            <td>{{mov.UbicacionDesde}}</td>
+            <td>{{mov.Cantidad}}</td>
+            <td>{{mov.CodBodegaHasta}}</td>
+            <td>{{mov.UbicacionHasta}}</td>
             <td>
-              <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editUbicacionCantidadHasta(uch.key)"></ion-icon>
+              <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editUbicacionCantidadHasta(mov.key)"></ion-icon>
             </td>
             <td *ngIf="!this.editingAL && !pedidoGuardado">
-              <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteUbicacionCantidadHasta(uch.key)"></ion-icon>
+              <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deseaBorrar(mov.key)"></ion-icon>
             </td>
           </tr>
         </tbody>

@@ -144,7 +144,8 @@ export class ReadQRComponent implements OnInit {
   onBodegaChange(bodega){
     if(bodega){
       this.bodegaSeleccionadaTieneUbicaciones=this.bodegaTieneUbicaciones(bodega.name);
-      this.mostrarQr=this.bodegaSeleccionadaTieneUbicaciones;
+      if(this.tipo=='ubicacion')
+        this.mostrarQr=this.bodegaSeleccionadaTieneUbicaciones;
       this.codBodegaSeleccionadaChange.emit(bodega.name);
     }
   }
