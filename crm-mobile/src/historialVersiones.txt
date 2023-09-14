@@ -1,3 +1,7 @@
+3.4.2 (13Sep2023):
+- Ventas:
+	Se optimizan pagos recibidos para permitir mas de un tipo de pago por transaccion, en el backend por cada
+	tipo de pago se genera un pago recibido excepto en cheques
 3.4.1 (07Sep2023):
 - Se mejora el rendimiento del componente search-combo
 - Se permite hacer transferencias de mas de una ubicacion origen a n bodegas y ubicaciones destino

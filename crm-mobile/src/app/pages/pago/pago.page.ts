@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController } from '@ionic/angular';
+import { ActionSheetController, AlertController } from '@ionic/angular';
 import { DocCarteraMsg } from 'src/app/msg/carteraMsg';
 import { PagoMsg, TipoPagoMsg } from 'src/app/msg/PagoMsg';
 import { CatalogServices } from 'src/app/services/catalogServices';
@@ -25,12 +25,15 @@ export class PagoPage extends BasePage implements OnInit {
   currentTipoPago: TipoPagoMsg=new TipoPagoMsg();
   bancosJB: any[]=[];
   puedeRegistrarPago:boolean=true;
-  constructor(public a: AlertController, public pagoServices: PagoServices,
+  constructor(
+     public a: AlertController, 
+     public actionSheetController: ActionSheetController,
+     public pagoServices: PagoServices,
      public notificatioService: NotificationServices, public catalogService: CatalogServices,
      public photoService: PhotoService, private route: Router, private cs: ClientServices) {
     super(a);
     this.photoService.onPhotoTaked().subscribe(photoData=>{
-      this.pagoServices.pago.photoComprobanteData=photoData;
+      this.pagoServices.pago.fotosComprobantes.push(photoData);
     });
     this.setCatalogos()
   }
@@ -68,10 +71,20 @@ export class PagoPage extends BasePage implements OnInit {
   transform(value){
     return NumberUtils.transform(value);
   }
+  tieneTipoPagoYBanco(){
+    for(let tp of this.pagoServices.pago.tiposPago){
+      if(tp.tipoPago==this.currentTipoPago.tipoPago && tp.bancoTxt==this.currentTipoPago.bancoTxt){
+        if(tp.tipoPago=='Transferencia' && tp.NumTransferencia==this.currentTipoPago.NumTransferencia)
+          return true;
+        if(tp.tipoPago=='Cheque' && tp.NumCheque==this.currentTipoPago.NumCheque)
+          return true;
+      }
+    }
+    return false;
+  }
   tieneTipoPago(tipoPago){
     for(let tp of this.pagoServices.pago.tiposPago){
-      //se puede registrar mas de un cheque
-      if(tp.tipoPago!="Cheque" && tp.tipoPago==tipoPago)
+      if(tp.tipoPago==tipoPago)
         return true;
     }
     return false;
@@ -89,7 +102,7 @@ export class PagoPage extends BasePage implements OnInit {
       return false;
     }
     
-    if(this.pagoServices.pago.tiposPago.length>0 && !this.pagoServices.pago.photoComprobanteData){
+    if(this.pagoServices.pago.tiposPago.length>0 && this.pagoServices.pago.fotosComprobantes.length==0){
       if(this.tieneTipoPago('Transferencia') || this.tieneTipoPago('Cheque')){
         this.show("Debe tomar una foto al comprobante de pago",'Advertencia');
         return false;
@@ -111,56 +124,60 @@ export class PagoPage extends BasePage implements OnInit {
     return true;
   }
   
-  tipoPagoValid(tipoPago: TipoPagoMsg){
-    if(!tipoPago.tipoPago){
+  tipoPagoValid(){
+    if(!this.currentTipoPago.tipoPago){
       this.show("Debe registrar el tipo de pago!!");
       return false;
     }
-    if(tipoPago.monto==0){
+    if(this.currentTipoPago.monto==0){
       this.show("Debe registrar el monto del pago!!");
       return false;
     }
-    if(NumberUtils.round(tipoPago.monto,2) > NumberUtils.round(this.pagoServices.pago.totalAPagar,2)){
+    if(NumberUtils.round(this.currentTipoPago.monto,2) > NumberUtils.round(this.pagoServices.pago.totalAPagar,2)){
       this.show("El monto del pago no puede ser superior al valor total de las facturas!!",'Advertencia');
       return false;
     }
     if(!this.isEditingTipoPago){
-      const sumaPagos=this.pagoServices.pago.totalPagado+tipoPago.monto;
+      const sumaPagos=this.pagoServices.pago.totalPagado+this.currentTipoPago.monto;
       if(NumberUtils.round(sumaPagos,2) > NumberUtils.round(this.pagoServices.pago.totalAPagar,2)){
         this.show("La suma de los pagos no puede ser superior al valor total de las facturas!!",'Advertencia');
         return false;
       }
     }
-    if(!this.isEditingTipoPago && this.tieneTipoPago(tipoPago.tipoPago)){
-      this.show("Ya está registrado el tipo pago: "+tipoPago.tipoPago+"!!");
-      this.cancelEditTipoPago();
+    if(!this.isEditingTipoPago && this.currentTipoPago.tipoPago=="Efectivo" && this.tieneTipoPago("Efectivo")){
+      this.show("Ya está registrado el tipo pago: Efectivo!!");
       return false;
     }
-    switch(tipoPago.tipoPago){
+    this.setBancoTxt();
+    if(!this.isEditingTipoPago && this.currentTipoPago.tipoPago!="Efectivo" && this.tieneTipoPagoYBanco()){
+      this.show("Transaccion duplicada con el tipo pago:"+this.currentTipoPago.tipoPago+" y banco "+this.currentTipoPago.bancoTxt+"!!");
+      return false;
+    }
+    switch(this.currentTipoPago.tipoPago){
       case 'Transferencia':
-        if(!tipoPago.CodigoCuentaJB){
+        if(!this.currentTipoPago.CodigoCuentaJB){
           this.show("Debe registrar la cuenta de la transferencia!!");
           return false;
         }
-        if(!tipoPago.NumTransferencia){
+        if(!this.currentTipoPago.NumTransferencia){
           this.show("Debe registrar el número de transferencia!!");
           return false;
         }
         break;
       case 'Cheque':
-        if(!tipoPago.CodigoBanco){
+        if(!this.currentTipoPago.CodigoBanco){
           this.show("Debe registrar el banco al que pertenece el cheque!!");
           return false;
         } 
-        if(!tipoPago.Posfechado){
+        if(!this.currentTipoPago.Posfechado){
           this.show("Debe indicar si el cheque es posfechado!!");
           return false;
         }
-        if(!tipoPago.NumCheque){
+        if(!this.currentTipoPago.NumCheque){
           this.show("Debe registrar el número de cheque!!");
           return false;
         }
-        if(!tipoPago.FechaVencimientoChequeStr){
+        if(!this.currentTipoPago.FechaVencimientoChequeStr){
           this.show("Debe registrar la fecha de vencimiento del cheque!!");
           return false;
         }
@@ -169,27 +186,29 @@ export class PagoPage extends BasePage implements OnInit {
     return true;
   }
   setBancoTxt(){
+    this.setBancoTxt2(this.currentTipoPago);
     this.pagoServices.pago.tiposPago.forEach(tp=>{
-      if(!tp.bancoTxt){
-        switch(tp.tipoPago){
-          case "Transferencia":
-            this.bancosJB.forEach(b=>{
-              if(b.code==tp.CodigoCuentaJB)
-                tp.bancoTxt=b.name;
-            });
-            break;
-          case "Cheque":
-            this.bancos.forEach(b=>{
-              if(b.Cod==tp.CodigoBanco)
-                tp.bancoTxt=b.Nombre;
-            });
-            break;
-        }
-      }
+      this.setBancoTxt2(tp);
     });
   }
+  setBancoTxt2(tp){
+    switch(tp.tipoPago){
+      case "Transferencia":
+        this.bancosJB.forEach(b=>{
+          if(b.code==tp.CodigoCuentaJB)
+            tp.bancoTxt=b.name;
+        });
+        break;
+      case "Cheque":
+        this.bancos.forEach(b=>{
+          if(b.Cod==tp.CodigoBanco)
+            tp.bancoTxt=b.Nombre;
+        });
+        break;
+    }
+  }
   registrarTipoPago(){
-    if(this.tipoPagoValid(this.currentTipoPago)){
+    if(this.tipoPagoValid()){
       //para que al limpiar currentTipoPago no se pierda la referencia del objeto
       //y se guarde una copia del objeto
       if(!this.isEditingTipoPago)
@@ -198,18 +217,45 @@ export class PagoPage extends BasePage implements OnInit {
       if(this.isEditingTipoPago){
         let id=this.pagoServices.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
         this.pagoServices.pago.tiposPago[id]=tipoPago;
-
       }else{
         this.pagoServices.pago.tiposPago.push(tipoPago);
       }
       this.cancelEditTipoPago();
-    }
+    }else
+      console.log('no valid');
   }
   editTipoPago(tp){
     this.currentTipoPago=ObjectUtils.getObjectCopy(tp);
     console.log(this.currentTipoPago);
     this.isEditingTipoPago=true;
     this.puedeRegistrarPago=true;
+  }
+  deseaBorrar(tipoPago){
+    this.presentActionSheet(tipoPago);
+  }
+  async presentActionSheet(tipoPago) {
+    if(!tipoPago)
+      return;
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Esta Seguro de borrar?',
+      cssClass: 'my-custom-class',
+      buttons: [{
+        text: 'Borrar',
+        role: 'destructive',
+        icon: 'trash',
+        handler: () => {
+          
+          console.log('delete');
+          this.deleteTipoPago(tipoPago);
+        }
+      }, {
+        text: 'Cancelar',
+        icon: 'close',
+        role: 'cancel',
+        handler: () => {}
+      }]
+    });
+    await actionSheet.present();
   }
   deleteTipoPago(tipoPago){
     let id=this.pagoServices.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
@@ -255,10 +301,53 @@ export class PagoPage extends BasePage implements OnInit {
       this.pagoServices.pago.CodCliente=this.cs.selectedClient.id;
       this.pagoServices.pago.client=this.cs.selectedClient.name;
     }  
+    this.pagoServices.pago.tiposPagoToSave = this.getTiposPagoToSave();
+    console.log(this.pagoServices.pago);
     this.notificatioService.saveItemOnCache(this.pagoServices.pago, 'pagos');
     this.show("Pago Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
     this.route.navigateByUrl('tabs/client');
-    console.log(this.pagoServices.pago);
+  }
+  getTiposPagoToSave(){
+    let ms=[];
+    let cheques=this.pagoServices.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='N');
+    let chequesPosfechados=this.pagoServices.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='S');
+    //registro de pagos en efectivo y transferencias
+    this.pagoServices.pago.tiposPago.forEach(tp=>{
+      if(tp.tipoPago!='Cheque'){
+        ms.push(tp);
+      }
+    });
+    //add cheques
+    if(cheques.length>0){
+      ms.push({
+        tipoPago: 'Cheque',
+        cheques: this.getCheques(cheques)
+      });
+    }
+    
+
+    //add cheques posfechados
+    if(chequesPosfechados.length>0){
+      ms.push({
+        tipoPago: 'ChequePosfechado',
+        cheques: this.getCheques(chequesPosfechados)
+      });
+    }
+    return ms;
+  }
+  getCheques(me){
+    let ms=[];
+    me.forEach(tp=>{
+      ms.push({
+        bancoTxt: tp.bancoTxt,
+        NumCheque: tp.NumCheque,
+        monto: tp.monto,
+        CodigoBanco: tp.CodigoBanco,
+        FechaVencimientoChequeStr: tp.FechaVencimientoChequeStr,
+        Posfechado: tp.Posfechado
+      });
+    });
+    return ms;
   }
   imprimirRecibo(){
     this.route.navigateByUrl('tabs/printPago').then(()=>{

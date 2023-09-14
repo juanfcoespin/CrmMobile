@@ -7,13 +7,15 @@ export class PagoMsg extends CacheItemMsg{
     totalPagado:number=0; 
     facturasAPagar: DocCarteraMsg[]; 
     tiposPago: TipoPagoMsg[]; 
+    tiposPagoToSave:any[];
     nextDocNum: string; //para poder habilitar el siguiente documento en caso de una edicion
-    photoComprobanteData: string;
+    fotosComprobantes: string[];
     comment: string;
     constructor(){
         super();
         this.facturasAPagar=[]; 
         this.tiposPago=[];
+        this.fotosComprobantes=[];
     }
     totalAPagar: number=0;
     static setTotalAPagar(me: PagoMsg){
@@ -33,6 +35,7 @@ export class PagoMsg extends CacheItemMsg{
         }
     }
 }
+
 export class TipoPagoMsg extends BaseTxObj{
     tipoPago: string;
     monto: number;
@@ -52,3 +55,4 @@ export class TipoPagoMsg extends BaseTxObj{
     }
     
 }
+

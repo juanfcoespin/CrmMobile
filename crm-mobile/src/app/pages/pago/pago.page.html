@@ -18,27 +18,7 @@
   <ion-item>
     <ion-label class="totalSaldo2">Pagado: {{pagoServices.pago.totalPagado}}</ion-label>
   </ion-item>
-  <table *ngIf="pagoServices.pago.tiposPago.length>0" border="1" align="center">
-    <thead>
-      <th>Tipo Pago</th>
-      <th>Monto</th>
-      <th>Banco</th>
-    </thead>
-    <tbody>
-      <tr *ngFor="let tp of pagoServices.pago.tiposPago">
-        <td>{{tp.tipoPago}}</td>
-        <td>{{tp.monto}}</td>
-        <td>{{tp.bancoTxt}}</td>
-        <td>
-          <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editTipoPago(tp)"></ion-icon>
-        </td>
-        <td *ngIf="!isEditingTipoPago">
-          <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deleteTipoPago(tp)"></ion-icon>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-  <div *ngIf="puedeRegistrarPago">
+  <div>
     <ion-item-divider>
       Registro de pagos
     </ion-item-divider>
@@ -96,7 +76,36 @@
       <ion-button *ngIf="isEditingTipoPago" fill="clear" (click)="cancelEditTipoPago();">Cancelar</ion-button>
     </ion-list>
   </div>
-  <ion-img *ngIf="pagoServices.pago.photoComprobanteData" [src]="photoService.getPhoto(pagoServices.pago.photoComprobanteData)"></ion-img>
+  <div class="tablaResumen">
+    <table *ngIf="pagoServices.pago.tiposPago.length>0" border="1" align="center">
+      <thead>
+        <th>Tipo Pago</th>
+        <th>Monto</th>
+        <th>Banco</th>
+        <th width="30px">Num Transfer</th>
+        <th width="30px">Num Cheque</th>
+        <th width="30px">Pos Fechado</th>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tp of pagoServices.pago.tiposPago">
+          <td>{{tp.tipoPago}}</td>
+          <td>{{tp.monto}}</td>
+          <td width="50px">{{tp.bancoTxt}}</td>
+          <td width="30px">{{tp.NumTransferencia}}</td>
+          <td width="30px">{{tp.NumCheque}}</td>
+          <td width="30px">{{tp.Posfechado}}</td>
+          <td>
+            <ion-icon name="create" style="color: green; zoom:2.0;" (click)="editTipoPago(tp)"></ion-icon>
+          </td>
+          <td *ngIf="!isEditingTipoPago">
+            <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deseaBorrar(tp)"></ion-icon>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ion-img *ngFor="let img of pagoServices.pago.fotosComprobantes" [src]="photoService.getPhoto(img)"></ion-img>
   <ion-item-divider>
     <ion-label>Comentarios del pago</ion-label>
   </ion-item-divider>

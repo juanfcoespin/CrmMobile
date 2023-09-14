@@ -63,6 +63,14 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     return true;
   }
   cantMovimientoCorrecta(){
+    if(!this.currentMovimiento.Cantidad){
+      this.show("Debe registrar la cantidad!!");
+      return false;
+    }
+    if(this.currentMovimiento.Cantidad<=0){
+      this.show("La cantidad registrada debe ser > 0 !!");
+      return false;
+    }
     let cantEnMovimientos=0;
     this.ms.movimientos.filter(p=>p.UbicacionDesde==this.desde.Ubicacion).forEach(m=>cantEnMovimientos+=m.Cantidad);
     cantEnMovimientos+=this.currentMovimiento.Cantidad;
@@ -74,6 +82,10 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     return true;
   }
   movimientoValido(){
+    if(!this.currentMovimiento.CodBodegaHasta){
+      this.show("Debe registrar lo bodega destino!!");
+      return false;
+    }
     if(!this.ms.movimientos){
       this.ms.movimientos=[];
     }
@@ -205,6 +217,7 @@ export class MoverArticuloPage extends BasePage implements OnInit {
           this.userService.log(msg);
           this.ms={};
           this.ubicacionesYDetArticulo={};
+          this.desde={}
         }
       }else{
         this.show("ups... algo salió mal");
