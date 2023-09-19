@@ -37,7 +37,16 @@
           Enviar de:
         </ion-label>
       </ion-item-divider>
-      <app-read-qr label="Ubicación Seleccionada" [(bodegaSeleccionada)]="bodegaOrigen" [(valor)]="current.ubicacionSeleccionada" tipo="ubicacion"></app-read-qr>
+      <app-read-qr 
+        #rqr
+        label="Ubicación Seleccionada" 
+        tipo="ubicacion" 
+        [(valor)]="current.ubicacionSeleccionada" 
+        [(codBodegaSeleccionada)]="bodegaOrigen">
+    </app-read-qr>
+      <!--app-read-qr label="Ubicación Seleccionada"
+       [(bodegaSeleccionada)]="bodegaOrigen" 
+       [(valor)]="current.ubicacionSeleccionada" tipo="ubicacion"></app-read-qr-->
       <app-read-qr label="Lote Seleccionado" [(valor)]="current.loteSeleccionado" tipo="lote"></app-read-qr>
       <ion-item>
         <ion-label position="floating">Cantidad Enviada</ion-label>
