@@ -1,0 +1,22 @@
+<ion-content>
+  <ion-radio-group [(ngModel)]="tipoEm">
+    <ion-list-header>
+      <ion-label>
+        Seleccione el tipo de entrada de mercancía 
+      </ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-label class="wrap">
+        Por Pedido Compra (Nacional)
+      </ion-label>
+      <ion-radio value="pedidoCompra"></ion-radio>
+    </ion-item>
+    <ion-item>
+      <ion-label class="wrap">
+        Por Factura de reserva de Compra (Importaciones)
+      </ion-label>
+      <ion-radio value="facturaReservaCompra"></ion-radio>
+    </ion-item>
+  </ion-radio-group>
+  <ion-button *ngIf="tipoEm" expand="block" (click)="ir()">Ir</ion-button>
+</ion-content>

@@ -10,7 +10,7 @@ import { ListadoEmPorArticuloPage } from './listado-em-por-articulo.page';
 import { LoadingModule } from 'src/app/components/loading/loading.module';
 import { QRCodeModule } from 'angularx-qrcode';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
-import { PrintQrEMPage } from '../print-qr-em/print-qr-em.page';
+import { PrintQrEMPage } from '../../print-qr-em/print-qr-em.page';
 
 @NgModule({
   imports: [

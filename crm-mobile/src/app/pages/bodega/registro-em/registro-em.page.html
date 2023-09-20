@@ -93,7 +93,7 @@
                 <td>{{al.Ubicacion}}</td>
                 <td>
                   <div *ngIf="!pedidoGuardado && !this.editingAL">
-                    <ion-icon name="create" style="color: green; font-size: 16px; zoom:2.0;" (click)="editAsignacionLote(l, al.id)"></ion-icon>
+                    <ion-icon name="create" style="color: green; zoom:2.0;" (click)="editAsignacionLote(l, al.id)"></ion-icon>
                   </div>
                   <div *ngIf="!this.editingAL && !pedidoGuardado">
                     <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deseaBorrar(l,al.id)"></ion-icon>

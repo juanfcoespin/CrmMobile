@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
-import { BasePage } from '../../basePage';
+import { BasePage } from '../../../basePage';
 
 @Component({
   selector: 'app-entrada-mercancia-compra',

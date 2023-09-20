@@ -51,9 +51,20 @@ export class HeaderServices{
             title="Registrar Mercancía";
             subTitle="Por Compra";
             break;
-          case '/tabs/listadoEm':
+          case '/tabs/emFRCompra':
+            title="Registrar Mercancía";
+            subTitle="Por Factura de reserva de Compra";
+            break;
+          case '/tabs/tipoEmImp':
+            title="Imprimir QR Entrada de Mercancia";
+            break;
+          case '/tabs/listadoEmPorProveedor':
             title="Imprimir Etiqueta";
             subTitle="Entradas de Mercancía con stock por Proveedor";
+            break;
+          case '/tabs/listadoEmPorArticulo':
+            title="Imprimir Etiqueta";
+            subTitle="Entradas de Mercancía con stock por Artículo";
             break;
           case '/tabs/moverArticulos':
             title="Mover Articulos";

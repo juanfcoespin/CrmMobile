@@ -47,7 +47,7 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Productos', description: 'Información general y catálogo de productos', icon:'albums-outline', visible: verVentas},
       {name: 'Pedidos Enviados', description: 'Pedidos Enviados a planta central', icon:'cloud-upload-outline', visible: verVentas},
       {name: 'Notificación Reacciones', description: 'Notificación de reacciones en los clientes de algún medicamento', icon:'megaphone-outline', visible: verFarmacoVigilancia},
-      {name: 'Entrada Mercancias por Compra', description: 'Registro de entradas de mercancías basadas en órdenes de compra', icon:'enter-outline', visible: verBodega},
+      {name: 'Entrada Mercancias', description: 'Registro de entradas de mercancías basadas en órdenes y facturas de reserva de compra', icon:'enter-outline', visible: verBodega},
       {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: verBodega},
       {name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega o hacer muestreos de control de calidad', icon:'move-outline', visible: verBodega || verControlCalidad},
       {name: 'Picking Producción', description: 'Picking de Materia Prima y material de empaque para producción', icon:'cart', visible: verBodega}
@@ -87,12 +87,11 @@ export class HomePage extends BasePage implements OnInit {
         this.reaccionService.clearReaccion();
         path='tabs/reacciones';
         break;
-      case 'Entrada Mercancias por Compra':
-        path='tabs/emCompra';
+      case 'Entrada Mercancias':
+        path='tabs/tipoEm';
         break;
       case 'Imprimir QR Entrada Mercancía':
-        //path='tabs/listadoEm';
-        path='tabs/tipoEm';
+        path='tabs/tipoEmImp';
         break;
       case 'Mover Articulos':
         path='tabs/moverArticulos';

@@ -2,25 +2,26 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-tipo-em',
-  templateUrl: './tipo-em.page.html',
-  styleUrls: ['./tipo-em.page.scss'],
+  selector: 'app-escoger-tipo-em',
+  templateUrl: './escoger-tipo-em.page.html',
+  styleUrls: ['./escoger-tipo-em.page.scss'],
 })
-export class TipoEMPage implements OnInit {
-  tipoEm: any;
+export class EscogerTipoEMPage implements OnInit {
+
+  tipoEm:string;
+
   constructor(private route: Router) { }
 
   ngOnInit() {
   }
-
   ir(){
     let path=null;
     switch(this.tipoEm){
-      case 'porProveedor':
-        path='tabs/listadoEmPorProveedor';
+      case 'pedidoCompra':
+        path='tabs/emCompra';
         break;
-      case 'porArticulo':
-        path='tabs/listadoEmPorArticulo';
+      case 'facturaReservaCompra':
+        path='tabs/emFRCompra';
         break;
     }
     console.log(this.tipoEm);

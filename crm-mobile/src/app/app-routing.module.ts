@@ -73,18 +73,19 @@ const routes: Routes = [
   },
   {
     path: 'entrada-mercancia-compra',
-    loadChildren: () => import('./pages/bodega/entrada-mercancia-compra/entrada-mercancia-compra.module').then( m => m.EntradaMercanciaCompraPageModule)
+    loadChildren: () => import('./pages/bodega/EntradaMercancia/entrada-mercancia-compra/entrada-mercancia-compra.module').then( m => m.EntradaMercanciaCompraPageModule)
   },
   {
     path: 'registro-em',
     loadChildren: () => import('./pages/bodega/registro-em/registro-em.module').then( m => m.RegistroEMPageModule)
-  },  {
+  },
+  {
     path: 'print-qr-em',
     loadChildren: () => import('./pages/bodega/print-qr-em/print-qr-em.module').then( m => m.PrintQrEMPageModule)
   },
   {
     path: 'listado-em',
-    loadChildren: () => import('./pages/bodega/listado-em/listado-em.module').then( m => m.ListadoEMPageModule)
+    loadChildren: () => import('./pages/bodega/ImprimirQR_EM/listado-em/listado-em.module').then( m => m.ListadoEMPageModule)
   },
   {
     path: 'printer',
@@ -100,12 +101,21 @@ const routes: Routes = [
   },
   {
     path: 'tipo-em',
-    loadChildren: () => import('./pages/bodega/tipo-em/tipo-em.module').then( m => m.TipoEMPageModule)
+    loadChildren: () => import('./pages/bodega/ImprimirQR_EM/tipo-em/tipo-em.module').then( m => m.TipoEMPageModule)
   },
   {
     path: 'listado-em-por-articulo',
-    loadChildren: () => import('./pages/bodega/listado-em-por-articulo/listado-em-por-articulo.module').then( m => m.ListadoEmPorArticuloPageModule)
+    loadChildren: () => import('./pages/bodega/ImprimirQR_EM/listado-em-por-articulo/listado-em-por-articulo.module').then( m => m.ListadoEmPorArticuloPageModule)
+  },
+  {
+    path: 'escoger-tipo-em',
+    loadChildren: () => import('./pages/bodega/EntradaMercancia/escoger-tipo-em/escoger-tipo-em.module').then( m => m.EscogerTipoEMPageModule)
+  },
+  {
+    path: 'em-factura-reserva-compra',
+    loadChildren: () => import('./pages/bodega/EntradaMercancia/em-factura-reserva-compra/em-factura-reserva-compra.module').then( m => m.EMFacturaReservaCompraPageModule)
   }
+
 
 ];
 @NgModule({

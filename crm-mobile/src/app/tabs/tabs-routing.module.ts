@@ -57,7 +57,11 @@ const routes: Routes = [
       },
       {
         path: 'emCompra',
-        loadChildren: () => import('../pages/bodega/entrada-mercancia-compra/entrada-mercancia-compra-routing.module').then(m => m.EntradaMercanciaCompraPageRoutingModule)
+        loadChildren: () => import('../pages/bodega/EntradaMercancia/entrada-mercancia-compra/entrada-mercancia-compra-routing.module').then(m => m.EntradaMercanciaCompraPageRoutingModule)
+      },
+      {
+        path: 'emFRCompra',
+        loadChildren: () => import('../pages/bodega/EntradaMercancia/em-factura-reserva-compra/em-factura-reserva-compra-routing.module').then(m => m.EMFacturaReservaCompraPageRoutingModule)
       },
       {
         path: 'registroEm',
@@ -69,15 +73,19 @@ const routes: Routes = [
       },
       {
         path: 'listadoEmPorProveedor',
-        loadChildren: () => import('../pages/bodega/listado-em/listado-em-routing.module').then(m => m.ListadoEMPageRoutingModule)
+        loadChildren: () => import('../pages/bodega/ImprimirQR_EM/listado-em/listado-em-routing.module').then(m => m.ListadoEMPageRoutingModule)
       },
       {
         path: 'listadoEmPorArticulo',
-        loadChildren: () => import('../pages/bodega/listado-em-por-articulo/listado-em-por-articulo-routing.module').then(m => m.ListadoEmPorArticuloPageRoutingModule)
+        loadChildren: () => import('../pages/bodega/ImprimirQR_EM/listado-em-por-articulo/listado-em-por-articulo-routing.module').then(m => m.ListadoEmPorArticuloPageRoutingModule)
       },
       {
         path: 'tipoEm',
-        loadChildren: () => import('../pages/bodega/tipo-em/tipo-em-routing.module').then(m => m.TipoEMPageRoutingModule)
+        loadChildren: () => import('../pages/bodega/EntradaMercancia/escoger-tipo-em/escoger-tipo-em-routing.module').then(m => m.EscogerTipoEMPageRoutingModule)
+      },
+      {
+        path: 'tipoEmImp',
+        loadChildren: () => import('../pages/bodega/ImprimirQR_EM/tipo-em/tipo-em-routing.module').then(m => m.TipoEMPageRoutingModule)
       },
       {
         path: 'moverArticulos',
