@@ -11,6 +11,10 @@ const conf=[
                 "url": "http://test.jbp.com.ec/api/socioNegocio/getBycodVendedor"
             },
             {
+                "endPointName": "socioNegocio",
+                "url": "http://test.jbp.com.ec/api/socioNegocio"
+            },
+            {
                 "endPointName": "products",
                 "url": "http://test.jbp.com.ec/api/product/getSellProducts"
             },

@@ -11,6 +11,10 @@ const conf=[
                 "url": "http://localhost:53628/api/socioNegocio/getBycodVendedor"
             },
             {
+                "endPointName": "socioNegocio",
+                "url": "http://localhost:53628/api/socioNegocio"
+            },
+            {
                 "endPointName": "products",
                 "url": "http://localhost:53628/api/product/getSellProducts"
             },

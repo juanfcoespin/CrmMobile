@@ -50,6 +50,7 @@ import { PickingServices } from './services/pickingServices';
 import { ReadQRComponent } from './components/read-qr/read-qr.component';
 import { BuscaBodegaComponent } from './components/busca-bodega/busca-bodega.component';
 import { SearchComboComponent } from './components/search-combo/search-combo.component';
+import { SocioNegocioServices } from './services/socioNegocioServices';
 
 
 @NgModule({
@@ -103,6 +104,7 @@ import { SearchComboComponent } from './components/search-combo/search-combo.com
     LocationAccuracy,
     Printer,
     PickingServices,
+    SocioNegocioServices
   ],
   bootstrap: [AppComponent]
 })

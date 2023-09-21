@@ -24,6 +24,11 @@ export class BodegaServices{
     url+='/getPedidosPorProveedor/'+codProveedor;
     return this.http.get<any>(url);
   }
+  getPedidosByFacturaReserva(docNum){
+    let url = ConfigUtils.getUrlFromEndPointName('bodega');
+    url+='/getPedidosPorFacturaReserva/'+docNum;
+    return this.http.get<any>(url);
+  }
   getEMByProveedor(codProveedor){
     let url = ConfigUtils.getUrlFromEndPointName('bodega');
     url+='/getEMPorProveedor/'+codProveedor;

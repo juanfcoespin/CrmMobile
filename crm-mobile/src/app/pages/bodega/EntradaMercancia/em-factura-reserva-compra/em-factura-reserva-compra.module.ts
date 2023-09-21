@@ -7,14 +7,17 @@ import { IonicModule } from '@ionic/angular';
 import { EMFacturaReservaCompraPageRoutingModule } from './em-factura-reserva-compra-routing.module';
 
 import { EMFacturaReservaCompraPage } from './em-factura-reserva-compra.page';
+import { LoadingModule } from 'src/app/components/loading/loading.module';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    EMFacturaReservaCompraPageRoutingModule
+    EMFacturaReservaCompraPageRoutingModule,
+    LoadingModule
   ],
-  declarations: [EMFacturaReservaCompraPage]
+  declarations: [EMFacturaReservaCompraPage, SearchComboComponent]
 })
 export class EMFacturaReservaCompraPageModule {}

@@ -48,6 +48,7 @@ export class EntradaMercanciaCompraPage extends BasePage implements OnInit {
     
   }
   onProveedorSelected(proveedor, searchProveedor=null){
+    console.log(proveedor);
     if(searchProveedor && !this.searchProveedor)
       this.searchProveedor=searchProveedor;
     this.currentProveedor=proveedor;
