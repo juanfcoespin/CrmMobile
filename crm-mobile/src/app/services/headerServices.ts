@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Subject, Observable } from 'rxjs';
+import { BodegaServices } from './bodegaServices';
 
 @Injectable()
 export class HeaderServices{
@@ -49,7 +50,8 @@ export class HeaderServices{
             break;
           case '/tabs/registroEm':
             title="Registrar Mercancía";
-            subTitle="Por Compra";
+            if(BodegaServices.currentSolicitudEM && BodegaServices.currentSolicitudEM.tipo)
+              subTitle="Por "+BodegaServices.currentSolicitudEM.tipo;
             break;
           case '/tabs/emFRCompra':
             title="Registrar Mercancía";

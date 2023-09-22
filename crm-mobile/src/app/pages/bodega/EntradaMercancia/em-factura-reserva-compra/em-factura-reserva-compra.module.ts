@@ -9,6 +9,7 @@ import { EMFacturaReservaCompraPageRoutingModule } from './em-factura-reserva-co
 import { EMFacturaReservaCompraPage } from './em-factura-reserva-compra.page';
 import { LoadingModule } from 'src/app/components/loading/loading.module';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
+import { EscogerDocOrigenComponent } from '../escoger-doc-origen/escoger-doc-origen.component';
 
 @NgModule({
   imports: [
@@ -18,6 +19,6 @@ import { SearchComboComponent } from 'src/app/components/search-combo/search-com
     EMFacturaReservaCompraPageRoutingModule,
     LoadingModule
   ],
-  declarations: [EMFacturaReservaCompraPage, SearchComboComponent]
+  declarations: [EMFacturaReservaCompraPage, SearchComboComponent, EscogerDocOrigenComponent]
 })
 export class EMFacturaReservaCompraPageModule {}

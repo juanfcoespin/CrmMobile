@@ -9,6 +9,7 @@ import { EntradaMercanciaCompraPageRoutingModule } from './entrada-mercancia-com
 import { EntradaMercanciaCompraPage } from './entrada-mercancia-compra.page';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 import { LoadingModule } from 'src/app/components/loading/loading.module';
+import { EscogerDocOrigenComponent } from '../escoger-doc-origen/escoger-doc-origen.component';
 
 @NgModule({
   imports: [
@@ -18,6 +19,6 @@ import { LoadingModule } from 'src/app/components/loading/loading.module';
     EntradaMercanciaCompraPageRoutingModule,
     LoadingModule
   ],
-  declarations: [EntradaMercanciaCompraPage, SearchComboComponent]
+  declarations: [EntradaMercanciaCompraPage, EscogerDocOrigenComponent]
 })
 export class EntradaMercanciaCompraPageModule {}

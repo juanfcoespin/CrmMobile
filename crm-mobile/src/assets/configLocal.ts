@@ -43,10 +43,6 @@ const conf=[
                 "url": "http://localhost:53628/api/reacciones/getCatalogos"
             },
             {
-                "endPointName": "catalogProveedoresConPedidos",
-                "url": "http://localhost:53628/api/socioNegocio/getProveedoresConPedidos"
-            },
-            {
                 "endPointName": "catalogProveedoresEM",
                 "url": "http://localhost:53628/api/socioNegocio/getProveedoresEM"
             },

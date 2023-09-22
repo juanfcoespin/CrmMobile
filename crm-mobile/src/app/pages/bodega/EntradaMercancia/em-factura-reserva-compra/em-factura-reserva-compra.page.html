@@ -1,34 +1,3 @@
 <ion-content>
-  <app-loading [show]="cargandoProveedores" text="Cargando Proveedores ..."></app-loading>
-  <app-search-combo [data]="proveedores" #searchProveedores (selectedItemChange)="onProveedorSelected($event, searchProveedores)" label="Proveedor"></app-search-combo>
-  <!--app-loading [show]="cargandoPedidos" text="Cargando Pedidos ..."></app-loading>
-  <div *ngIf="this.pedidos.length>0">
-    <ion-item-divider>Pedidos:</ion-item-divider>
-    <ion-accordion-group>
-      <ion-accordion *ngFor="let pedido of this.pedidos" [value]="pedido.NumPedido">
-        <ion-item slot="header" color="light" style="font-size: 14px;">
-          <b>Num.:</b>&nbsp;{{pedido.NumPedido}}&nbsp;&nbsp;<b>Fecha:</b>&nbsp;{{pedido.FechaPedido}}
-        </ion-item>
-        <div slot="content" class="tablaResumen">
-          <table align="center">
-            <thead>
-              <th>Codigo</th>
-              <th>Artículo</th>
-              <th>Pedido</th>
-              <th>Pendiente</th>
-            </thead>
-            <tbody>
-              <tr *ngFor="let linea of pedido.Lineas">
-                <td>{{linea.CodArticulo}}</td>
-                <td>{{linea.Articulo}}</td>
-                <td>{{linea.CantidadPedido}}({{linea.UnidadMedida}})</td>
-                <td align="right">{{linea.CantidadPendiente}}({{linea.UnidadMedida}})</td>
-              </tr>
-            </tbody>
-          </table>
-          <ion-button size="small" expand="block" (click)="ingresarMercancia(pedido)">Ingresar Mercancia</ion-button>
-        </div>
-      </ion-accordion>
-    </ion-accordion-group>
-  </div-->
+  <app-escoger-doc-origen tipo="Factura de Reserva"></app-escoger-doc-origen>
 </ion-content>

@@ -18,7 +18,6 @@ export class CatalogServices{
         {name: "Bancos", catalogName: 'banks', data:null, date: null, requireVendor:false, ver:false},
         {name: "Pedidos", catalogName: 'syncOrders', data:null, date: null, requireVendor:true, ver:false},
         {name: "Reacciones", catalogName: 'catalogReacciones', data:null, date: null, requireVendor:false, ver:false},
-        {name: "Proveedores con Pedidos", catalogName: 'catalogProveedoresConPedidos', data:null, date: null, requireVendor:false, ver:false},
         {name: "Bodegas con Ubicaciones", catalogName: 'bodegasConUbicaciones', data:null, date: null, requireVendor:false, ver:false},
         {name: "Bodegas", catalogName: 'bodegas', data:null, date: null, requireVendor:false, ver:false},
         {name: "Ubicaciones", catalogName: 'ubicaciones', data:null, date: null, requireVendor:false, ver:false},

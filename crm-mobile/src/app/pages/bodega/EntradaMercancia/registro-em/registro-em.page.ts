@@ -6,7 +6,7 @@ import { HeaderServices } from 'src/app/services/headerServices';
 import { UserServices } from 'src/app/services/userServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
-import { BasePage } from '../../basePage';
+import { BasePage } from '../../../basePage';
 import { ActionSheetController, AlertController } from '@ionic/angular';
 
 @Component({
@@ -15,7 +15,7 @@ import { ActionSheetController, AlertController } from '@ionic/angular';
   styleUrls: ['./registro-em.page.scss'],
 })
 export class RegistroEMPage extends BasePage implements OnInit {
-  pedido: any;
+  documento: any;
   asignacionLote:any;
   editingAL: boolean=false;
   errorFabricante: string;
@@ -27,7 +27,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   errorFechaRetest: string;
   errorUbicacionDestino: string;
   guardandoEnSap: boolean=false;
-  pedidoGuardado: boolean=false;
+  documentoGuardado: boolean=false;
   mostrarQr: boolean=false;
   cantidadPendiente: number;
   currentAsignacionLote: any={};
@@ -51,14 +51,15 @@ export class RegistroEMPage extends BasePage implements OnInit {
     
   }
   iniciarPedido(){
-    this.pedido=BodegaServices.currentPedido;
-    this.pedido.Lineas.forEach(l => {
+    this.documento=BodegaServices.currentSolicitudEM;
+    console.log(this.documento);
+    this.documento.Lineas.forEach(l => {
       l.id=StringUtils.getUnicKey();
       //se inicializan los lotes
       l.AsignacionesLote=[];
     });
     this.iniciarAsignacionLote();
-    this.pedidoGuardado=false;
+    this.documentoGuardado=false;
   }
   iniciarAsignacionLote(){
     this.asignacionLote={};
@@ -69,7 +70,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
       this.show("Por favor corriga los errores de registro antes de agregar!!");
       return;
     }
-    this.pedido.Lineas.forEach(l=>{
+    this.documento.Lineas.forEach(l=>{
       if(l.id==linea.id){ // si corresponde al articulo a editarse
         let esNuevo=false;
         if(!this.asignacionLote.id){
@@ -280,7 +281,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   }
   validoParaRegistrarEnSap(){
     // si tiene al menos una asignacion lote
-    for(let l of this.pedido.Lineas){
+    for(let l of this.documento.Lineas){
       if(l.AsignacionesLote && l.AsignacionesLote.length>0)
         return true;
     } 
@@ -288,7 +289,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
     return false;
   }
   tieneCantidadesPendientes(){
-    for(let linea of this.pedido.Lineas){
+    for(let linea of this.documento.Lineas){
       if(linea.CantidadPendiente>0)
         return true;
     }
@@ -300,22 +301,22 @@ export class RegistroEMPage extends BasePage implements OnInit {
   registrarEnSap(){
     if(!this.validoParaRegistrarEnSap())
       return;
-    console.log(this.pedido);
+    console.log(this.documento);
     this.guardandoEnSap=true;
-    this.bodegaService.guardarEntradaMercanciaPorCompra(this.pedido).subscribe(me=>{
+    this.bodegaService.guardarEntradaMercanciaPorCompra(this.documento).subscribe(me=>{
       this.guardandoEnSap=false;
       console.log(me);
       if(me){
         if(me.Error)
           this.show(me.Error);
         else{
-          this.pedido=me;
+          this.documento=me;
           this.bodegaService.entradaMercanciaCompraSave.next(this.tieneCantidadesPendientes()); //para que se actualice los pedidos y proveedores en la pagina anterior
           this.sincronizarCatalogo('catalogProveedoresEM');
           const msg="Se Ingresó la mercancía en SAP correctamente con el numero: "+me.DocNumEntradaMercancia;
           this.show(msg);
           this.userservice.log(msg);
-          this.pedidoGuardado=true;  
+          this.documentoGuardado=true;  
           this.editingAL=false;
         }
       }

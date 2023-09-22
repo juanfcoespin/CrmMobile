@@ -65,7 +65,7 @@ const routes: Routes = [
       },
       {
         path: 'registroEm',
-        loadChildren: () => import('../pages/bodega/registro-em/registro-em-routing.module').then(m => m.RegistroEMPageRoutingModule)
+        loadChildren: () => import('../pages/bodega/EntradaMercancia/registro-em/registro-em-routing.module').then(m => m.RegistroEMPageRoutingModule)
       },
       {
         path: 'printQrEm',

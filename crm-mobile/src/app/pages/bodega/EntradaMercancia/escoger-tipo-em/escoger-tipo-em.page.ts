@@ -24,7 +24,6 @@ export class EscogerTipoEMPage implements OnInit {
         path='tabs/emFRCompra';
         break;
     }
-    console.log(this.tipoEm);
     if(path)
       this.route.navigateByUrl(path);
   }

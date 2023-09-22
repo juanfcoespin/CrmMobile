@@ -12,7 +12,7 @@ import { UserServices } from './userServices';
 
 @Injectable()
 export class BodegaServices{
-  static currentPedido: any;
+  static currentSolicitudEM: any;
   public entradaMercanciaCompraSave: Subject<boolean>=new Subject<boolean>();
   
   constructor(public http: HttpClient, private userService: UserServices){}
@@ -22,6 +22,11 @@ export class BodegaServices{
   getPedidosByProveedor(codProveedor){
     let url = ConfigUtils.getUrlFromEndPointName('bodega');
     url+='/getPedidosPorProveedor/'+codProveedor;
+    return this.http.get<any>(url);
+  }
+  getFacturasReservaPorProveedor(codProveedor){
+    let url = ConfigUtils.getUrlFromEndPointName('bodega');
+    url+='/getFacturasReservaPorProveedor/'+codProveedor;
     return this.http.get<any>(url);
   }
   getPedidosByFacturaReserva(docNum){
@@ -44,11 +49,11 @@ export class BodegaServices{
     url+='/getLotesConStockByCodArticulo/'+codArticulo;
     return this.http.get<any>(url);
   }
-  guardarEntradaMercanciaPorCompra(pedido){
+  guardarEntradaMercanciaPorCompra(documento){
     if(this.userService.currentUser && this.userService.currentUser.UserName)
-      pedido.responsable=this.userService.currentUser.UserName;
+      documento.responsable=this.userService.currentUser.UserName;
     let url = ConfigUtils.getUrlFromEndPointName('entradaMercanciaCompra');
-    return this.http.post<any>(url,pedido)
+    return this.http.post<any>(url,documento)
   }
   getUbicacionesYDetArticuloPorLote(lote){
     let url = ConfigUtils.getUrlFromEndPointName('bodega');

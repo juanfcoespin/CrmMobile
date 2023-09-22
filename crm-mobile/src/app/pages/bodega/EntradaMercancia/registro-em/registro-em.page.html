@@ -1,26 +1,26 @@
 <ion-content class="ion-padding">
   <ion-list>
     <ion-item color="secondary">
-      <b>{{this.pedido.proveedor}}</b>
+      <b>{{this.documento.proveedor}}</b>
     </ion-item>
     <ion-item>
-      <b>Num Pedido:</b>{{this.pedido.NumPedido}}
+      <b>Num Documento:</b>{{this.documento.DocNum}}
     </ion-item>
     <ion-item>
-      <b>Fecha:</b>{{this.pedido.FechaPedido}} 
+      <b>Fecha:</b>{{this.documento.Fecha}} 
     </ion-item>
-    <ion-item *ngIf="this.pedido.DocNumEntradaMercancia" style="color: green;">
-      <b>Nro. Entrada Mercancía:</b>{{this.pedido.DocNumEntradaMercancia}}
+    <ion-item *ngIf="this.documento.DocNumEntradaMercancia" style="color: green;">
+      <b>Nro. Entrada Mercancía:</b>{{this.documento.DocNumEntradaMercancia}}
     </ion-item>
   </ion-list>
   <ion-item-divider color="secondary">Artículos:</ion-item-divider>
   <ion-accordion-group #acArticulos>
-    <ion-accordion *ngFor="let l of this.pedido.Lineas"  [value]="l.CodArticulo">
+    <ion-accordion *ngFor="let l of this.documento.Lineas"  [value]="l.CodArticulo">
       <ion-item slot="header" color="light" style="font-size: 14px;">
         ({{l.CodArticulo}}) {{l.Articulo}}
       </ion-item>
       <ion-list slot="content" class="contenedorPedido" >
-        <div *ngIf="!pedidoGuardado">
+        <div *ngIf="!documentoGuardado">
           <ion-item>
             <b>Cantidad Pedida ({{l.UnidadMedida}}):</b>{{l.CantidadPedido}}
           </ion-item>
@@ -68,7 +68,7 @@
         </div>
         
         
-        <ion-list style="text-align: center;" *ngIf="!guardandoEnSap && !pedidoGuardado ">
+        <ion-list style="text-align: center;" *ngIf="!guardandoEnSap && !documentoGuardado ">
           <ion-button fill="clear" *ngIf="!this.editingAL" (click)="guardarAsignacionLote(l);" >Agregar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingAL" (click)="guardarAsignacionLote(l);" >Aceptar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingAL" (click)="cancelar(l);" >Cancelar</ion-button>
@@ -76,7 +76,7 @@
         <div class="tablaResumen" *ngIf="l.AsignacionesLote.length>0">
           <table  align="center">
             <thead>
-              <th *ngIf="pedidoGuardado">Lote JB</th>
+              <th *ngIf="documentoGuardado">Lote JB</th>
               <th>Lote Fab</th>
               <th>Cant</th>
               <th>Fecha Fab</th>
@@ -85,20 +85,20 @@
             </thead>
             <tbody>
               <tr *ngFor="let al of l.AsignacionesLote">
-                <td *ngIf="pedidoGuardado" style="color: green;">{{al.Lote}}</td>
+                <td *ngIf="documentoGuardado" style="color: green;">{{al.Lote}}</td>
                 <td>{{al.LoteFabricante}}</td>
                 <td>{{al.Cantidad}}</td>
                 <td>{{al.FechaFabricacion.substring(0,10)}}</td>
                 <td>{{al.FechaVencimiento?al.FechaVencimiento.substring(0,10):''}}</td>
                 <td>{{al.Ubicacion}}</td>
                 <td>
-                  <div *ngIf="!pedidoGuardado && !this.editingAL">
+                  <div *ngIf="!documentoGuardado && !this.editingAL">
                     <ion-icon name="create" style="color: green; zoom:2.0;" (click)="editAsignacionLote(l, al.id)"></ion-icon>
                   </div>
-                  <div *ngIf="!this.editingAL && !pedidoGuardado">
+                  <div *ngIf="!this.editingAL && !documentoGuardado">
                     <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deseaBorrar(l,al.id)"></ion-icon>
                   </div>
-                  <div *ngIf="pedidoGuardado">
+                  <div *ngIf="documentoGuardado">
                     <ion-icon name="print-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="printQr(l, al)"></ion-icon>
                   </div>
                 </td>
@@ -110,9 +110,9 @@
     </ion-accordion>
   </ion-accordion-group>
   <ion-item>
-    <ion-textarea [(ngModel)]="pedido.Comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
+    <ion-textarea [(ngModel)]="documento.Comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
   </ion-item>
-  <div *ngIf="!pedidoGuardado">
+  <div *ngIf="!documentoGuardado">
     <ion-button expand="block" (click)="registrarEnSap()" *ngIf="!guardandoEnSap">Registrar en SAP</ion-button>
     <ion-button expand="block" (click)="registrarEnSap()" disabled *ngIf="guardandoEnSap">
       <ion-spinner  name="crescent"></ion-spinner> Guardando...

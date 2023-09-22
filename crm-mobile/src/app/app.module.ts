@@ -51,12 +51,13 @@ import { ReadQRComponent } from './components/read-qr/read-qr.component';
 import { BuscaBodegaComponent } from './components/busca-bodega/busca-bodega.component';
 import { SearchComboComponent } from './components/search-combo/search-combo.component';
 import { SocioNegocioServices } from './services/socioNegocioServices';
+import { EscogerDocOrigenComponent } from './pages/bodega/EntradaMercancia/escoger-doc-origen/escoger-doc-origen.component';
 
 
 @NgModule({
   declarations: [
     AppComponent, HeaderComponent, SafePipe, PickingLoteComponent, 
-    ReadQRComponent, BuscaBodegaComponent, SearchComboComponent],
+    ReadQRComponent, BuscaBodegaComponent, SearchComboComponent, EscogerDocOrigenComponent],
   entryComponents: [],
   imports: [
     BrowserModule, 

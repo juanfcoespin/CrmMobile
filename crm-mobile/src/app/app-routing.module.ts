@@ -77,7 +77,7 @@ const routes: Routes = [
   },
   {
     path: 'registro-em',
-    loadChildren: () => import('./pages/bodega/registro-em/registro-em.module').then( m => m.RegistroEMPageModule)
+    loadChildren: () => import('./pages/bodega/EntradaMercancia/registro-em/registro-em.module').then( m => m.RegistroEMPageModule)
   },
   {
     path: 'print-qr-em',

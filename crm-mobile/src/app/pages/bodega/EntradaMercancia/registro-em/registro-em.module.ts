@@ -8,7 +8,7 @@ import { RegistroEMPageRoutingModule } from './registro-em-routing.module';
 
 import { RegistroEMPage } from './registro-em.page';
 import { DateComponent } from 'src/app/components/date/date.component';
-import { PrintQrEMPage } from '../print-qr-em/print-qr-em.page';
+import { PrintQrEMPage } from '../../print-qr-em/print-qr-em.page';
 import { QRCodeModule } from 'angularx-qrcode';
 import { ReadQRComponent } from 'src/app/components/read-qr/read-qr.component';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';

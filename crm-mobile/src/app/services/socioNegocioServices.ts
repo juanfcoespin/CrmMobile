@@ -12,9 +12,17 @@ export class SocioNegocioServices {
   constructor(
     public http: HttpClient
   ){}
-  
-  getProveedoresConFacturasReserva():Observable<any>{
-    const url=ConfigUtils.getUrlFromEndPointName('socioNegocio')+'/getProveedoresConFacturasReserva';
+  getProveedoresPorTipo(tipo):Observable<any>{
+    var endPoint='';
+    switch(tipo){
+      case "Factura de Reserva":
+        endPoint='getProveedoresConFacturasReserva';
+        break;
+      case "Pedido de Compra":
+        endPoint='getProveedoresConPedidos';
+        break;
+    }
+    const url=ConfigUtils.getUrlFromEndPointName('socioNegocio')+'/'+endPoint;
     return this.http.get<any>(url);
   }
 }
