@@ -1,6 +1,7 @@
-3.4.3 (20Sep2023):
+3.4.3 (25Sep2023):
 - Bodega
 	- entrada de mercancía por importaciones
+	- permitir escoger entre fecha de vencimiento y fecha de retest para materias primas
 3.4.2 (13Sep2023):
 - Ventas:
 	Se optimizan pagos recibidos para permitir mas de un tipo de pago por transaccion, en el backend por cada

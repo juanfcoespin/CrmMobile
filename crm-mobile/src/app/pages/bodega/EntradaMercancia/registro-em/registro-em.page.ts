@@ -238,12 +238,16 @@ export class RegistroEMPage extends BasePage implements OnInit {
     }
 
     if(this.esMateriaPrima(lote)){
-      if(!this.asignacionLote.FechaVencimiento){
+      if(!this.asignacionLote.FechaVencimiento && !this.asignacionLote.FechaRetest){
         this.errorFechaVen="* La Fecha de Vencimiento es requerida";
         return false;
       }
-      if(new Date(this.asignacionLote.FechaFabricacion)>new Date(this.asignacionLote.FechaVencimiento)){
+      if(!this.asignacionLote.FechaRetest && new Date(this.asignacionLote.FechaFabricacion)>new Date(this.asignacionLote.FechaVencimiento)){
         this.errorFechaVen = "* La Fecha de Vencimiento debe ser mayor a la de Fabricación";
+        return false;
+      }
+      if(!this.asignacionLote.FechaVencimiento && new Date(this.asignacionLote.FechaFabricacion)>new Date(this.asignacionLote.FechaRetest)){
+        this.errorFechaRetest = "* La Fecha de Retest debe ser mayor a la de Fabricación";
         return false;
       }
     }

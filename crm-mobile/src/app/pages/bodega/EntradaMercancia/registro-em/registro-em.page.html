@@ -79,8 +79,9 @@
               <th *ngIf="documentoGuardado">Lote JB</th>
               <th>Lote Fab</th>
               <th>Cant</th>
-              <th>Fecha Fab</th>
-              <th>Fecha Ven</th>
+              <th>Fec Fab</th>
+              <th>Fec Ven</th>
+              <th>Fec Ret</th>
               <th>Ubicacion</th>
             </thead>
             <tbody>
@@ -90,12 +91,13 @@
                 <td>{{al.Cantidad}}</td>
                 <td>{{al.FechaFabricacion.substring(0,10)}}</td>
                 <td>{{al.FechaVencimiento?al.FechaVencimiento.substring(0,10):''}}</td>
+                <td>{{al.FechaRetest?al.FechaVencimiento.substring(0,10):''}}</td>
                 <td>{{al.Ubicacion}}</td>
                 <td>
-                  <div *ngIf="!documentoGuardado && !this.editingAL">
+                  <div *ngIf="!documentoGuardado>
                     <ion-icon name="create" style="color: green; zoom:2.0;" (click)="editAsignacionLote(l, al.id)"></ion-icon>
                   </div>
-                  <div *ngIf="!this.editingAL && !documentoGuardado">
+                  <div *ngIf="!documentoGuardado">
                     <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deseaBorrar(l,al.id)"></ion-icon>
                   </div>
                   <div *ngIf="documentoGuardado">
