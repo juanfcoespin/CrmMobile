@@ -10,7 +10,10 @@ import { ArrayUtils } from 'src/app/utils/arrayUtils';
 export class SearchComboComponent implements OnInit {
   @Input()
   data: any[]=[]; //el arreglo debe tener un miembro name sino da error
-
+  
+  @Input()
+  showLabel:boolean=true;
+  
   @Input()
   label: string;
 

@@ -1,4 +1,6 @@
-3.4.3 (25Sep2023):
+3.4.3 (26Sep2023):
+- Ventas	
+	- corrección calculo de precio en producto
 - Bodega
 	- entrada de mercancía por importaciones
 	- permitir escoger entre fecha de vencimiento y fecha de retest para materias primas

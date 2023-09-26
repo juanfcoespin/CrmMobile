@@ -21,19 +21,19 @@ const routes: Routes = [
       },
       {
         path: 'cartera',
-        loadChildren: () => import('../pages/cartera/cartera.module').then(m => m.CarteraPageModule)
+        loadChildren: () => import('../pages/ventas/cartera/cartera.module').then(m => m.CarteraPageModule)
       },
       {
         path: 'pago',
-        loadChildren: () => import('../pages/pago/pago.module').then(m => m.PagoPageModule)
+        loadChildren: () => import('../pages/ventas/pago/pago.module').then(m => m.PagoPageModule)
       },
       {
         path: 'printPago',
-        loadChildren: () => import('../pages/pago/print-recibo/print-recibo.module').then(m => m.PrintReciboPageModule)
+        loadChildren: () => import('../pages/ventas/pago/print-recibo/print-recibo.module').then(m => m.PrintReciboPageModule)
       },
       {
         path: 'order',
-        loadChildren: () => import('../pages/order/order.module').then(m => m.OrderPageModule)
+        loadChildren: () => import('../pages/ventas/order/order.module').then(m => m.OrderPageModule)
       },
       {
         path: 'order_report',

@@ -4,7 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { ProductPageRoutingModule } from './product-routing.module';
 import { ProductPage } from './product.page';
-import { ProductInfoModule } from 'src/app/components/product-info/product-info.module';
+import { ProductInfoComponent } from 'src/app/components/product-info/product-info.component';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
+
+
 
 @NgModule({
   imports: [
@@ -12,8 +15,7 @@ import { ProductInfoModule } from 'src/app/components/product-info/product-info.
     FormsModule,
     IonicModule,
     ProductPageRoutingModule,
-    ProductInfoModule
   ],
-  declarations: [ProductPage]
+  declarations: [ProductPage, ProductInfoComponent, SearchComboComponent]
 })
 export class ProductPageModule {}

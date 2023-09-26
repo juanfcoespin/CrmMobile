@@ -32,7 +32,6 @@ import { LoginServices } from './services/loginServices';
 import { ClientInfoModule } from './components/client-info/client-info.module';
 import { LoadingModule } from './components/loading/loading.module';
 import { PagoItemModule } from './components/pago-item/pago-item.module';
-import { ProductInfoModule } from './components/product-info/product-info.module';
 import { SearchClientPageModule } from './components/search-client/search-client.module';
 import { ConfigVendorPageModule } from './pages/configPages/config-vendor/config-vendor.module';
 import { SyncCatalogsPageModule } from './pages/configPages/sync-catalogs/sync-catalogs.module';
@@ -52,12 +51,20 @@ import { BuscaBodegaComponent } from './components/busca-bodega/busca-bodega.com
 import { SearchComboComponent } from './components/search-combo/search-combo.component';
 import { SocioNegocioServices } from './services/socioNegocioServices';
 import { EscogerDocOrigenComponent } from './pages/bodega/EntradaMercancia/escoger-doc-origen/escoger-doc-origen.component';
+import { ProductInfoComponent } from './components/product-info/product-info.component';
 
 
 @NgModule({
   declarations: [
-    AppComponent, HeaderComponent, SafePipe, PickingLoteComponent, 
-    ReadQRComponent, BuscaBodegaComponent, SearchComboComponent, EscogerDocOrigenComponent],
+    AppComponent,
+    HeaderComponent, 
+    SafePipe, 
+    PickingLoteComponent, 
+    ProductInfoComponent,
+    ReadQRComponent, 
+    BuscaBodegaComponent, 
+    SearchComboComponent, 
+    EscogerDocOrigenComponent],
   entryComponents: [],
   imports: [
     BrowserModule, 
@@ -65,7 +72,6 @@ import { EscogerDocOrigenComponent } from './pages/bodega/EntradaMercancia/escog
     ClientInfoModule,
     LoadingModule,
     PagoItemModule,
-    ProductInfoModule,
     SearchClientPageModule,
     ConfigVendorPageModule,
     SyncCatalogsPageModule,

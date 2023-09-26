@@ -1,23 +1,19 @@
 .title{
     font-size: 20px;
-    padding-left: 15px;
     padding-top: 30px;
 }
 .subTitle{
     font-weight: lighter;
     font-size: 18px;
     color: black;
-    padding-left: 20px;
 }
 .stockOk{
     font-size: 18px;
     color: green;
-    padding-left: 20px;
 }
 .noStock{
     font-size: 18px;
     color: red;
-    padding-left: 20px;
 }
 .lote{
     font-weight: lighter;
@@ -25,7 +21,32 @@
     color: black;
     padding-left: 20px;
 }
-.horSpace{
-    padding-left: 10px;
-    padding-right: 10px;
+
+.tablaResumen{
+    padding-bottom:10px;
+}
+.tablaResumen table{
+    padding-top: 20px;
+    font-size: 12px;
+    border-bottom: solid 1px rgb(204, 200, 200);
+    border-right: solid 1px rgb(204, 200, 200);
+}
+.tablaResumen thead{
+    font-size: 10px;
+    border-top: solid 1px rgb(204, 200, 200);
+}
+.tablaResumen tr{
+    font-size: 10px;
+    border-top: solid 1px rgb(204, 200, 200);
+}
+
+.tablaResumen th{
+    padding-left: 5px;
+    padding-right: 5px;
+    border-left: solid 1px rgb(204, 200, 200);
+}
+.tablaResumen td{
+    padding-left: 5px;
+    padding-right: 5px;
+    border-left: solid 1px rgb(204, 200, 200);
 }

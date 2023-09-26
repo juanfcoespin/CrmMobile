@@ -1,61 +1,72 @@
-<ion-searchbar placeholder="Buscar Producto" animated
-    (ionChange)="searchProduct($event);" (click)="showResult()"></ion-searchbar>
-<ion-list *ngIf="showList">
-  <ion-item *ngFor="let p of productsResp" (click)="selectProduct(p);">
-    <ion-label class="ion-text-wrap">
-      <ion-text color="primary">
-        <h3>{{p.name}}</h3>
-      </ion-text>
-      <p>{{p.id}}</p>
-    </ion-label>
-  </ion-item>
-</ion-list>
-<table *ngIf="product && !clearSelectedProduct && !showList">
-  <tr>
-    <td class="title">{{product.name}}</td>
-  </tr>
-  <tr>
-    <td class="subTitle">Código: {{product.id}}</td>
-  </tr>
-  <tr>
-    <td class="subTitle">Lista Precio: {{product.priceList}}</td>
-  </tr>
-  <tr>
-    <td class="subTitle">Desc. Fin: {{this.porcentajeDescFin}}%</td>
-  </tr>
-  <tr *ngIf="priceObj">
-    <td class="subTitle">Precio Unitario: USD {{product.price.toFixed(2)}}</td>
-  </tr>
-  <tr>
-    <td [class]="product.stock>0?'stockOk':'noStock'">Stock: {{product.stock}}</td>
-  </tr>
-  <tr *ngIf="product.lotes && product.lotes.length>0">
-    <td style="padding-top: 15px; padding-left: 15px;">
-      <table align="center" border="1">
-        <thead>
-          <th>Lote</th>
-          <th>Cant.</th>
-          <th>Bodega</th>
-          <th>Fecha Fab.</th>
-          <th class="horSpace">Fecha Ven.</th>
-        </thead>
-        <tbody>
-          <tr class="lote" *ngFor="let item of product.lotes">
-            <td class="horSpace">{{item.lote}}</td>
-            <td class="horSpace">{{item.cantidad}}</td>
-            <td class="horSpace">{{item.codBodega }}</td>
-            <td class="horSpace">{{item.fechaFabricacion}}</td>
-            <td class="horSpace">{{item.fechaVencimiento}}</td>
+<app-search-combo [data]="this.products"
+[(selectedItem)]="product" 
+[showLabel]="false"
+(selectedItemChange)="selectProduct($event)"
+label="Producto"></app-search-combo>
+<div style="padding-left: 20px;">
+  <table  *ngIf="product && !clearSelectedProduct">
+    <tr>
+      <td class="title">{{product.name}}</td>
+    </tr>
+    <tr>
+      <td class="subTitle">Código: {{product.id}}</td>
+    </tr>
+    <tr>
+      <td *ngIf="this.cs.selectedClient">
+        <table>
+          <tr>
+            <td class="subTitle">Precio ({{product.priceListName}}): {{product.priceList}}</td>
           </tr>
-        </tbody>
-        
-      </table>
-    </td>
-  </tr>
-</table>
-
-
-
-
-
-
+          <tr>
+            <td class="subTitle">Desc. Fin: {{this.porcentajeDescFin}}%</td>
+          </tr>
+          <tr *ngIf="product.price">
+            <td class="subTitle">Precio Unitario: USD {{product.price.toFixed(2)}}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td *ngIf="this.product.prices && !this.cs.selectedClient" class="tablaResumen">
+        <table>
+          <thead>
+            <th>Lista Precio</th>
+            <th>Precio</th>
+          </thead>
+          <tbody>
+            <tr *ngFor="let lp of this.product.prices">
+              <td>{{lp.priceList}}</td>
+              <td>{{lp.price}} USD</td>
+            </tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td [class]="product.stock>0?'stockOk':'noStock'">Stock: {{product.stock}}</td>
+    </tr>
+    <tr *ngIf="product.lotes && product.lotes.length>0">
+      <td class="tablaResumen">
+        <table>
+          <thead>
+            <th>Lote</th>
+            <th>Cant.</th>
+            <th>Bodega</th>
+            <th>Fecha Fab.</th>
+            <th>Fecha Ven.</th>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of product.lotes">
+              <td>{{item.lote}}</td>
+              <td>{{item.cantidad}}</td>
+              <td>{{item.codBodega }}</td>
+              <td>{{item.fechaFabricacion}}</td>
+              <td>{{item.fechaVencimiento}}</td>
+            </tr>
+          </tbody>
+          
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>
