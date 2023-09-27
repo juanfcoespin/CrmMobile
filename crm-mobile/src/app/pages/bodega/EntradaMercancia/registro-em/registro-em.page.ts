@@ -239,7 +239,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
 
     if(this.esMateriaPrima(lote)){
       if(!this.asignacionLote.FechaVencimiento && !this.asignacionLote.FechaRetest){
-        this.errorFechaVen="* La Fecha de Vencimiento es requerida";
+        this.errorFechaVen="* La Fecha de Vencimiento o Retest es requerida";
         return false;
       }
       if(!this.asignacionLote.FechaRetest && new Date(this.asignacionLote.FechaFabricacion)>new Date(this.asignacionLote.FechaVencimiento)){

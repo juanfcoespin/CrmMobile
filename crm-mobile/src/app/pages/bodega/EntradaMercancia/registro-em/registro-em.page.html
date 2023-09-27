@@ -91,10 +91,10 @@
                 <td>{{al.Cantidad}}</td>
                 <td>{{al.FechaFabricacion.substring(0,10)}}</td>
                 <td>{{al.FechaVencimiento?al.FechaVencimiento.substring(0,10):''}}</td>
-                <td>{{al.FechaRetest?al.FechaVencimiento.substring(0,10):''}}</td>
+                <td>{{al.FechaRetest?al.FechaRetest.substring(0,10):''}}</td>
                 <td>{{al.Ubicacion}}</td>
                 <td>
-                  <div *ngIf="!documentoGuardado>
+                  <div *ngIf="!documentoGuardado">
                     <ion-icon name="create" style="color: green; zoom:2.0;" (click)="editAsignacionLote(l, al.id)"></ion-icon>
                   </div>
                   <div *ngIf="!documentoGuardado">

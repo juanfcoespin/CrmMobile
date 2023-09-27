@@ -1,0 +1,39 @@
+.orderItem{
+    font-size: 12px;
+    text-align: center;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-weight: lighter;
+}
+.orderItemHeader{
+    font-size: 14px;
+    text-align: center;
+}
+.productName{
+    font-size: 14px;
+}
+.productInfo{
+    font-size: 12px;
+    font-weight: lighter;
+}
+.outOfStock{
+    color: red;
+}
+.subTotalNoStock{
+    text-align: right;
+    padding-right: 32px;
+    font-size: 14px;
+    color: red;
+}
+.subTotalStock{
+    text-align: right;
+    font-size: 14px;
+    padding-right: 32px;
+}
+.total{
+    text-align: right;
+    padding-right: 32px;
+    border-top: solid 1px #000000;
+    padding-bottom: 15px;
+    padding-top: 10px;
+}
