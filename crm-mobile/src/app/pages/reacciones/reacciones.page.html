@@ -30,7 +30,7 @@
           </ion-item>
             <ion-item>
               <ion-label position="floating">Sexo (*)</ion-label>
-              <ion-select formControlName="sexo" interface="popover">
+              <ion-select formControlName="sexo">
                 <ion-select-option value="m">Masculino</ion-select-option>
                 <ion-select-option value="f">Femenino</ion-select-option>
               </ion-select>
@@ -40,7 +40,7 @@
             </ion-item>
             <ion-item>
               <ion-label position="floating">Rango Edad (*)</ion-label>
-              <ion-select formControlName="idRangoEdad" interface="popover">
+              <ion-select formControlName="idRangoEdad" >
                 <ion-select-option *ngFor="let rango of this.catalog.rangoEdad" value="{{rango.id}}">{{rango.name}}</ion-select-option>
               </ion-select>
               <span class="error" *ngIf="isSubmitted && frm.controls.idRangoEdad.errors?.required">
@@ -63,7 +63,7 @@
             </ion-item>
             <ion-item>
               <ion-label position="floating">Quién ha padecido la reacción adversa? (*)</ion-label>
-              <ion-select formControlName="idQuienPadecioReaccion" interface="popover">
+              <ion-select formControlName="idQuienPadecioReaccion" >
                 <ion-select-option *ngFor="let valor of this.catalog.quienPadecioReaccion" value="{{valor.id}}">{{valor.name}}</ion-select-option>
               </ion-select>
               <span class="error" *ngIf="isSubmitted && frm.controls.idQuienPadecioReaccion.errors?.required">
@@ -72,7 +72,7 @@
             </ion-item>
             <ion-item>
               <ion-label position="floating">Padece otra enfermedad?</ion-label>
-              <ion-select formControlName="padeceOtraEnfermedad" (ionChange)="itemId = $event.detail.value" interface="popover">
+              <ion-select formControlName="padeceOtraEnfermedad" (ionChange)="itemId = $event.detail.value" >
                 <ion-select-option value="true">Si</ion-select-option>
                 <ion-select-option value="false">No</ion-select-option>
               </ion-select>
@@ -116,7 +116,7 @@
           <form [formGroup]="frmCurrentMedicamento">
             <ion-item>
               <ion-label position="floating">Medicamento (*)</ion-label>
-              <ion-select (ionChange)="onMedicamentoSelected($event);" formControlName="codMedicamento" interface="popover">
+              <ion-select (ionChange)="onMedicamentoSelected($event);" formControlName="codMedicamento" >
                 <ion-select-option class="ion-option" *ngFor="let med of this.catalog.medicamentosConLotes" value="{{med.codArticulo}}">{{med.articulo}}</ion-select-option>
               </ion-select>
               <span class="error" *ngIf="isSubmittedMedicamento && frmCurrentMedicamento.controls.codMedicamento.errors?.required">
@@ -125,7 +125,7 @@
             </ion-item>
             <ion-item *ngIf="this.lotes.length>0">
               <ion-label position="floating">Lote (*)</ion-label>
-              <ion-select (ionChange)="onLoteSelected($event)" formControlName="lote" interface="popover">
+              <ion-select (ionChange)="onLoteSelected($event)" formControlName="lote" >
                 <ion-select-option *ngFor="let l of lotes" value="{{l.lote}}">{{l.lote}}</ion-select-option>
               </ion-select>
               <span class="error" *ngIf="isSubmittedMedicamento && frmCurrentMedicamento.controls.lote.errors?.required">
@@ -152,7 +152,7 @@
             </ion-item>
             <ion-item>
               <ion-label position="floating">Via de administración (*)</ion-label>
-              <ion-select formControlName="codViaAdministracion" interface="popover">
+              <ion-select formControlName="codViaAdministracion" >
                 <ion-select-option *ngFor="let valor of this.catalog.viaAdministracion" value="{{valor.id}}">{{valor.name}}</ion-select-option>
               </ion-select>
               <span class="error" *ngIf="isSubmittedMedicamento && frmCurrentMedicamento.controls.codViaAdministracion.errors?.required">
@@ -167,7 +167,7 @@
               <ion-label position="floating">Qué ha pasado con el medicamento? (*)</ion-label>
               <ion-select 
                 #selQuePasoConMedicamento
-                formControlName="idQuePasoConMedicamento" (ionChange)="itemId = $event.detail.value" interface="popover">
+                formControlName="idQuePasoConMedicamento" (ionChange)="itemId = $event.detail.value" >
                 <ion-select-option *ngFor="let valor of this.catalog.quePasoConMedicamento" value="{{valor.id}}">{{valor.name}}</ion-select-option>
               </ion-select>
               <span class="error" *ngIf="isSubmittedMedicamento && frmCurrentMedicamento.controls.idQuePasoConMedicamento.errors?.required">
@@ -177,7 +177,7 @@
             <app-date *ngIf="itemId==72" label="¿Cuándo dejó de utilizarlo?" formControlName="cuandoDejoUsar"></app-date>
             <ion-item *ngIf="itemId==73">
               <ion-label position="floating">¿Ha vuelto a tener una reacción?</ion-label>
-              <ion-select formControlName="haVueltoReaccion" interface="popover">
+              <ion-select formControlName="haVueltoReaccion" >
                 <ion-select-option value="true">Si</ion-select-option>
                 <ion-select-option value="false">No</ion-select-option>
               </ion-select>
@@ -248,7 +248,7 @@
             </span>
             <ion-item>
               <ion-label position="floating">Cuál es el estado actual de la persona afectada? (*)</ion-label>
-              <ion-select formControlName="idEstadoPersonaAfectada" interface="popover">
+              <ion-select formControlName="idEstadoPersonaAfectada" >
                 <ion-select-option *ngFor="let item of this.catalog.estadoPersonaAfectada" value="{{item.id}}">{{item.name}}</ion-select-option>
               </ion-select>
             </ion-item>
@@ -257,7 +257,7 @@
               <ion-select 
                 formControlName="siguioTratamiento"
                 (ionChange)="siguioTrat = $event.detail.value"
-                interface="popover">
+                >
                 <ion-select-option value="true">Si</ion-select-option>
                 <ion-select-option value="false">No</ion-select-option>
               </ion-select>
