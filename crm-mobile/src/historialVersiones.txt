@@ -1,3 +1,12 @@
+3.4.5.1 (10Oct2023):
+- Ventas	
+	- a veces se oculta el combo de productos en los pedidos
+3.4.5 (10Oct2023):
+- Ventas	
+	- corrección toma de pedidos (se ocultaban la canitida y bonif en pedidos)
+3.4.4 (03Oct2023):
+- Ventas	
+	- corrección precio en subtotal de pedido
 3.4.3 (26Sep2023):
 - Ventas	
 	- corrección calculo de precio en producto

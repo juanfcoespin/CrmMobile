@@ -84,6 +84,7 @@ export class OrderPage extends BasePage implements OnInit {
       this.order=new Order();
       this.setCacheOrderState(cacheOrderType, false)
     }else{
+      console.log('ojo!! esta accion oculta la barra de productos!!');
       //cuando la orden está en modo lectura no es viable
       //agregar mas productos
       if(cacheOrderType== eCacheOrderType.View)
@@ -155,6 +156,7 @@ export class OrderPage extends BasePage implements OnInit {
       this.orderService.isEditing=true; //to prevent lost data of current order
       this.viewingOrder=false;
       this.saveOrder(true); //to prevent accidentally exit order form from user
+      this.editing=false;
     }
   }
   saveOrder(invokedFromOrderLine=false){

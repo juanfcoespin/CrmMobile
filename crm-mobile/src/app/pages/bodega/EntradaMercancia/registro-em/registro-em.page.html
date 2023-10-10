@@ -89,7 +89,7 @@
                 <td *ngIf="documentoGuardado" style="color: green;">{{al.Lote}}</td>
                 <td>{{al.LoteFabricante}}</td>
                 <td>{{al.Cantidad}}</td>
-                <td>{{al.FechaFabricacion.substring(0,10)}}</td>
+                <td>{{al.FechaFabricacion?al.FechaFabricacion.substring(0,10):''}}</td>
                 <td>{{al.FechaVencimiento?al.FechaVencimiento.substring(0,10):''}}</td>
                 <td>{{al.FechaRetest?al.FechaRetest.substring(0,10):''}}</td>
                 <td>{{al.Ubicacion}}</td>

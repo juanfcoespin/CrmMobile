@@ -1,11 +1,10 @@
 <ion-content>
   <app-product-info  
-     *ngIf="viewProduct"
      (onProductSelected)="onProductSelected($event)"
      [product]="selectedProduct"
      [clearSelectedProduct]="!editing">
   </app-product-info>
-  <ion-list *ngIf="editing && !searchingProduct">
+  <ion-list  *ngIf="editing">
     <ion-item>
       <ion-label>Cantidad Solicitada:</ion-label>
       <ion-input type="number" min="0" [(ngModel)]="orderItem.CantSolicitada"></ion-input>
@@ -14,12 +13,12 @@
       <ion-label>Cantidad Bonificación:</ion-label>
       <ion-input type="number" min="0" [(ngModel)]="orderItem.CantBonificacion"></ion-input>
     </ion-item>
-    <div style="padding-top: 40px;"></div>
-    <ion-button expand="block" fill="clear" (click)="saveOrderLine();">{{saveText}}</ion-button>
-    <div style="padding-top: 10px;"></div>
-    <ion-button expand="block" fill="clear" (click)="backToOrder();">Cancelar</ion-button>
+    <ion-list style="text-align: center;">
+      <ion-button (click)="saveOrderLine();">{{saveText}}</ion-button>
+      <ion-button (click)="backToOrder();">Cancelar</ion-button>
+    </ion-list>
   </ion-list>
-  <ion-item-group *ngIf="order.Lines && order.Lines.length>0 && !editing && !searchingProduct">
+  <ion-item-group *ngIf="order.Lines && order.Lines.length>0">
     <ion-item-divider>
       <ion-label>Cliente</ion-label>
     </ion-item-divider>
