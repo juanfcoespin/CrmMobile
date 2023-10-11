@@ -1,3 +1,7 @@
+3.4.5.2 (11Oct2023):
+- bodega	
+	- Que aparezca el Doc Num en el documento de origen de la entrada de mercancía
+	- Que en el componente fecha permita registrar fechas con 10 años en adelante de la actual
 3.4.5.1 (10Oct2023):
 - Ventas	
 	- a veces se oculta el combo de productos en los pedidos

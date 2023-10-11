@@ -48,7 +48,7 @@ export class DateComponent implements OnInit, ControlValueAccessor {
     this.setMaxDate();
   }
   setMaxDate(){
-    const year=new Date().getFullYear()+5; //5 años mas del año actual
+    const year=new Date().getFullYear()+10; //5 años mas del año actual
     const month= StringUtils.getTwoDigitNumber(new Date().getMonth()+1);
     const day=StringUtils.getTwoDigitNumber(new Date().getDate());
     this.maxDate= year+'-'+month+'-'+day;
