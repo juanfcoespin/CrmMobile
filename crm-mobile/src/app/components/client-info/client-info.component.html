@@ -40,6 +40,42 @@
     <ion-item>
       <table>
         <tr>
+          <td><h4>Cupo Mensual Plan Puntos:</h4></td>
+        </tr>
+        <tr>
+          <td>{{client.metaCompras?client.metaCompras/12:0}} USD</td>
+        </tr>
+      </table>
+    </ion-item>
+    <ion-item>
+      <table>
+        <tr>
+          <td><h4>Falta Para Cumplir Meta:</h4></td>
+        </tr>
+        <tr>
+          <td style="color: blueviolet;">{{client.paraCumplirMeta}} USD</td>
+        </tr>
+      </table>
+    </ion-item>
+    <ion-item>
+      <table>
+        <tr>
+          <td><h4>Ventas Plan Puntos en el mes:</h4></td>
+        </tr>
+        <tr>
+          <td>{{client.ventas?client.ventas:0}} USD</td>
+        </tr>
+        <tr>
+          <td><h4>Posibles Puntos al cuplir meta Mes:</h4></td>
+        </tr>
+        <tr>
+          <td>{{client.puntos?client.puntos:0}} Ptos</td>
+        </tr>
+      </table>
+    </ion-item>
+    <ion-item>
+      <table>
+        <tr>
           <td><h4>Teléfono:</h4></td>
         </tr>
         <tr>

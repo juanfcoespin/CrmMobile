@@ -1,3 +1,6 @@
+3.4.5.3 (13Oct2023):
+- Ventas:	
+	- En la info del cliente que aparezca la meta, ventas y puntos del plan
 3.4.5.2 (11Oct2023):
 - bodega	
 	- Que aparezca el Doc Num en el documento de origen de la entrada de mercancía

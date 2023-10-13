@@ -25,4 +25,9 @@ export class SocioNegocioServices {
     const url=ConfigUtils.getUrlFromEndPointName('socioNegocio')+'/'+endPoint;
     return this.http.get<any>(url);
   }
+  getVentasYPuntos(rucPrincipal){
+    let url=ConfigUtils.getUrlFromEndPointName('socioNegocio');
+    url+='/getVentasYPuntosMes/'+rucPrincipal;
+    return this.http.get<any>(url);
+  }
 }
