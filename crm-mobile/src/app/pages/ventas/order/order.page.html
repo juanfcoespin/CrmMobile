@@ -18,7 +18,7 @@
       <ion-button (click)="backToOrder();">Cancelar</ion-button>
     </ion-list>
   </ion-list>
-  <ion-item-group *ngIf="order.Lines && order.Lines.length>0">
+  <ion-item-group *ngIf="order.Lines && order.Lines.length>0 && !editing">
     <ion-item-divider>
       <ion-label>Cliente</ion-label>
     </ion-item-divider>

@@ -23,6 +23,7 @@ export class Order extends BaseTxObj{
     
 }
 export class OrderItem{
+    key: string;
     CodArticulo: string;
     CantSolicitada: number;
     CantBonificacion: number;

@@ -1,3 +1,6 @@
+3.4.5.4 (16Oct2023):
+- Ventas:	
+	- Error al editar pedido el primer item
 3.4.5.3 (13Oct2023):
 - Ventas:	
 	- En la info del cliente que aparezca la meta, ventas y puntos del plan

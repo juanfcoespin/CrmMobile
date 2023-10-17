@@ -61,7 +61,6 @@ export class ClientPage extends BasePage implements OnInit {
   ngOnInit() {}
   setUrlPlanPuntos(){
     this.clientService.onSelectedClient().subscribe(c=>{
-      console.log(c);
       //se asigna la url para el plan puntos
       this.urlPlanPuntos = 'http://app.jbp.com.ec/participantesPuntos?idVendedor=';
       //this.urlPlanPuntos = 'http://localhost:4200/participantesPuntos?idVendedor=';
@@ -102,7 +101,7 @@ export class ClientPage extends BasePage implements OnInit {
       this.lon = coordinates.coords.longitude;
     }
     console.log('Client GeoPosition', coordinates);*/
-    console.log('por implementar');
+    console.log('por implementar registrar gps');
   }
   
 

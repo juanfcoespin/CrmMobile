@@ -111,8 +111,10 @@ export class OrderPage extends BasePage implements OnInit {
   }
   
   onProductSelected(product){
+    if(this.editing)
+      return;
     if(this.existProductOnLines(product)){
-      this.show('Ya esta registrado este producto!!');
+      this.show('Ya esta registrado este producto, edítelo en su lugar!!');
       return;
     }
     this.initOrderItemBySelectedProduct(product);
@@ -121,7 +123,6 @@ export class OrderPage extends BasePage implements OnInit {
     this.editing=true;
   }
   initOrderItemBySelectedProduct(product){
-    console.log(product);
     this.orderItem.CodArticulo=product.id;
     this.orderItem.productName=product.name;
     this.orderItem.price=product.price;
@@ -196,22 +197,26 @@ export class OrderPage extends BasePage implements OnInit {
     }
   }
   addOrderItem(){
+    this.orderItem.key=StringUtils.getUnicKey();
     this.order.Lines.push(this.orderItem);
-  }
-  editOrderItem(){
-    const index=this.order.Lines.findIndex(o=>o.CodArticulo==this.orderItem.CodArticulo);
-    this.order.Lines[index]= JSON.parse(JSON.stringify(this.orderItem));
     console.log(this.order);
   }
+  editOrderItem(){
+    const index=this.order.Lines.findIndex(o=>o.key==this.orderItem.key);
+    this.order.Lines[index]= JSON.parse(JSON.stringify(this.orderItem));
+  }
   existProductOnLines(product){
-    if(!this.order && this.order.Lines && this.order.Lines.length>0){
-      let index=this.order.Lines.findIndex(o=>o.CodArticulo==product.id);
-      return index>-1;
+    if(this.order && this.order.Lines && this.order.Lines.length>0){
+      for(let o of this.order.Lines){
+        if(o.CodArticulo==product.id){
+          return true;
+        }
+      }
     }
     return false;
   }
   deleteOrderItem(orderItem){
-    const indexToRemove=this.order.Lines.findIndex(o=>o.CodArticulo==orderItem.CodArticulo);
+    const indexToRemove=this.order.Lines.findIndex(o=>o.key==orderItem.key);
     this.order.Lines.splice(indexToRemove,1);
     this.calcTotalOrder();
   }
@@ -222,12 +227,6 @@ export class OrderPage extends BasePage implements OnInit {
     this.orderItem=JSON.parse(JSON.stringify(orderItem))  ;
     this.orderAction=eOrderItemAction.Edit;
     this.setButtonText();
-    if(orderItem.itemCssClass=='')//when has stock
-        this.order.totalWithStock-=orderItem.subtotal;
-    else
-      this.order.totalWithOutStock-=orderItem.subtotal;
-    this.order.total=this.order.totalWithOutStock+this.order.totalWithStock;
-    
   }
   getProductByOrderItem(orderItem){
     const products=this.catalogService.getCatalogByName('products');
