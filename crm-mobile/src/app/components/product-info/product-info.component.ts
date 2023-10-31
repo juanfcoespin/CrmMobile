@@ -66,7 +66,7 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
         return;
       }else{
         this.product.priceListName=priceObj.priceList;
-        this.product.priceList=priceObj.price;
+        this.product.price=priceObj.price;
         this.porcentajeDescFin=this.cs.selectedClient.porcentajeDescuentoFinanciero;
         if(this.porcentajeDescFin){
           const descuentoFinanciero=priceObj.price*(this.porcentajeDescFin/100);

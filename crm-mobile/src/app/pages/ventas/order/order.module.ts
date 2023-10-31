@@ -7,6 +7,7 @@ import { OrderPage } from './order.page';
 import { ClientInfoModule } from 'src/app/components/client-info/client-info.module';
 import { LoadingModule } from 'src/app/components/loading/loading.module';
 import { ProductInfoComponent } from 'src/app/components/product-info/product-info.component';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 
 
 @NgModule({
@@ -18,6 +19,6 @@ import { ProductInfoComponent } from 'src/app/components/product-info/product-in
     ClientInfoModule,
     LoadingModule
   ],
-  declarations: [OrderPage, ProductInfoComponent]
+  declarations: [OrderPage, ProductInfoComponent, SearchComboComponent]
 })
 export class OrderPageModule {}

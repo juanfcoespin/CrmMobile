@@ -70,6 +70,7 @@ export class ClientPage extends BasePage implements OnInit {
   }
   
   onClientSelected(client){
+    console.log(client);
     this.clearClientValues();
     this.showMenu=false;
     this.viewVisit=true;

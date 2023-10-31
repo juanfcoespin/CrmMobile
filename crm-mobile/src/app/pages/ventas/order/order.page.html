@@ -4,7 +4,7 @@
      [product]="selectedProduct"
      [clearSelectedProduct]="!editing">
   </app-product-info>
-  <ion-list  *ngIf="editing">
+  <ion-list *ngIf="editing">
     <ion-item>
       <ion-label>Cantidad Solicitada:</ion-label>
       <ion-input type="number" min="0" [(ngModel)]="orderItem.CantSolicitada"></ion-input>

@@ -37,6 +37,7 @@ export class OrderPage extends BasePage implements OnInit {
               private notificationService: NotificationServices,
               private storageService: StorageServices,
               private route: Router,
+              private hs: HeaderServices,
               private tabService: TabServices) { 
     super(a);
     this.orderService.onClearCurrentOrder().subscribe(()=>{
@@ -51,6 +52,18 @@ export class OrderPage extends BasePage implements OnInit {
     })
     this.cs.onSelectMenuItem().subscribe(menuItemTitle=>{
       this.viewProduct=true;
+    });
+    this.hs.onPageChanged().subscribe(pageUrl=>{
+      if(pageUrl=='/tabs/order'){
+        console.log(this.editing);
+        this.editing=false;
+      }
+    });
+    this.cs.onSelectedClient().subscribe(me=>{
+      console.log(me);
+      console.log(this.selectedProduct);
+      this.editing=false;
+      this.selectedProduct=null;
     });
     this.initForm();
   }
@@ -123,10 +136,12 @@ export class OrderPage extends BasePage implements OnInit {
     this.editing=true;
   }
   initOrderItemBySelectedProduct(product){
+    console.log(product);
     this.orderItem.CodArticulo=product.id;
     this.orderItem.productName=product.name;
     this.orderItem.price=product.price;
     this.orderItem.stock=product.stock;
+    console.log(this.orderItem);
   }
   validOrderItem(){
     if(!this.orderItem.CantSolicitada || this.orderItem.CantSolicitada==0){
@@ -147,6 +162,7 @@ export class OrderPage extends BasePage implements OnInit {
     return true;
   }
   saveOrderLine(){
+    console.log(this.orderItem);
     if(this.validOrderItem()){
       this.orderItem.itemCssClass='';
       this.orderItem.subtotal=this.orderItem.price*this.orderItem.CantSolicitada;
