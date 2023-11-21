@@ -1,3 +1,6 @@
+3.4.5.7 (21Nov2023):
+- Configuraciones:
+ - correccion texto de confirmación de cambio de usuario
 3.4.5.6 (31Oct2023):
 - Ventas:	
 	- correccion bug NaN en la toma de un pedido "CORPORACION DE GANADEROS DE MANABI"

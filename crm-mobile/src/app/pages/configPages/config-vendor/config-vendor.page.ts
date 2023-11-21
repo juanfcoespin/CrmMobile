@@ -33,7 +33,7 @@ export class ConfigVendorPage implements OnInit {
   
   async confirmarCambioUsuario() {
     const alert = await this.alertController.create({
-      header: 'Está seguro que desea cambiar de usuario? Si hacer esto se borrará toda la información sin sincronizar',
+      header: 'Está seguro que desea cambiar de usuario? Si hace esto se borrará toda la información sin sincronizar',
       buttons: [
         {
           text: 'No',
