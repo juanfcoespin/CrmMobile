@@ -46,6 +46,7 @@ export class EscogerDocOrigenComponent extends BasePage implements OnInit {
         if(me && me.data && me.data.length==0)
           this.show("No existen proveedores con "+this.tipo+" pendientes de ingreso de mercancía!")
         this.proveedores=me.data;
+        console.log(me.data);
       }
     },error=>this.showComunicationError(error))
 

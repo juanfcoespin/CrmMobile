@@ -219,7 +219,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
       this.errorLoteFabricante="* El Lote del Farbricante es requerido";
       return false;
     }
-    if(!this.asignacionLote.Cantidad || this.asignacionLote.Cantidad<1){
+    if(!this.asignacionLote.Cantidad || this.asignacionLote.Cantidad<0){
       this.errorCantidad="* La Cantidad debe se un valor superior a cero";
       return false;
     }

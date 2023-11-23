@@ -191,6 +191,7 @@ export class CatalogServices{
           //console.log(catalog);
           call.unsubscribe();
           if(catalog){
+            console.log(catalog);
             this.removeCatalogToProcess(catalogName, catalogsToProcess);
             if(catalog.length==1 && catalog[0].error){ //si hay un error interno
                 this.sincronizandoCatalogo=false;

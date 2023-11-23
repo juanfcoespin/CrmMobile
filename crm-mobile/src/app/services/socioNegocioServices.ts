@@ -23,6 +23,7 @@ export class SocioNegocioServices {
         break;
     }
     const url=ConfigUtils.getUrlFromEndPointName('socioNegocio')+'/'+endPoint;
+    console.log(url);
     return this.http.get<any>(url);
   }
   getVentasYPuntos(rucPrincipal){
