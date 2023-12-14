@@ -3,7 +3,7 @@ import conf from '../../assets/configProduccion';
 //import conf from '../../assets/configLocal';
 
 export class ConfigUtils {
-    static altoEtiqueta:number=95;
+    static altoEtiqueta:number=140;
     static appName:string='JB - Mobile';
     static getUrlFromEndPointName(endPointName){
         let endPoints= conf.filter(c=>c.name=='urlWebServices').shift();

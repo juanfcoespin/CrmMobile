@@ -75,27 +75,29 @@
 <div id="{{idComponent}}" *ngIf="this.base64Img">
   <ion-item-sliding #slidingItem *ngFor="let b of this.bultos | slice:pageStart:pageStart+records">
     <ion-item>
-      <table cellpadding="0" cellspacing="0">
-        <tr>
-          <td>
-            <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" [width]="altoEtiqueta" errorCorrectionLevel="M"></qrcode>
-          </td>
-          <td>
-            <table>
-              <tr>
-                <td>
-                  <img [src]="this.base64Img" [height]="altoEtiqueta-10">
-                </td>
-              </tr>
-              <tr>
-                <td align="right">
-                  <img [src]="this.imgBultos[b-1]" height="10">
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-      </table>
+      <div style="padding-top: 30px; padding-left: 30px;">
+        <table cellpadding="0" cellspacing="0">
+          <tr>
+            <td>
+              <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" [width]="altoEtiqueta" errorCorrectionLevel="M"></qrcode>
+            </td>
+            <td>
+              <table>
+                <tr>
+                  <td>
+                    <img [src]="this.base64Img" [height]="altoEtiqueta-10">
+                  </td>
+                </tr>
+                <tr>
+                  <td align="right">
+                    <img [src]="this.imgBultos[b-1]" height="10">
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
     </ion-item>
   </ion-item-sliding>
 </div>
