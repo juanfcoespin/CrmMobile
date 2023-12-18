@@ -52,17 +52,17 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   
   ngOnInit() {
     if(this.data){
-      //console.log(this.data);
       if(this.data.Lote){
         this.stringData=ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo') + this.data.Lote;
-      } 
-      const cantBultos=this.data.Bultos;
-      if(cantBultos==0)
+      }
+      let cantBultos=this.data.Bultos;
+      if(cantBultos==0){
+        cantBultos=1;
         this.data.Bultos=1;
+      }
       for(let i=1;i<=cantBultos;i++){
         this.bultos.push(i);
       }
-      
     }
   }
     
@@ -78,10 +78,12 @@ export class PrintQrEMPage extends BasePage implements OnInit {
       });
     }
     this.generateImgBultos();
-    console.log(this.imgBultos);
   }
   async generateImgBultos(){
     try{
+      console.log(this.bultos);
+      console.log(this.data);
+      console.log(this.imgBultos);
       if(this.imgBultos.length==0){
         this.cargandoVistaPrevia=true;
         const cantBultos=this.data.Bultos;
