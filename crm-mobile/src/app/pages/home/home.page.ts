@@ -29,6 +29,7 @@ export class HomePage extends BasePage implements OnInit {
     let verBodega=false;
     let verFarmacoVigilancia=false;
     let verControlCalidad=false;
+    let verVisitadores=false;
     
     UserServices.logMe.appName='Jb - Mobile';
     
@@ -39,8 +40,10 @@ export class HomePage extends BasePage implements OnInit {
       verFarmacoVigilancia=this.userService.currentUser.ModulosAcceso.FarmacoVigilancia;
       verBodega=this.userService.currentUser.ModulosAcceso.Bodega;
       verControlCalidad=this.userService.currentUser.ModulosAcceso.ControlCalidad;
+      verVisitadores=this.userService.currentUser.ModulosAcceso.VisitadoresMedicosFarmacias;
+      
     }
-    this.setModuloAutorizado(verVentas, verFarmacoVigilancia, verBodega);
+    this.setModuloAutorizado(verVentas, verFarmacoVigilancia, verBodega, verVisitadores);
     this.menu=[
       {name: 'Cliente', description: 'Menu de clientes', icon:'person-circle-outline', visible: verVentas},
       {name: 'Cartera Total',  description: 'Revisión general de cartera', icon:'search', visible: verVentas},
@@ -50,10 +53,12 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Entrada Mercancias', description: 'Registro de entradas de mercancías basadas en órdenes y facturas de reserva de compra', icon:'enter-outline', visible: verBodega},
       {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: verBodega},
       {name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega o hacer muestreos de control de calidad', icon:'move-outline', visible: verBodega || verControlCalidad},
-      {name: 'Picking Producción', description: 'Picking de Materia Prima y material de empaque para producción', icon:'cart', visible: verBodega}
+      {name: 'Picking Producción', description: 'Picking de Materia Prima y material de empaque para producción', icon:'cart', visible: verBodega},
+      {name: 'Registrar Visita', description: 'Registrar la visita a médicos o farmacias', icon:'briefcase', visible: verVisitadores},
+      {name: 'Ficheros', description: 'Actualizar información de médicos y farmacias', icon:'pricetags', visible: verVisitadores}
     ]
   }
-  setModuloAutorizado(verVentas, verFarmacoVigilancia, verBodega){
+  setModuloAutorizado(verVentas, verFarmacoVigilancia, verBodega, verVisitadores){
     var modulo='';
     if(verVentas && !verFarmacoVigilancia && !verBodega){
       modulo='Toma de Pedidos Ventas';
@@ -63,6 +68,9 @@ export class HomePage extends BasePage implements OnInit {
     }
     if(!verVentas && !verFarmacoVigilancia && verBodega){
       modulo='QR Bodega';
+    }
+    if(verVisitadores){
+      modulo='Visita Medicos y Farmacias';
     }
     this.userService.setModuloAutorizado(modulo);
   }
@@ -99,6 +107,13 @@ export class HomePage extends BasePage implements OnInit {
       case 'Picking Producción':
           path='tabs/pickingProduccion';
           break;
+      case 'Registrar Visita':
+        path='tabs/registrarVisita';
+        break;
+      case 'Ficheros':
+        path='tabs/ficheros';
+        break;
+          
         
     }
     this.route.navigateByUrl(path);

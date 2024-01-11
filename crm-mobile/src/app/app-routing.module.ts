@@ -114,7 +114,15 @@ const routes: Routes = [
   {
     path: 'em-factura-reserva-compra',
     loadChildren: () => import('./pages/bodega/EntradaMercancia/em-factura-reserva-compra/em-factura-reserva-compra.module').then( m => m.EMFacturaReservaCompraPageModule)
+  },  {
+    path: 'visita',
+    loadChildren: () => import('./pages/visitadores/visita/visita.module').then( m => m.VisitaPageModule)
+  },
+  {
+    path: 'ficheros',
+    loadChildren: () => import('./pages/visitadores/ficheros/ficheros.module').then( m => m.FicherosPageModule)
   }
+
 
 
 ];

@@ -1,8 +1,6 @@
 <div>Bultos: {{this.data.Bultos}}</div>
 <div>Bultos generados: {{this.imgBultos.length}}</div>
-
 <div *ngIf="this.base64Img && this.data.Bultos > records">Etiquetas por página: {{records}}</div>
-
 <table align="center" *ngIf="this.base64Img && this.data.Bultos > records && this.imgBultos.length==this.data.Bultos">
   <tr>
     <td colspan="2" style="padding-top: 10px;"></td>
@@ -20,18 +18,15 @@
     </td>
   </tr>
 </table>
-
 <ion-button expand="block" (click)="generateImageDataQr()" *ngIf="!this.base64Img">
   Cargar Vista Previa 
 </ion-button>
-
 <ion-button expand="block" color="warning" (click)="printQr()" *ngIf="this.imgBultos.length==this.data.Bultos">
   Imprimir QR(s)
 </ion-button>
 <div *ngIf="cargandoVistaPrevia">
   <ion-spinner name="crescent" ></ion-spinner> Cargando Vista Previa...
 </div>
-<!--table *ngIf="!this.base64Img" cellpadding="0" cellspacing="0" -->
 <table *ngIf="!this.base64Img" cellpadding="0" cellspacing="0" >
   <tr>
     <td>
@@ -102,6 +97,3 @@
     </ion-item>
   </ion-item-sliding>
 </div>
-
-
-

@@ -102,6 +102,18 @@ const routes: Routes = [
         .then(m => m.ProcesarPickingProduccionPageRoutingModule)
       },
       {
+        path: 'registrarVisita',
+        loadChildren: () => 
+        import('../pages/visitadores/visita/visita-routing.module')
+        .then(m => m.VisitaPageRoutingModule)
+      },
+      {
+        path: 'ficheros',
+        loadChildren: () => 
+        import('../pages/visitadores/ficheros/ficheros-routing.module')
+        .then(m => m.FicherosPageRoutingModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'
