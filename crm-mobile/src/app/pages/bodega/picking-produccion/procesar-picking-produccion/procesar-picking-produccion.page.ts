@@ -30,7 +30,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     headerService.onPageChanged().subscribe(title=>{
       if(title=='/tabs/procesarPickingProduccion'){
         this.st= ObjectUtils.getObjectCopy(SolicitudTrasladoServices.currentST);
-        console.log(this.st);
+        //console.log(this.st);
         this.cargarLotes();
       }
     })
@@ -40,20 +40,19 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     if(this.st.Id){
       this.cargandoLotes=true;
       this.stService.getComponetesConLotesById(this.st.Id).subscribe(componentes=>{
+        this.cargandoLotes=false;
         if(componentes && componentes.length>0){ //solo si hay lotes se los carga
           this.st.Componentes=componentes;
         }
-        this.cargandoLotes=false;
       }, error=>{
-        if(error){
-          console.log(error);
-          this.show(error.message);
+          if(error){
+            console.log(error);
+            this.show(error.message);
+          }
+          this.cargandoLotes=false;
         }
-        this.cargandoLotes=false;
-      }
       );
     }
-
   }
   async transferir(componente) {
     PickingServices.currentComponent=componente;

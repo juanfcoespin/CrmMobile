@@ -132,6 +132,13 @@ export class LoginPage extends BasePage implements OnInit {
 
   //Funciones y algoritmos de pruebas de desarrollo de software
   test(){
+    console.log('Fibonnacci de '+this.pin+':');
+    console.log("Recursivo:");
+    console.log(this.fibonacci(this.pin));
+    console.log("Iterativo1:");
+    console.log(this.fibonacci2(this.pin));
+    console.log("Iterativo2:");
+    console.log(this.fibonacci3(this.pin));
     let raiz=this.getRaiz();
     console.log(raiz);
     const loteGranel=this.getLoteGranel2(raiz);

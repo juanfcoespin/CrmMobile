@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
 import { SolicitudTrasladoServices } from 'src/app/services/solicitudTrasladoService';
 import { BasePage } from '../../basePage';
+import { ObjectUtils } from 'src/app/utils/objectUtils';
 
 @Component({
   selector: 'app-picking-produccion',
@@ -32,6 +33,7 @@ export class PickingProduccionPage extends BasePage implements OnInit {
     this.procesando=true;
     this.stService.getSts_OfLiberadas().subscribe(sts=>{
       this.sts=sts;
+      console.log(this.sts);
       this.numSts=this.sts.length;
       this.procesando=false;
     }, error=>{
@@ -43,7 +45,8 @@ export class PickingProduccionPage extends BasePage implements OnInit {
     })
   }
   procesarPicking(st){
-    SolicitudTrasladoServices.currentST=st;
+    SolicitudTrasladoServices.currentST=ObjectUtils.getObjectCopy(st);
+    //console.log(st);
     //console.log(SolicitudTrasladoServices.currentST);
     this.route.navigateByUrl('tabs/procesarPickingProduccion');
   }
