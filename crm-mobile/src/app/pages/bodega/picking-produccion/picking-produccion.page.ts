@@ -33,7 +33,7 @@ export class PickingProduccionPage extends BasePage implements OnInit {
     this.procesando=true;
     this.stService.getSts_OfLiberadas().subscribe(sts=>{
       this.sts=sts;
-      console.log(this.sts);
+      //console.log(this.sts);
       this.numSts=this.sts.length;
       this.procesando=false;
     }, error=>{

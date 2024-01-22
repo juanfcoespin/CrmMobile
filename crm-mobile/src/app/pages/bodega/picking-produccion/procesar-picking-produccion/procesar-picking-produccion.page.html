@@ -32,27 +32,27 @@
       </ion-item-divider>
       <ion-item *ngFor="let c of st.Componentes" > 
         <ion-label [ngClass]="{'component-bg-compleated' : c.cantidadEnviada}">
-          <h4>{{c.Articulo}}</h4>  
-          <h4>({{c.CodArticulo}})</h4>  
+          <h4>{{c.Articulo}}</h4>
+          <h4>({{c.CodArticulo}})</h4>
           <p>Cant. Requerida: {{c.Cantidad}} {{c.UnidadMedida}}</p>
           <p>Bodega Destino: {{c.BodegaDestino}}</p>
           <p *ngIf="c.Lote" style="color: green;">Lote: {{c.Lote}}</p>
           <p *ngIf="c.Ubicaciones" style="color: rgb(0, 81, 128);">
             Ubicaciones:<br>
             <span *ngFor="let u of c.Ubicaciones">
-               <b>{{u.Ubicacion}}</b><br> ({{u.Cantidad}} {{c.UnidadMedida}}) <br>
+               <b>{{u.Ubicacion}}</b> ({{u.Cantidad}} {{c.UnidadMedida}}) <br>
             </span>
           </p>
           <p style="color: black; font-weight: bold;" *ngIf="c.cantidadEnviada">Cant. Enviada: {{c.cantidadEnviada}} {{c.UnidadMedida}}</p>
+          <ion-button *ngIf="!c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="success" slot="end">
+            <ion-icon slot="start" name="cart-outline"></ion-icon>
+            Transferir
+          </ion-button>
+          <ion-button *ngIf="c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="warning" slot="end">
+            <ion-icon slot="start" name="cart-outline"></ion-icon>
+            Editar
+          </ion-button>
         </ion-label>
-        <ion-button *ngIf="!c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="success" slot="end">
-          <ion-icon slot="start" name="cart-outline"></ion-icon>
-          Transferir
-        </ion-button>
-        <ion-button *ngIf="c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="warning" slot="end">
-          <ion-icon slot="start" name="cart-outline"></ion-icon>
-          Editar
-        </ion-button>
       </ion-item>
     </ion-item-group> 
   </ion-list>
