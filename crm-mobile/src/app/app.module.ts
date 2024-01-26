@@ -52,6 +52,7 @@ import { SearchComboComponent } from './components/search-combo/search-combo.com
 import { SocioNegocioServices } from './services/socioNegocioServices';
 import { EscogerDocOrigenComponent } from './pages/bodega/EntradaMercancia/escoger-doc-origen/escoger-doc-origen.component';
 import { ProductInfoComponent } from './components/product-info/product-info.component';
+import { MedicoServices } from './services/medicoServices';
 
 
 @NgModule({
@@ -111,7 +112,8 @@ import { ProductInfoComponent } from './components/product-info/product-info.com
     LocationAccuracy,
     Printer,
     PickingServices,
-    SocioNegocioServices
+    SocioNegocioServices,
+    MedicoServices
   ],
   bootstrap: [AppComponent]
 })

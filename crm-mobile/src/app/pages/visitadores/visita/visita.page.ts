@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MedicoServices } from 'src/app/services/medicoServices';
 
 @Component({
   selector: 'app-visita',
@@ -7,9 +8,24 @@ import { Component, OnInit } from '@angular/core';
 })
 export class VisitaPage implements OnInit {
 
-  constructor() { }
+  resp: string;
+
+  constructor(public medicoService: MedicoServices) {
+    
+  }
 
   ngOnInit() {
+  }
+  getMedicos(){
+    console.log('get');
+    this.medicoService.getmedicos().subscribe(resp=> {
+      if(resp && resp.result)
+        this.resp = "Hay resultado";
+    }, error=> {
+      if(error && error.message)
+        console.log(error);
+        this.resp=error.message;
+    });
   }
 
 }

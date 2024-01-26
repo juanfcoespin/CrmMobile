@@ -91,6 +91,10 @@ const conf=[
                 "endPointName": "urlConsultaUbicacion",
                 "url": "http://apptest.jbp.com.ec/consultaUbicacion?ubicacion="
             },
+            {
+                "endPointName": "medico",
+                "url": "http://localhost:1769/medico"
+            },
         ]
     },
     {
