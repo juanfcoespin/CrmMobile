@@ -8,7 +8,7 @@ import { MedicoServices } from 'src/app/services/medicoServices';
 })
 export class VisitaPage implements OnInit {
 
-  resp: string;
+  medicos=[]
 
   constructor(public medicoService: MedicoServices) {
     
@@ -17,14 +17,16 @@ export class VisitaPage implements OnInit {
   ngOnInit() {
   }
   getMedicos(){
-    console.log('get');
+    console.log('inicio llamada');
     this.medicoService.getmedicos().subscribe(resp=> {
-      if(resp && resp.result)
-        this.resp = "Hay resultado";
+      if(resp && resp.result){
+        resp.result.forEach(item => {
+          this.medicos.push(item.name);
+        });
+      }
     }, error=> {
       if(error && error.message)
         console.log(error);
-        this.resp=error.message;
     });
   }
 

@@ -1,4 +1,4 @@
 <ion-content>
   <ion-button (click)="getMedicos()">Get Medicos</ion-button> 
-  {{this.resp}}
+  <ion-item *ngFor="let medico of medicos">{{medico}}</ion-item>
 </ion-content>
