@@ -8,7 +8,9 @@ export class StorageServices{
     valueArrive: Subject<any>=new Subject<any>();
     objRemoved: Subject<any>=new Subject<any>();
     objSetted: Subject<any>=new Subject<any>();
-    constructor(private storage: Storage){}
+    constructor(private storage: Storage){
+        this.storage.create();
+    }
     onObjSetted():Observable<any>{
         return this.objSetted.asObservable();
     }
@@ -23,10 +25,13 @@ export class StorageServices{
         try {
             this.error=null;
             let obj=JSON.stringify(value);
+            console.log(this.storage);
             let resp=this.storage.set(key, obj);
+            console.log(resp);
             this.objSetted.next();
             return true;
         } catch (error) {
+            console.log(error);
             this.error=error;
             return false;
         }

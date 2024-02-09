@@ -92,9 +92,12 @@ export class FirstLoginPage extends BasePage implements OnInit {
     return false;
   }
   saveUser(user){
+    console.log('saveUser');
     let call=this.storageService.onObjSetted().subscribe(()=>{
+      console.log('entro storage');
       call.unsubscribe();
       this.loged=true;
+      console.log('Registre su pin para futuros accesos','Mensaje','Bienvenid@ '+user.Nombre);
       this.show('Registre su pin para futuros accesos','Mensaje','Bienvenid@ '+user.Nombre);
       this.userService.setNewUser(user);
     });
