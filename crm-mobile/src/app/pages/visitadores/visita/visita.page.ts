@@ -21,22 +21,23 @@ export class VisitaPage extends BasePage implements OnInit {
   ngOnInit() {
   }
   getUnidadesPorVisitar(){
+    this.unidades=null;
     this.trayendoUnidades=true;
-   this.visitaService.getUnidadesPorVisitar().subscribe(resp=>{
-    this.trayendoUnidades=false;
-    if(resp && resp.error)
-      this.show(resp.error);
-    else{
-      this.unidades=resp;
-      console.log(resp);
-    }
-   }, error=>{
-    this.trayendoUnidades=false;
-    if(error && error.message)
-      this.show(error.message);
-    else
-      this.show('error al conectarse con el servidor!!');
-  });
+    this.visitaService.getUnidadesPorVisitar().subscribe(resp=>{
+      this.trayendoUnidades=false;
+      if(resp && resp.error)
+        this.show(resp.error);
+      else{
+        this.unidades=resp;
+        console.log(resp);
+      }
+    }, error=>{
+      this.trayendoUnidades=false;
+      if(error && error.message)
+        this.show(error.message);
+      else
+        this.show('error al conectarse con el servidor!!');
+    });
   }
 
 }
