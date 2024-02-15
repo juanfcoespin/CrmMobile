@@ -21,7 +21,8 @@ export class CatalogServices{
         {name: "Bodegas con Ubicaciones", catalogName: 'bodegasConUbicaciones', data:null, date: null, requireVendor:false, ver:false},
         {name: "Bodegas", catalogName: 'bodegas', data:null, date: null, requireVendor:false, ver:false},
         {name: "Ubicaciones", catalogName: 'ubicaciones', data:null, date: null, requireVendor:false, ver:false},
-        {name: "ProveedoresEM", catalogName: 'catalogProveedoresEM', data:null, date: null, requireVendor:false, ver:false}
+        {name: "ProveedoresEM", catalogName: 'catalogProveedoresEM', data:null, date: null, requireVendor:false, ver:false},
+        {name: "Información del Visitador", catalogName: 'infoVisitador', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
       ];
     online: boolean=false;
     //syncOrders
@@ -123,6 +124,10 @@ export class CatalogServices{
                 || catalogName=="catalogProveedoresConPedidos")
                 return true;
         }
+        if(this.userService.currentUser.ModulosAcceso.VisitadoresMedicosFarmacias){
+            if(catalogName=="infoVisitador")
+                return true;
+        }
         return false;
     }
     /*
@@ -142,22 +147,19 @@ export class CatalogServices{
                     }
                 });
                 this.removeCatalogToProcess(catalogName, catalogsToProcess);
+                this.procesarSiguienteCatalogo(catalogsToProcess);
             }else{// trae desde el servidor
                 this.syncCatalog(catalogName, catalogsToProcess);
             }
-            /**
-             * se espera 1 seg para volver a invocar a la función
-             * para que no llame al servidor 2 veces en el proceso de sincronizacion
-             */
-            const sleepTime=50;
-            timer(sleepTime).subscribe(x => { 
-                if(catalogsToProcess.length>0){
-                    this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
-                }else
-                    this.catalogLoaded.next(); // se cargaron todos los catalogos y finaliza el procesamiento    
-            });
+            
         });
         this.storageService.prepareGetObject(catalogName);
+    }
+    procesarSiguienteCatalogo(catalogsToProcess){
+        if(catalogsToProcess.length>0){
+            this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
+        }else
+            this.catalogLoaded.next(); // se cargaron todos los catalogos y finaliza el procesamiento    
     }
     
     syncCatalog(catalogName,catalogsToProcess){
@@ -185,13 +187,14 @@ export class CatalogServices{
         let url=ConfigUtils.getUrlFromEndPointName(catalogName);
         if(cacheCatalog.requireVendor)
             url+='/'+this.userService.currentUser.IdVendor;
-        //console.log(url);
+        if(cacheCatalog.requireEmailUser)
+            url+='/'+this.userService.currentUser.correo;
+        console.log(url);
         let call=this.http.get<any>(url).subscribe(catalog=>{
           //console.log(catalogName);
           //console.log(catalog);
           call.unsubscribe();
           if(catalog){
-            console.log(catalog);
             this.removeCatalogToProcess(catalogName, catalogsToProcess);
             if(catalog.length==1 && catalog[0].error){ //si hay un error interno
                 this.sincronizandoCatalogo=false;
@@ -205,14 +208,18 @@ export class CatalogServices{
                 });
                 this.setLocalCatalog(catalogName, catalog);
             }
+            this.procesarSiguienteCatalogo(catalogsToProcess);
           }
         },error=>{
+          var msg=null;
           this.sincronizandoCatalogo=false;
-          console.log(error);
+          this.removeCatalogToProcess(catalogName, catalogsToProcess);//se quita el catalogo por error de obtención de datos
           if(error && error.message)
-            this.errorToSyncCatalog.next(error.message);
+            msg=error.message;
           else
-            this.errorToSyncCatalog.next('Error de comunicacion, intente mas tarde!!');
+            msg='Error de comunicacion, intente mas tarde!!';
+          console.log(msg);
+          this.errorToSyncCatalog.next(msg);
         });
     }
     

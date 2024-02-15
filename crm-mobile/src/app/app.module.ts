@@ -53,6 +53,8 @@ import { SocioNegocioServices } from './services/socioNegocioServices';
 import { EscogerDocOrigenComponent } from './pages/bodega/EntradaMercancia/escoger-doc-origen/escoger-doc-origen.component';
 import { ProductInfoComponent } from './components/product-info/product-info.component';
 import { MedicoServices } from './services/medicoServices';
+import { VisitaServices } from './services/visitaServices';
+import { VisitadorServices } from './services/visitadorServices';
 
 
 @NgModule({
@@ -113,7 +115,9 @@ import { MedicoServices } from './services/medicoServices';
     Printer,
     PickingServices,
     SocioNegocioServices,
-    MedicoServices
+    MedicoServices,
+    VisitaServices,
+    VisitadorServices,
   ],
   bootstrap: [AppComponent]
 })

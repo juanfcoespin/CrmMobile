@@ -1,4 +1,21 @@
 <ion-content>
-  <ion-button (click)="getMedicos()">Get Medicos</ion-button> 
-  <ion-item *ngFor="let medico of medicos">{{medico}}</ion-item>
+  <ion-button expand="block" (click)="getUnidadesPorVisitar()" *ngIf="!trayendoUnidades">Traer Unidades por visitar</ion-button>
+  <ion-button expand="block" (click)="registrarEnSap()" disabled *ngIf="trayendoUnidades">
+    <ion-spinner  name="crescent"></ion-spinner> Procesando...
+  </ion-button>
+  <div *ngIf="unidades">
+    <ion-item >
+      <b>{{unidades.cicloActual.name}}&nbsp;</b>(del {{unidades.cicloActual.fechaInicio}} al {{unidades.cicloActual.fechaFin}})
+    </ion-item>
+    <ion-item-group>
+      <ion-item-divider>
+        <ion-label>
+          Unidades por Visitar
+        </ion-label>
+      </ion-item-divider>
+      <ion-item *ngFor="let uv of unidades.unidadesPorVisitar">
+        {{uv.unidadVisita}}
+      </ion-item>
+    </ion-item-group>
+  </div>
 </ion-content>

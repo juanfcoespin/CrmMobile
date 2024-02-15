@@ -56,7 +56,7 @@ const conf=[
             },
             {
                 "endPointName": "user",
-                "url": "http://localhost:53628/api/user"
+                "url": "http://test.jbp.com.ec/api/user"
             },
             {
                 "endPointName": "bodegasConUbicaciones",
@@ -84,11 +84,20 @@ const conf=[
             },
             {
                 "endPointName": "urlConsultaLoteArticulo",
-                "url": "http://apptest.jbp.com.ec/consultaLote?lote="
+                "url": "http://localhost:53628/consultaLote?lote="
             },
             {
                 "endPointName": "urlConsultaUbicacion",
-                "url": "http://apptest.jbp.com.ec/consultaUbicacion?ubicacion="
+                "url": "http://localhost:53628/consultaUbicacion?ubicacion="
+            },
+
+            {
+                "endPointName": "infoVisitador",
+                "url": "http://localhost:3000/visitador/getByMail"
+            },
+            {
+                "endPointName": "visitador",
+                "url": "http://localhost:3000/visitador"
             },
         ]
     },

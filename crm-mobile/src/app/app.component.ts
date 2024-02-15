@@ -49,7 +49,7 @@ export class AppComponent {
   checkSiEsBddPruebas(){
     var url=ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo');
     if(url)
-      this.esBddPruebas=url.includes('apptest');
+      this.esBddPruebas=(url.includes('apptest') || url.includes('localhost'));
   }
   initNavigation(){
     this._routeHistory = [];
