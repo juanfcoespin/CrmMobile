@@ -25,8 +25,10 @@ export class VisitaPage extends BasePage implements OnInit {
     this.trayendoUnidades=true;
     this.visitaService.getUnidadesPorVisitar().subscribe(resp=>{
       this.trayendoUnidades=false;
-      if(resp && resp.error)
+      if(resp && resp.error){
+        console.log(resp.error);
         this.show(resp.error);
+      }
       else{
         this.unidades=resp;
         console.log(resp);

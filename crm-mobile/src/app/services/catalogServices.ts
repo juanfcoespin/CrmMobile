@@ -184,15 +184,19 @@ export class CatalogServices{
         this.sincronizandoCatalogos.next();
         let cacheCatalog=this.catalogs.filter(c=>c.catalogName==catalogName).shift();
         this.syncMessage.next('Sincronizando '+cacheCatalog.name+'...');
+        console.log(catalogName);
         let url=ConfigUtils.getUrlFromEndPointName(catalogName);
+        if(!url)
+            return;
+        console.log(url);
         if(cacheCatalog.requireVendor)
             url+='/'+this.userService.currentUser.IdVendor;
         if(cacheCatalog.requireEmailUser)
             url+='/'+this.userService.currentUser.correo;
         console.log(url);
         let call=this.http.get<any>(url).subscribe(catalog=>{
-          //console.log(catalogName);
-          //console.log(catalog);
+          console.log(catalogName);
+          console.log(catalog);
           call.unsubscribe();
           if(catalog){
             this.removeCatalogToProcess(catalogName, catalogsToProcess);

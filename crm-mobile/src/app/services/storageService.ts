@@ -25,9 +25,9 @@ export class StorageServices{
         try {
             this.error=null;
             let obj=JSON.stringify(value);
-            console.log(this.storage);
+            //console.log(this.storage);
             let resp=this.storage.set(key, obj);
-            console.log(resp);
+            //console.log(resp);
             this.objSetted.next();
             return true;
         } catch (error) {

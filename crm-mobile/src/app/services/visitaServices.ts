@@ -14,7 +14,7 @@ export class VisitaServices{
     console.log(VisitadorServices.currentVisitador);
     if(VisitadorServices.currentVisitador && VisitadorServices.currentVisitador.id){
       let url=ConfigUtils.getUrlFromEndPointName('visitador');
-      url+='/getVisitasPendientesByIdVisitador/'+VisitadorServices.currentVisitador.id;
+      url+='/getVisitasPendientesByIdRepresentante/'+VisitadorServices.currentVisitador.id;
       console.log(url);
       return this.http.get<any>(url);
     }
