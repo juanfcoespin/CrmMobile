@@ -23,6 +23,7 @@ export class CatalogServices{
         {name: "Ubicaciones", catalogName: 'ubicaciones', data:null, date: null, requireVendor:false, ver:false},
         {name: "ProveedoresEM", catalogName: 'catalogProveedoresEM', data:null, date: null, requireVendor:false, ver:false},
         {name: "Información del Visitador", catalogName: 'infoVisitador', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
+        {name: "Médicos", catalogName: 'medicos', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
       ];
     online: boolean=false;
     //syncOrders
@@ -125,7 +126,8 @@ export class CatalogServices{
                 return true;
         }
         if(this.userService.currentUser.ModulosAcceso.VisitadoresMedicosFarmacias){
-            if(catalogName=="infoVisitador")
+            if(catalogName=="infoVisitador"
+               ||catalogName=="medicos")
                 return true;
         }
         return false;

@@ -96,6 +96,10 @@ const conf=[
                 "url": "http://localhost:3000/visitador/getByMail"
             },
             {
+                "endPointName": "medicos",
+                "url": "http://localhost:3000/medico/getByEmailRepresentante"
+            },
+            {
                 "endPointName": "visitador",
                 "url": "http://localhost:3000/visitador"
             },
