@@ -80,6 +80,10 @@ export class HeaderServices{
             title="Procesar Picking";
             subTitle="Producción";
             break;
+          case '/tabs/registrarVisita':
+            title="Visitas";
+            subTitle="Médicos y Farmacias";
+            break;
         }
         this.pageChange.next(pageUrl);
         let ms= {titulo: title, subtitulo: subTitle};

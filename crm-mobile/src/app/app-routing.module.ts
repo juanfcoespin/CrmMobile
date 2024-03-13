@@ -121,6 +121,10 @@ const routes: Routes = [
   {
     path: 'ficheros',
     loadChildren: () => import('./pages/visitadores/ficheros/ficheros.module').then( m => m.FicherosPageModule)
+  },
+  {
+    path: 'registro-vm',
+    loadChildren: () => import('./pages/visitadores/registro-vm/registro-vm.module').then( m => m.RegistroVMPageModule)
   }
 
 

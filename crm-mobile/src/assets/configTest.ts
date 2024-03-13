@@ -95,6 +95,18 @@ const conf=[
                 "endPointName": "medico",
                 "url": "http://localhost:1769/medico"
             },
+            {
+                "endPointName": "infoVisitador",
+                "url": "http://servicesvmf.jbp.com.ec/visitador/getByMail"
+            },
+            {
+                "endPointName": "medicos",
+                "url": "http://servicesvmf.jbp.com.ec/medico/getByEmailRepresentante"
+            },
+            {
+                "endPointName": "visitador",
+                "url": "http://servicesvmf.jbp.com.ec/visitador"
+            },
         ]
     },
     {

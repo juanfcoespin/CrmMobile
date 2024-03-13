@@ -1,3 +1,7 @@
+3.4.5.14 (13 Mar 2024):
+- visitas
+	- se incorpora el módulo de visitas humanos
+	- primera funcionalidad -> visita médicos
 3.4.5.10 (18Dic2023):
 - Bodega:
 	- que al menos imprima una etiqueta cuando no se haya registrado la cantidad de bultos del lote

@@ -200,6 +200,18 @@ export class CatalogServices{
           console.log(catalogName);
           console.log(catalog);
           call.unsubscribe();
+          if(catalog && catalog.error){
+            this.errorToSyncCatalog.next(catalog.error);
+            console.log(catalog.error);
+            return;
+          }
+          if(!catalog){
+            const error='No se pudo traer el catálogo: '+catalogName;
+            this.errorToSyncCatalog.next(error);
+            console.log(error);
+            return;
+          }
+            
           if(catalog){
             this.removeCatalogToProcess(catalogName, catalogsToProcess);
             if(catalog.length==1 && catalog[0].error){ //si hay un error interno
@@ -259,6 +271,7 @@ export class CatalogServices{
     getCatalogByName(catalogName){
         var catalog=this.catalogs.find(c=>c.catalogName==catalogName);
         if(catalog)
+            console.log(catalog);
             return catalog.data;
         return null;
     }

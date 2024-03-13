@@ -3,7 +3,7 @@ import { error } from 'console';
 import { MedicoServices } from 'src/app/services/medicoServices';
 import { VisitaServices } from 'src/app/services/visitaServices';
 import { BasePage } from '../../basePage';
-import { AlertController } from '@ionic/angular';
+import { ActionSheetController, AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-visita',
@@ -14,7 +14,10 @@ export class VisitaPage extends BasePage implements OnInit {
 
   trayendoUnidades:boolean;
   unidades:any;
-  constructor(ac: AlertController, public visitaService: VisitaServices) {
+  constructor(
+    ac: AlertController, 
+    public actionSheetController: ActionSheetController,
+    public visitaService: VisitaServices) {
     super(ac);
   }
 
@@ -41,5 +44,33 @@ export class VisitaPage extends BasePage implements OnInit {
         this.show('error al conectarse con el servidor!!');
     });
   }
-
+  visitar(ruta){
+    this.showMenuVisita(ruta);
+  }
+  abrirMaps(ruta){
+    const urlMapa='https://www.google.com/maps?q='+ruta.latitud+','+ruta.longitud;
+    window.open(urlMapa, '_blank');      
+  }
+  registrarVisita(ruta){
+    console.log('registrar visita!!');
+    console.log(ruta);
+  }
+  async showMenuVisita(ruta){
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Menu  Visita',
+      cssClass: 'my-custom-class',
+      buttons: [{
+        text: 'Abrir Maps',
+        handler: () => {
+          this.abrirMaps(ruta);
+        }
+      }, {
+        text: 'Registrar Visita',
+        handler: () => {
+          this.registrarVisita(ruta);
+        }
+      }]
+    });
+    await actionSheet.present();
+  }
 }

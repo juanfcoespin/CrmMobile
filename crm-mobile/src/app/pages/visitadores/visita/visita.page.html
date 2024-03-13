@@ -6,29 +6,32 @@
     </div>
   </div>
   <div *ngIf="unidades">
-    <ion-accordion-group>
-      <ion-accordion>
-        <ion-item slot="header" color="light">
-          <b>Ciclo Actual: {{unidades.cicloActual.name}}</b>
-        </ion-item>
-        <ion-list slot="content" >
-          <ion-item style="font-size: 14px;">
-            <b>Fecha Desde:&nbsp;</b>{{unidades.cicloActual.fechaInicio}}
-          </ion-item>
-          <ion-item style="font-size: 14px;">
-            <b>Fecha Hasta:&nbsp;</b>{{unidades.cicloActual.fechaFin}}
-          </ion-item>
-        </ion-list>
-      </ion-accordion>
-    </ion-accordion-group>
     <ion-item-group>
+      <ion-item>
+        <h1><u>Día Actual de ciclo</u>: {{unidades.cicloActual.diaCicloActual}}</h1>
+      </ion-item>
+      <ion-accordion-group>
+        <ion-accordion>
+          <ion-item slot="header" color="light">
+            <b>Ciclo Actual: {{unidades.cicloActual.name}}</b>
+          </ion-item>
+          <ion-list slot="content" >
+            <ion-item style="font-size: 14px;">
+              <b>Fecha Desde:&nbsp;</b>{{unidades.cicloActual.fechaInicio}}
+            </ion-item>
+            <ion-item style="font-size: 14px;">
+              <b>Fecha Hasta:&nbsp;</b>{{unidades.cicloActual.fechaFin}}
+            </ion-item>
+          </ion-list>
+        </ion-accordion>
+      </ion-accordion-group>
       <ion-item-divider>
         <ion-label>
-          Unidades por Visitar
+          <u>Unidades por Visitar</u>:
         </ion-label>
       </ion-item-divider>
-      <ion-accordion-group>
-        <ion-accordion *ngFor="let diaCiclo of unidades.diasCiclo">
+      <ion-accordion-group value="{{unidades.cicloActual.diaCicloActual}}">
+        <ion-accordion [value]="diaCiclo.dia" *ngFor="let diaCiclo of unidades.diasCiclo">
           <ion-item slot="header" color="light" >
             <ion-badge slot="end">{{diaCiclo.rutas.length}}</ion-badge>
             <ion-label><b>Día Ciclo: {{diaCiclo.dia}}</b></ion-label>
@@ -39,6 +42,10 @@
                 <h3>{{r.unidadVisita}}</h3>
                 <p style="text-wrap: wrap;">{{r.direccion}}</p>
               </ion-label>
+              <ion-button  (click)="visitar(r)" fill="outline" color="success" slot="end">
+                <ion-icon slot="start" name="car"></ion-icon>
+                Visitar
+              </ion-button>
             </ion-item>
           </ion-list>
         </ion-accordion>
