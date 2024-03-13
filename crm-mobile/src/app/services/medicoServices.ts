@@ -15,7 +15,7 @@ export class MedicoServices{
       params: {
         service: "object",
         method: "execute",
-        args: ["vmf.jbp.com.ec", 2, "AtLsV971*", "tt_visitas.medico", "search_read", [], []]
+        args: ["vmf", 2, "AtLsV971*", "tt_visitas.medico", "search_read", [], []]
       }
     };
     return this.http.post<any>(url,obj);
