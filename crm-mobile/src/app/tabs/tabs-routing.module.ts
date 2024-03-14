@@ -108,6 +108,12 @@ const routes: Routes = [
         .then(m => m.VisitaPageRoutingModule)
       },
       {
+        path: 'registrarVisitaDetalle',
+        loadChildren: () => 
+        import('../pages/visitadores/visita/registro-vm/registro-vm-routing.module')
+        .then(m => m.RegistroVMPageRoutingModule)
+      },
+      {
         path: 'ficheros',
         loadChildren: () => 
         import('../pages/visitadores/ficheros/ficheros-routing.module')

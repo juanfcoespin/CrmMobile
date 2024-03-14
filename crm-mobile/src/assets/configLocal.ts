@@ -100,6 +100,10 @@ const conf=[
                 "url": "http://localhost:3000/medico/getByEmailRepresentante"
             },
             {
+                "endPointName": "inventario",
+                "url": "http://localhost:3000/articulo/getInventarioByEmailRepresentante"
+            },
+            {
                 "endPointName": "visitador",
                 "url": "http://localhost:3000/visitador"
             },

@@ -1,0 +1,19 @@
+<ion-content>
+  <ion-item-group *ngIf="currentVisita">
+    <ion-item >
+      <h3>Registrando Visita a {{currentVisita.unidadVisita}}</h3>
+    </ion-item>
+    <ion-item>
+      <ion-textarea [(ngModel)]="currentVisita.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
+    </ion-item>
+    <ion-item-divider>
+      <ion-label>
+        <u>Registro de Entrega de Articulos</u>:
+      </ion-label>
+    </ion-item-divider>
+    <div style="text-align: center;">
+      <ion-button fill="outline" (click)="guardar()">Guardar</ion-button>
+    </div>
+    
+  </ion-item-group>
+</ion-content>

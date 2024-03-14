@@ -4,6 +4,9 @@ import { MedicoServices } from 'src/app/services/medicoServices';
 import { VisitaServices } from 'src/app/services/visitaServices';
 import { BasePage } from '../../basePage';
 import { ActionSheetController, AlertController } from '@ionic/angular';
+import { Router } from '@angular/router';
+import { RepresentanteServices } from 'src/app/services/representanteServices';
+import { HeaderServices } from 'src/app/services/headerServices';
 
 @Component({
   selector: 'app-visita',
@@ -13,18 +16,30 @@ import { ActionSheetController, AlertController } from '@ionic/angular';
 export class VisitaPage extends BasePage implements OnInit {
 
   trayendoUnidades:boolean;
-  unidades:any;
+  porVisitar:any;
+  currentVisita:any;
+  
   constructor(
+    
     ac: AlertController, 
+    private route: Router,
+    public representanteService: RepresentanteServices,
     public actionSheetController: ActionSheetController,
+    public headerService: HeaderServices,
     public visitaService: VisitaServices) {
     super(ac);
+
+    this.headerService.onPageChanged().subscribe(path=>{
+      if(path==='/tabs/registrarVisitaDetalle'){ //cuando se navegue a la página de detalle
+        this.representanteService.setCurrentVisita(this.currentVisita);
+      }
+    });
   }
 
   ngOnInit() {
   }
   getUnidadesPorVisitar(){
-    this.unidades=null;
+    this.porVisitar=null;
     this.trayendoUnidades=true;
     this.visitaService.getUnidadesPorVisitar().subscribe(resp=>{
       this.trayendoUnidades=false;
@@ -33,7 +48,7 @@ export class VisitaPage extends BasePage implements OnInit {
         this.show(resp.error);
       }
       else{
-        this.unidades=resp;
+        this.porVisitar=resp;
         console.log(resp);
       }
     }, error=>{
@@ -45,6 +60,7 @@ export class VisitaPage extends BasePage implements OnInit {
     });
   }
   visitar(ruta){
+    //this.registrarVisita(ruta);
     this.showMenuVisita(ruta);
   }
   abrirMaps(ruta){
@@ -52,8 +68,17 @@ export class VisitaPage extends BasePage implements OnInit {
     window.open(urlMapa, '_blank');      
   }
   registrarVisita(ruta){
-    console.log('registrar visita!!');
-    console.log(ruta);
+    this.currentVisita = {
+      idCiclo: this.porVisitar.cicloActual.id,
+      diaCicloActual: this.porVisitar.cicloActual.diaCicloActual,
+      idUnidad: ruta.idUnidadVisita,
+      unidadVisita: ruta.unidadVisita,
+    };
+    if(ruta.tipo='medico')
+      this.route.navigateByUrl('tabs/registrarVisitaDetalle'); //en la subscripcion de headerServices se inyecta el valor 
+    else
+     console.log('farmacia');
+    
   }
   async showMenuVisita(ruta){
     const actionSheet = await this.actionSheetController.create({

@@ -54,7 +54,7 @@ import { EscogerDocOrigenComponent } from './pages/bodega/EntradaMercancia/escog
 import { ProductInfoComponent } from './components/product-info/product-info.component';
 import { MedicoServices } from './services/medicoServices';
 import { VisitaServices } from './services/visitaServices';
-import { VisitadorServices } from './services/visitadorServices';
+import { RepresentanteServices } from './services/representanteServices';
 
 
 @NgModule({
@@ -117,7 +117,7 @@ import { VisitadorServices } from './services/visitadorServices';
     SocioNegocioServices,
     MedicoServices,
     VisitaServices,
-    VisitadorServices,
+    RepresentanteServices,
   ],
   bootstrap: [AppComponent]
 })
