@@ -104,6 +104,10 @@ const conf=[
                 "url": "http://servicesvmf.jbp.com.ec/medico/getByEmailRepresentante"
             },
             {
+                "endPointName": "inventario",
+                "url": "http://servicesvmf.jbp.com.ec/articulo/getInventarioByEmailRepresentante"
+            },
+            {
                 "endPointName": "visitador",
                 "url": "http://servicesvmf.jbp.com.ec/visitador"
             },

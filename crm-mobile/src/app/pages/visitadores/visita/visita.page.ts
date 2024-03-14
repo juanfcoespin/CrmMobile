@@ -49,7 +49,6 @@ export class VisitaPage extends BasePage implements OnInit {
       }
       else{
         this.porVisitar=resp;
-        console.log(resp);
       }
     }, error=>{
       this.trayendoUnidades=false;
@@ -84,17 +83,20 @@ export class VisitaPage extends BasePage implements OnInit {
     const actionSheet = await this.actionSheetController.create({
       header: 'Menu  Visita',
       cssClass: 'my-custom-class',
-      buttons: [{
-        text: 'Abrir Maps',
-        handler: () => {
-          this.abrirMaps(ruta);
+      buttons: [
+        {
+          text: 'Registrar Visita',
+          handler: () => {
+            this.registrarVisita(ruta);
+          }
+        },
+        {
+          text: 'Abrir Ubicación en Maps',
+          handler: () => {
+            this.abrirMaps(ruta);
+          }
         }
-      }, {
-        text: 'Registrar Visita',
-        handler: () => {
-          this.registrarVisita(ruta);
-        }
-      }]
+      ]
     });
     await actionSheet.present();
   }

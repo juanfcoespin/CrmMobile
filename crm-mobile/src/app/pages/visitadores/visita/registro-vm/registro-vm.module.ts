@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { RegistroVMPageRoutingModule } from './registro-vm-routing.module';
 
 import { RegistroVMPage } from './registro-vm.page';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 
 @NgModule({
   imports: [
@@ -15,6 +16,6 @@ import { RegistroVMPage } from './registro-vm.page';
     IonicModule,
     RegistroVMPageRoutingModule
   ],
-  declarations: [RegistroVMPage]
+  declarations: [RegistroVMPage, SearchComboComponent]
 })
 export class RegistroVMPageModule {}

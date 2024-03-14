@@ -192,7 +192,6 @@ export class CatalogServices{
         let url=ConfigUtils.getUrlFromEndPointName(catalogName);
         if(!url)
             return;
-        console.log(url);
         if(cacheCatalog.requireVendor)
             url+='/'+this.userService.currentUser.IdVendor;
         if(cacheCatalog.requireEmailUser)
@@ -273,7 +272,7 @@ export class CatalogServices{
     getCatalogByName(catalogName){
         var catalog=this.catalogs.find(c=>c.catalogName==catalogName);
         if(catalog)
-            console.log(catalog);
+            //console.log(catalog);
             return catalog.data;
         return null;
     }

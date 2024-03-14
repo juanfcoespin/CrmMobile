@@ -1,11 +1,11 @@
 <table cellpadding="0" cellspacing="0" width="100%">
   <tr *ngIf="showLabel">
-    <td style="padding-top: 10px; padding-left: 10px;">{{label}}:</td>
+    <td style="padding-top: 10px; padding-left: 15px;">{{label}}:</td>
   </tr>
   <tr>
     <td>
-      <ion-searchbar #clientInput #sb *ngIf="this.data.length>0" [value]="selectedItem.name" class="search-combo" [placeholder]="label" animated="true"
-        (ionChange)="search($event);" (ionClear)="cancel($event)"></ion-searchbar>   
+      <ion-searchbar #clientInput #sb *ngIf="this.data.length>0" [value]="selectedItem.name" [placeholder]="label" animated="false"
+        (ionChange)="search($event);" (click)="mostrarTodos()" (ionClear)="cancel($event)"></ion-searchbar>   
     </td>
   </tr>
 </table>

@@ -34,7 +34,7 @@
         <ion-accordion [value]="diaCiclo.dia" *ngFor="let diaCiclo of porVisitar.diasCiclo">
           <ion-item slot="header" color="light" >
             <ion-badge slot="end">{{diaCiclo.rutas.length}}</ion-badge>
-            <ion-label><b>Día Ciclo: {{diaCiclo.dia}}</b></ion-label>
+            <ion-label><b>Día: {{diaCiclo.dia}}</b></ion-label>
           </ion-item>
           <ion-list slot="content" >
             <ion-item *ngFor="let r of diaCiclo.rutas">

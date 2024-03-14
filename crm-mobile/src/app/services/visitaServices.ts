@@ -11,11 +11,11 @@ export class VisitaServices{
   getUnidadesPorVisitar(){
     if(!RepresentanteServices.currentVisitador)
       this.representanteServices.setcurrentVisitador();
-    console.log(RepresentanteServices.currentVisitador);
+    //console.log(RepresentanteServices.currentVisitador);
     if(RepresentanteServices.currentVisitador && RepresentanteServices.currentVisitador.id){
       let url=ConfigUtils.getUrlFromEndPointName('visitador');
       url+='/getVisitasPendientesByIdRepresentante/'+RepresentanteServices.currentVisitador.id;
-      console.log(url);
+      //console.log(url);
       return this.http.get<any>(url);
     }
   }

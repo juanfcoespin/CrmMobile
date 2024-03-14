@@ -42,9 +42,20 @@ export class SearchComboComponent implements OnInit {
     this._selectedItem=item;
     this.dataResp=[];
     this.selectedItemChange.emit(item);
+    //if(item && !item.name)
+    //  this.cancel()
   }
   
   ngOnInit() {}
+  
+  mostrarTodos(){
+    let data =[];
+    if(this.data.length>10)
+      data = this.data.slice(0, 10); //toma los 10 primeros registros para mostrar
+    else
+      data=this.data;
+    this.searchByToken(' ', data);
+  }
   
   search(e){
     if(!this.data)
@@ -53,8 +64,11 @@ export class SearchComboComponent implements OnInit {
     if(this._selectedItem.name)
       return;
     let token = e.detail.value;
+    this.searchByToken(token, this.data);
+  }
+  searchByToken(token, data){
     if(token && token!=''){
-      this.dataResp=this.filter(token);
+      this.dataResp=this.filter(token, data);
       this.dataResp= this.dataResp.sort((a,b)=>{ //sort by name
         if(a.name>b.name)
           return 1;
@@ -65,11 +79,11 @@ export class SearchComboComponent implements OnInit {
   cancel(e){
     this._selectedItem={};
   }
-  filter(token){
+  filter(token, data){
     let ms=[];
     token = token.toLocaleLowerCase();
     const matrixToken = token.split(' ');
-    for (let item of this.data) {
+    for (let item of data) {
       let strInToSearch=item.name;
       
       strInToSearch=strInToSearch.toLocaleLowerCase();

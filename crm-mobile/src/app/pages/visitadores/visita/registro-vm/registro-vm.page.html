@@ -1,19 +1,56 @@
 <ion-content>
+  
   <ion-item-group *ngIf="currentVisita">
     <ion-item >
       <h3>Registrando Visita a {{currentVisita.unidadVisita}}</h3>
     </ion-item>
-    <ion-item>
-      <ion-textarea [(ngModel)]="currentVisita.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
-    </ion-item>
+    
     <ion-item-divider>
       <ion-label>
         <u>Registro de Entrega de Articulos</u>:
       </ion-label>
     </ion-item-divider>
+    <app-search-combo [data]="articulos"
+     [(selectedItem)]="currentArticulo.articulo"
+      label="Articulo"
+      (selectedItemChange)="onArticuloChange($event)"></app-search-combo>
+    <ion-item>
+      <ion-label>Cantidad:</ion-label>
+      <ion-input type="number" [(ngModel)]="currentArticulo.cantidad"></ion-input>
+    </ion-item>
+    <div style="text-align: center;">
+      <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="!editando">Agregar</ion-button>
+      <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="editando">Aceptar</ion-button>
+      <ion-button fill="outline" *ngIf="editando" (click)="cancelar()">Cancelar</ion-button>
+    </div>
+    <div class="tablaResumen" *ngIf="currentVisita.lineas.length>0">
+      <table  align="center">
+        <thead>
+          <th>Articulo</th>
+          <th>Cant</th>
+        </thead>
+        <tbody>
+          <tr *ngFor="let l of currentVisita.lineas">
+            <td>{{l.articulo.name}}</td>
+            <td>{{l.cantidad}}</td>
+            <td>
+              <div *ngIf="!documentoGuardado">
+                <ion-icon name="create" style="color: green; zoom:2.0;" (click)="edit(l)"></ion-icon>
+              </div>
+              <div *ngIf="!documentoGuardado">
+                <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deseaBorrar(l)"></ion-icon>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ion-item>
+      <ion-label position="floating">Comentario:</ion-label>
+      <ion-textarea [(ngModel)]="currentVisita.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
+    </ion-item>
     <div style="text-align: center;">
       <ion-button fill="outline" (click)="guardar()">Guardar</ion-button>
     </div>
-    
   </ion-item-group>
 </ion-content>

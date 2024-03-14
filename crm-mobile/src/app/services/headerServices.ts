@@ -84,6 +84,9 @@ export class HeaderServices{
             title="Visitas";
             subTitle="Médicos y Farmacias";
             break;
+          case '/tabs/registrarVisitaDetalle':
+            title="Registro Visita";
+            break;
         }
         this.pageChange.next(pageUrl);
         let ms= {titulo: title, subtitulo: subTitle};
