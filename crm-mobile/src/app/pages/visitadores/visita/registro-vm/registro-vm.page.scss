@@ -1,28 +1,14 @@
-.tablaResumen{
-    padding:20px;
-}
-.tablaResumen table{
-    padding-top: 20px;
+.orderItem{
     font-size: 12px;
-    border-bottom: solid 1px rgb(204, 200, 200);
-    border-right: solid 1px rgb(204, 200, 200);
+    text-align: center;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-weight: lighter;
 }
-.tablaResumen thead{
-    font-size: 10px;
-    border-top: solid 1px rgb(204, 200, 200);
+.orderItemHeader{
+    font-size: 14px;
+    text-align: center;
 }
-.tablaResumen tr{
-    font-size: 10px;
-    border-top: solid 1px rgb(204, 200, 200);
-}
-
-.tablaResumen th{
-    padding-left: 5px;
-    padding-right: 5px;
-    border-left: solid 1px rgb(204, 200, 200);
-}
-.tablaResumen td{
-    padding-left: 5px;
-    padding-right: 5px;
-    border-left: solid 1px rgb(204, 200, 200);
+.productName{
+    font-size: 14px;
 }

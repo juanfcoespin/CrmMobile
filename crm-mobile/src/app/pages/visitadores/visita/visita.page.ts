@@ -72,6 +72,7 @@ export class VisitaPage extends BasePage implements OnInit {
       diaCicloActual: this.porVisitar.cicloActual.diaCicloActual,
       idUnidad: ruta.idUnidadVisita,
       unidadVisita: ruta.unidadVisita,
+      tipoUnidad: ruta.tipo,
     };
     if(ruta.tipo='medico')
       this.route.navigateByUrl('tabs/registrarVisitaDetalle'); //en la subscripcion de headerServices se inyecta el valor 

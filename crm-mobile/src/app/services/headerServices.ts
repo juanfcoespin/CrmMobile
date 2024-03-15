@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Subject, Observable } from 'rxjs';
 import { BodegaServices } from './bodegaServices';
+import { RepresentanteServices } from './representanteServices';
 
 @Injectable()
 export class HeaderServices{
     private pageChange: Subject<string>=new Subject<string>();
-
-    constructor(){
-    }
+    
+    constructor(){}
+    
     getPageTitle(pageUrl){
       let title="JB - Mobile";
       let subTitle='';

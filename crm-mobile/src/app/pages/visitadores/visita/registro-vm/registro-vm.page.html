@@ -1,56 +1,110 @@
 <ion-content>
-  
   <ion-item-group *ngIf="currentVisita">
-    <ion-item >
-      <h3>Registrando Visita a {{currentVisita.unidadVisita}}</h3>
-    </ion-item>
+    <!-- Detalle de la unidad visitada-->
+    <ion-accordion-group>
+      <ion-accordion>
+        <ion-item slot="header" color="light">
+          <b>Unidad: {{currentVisita.unidadVisita}}</b>
+        </ion-item>
+        <ion-list slot="content" >
+          <ion-item style="font-size: 14px;">
+            <b>Fecha Nacimiento:&nbsp;</b>02Jun1980
+          </ion-item>
+          <ion-item style="font-size: 14px;">
+            <b>Especialidad:&nbsp;</b>{{detalleUnidad.especialidad}}
+          </ion-item>
+          <ion-item style="font-size: 14px;">
+            <b>Celular:&nbsp;</b>{{detalleUnidad.celular}}
+          </ion-item>
+          <ion-item style="font-size: 14px;">
+            <b>Teléfono Consultorio:&nbsp;</b>{{detalleUnidad.telefono_consultorio}}
+          </ion-item>
+          <ion-item style="font-size: 14px;">
+            <b>Email:&nbsp;</b>{{detalleUnidad.email}}
+          </ion-item>
+          <ion-item style="font-size: 14px;">
+            <b>Horario de Atención:&nbsp;</b>{{detalleUnidad.horario_atencion}}
+          </ion-item>
+          <ion-item style="font-size: 14px;">
+            <b>Cédula:&nbsp;</b>{{detalleUnidad.cedula}}
+          </ion-item>
+          
+        </ion-list>
+      </ion-accordion>
+    </ion-accordion-group>
+    <!-- Agregar nuevo artículo -->
+    <div *ngIf="currentVisita.lineas.length==0 || agregando || editando">
+      <app-search-combo [data]="articulos"
+      [(selectedItem)]="currentArticulo.articulo"
+       label="Articulo"
+       (selectedItemChange)="onArticuloChange($event)"></app-search-combo>
+     <ion-item>
+       <ion-label>Cantidad:</ion-label>
+       <ion-input type="number" [(ngModel)]="currentArticulo.cantidad"></ion-input>
+     </ion-item>
+     <div style="text-align: center;">
+       <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="!editando">Agregar</ion-button>
+       <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="editando">Aceptar</ion-button>
+       <ion-button fill="outline" *ngIf="editando" (click)="cancelar()">Cancelar</ion-button>
+     </div>
+    </div>
+    <!-- Detalle Articulos Entregados -->
+    <ion-item-group *ngIf="currentVisita.lineas.length>0 && !editando && !agregando">
+      <ion-item-divider>
+        <ion-label>Detalle Articulos</ion-label>
+      </ion-item-divider>
+      <ion-item-sliding #slidingItem *ngFor="let l of currentVisita.lineas">
+        <ion-item>
+          <div style="width: 100%;">
+            <table width="100%">
+              <tr>
+                <td width="80%" class="productName">{{l.articulo.name}}</td>
+                <td valign="top">
+                  <table>
+                    <tr>
+                      <td class="orderItemHeader">Cantidad:</td>
+                    </tr>
+                    <tr>
+                      <td class="orderItem" >
+                        {{l.cantidad}}
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </ion-item>
+        <ion-item-options *ngIf="!viewingOrder">
+          <ion-item-option (click)="edit(l)">
+            Editar
+          </ion-item-option>
+          <ion-item-option style="background-color: red;" (click)="deseaBorrar(l)">
+            Borrar
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-item-group>
+    <!-- Agregar Otro -->
+    <div style="text-align: center;">
+      <ion-button *ngIf="currentVisita.lineas.length>0 && !agregando && !editando"
+        fill="outline" (click)="agregar()">Agregar Otro</ion-button>
+    </div>
     
-    <ion-item-divider>
-      <ion-label>
-        <u>Registro de Entrega de Articulos</u>:
-      </ion-label>
-    </ion-item-divider>
-    <app-search-combo [data]="articulos"
-     [(selectedItem)]="currentArticulo.articulo"
-      label="Articulo"
-      (selectedItemChange)="onArticuloChange($event)"></app-search-combo>
-    <ion-item>
-      <ion-label>Cantidad:</ion-label>
-      <ion-input type="number" [(ngModel)]="currentArticulo.cantidad"></ion-input>
-    </ion-item>
-    <div style="text-align: center;">
-      <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="!editando">Agregar</ion-button>
-      <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="editando">Aceptar</ion-button>
-      <ion-button fill="outline" *ngIf="editando" (click)="cancelar()">Cancelar</ion-button>
-    </div>
-    <div class="tablaResumen" *ngIf="currentVisita.lineas.length>0">
-      <table  align="center">
-        <thead>
-          <th>Articulo</th>
-          <th>Cant</th>
-        </thead>
-        <tbody>
-          <tr *ngFor="let l of currentVisita.lineas">
-            <td>{{l.articulo.name}}</td>
-            <td>{{l.cantidad}}</td>
-            <td>
-              <div *ngIf="!documentoGuardado">
-                <ion-icon name="create" style="color: green; zoom:2.0;" (click)="edit(l)"></ion-icon>
-              </div>
-              <div *ngIf="!documentoGuardado">
-                <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deseaBorrar(l)"></ion-icon>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <ion-item>
-      <ion-label position="floating">Comentario:</ion-label>
-      <ion-textarea [(ngModel)]="currentVisita.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
-    </ion-item>
-    <div style="text-align: center;">
-      <ion-button fill="outline" (click)="guardar()">Guardar</ion-button>
+    <!-- Comentarios y guardar -->
+    <div *ngIf="currentVisita.lineas.length>0 && !editando && !agregando">
+      <ion-item-divider>
+        <ion-label>
+          Comentarios
+        </ion-label>
+      </ion-item-divider>
+      <ion-item>
+        <ion-label position="floating">Comentario:</ion-label>
+        <ion-textarea [(ngModel)]="currentVisita.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
+      </ion-item>
+      <div style="text-align: center;">
+        <ion-button (click)="guardar()">Guardar</ion-button>
+      </div>
     </div>
   </ion-item-group>
 </ion-content>

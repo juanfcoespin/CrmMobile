@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AlertController } from '@ionic/angular';
+import { ActionSheetController, AlertController } from '@ionic/angular';
 import { BasePage } from 'src/app/pages/basePage';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { RepresentanteServices } from 'src/app/services/representanteServices';
@@ -18,7 +18,10 @@ export class RegistroVMPage extends BasePage implements OnInit {
   inventario:any[];
   articulos: any[]=[];
   editando:boolean;
+  agregando:boolean;
+  detalleUnidad:any;
   constructor(ac: AlertController, 
+    public actionSheetController: ActionSheetController,
     public representanteService: RepresentanteServices,
     public catalogService:CatalogServices ) {
     super(ac);
@@ -26,6 +29,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.currentVisita=me;
       this.currentVisita.lineas=[];
       this.currentArticulo={};
+      this.setDetalleUnidad();
     });
   }
 
@@ -33,6 +37,14 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.inventario = this.catalogService.getCatalogByName('inventario');
     this.extraerArticulosDeInventario();
     //console.log(this.inventario);
+  }
+  setDetalleUnidad(){
+    console.log(this.currentVisita);
+    if(this.currentVisita.tipoUnidad='medico'){
+      const medicos = this.catalogService.getCatalogByName('medicos');
+      this.detalleUnidad=medicos.find(m=>m.id==this.currentVisita.idUnidad);
+      console.log(this.detalleUnidad);
+    }
   }
   extraerArticulosDeInventario(){
     if(this.inventario && this.inventario.length>0){
@@ -45,13 +57,18 @@ export class RegistroVMPage extends BasePage implements OnInit {
       });
     };
   }
+  agregar(){//solo para el efecto visual... se agrega en guardar artículo
+    this.agregando=true;
+  }
   guardarArticulo(){
     if(!this.articuloValido())
       return;
     let linea = ObjectUtils.getObjectCopy(this.currentArticulo);
     if(!linea.id){ //inserción
-      linea.id=StringUtils.getUnicKey();
-      this.currentVisita.lineas.push(linea);
+      if(!this.existeArticulo()){
+        linea.id=StringUtils.getUnicKey();
+        this.currentVisita.lineas.push(linea);
+      }
     }else{//actualizacion
       var index=this.currentVisita.lineas.findIndex(l=>l.id==linea.id);
       this.currentVisita.lineas[index]=linea;
@@ -59,13 +76,16 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.cancelar();
   }
   onArticuloChange(e){
-    this.editando=true;
+    if(this.currentArticulo && this.currentArticulo.articulo && this.currentArticulo.articulo.name){
+      this.editando=true;
+    }
   }
   cancelar(){
     this.currentArticulo={};
     this.currentArticulo.articulo={};
     this.currentArticulo.articulo.name=null;
     this.editando=false;
+    this.agregando=false;
   }
   articuloValido(){
     if(!this.currentArticulo.articulo){
@@ -81,18 +101,14 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.show('La cantidad registrada es superior al stock existente de '+stock+' Und.!!');
       return false;
     } 
-    if(this.existeArticulo()){
-      this.show('Ya está registrado el artículo. Si desea puede modificar la cantidad registrada!!');
-      return false;
-    }
     return true;
   }
   existeArticulo(){
-    if(this.editando)
-      return false;
     for(let l of this.currentVisita.lineas){
-      if(this.currentArticulo.articulo.id === l.articulo.id)
+      if(this.currentArticulo.articulo.id === l.articulo.id){
+        this.show('Ya está registrado este artículo. Si desea puede modificar la cantidad registrada!!');
         return true;
+      }
     }
     return false;
   }
@@ -101,7 +117,33 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.editando=true;
   }
   deseaBorrar(linea){
-
+    this.opcionesBorrar(linea);
+  }
+  async opcionesBorrar(linea) {
+    if(!linea)
+      return;
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Esta Seguro de borrar?',
+      cssClass: 'my-custom-class',
+      buttons: [{
+        text: 'Borrar',
+        role: 'destructive',
+        icon: 'trash',
+        handler: () => {
+          this.borrar(linea);
+        }
+      }, {
+        text: 'Cancel',
+        icon: 'close',
+        role: 'cancel',
+        handler: () => {}
+      }]
+    });
+    await actionSheet.present();
+  }
+  borrar(linea){
+    const index = this.currentVisita.lineas.findIndex(l=>l.id==linea.id);
+    this.currentVisita.lineas.splice(index,1);
   }
   guardar(){
     console.log(this.currentVisita);
