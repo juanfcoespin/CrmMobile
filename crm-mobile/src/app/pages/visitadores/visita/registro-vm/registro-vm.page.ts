@@ -146,6 +146,9 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.currentVisita.lineas.splice(index,1);
   }
   guardar(){
+    if(!this.currentVisita.id)
+      this.currentVisita.id = StringUtils.getUnicKey();
+    
     console.log(this.currentVisita);
   }
 

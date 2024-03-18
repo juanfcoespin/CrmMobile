@@ -36,7 +36,7 @@
     <div *ngIf="currentVisita.lineas.length==0 || agregando || editando">
       <app-search-combo [data]="articulos"
       [(selectedItem)]="currentArticulo.articulo"
-       label="Articulo"
+       label="Artículo"
        (selectedItemChange)="onArticuloChange($event)"></app-search-combo>
      <ion-item>
        <ion-label>Cantidad:</ion-label>
@@ -51,7 +51,7 @@
     <!-- Detalle Articulos Entregados -->
     <ion-item-group *ngIf="currentVisita.lineas.length>0 && !editando && !agregando">
       <ion-item-divider>
-        <ion-label>Detalle Articulos</ion-label>
+        <ion-label>Detalle Artículos</ion-label>
       </ion-item-divider>
       <ion-item-sliding #slidingItem *ngFor="let l of currentVisita.lineas">
         <ion-item>
@@ -95,16 +95,17 @@
     <div *ngIf="currentVisita.lineas.length>0 && !editando && !agregando">
       <ion-item-divider>
         <ion-label>
-          Comentarios
+          Resumen Visita
         </ion-label>
       </ion-item-divider>
       <ion-item>
-        <ion-label position="floating">Comentario:</ion-label>
+        <ion-label position="floating">Comentario / Compromiso:</ion-label>
         <ion-textarea [(ngModel)]="currentVisita.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
       </ion-item>
       <div style="text-align: center;">
         <ion-button (click)="guardar()">Guardar</ion-button>
       </div>
+      
     </div>
   </ion-item-group>
 </ion-content>
