@@ -157,7 +157,17 @@ export class RegistroVMPage extends BasePage implements OnInit {
       if(me && me.error)
         this.show(me.error);
       console.log(me);
+      if(me && me.id){
+        this.show("Se ha Guardado la visita exitosamente!!")
+        this.encerarPantalla();
+      }
+        
     });
+  }
+  encerarPantalla(){
+    this.currentVisita={};
+    this.currentVisita.lineas=[];
+    this.currentArticulo={};
   }
 
 }
