@@ -3,6 +3,7 @@ import { ActionSheetController, AlertController } from '@ionic/angular';
 import { BasePage } from 'src/app/pages/basePage';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { RepresentanteServices } from 'src/app/services/representanteServices';
+import { VisitaServices } from 'src/app/services/visitaServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 
@@ -23,9 +24,11 @@ export class RegistroVMPage extends BasePage implements OnInit {
   constructor(ac: AlertController, 
     public actionSheetController: ActionSheetController,
     public representanteService: RepresentanteServices,
-    public catalogService:CatalogServices ) {
+    public catalogService:CatalogServices,
+    public visitaService:VisitaServices ) {
     super(ac);
     this.representanteService.onCurrentVisitaSet().subscribe(me=>{
+      console.log(me);
       this.currentVisita=me;
       this.currentVisita.lineas=[];
       this.currentArticulo={};
@@ -150,6 +153,11 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.currentVisita.id = StringUtils.getUnicKey();
     
     console.log(this.currentVisita);
+    this.visitaService.saveVisita(this.currentVisita).subscribe(me=>{
+      if(me && me.error)
+        this.show(me.error);
+      console.log(me);
+    });
   }
 
 }

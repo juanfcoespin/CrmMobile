@@ -67,8 +67,10 @@ export class VisitaPage extends BasePage implements OnInit {
     window.open(urlMapa, '_blank');      
   }
   registrarVisita(ruta){
+    console.log(ruta);
     this.currentVisita = {
       idCiclo: this.porVisitar.cicloActual.id,
+      //idRuta: ruta.idRuta, //no se manda porque no necesariamente se cumple la ruta con los ficheros planificados
       diaCicloActual: this.porVisitar.cicloActual.diaCicloActual,
       idUnidad: ruta.idUnidadVisita,
       unidadVisita: ruta.unidadVisita,

@@ -19,6 +19,12 @@ export class VisitaServices{
       return this.http.get<any>(url);
     }
   }
+  saveVisita(visita){
+    let url=ConfigUtils.getUrlFromEndPointName('visitador');
+    url+='/saveVisita';
+      //console.log(url);
+      return this.http.post<any>(url,visita);
+  }
 }
 
 
