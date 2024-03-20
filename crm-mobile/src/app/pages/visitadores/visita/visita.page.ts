@@ -62,12 +62,41 @@ export class VisitaPage extends BasePage implements OnInit {
     //this.registrarVisita(ruta);
     this.showMenuVisita(ruta);
   }
+  async showMenuVisita(ruta){
+    let menus=[{
+      text: 'Registrar Visita',
+      handler: () => {
+        this.registrarVisita(ruta);
+      }
+    },
+    {
+      text: 'Abrir Ubicación en Maps',
+      handler: () => {
+        this.abrirMaps(ruta);
+      }
+    }];
+    if(ruta.tipo=='farmacia'){
+      menus.push({
+        text: 'Hacer Pedido',
+        handler: () => {
+          this.hacerPedido(ruta);
+        }
+      });
+    }
+    let actionSheet = await this.actionSheetController.create({
+      header: 'Menu  Visita',
+      cssClass: 'my-custom-class',
+      buttons: menus,
+    });
+    await actionSheet.present();
+  }
   abrirMaps(ruta){
     const urlMapa='https://www.google.com/maps?q='+ruta.latitud+','+ruta.longitud;
     window.open(urlMapa, '_blank');      
   }
   registrarVisita(ruta){
     console.log(ruta);
+    console.log(ruta.tipo);
     this.currentVisita = {
       idRepresentante: RepresentanteServices.currentVisitador.id,
       idCiclo: this.porVisitar.cicloActual.id,
@@ -77,31 +106,12 @@ export class VisitaPage extends BasePage implements OnInit {
       unidadVisita: ruta.unidadVisita,
       tipoUnidad: ruta.tipo,
     };
-    if(ruta.tipo='medico')
-      this.route.navigateByUrl('tabs/registrarVisitaDetalle'); //en la subscripcion de headerServices se inyecta el valor 
-    else
-     console.log('farmacia');
-    
+    console.log(this.currentVisita);
+    console.log(this.currentVisita.tipoUnidad);
+    this.route.navigateByUrl('tabs/registrarVisitaDetalle'); //en la subscripcion de headerServices se inyecta el valor 
   }
-  async showMenuVisita(ruta){
-    const actionSheet = await this.actionSheetController.create({
-      header: 'Menu  Visita',
-      cssClass: 'my-custom-class',
-      buttons: [
-        {
-          text: 'Registrar Visita',
-          handler: () => {
-            this.registrarVisita(ruta);
-          }
-        },
-        {
-          text: 'Abrir Ubicación en Maps',
-          handler: () => {
-            this.abrirMaps(ruta);
-          }
-        }
-      ]
-    });
-    await actionSheet.present();
+  
+  hacerPedido(ruta){
+    console.log('hacer pedido');
   }
 }

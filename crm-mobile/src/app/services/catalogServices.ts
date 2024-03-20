@@ -24,6 +24,7 @@ export class CatalogServices{
         {name: "ProveedoresEM", catalogName: 'catalogProveedoresEM', data:null, date: null, requireVendor:false, ver:false},
         {name: "Información del Visitador", catalogName: 'infoVisitador', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Médicos", catalogName: 'medicos', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
+        {name: "Farmacias", catalogName: 'farmacias', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Inventario", catalogName: 'inventario', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
       ];
     online: boolean=false;
@@ -129,6 +130,7 @@ export class CatalogServices{
         if(this.userService.currentUser.ModulosAcceso.VisitadoresMedicosFarmacias){
             if(catalogName=="infoVisitador"
                ||catalogName=="medicos"
+               ||catalogName=="farmacias"
                ||catalogName=="inventario")
                 return true;
         }

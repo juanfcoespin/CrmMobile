@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { ActionSheetController, AlertController } from '@ionic/angular';
 import { BasePage } from 'src/app/pages/basePage';
 import { CatalogServices } from 'src/app/services/catalogServices';
@@ -22,6 +23,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
   agregando:boolean;
   detalleUnidad:any;
   constructor(ac: AlertController, 
+    private route: Router,
     public actionSheetController: ActionSheetController,
     public representanteService: RepresentanteServices,
     public catalogService:CatalogServices,
@@ -43,9 +45,14 @@ export class RegistroVMPage extends BasePage implements OnInit {
   }
   setDetalleUnidad(){
     console.log(this.currentVisita);
-    if(this.currentVisita.tipoUnidad='medico'){
+    if(this.currentVisita.tipoUnidad=='medico'){
       const medicos = this.catalogService.getCatalogByName('medicos');
       this.detalleUnidad=medicos.find(m=>m.id==this.currentVisita.idUnidad);
+      console.log(this.detalleUnidad);
+    }
+    if(this.currentVisita.tipoUnidad=='farmacia'){
+      const farmacias = this.catalogService.getCatalogByName('farmacias');
+      this.detalleUnidad=farmacias.find(m=>m.id==this.currentVisita.idUnidad);
       console.log(this.detalleUnidad);
     }
   }
@@ -160,6 +167,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
       if(me && me.id){
         this.show("Se ha Guardado la visita exitosamente!!")
         this.encerarPantalla();
+        this.route.navigateByUrl('tabs/registrarVisita'); //en la subscripcion de headerServices se inyecta el valor 
       }
         
     });
