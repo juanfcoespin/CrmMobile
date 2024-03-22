@@ -114,6 +114,12 @@ const routes: Routes = [
         .then(m => m.RegistroVMPageRoutingModule)
       },
       {
+        path: 'pedido',
+        loadChildren: () => 
+        import('../pages/visitadores/pedido/pedido-routing.module')
+        .then(m => m.PedidoPageRoutingModule)
+      },
+      {
         path: 'ficheros',
         loadChildren: () => 
         import('../pages/visitadores/ficheros/ficheros-routing.module')

@@ -126,7 +126,11 @@ const routes: Routes = [
   {
     path: 'registro-vm',
     loadChildren: () => import('./pages/visitadores/visita/registro-vm/registro-vm.module').then( m => m.RegistroVMPageModule)
+  },  {
+    path: 'pedido',
+    loadChildren: () => import('./pages/visitadores/pedido/pedido.module').then( m => m.PedidoPageModule)
   }
+
 
 
 

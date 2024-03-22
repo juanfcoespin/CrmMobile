@@ -55,6 +55,7 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega o hacer muestreos de control de calidad', icon:'move-outline', visible: verBodega || verControlCalidad},
       {name: 'Picking Producción', description: 'Picking de Materia Prima y material de empaque para producción', icon:'cart', visible: verBodega},
       {name: 'Registrar Visita', description: 'Registrar la visita a médicos o farmacias', icon:'briefcase', visible: verVisitadores},
+      {name: 'Pedidos', description: 'Registro de pedidos de distribuidores de farmacias', icon:'cart', visible: verVisitadores},
       {name: 'Ficheros', description: 'Actualizar información de médicos y farmacias', icon:'pricetags', visible: verVisitadores}
     ]
   }
@@ -109,6 +110,9 @@ export class HomePage extends BasePage implements OnInit {
           break;
       case 'Registrar Visita':
         path='tabs/registrarVisita';
+        break;
+      case 'Pedidos':
+        path='tabs/pedido';
         break;
       case 'Ficheros':
         path='tabs/ficheros';
