@@ -104,25 +104,25 @@ const routes: Routes = [
       {
         path: 'registrarVisita',
         loadChildren: () => 
-        import('../pages/visitadores/visita/visita-routing.module')
+        import('../pages/vmf/visita/visita-routing.module')
         .then(m => m.VisitaPageRoutingModule)
       },
       {
         path: 'registrarVisitaDetalle',
         loadChildren: () => 
-        import('../pages/visitadores/visita/registro-vm/registro-vm-routing.module')
+        import('../pages/vmf/visita/registro-vm/registro-vm-routing.module')
         .then(m => m.RegistroVMPageRoutingModule)
       },
       {
         path: 'pedido',
         loadChildren: () => 
-        import('../pages/visitadores/pedido/pedido-routing.module')
+        import('../pages/vmf/pedido/pedido-routing.module')
         .then(m => m.PedidoPageRoutingModule)
       },
       {
         path: 'ficheros',
         loadChildren: () => 
-        import('../pages/visitadores/ficheros/ficheros-routing.module')
+        import('../pages/vmf/ficheros/ficheros-routing.module')
         .then(m => m.FicherosPageRoutingModule)
       },
       {

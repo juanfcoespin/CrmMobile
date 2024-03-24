@@ -1,0 +1,8 @@
+<ion-content>
+  <app-search-combo [data]="distribuidores"
+  [(selectedItem)]="current.distribuidor"
+   label="Distribuidor"></app-search-combo>
+  <div style="text-align: center;">
+    <ion-button (click)="guardar()">Guardar</ion-button>
+  </div>
+</ion-content>

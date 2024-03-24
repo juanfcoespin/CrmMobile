@@ -111,6 +111,10 @@ const conf=[
                 "endPointName": "visitador",
                 "url": "http://localhost:3000/visitador"
             },
+            {
+                "endPointName": "distribuidores",
+                "url": "http://localhost:3000/distribuidor/getall"
+            },
         ]
     },
     {
