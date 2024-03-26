@@ -27,6 +27,8 @@ export class CatalogServices{
         {name: "Farmacias", catalogName: 'farmacias', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Inventario", catalogName: 'inventario', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Distribuidores", catalogName: 'distribuidores', data:null, date: null, requireVendor:false, ver:false},
+        {name: "Artículos Venta", catalogName: 'articulosVenta', data:null, date: null, requireVendor:false, ver:false},
+        
       ];
     online: boolean=false;
     //syncOrders
@@ -133,8 +135,9 @@ export class CatalogServices{
                ||catalogName=="medicos"
                ||catalogName=="farmacias"
                ||catalogName=="inventario"
-               ||catalogName=="distribuidores")
-               
+               ||catalogName=="distribuidores"
+               ||catalogName=="articulosVenta"
+               )
                 return true;
         }
         return false;

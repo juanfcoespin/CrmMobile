@@ -1,8 +1,130 @@
 <ion-content>
-  <app-search-combo [data]="distribuidores"
-  [(selectedItem)]="current.distribuidor"
-   label="Distribuidor"></app-search-combo>
+  <div *ngIf="!editando">
+    <app-search-combo [data]="distribuidores"
+    [(selectedItem)]="current.distribuidor"
+    label="Distribuidor"></app-search-combo>
+  <app-search-combo [data]="farmacias"
+    [(selectedItem)]="current.farmacia"
+    label="Farmacia"></app-search-combo>
+  <app-date label="Fecha Pedido" [(dateValue)]="current.fechaPedido"></app-date>
+  <ion-item>
+    <ion-label>Correo Adicional:</ion-label>
+    <ion-input [(ngModel)]="current.correoAdicional"></ion-input>
+  </ion-item>
+  
+  <!-- Lineas del pedido -->
+  <ion-item-group >
+    <ion-item-divider>
+      <ion-label>Detalle Productos</ion-label>
+    </ion-item-divider>
+    <div *ngIf="current.lineas && current.lineas.length>0">
+      <ion-item-sliding #slidingItem *ngFor="let l of current.lineas">
+        <ion-item>
+          <div style="width: 100%;">
+            <table width="100%">
+              <tr>
+                <td width="80%" class="productName">{{l.articulo.name}}</td>
+                <td valign="top">
+                  <table>
+                    <tr>
+                      <td class="orderItemHeader">Cantidad:</td>
+                    </tr>
+                    <tr>
+                      <td class="orderItem" >
+                        {{l.cantidad}} <span *ngIf="l.bonificacion">+ {{l.bonificacion}}</span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td valign="top">
+                  <table>
+                    <tr>
+                      <td class="orderItemHeader">PVF:</td>
+                    </tr>
+                    <tr>
+                      <td class="orderItem" >
+                        {{l.articulo.precio}}
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td valign="top">
+                  <table>
+                    <tr>
+                      <td class="orderItemHeader">Subtotal:</td>
+                    </tr>
+                    <tr>
+                      <td class="orderItem" >
+                        {{l.subtotal.toFixed(2)}}
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </ion-item>
+        <ion-item-options *ngIf="!viewingOrder">
+          <ion-item-option (click)="edit(l)">
+            Editar
+          </ion-item-option>
+          <ion-item-option style="background-color: red;" (click)="deseaBorrar(l)">
+            Borrar
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </div>
+    <div style="text-align: center;">
+      <ion-button *ngIf="!editando"
+        fill="outline" (click)="agregar()">Agregar</ion-button>
+    </div>
+  </ion-item-group>
+  <ion-item-divider>
+    <ion-label>
+      Observaciones o Comentarios
+    </ion-label>
+  </ion-item-divider>
+  <ion-item>
+    <ion-textarea [(ngModel)]="current.observaciones" placeholder="Observaciones"></ion-textarea>
+  </ion-item>
   <div style="text-align: center;">
     <ion-button (click)="guardar()">Guardar</ion-button>
   </div>
+  </div>
+
+  <!-- Agregar Otro -->
+  <div *ngIf="editando">
+    <app-search-combo [data]="articulos"
+      [(selectedItem)]="currentLinea.articulo"
+      label="Producto"></app-search-combo>
+      <ion-item *ngIf="currentLinea.articulo">
+        <ion-label>PVF: {{currentLinea.articulo.precio}} USD</ion-label>
+      </ion-item>
+      <ion-item>
+       <ion-label>Cantidad:</ion-label>
+       <ion-input type="number" [(ngModel)]="currentLinea.cantidad" (ionChange)="setSubtotal()"></ion-input>
+     </ion-item>
+     <ion-item>
+      <ion-label>Bonificación:</ion-label>
+      <ion-input type="number" [(ngModel)]="currentLinea.bonificacion" (ionChange)="setSubtotal()"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>% Descuento:</ion-label>
+      <ion-input type="number" [(ngModel)]="currentLinea.porcentajeDescuento" (ionChange)="setSubtotal()"></ion-input>
+    </ion-item>
+    <ion-item *ngIf="currentLinea.subtotal">
+      <ion-label>Subtotal: {{currentLinea.subtotal.toFixed(2)}} USD</ion-label>
+    </ion-item>
+    <ion-item *ngIf="currentLinea.descuentos">
+      <ion-label>Descuentos: {{currentLinea.descuentos.toFixed(2)}} USD</ion-label>
+    </ion-item>
+    <ion-item *ngIf="currentLinea.subtotalMenosDescuentos">
+      <ion-label>Subtotal-Descuentos: {{currentLinea.subtotalMenosDescuentos.toFixed(2)}} USD</ion-label>
+    </ion-item>
+     <div style="text-align: center;">
+       <ion-button fill="outline" (click)="guardarArticulo()">Aceptar</ion-button>
+       <ion-button fill="outline" (click)="cancelar()">Cancelar</ion-button>
+     </div>
+  </div>
+  
 </ion-content>

@@ -8,6 +8,7 @@ import { PedidoPageRoutingModule } from './pedido-routing.module';
 
 import { PedidoPage } from './pedido.page';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
+import { DateComponent } from 'src/app/components/date/date.component';
 
 @NgModule({
   imports: [
@@ -16,6 +17,6 @@ import { SearchComboComponent } from 'src/app/components/search-combo/search-com
     IonicModule,
     PedidoPageRoutingModule
   ],
-  declarations: [PedidoPage, SearchComboComponent]
+  declarations: [PedidoPage, SearchComboComponent, DateComponent]
 })
 export class PedidoPageModule {}

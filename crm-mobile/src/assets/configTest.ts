@@ -100,6 +100,10 @@ const conf=[
                 "url": "http://servicesvmf.jbp.com.ec/visitador/getByMail"
             },
             {
+                "endPointName": "visitador",
+                "url": "http://servicesvmf.jbp.com.ec/visitador"
+            },
+            {
                 "endPointName": "medicos",
                 "url": "http://servicesvmf.jbp.com.ec/medico/getByEmailRepresentante"
             },
@@ -112,8 +116,12 @@ const conf=[
                 "url": "http://servicesvmf.jbp.com.ec/articulo/getInventarioByEmailRepresentante"
             },
             {
-                "endPointName": "visitador",
-                "url": "http://servicesvmf.jbp.com.ec/visitador"
+                "endPointName": "articulosVenta",
+                "url": "http://servicesvmf.jbp.com.ec/articulo/getArticulosVenta"
+            },
+            {
+                "endPointName": "distribuidores",
+                "url": "http://servicesvmf.jbp.com.ec/distribuidor/getall"
             },
         ]
     },
