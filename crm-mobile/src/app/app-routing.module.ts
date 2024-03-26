@@ -117,18 +117,19 @@ const routes: Routes = [
   },
   {
     path: 'visita',
-    loadChildren: () => import('./pages/visitadores/visita/visita.module').then( m => m.VisitaPageModule)
+    loadChildren: () => import('./pages/vmf/visita/visita.module').then( m => m.VisitaPageModule)
   },
   {
     path: 'ficheros',
-    loadChildren: () => import('./pages/visitadores/ficheros/ficheros.module').then( m => m.FicherosPageModule)
+    loadChildren: () => import('./pages/vmf/ficheros/ficheros.module').then( m => m.FicherosPageModule)
   },
   {
     path: 'registro-vm',
-    loadChildren: () => import('./pages/visitadores/visita/registro-vm/registro-vm.module').then( m => m.RegistroVMPageModule)
-  },  {
+    loadChildren: () => import('./pages/vmf/visita/registro-vm/registro-vm.module').then( m => m.RegistroVMPageModule)
+  },
+  {
     path: 'pedido',
-    loadChildren: () => import('./pages/visitadores/pedido/pedido.module').then( m => m.PedidoPageModule)
+    loadChildren: () => import('./pages/vmf/pedido/pedido.module').then( m => m.PedidoPageModule)
   }
 
 
