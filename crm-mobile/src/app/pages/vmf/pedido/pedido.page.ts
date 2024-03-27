@@ -49,11 +49,13 @@ export class PedidoPage extends BasePage implements OnInit {
   setSubtotal(){
     //toFixed(2);
     this.currentLinea.subtotal=this.currentLinea.cantidad*this.currentLinea.articulo.precio;;
+    this.currentLinea.descuentos=0;
+    this.currentLinea.subtotalMenosDescuentos=0;
     if(this.currentLinea.porcentajeDescuento)
       this.currentLinea.descuentos = this.currentLinea.subtotal * this.currentLinea.porcentajeDescuento/100
     if(this.currentLinea.bonificacion){
       const descuentoBon = this.currentLinea.bonificacion*this.currentLinea.articulo.precio;
-      if(this.currentLinea.descuentos)
+      if(this.currentLinea.descuentos>0)
         this.currentLinea.descuentos+=descuentoBon;
       else
         this.currentLinea.descuentos=descuentoBon;
@@ -61,8 +63,6 @@ export class PedidoPage extends BasePage implements OnInit {
     if(this.currentLinea.descuentos){
       this.currentLinea.subtotalMenosDescuentos=this.currentLinea.subtotal-this.currentLinea.descuentos
     }
-      
-    console.log(this.currentLinea.subtotal);
   }
   guardarArticulo(){
     if(this.articuloValido()){

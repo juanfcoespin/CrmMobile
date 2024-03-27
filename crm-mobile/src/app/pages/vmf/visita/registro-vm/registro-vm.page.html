@@ -64,10 +64,6 @@
        <ion-label>Cantidad:</ion-label>
        <ion-input type="number" [(ngModel)]="currentArticulo.cantidad"></ion-input>
      </ion-item>
-     <ion-item>
-      <ion-label>Bonificación:</ion-label>
-      <ion-input type="number" [(ngModel)]="currentArticulo.bonificacion"></ion-input>
-    </ion-item>
      <div style="text-align: center;">
        <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="!editando">Agregar</ion-button>
        <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="editando">Aceptar</ion-button>
@@ -114,7 +110,7 @@
     <!-- Agregar Otro -->
     <div style="text-align: center;">
       <ion-button *ngIf="currentVisita.lineas.length>0 && !agregando && !editando"
-        fill="outline" (click)="agregar()">Agregar Otro</ion-button>
+        fill="outline" (click)="agregar()">Agregar</ion-button>
     </div>
     
     <!-- Comentarios y guardar -->

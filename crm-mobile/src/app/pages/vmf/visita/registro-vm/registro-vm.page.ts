@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { ActionSheetController, AlertController } from '@ionic/angular';
 import { BasePage } from 'src/app/pages/basePage';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { HeaderServices } from 'src/app/services/headerServices';
+import { NotificationServices } from 'src/app/services/notificationServices';
 import { RepresentanteServices } from 'src/app/services/representanteServices';
 import { VisitaServices } from 'src/app/services/visitaServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
@@ -27,14 +29,26 @@ export class RegistroVMPage extends BasePage implements OnInit {
     public actionSheetController: ActionSheetController,
     public representanteService: RepresentanteServices,
     public catalogService:CatalogServices,
-    public visitaService:VisitaServices ) {
+    private notificationService: NotificationServices,
+    public visitaService:VisitaServices,
+    private headerService: HeaderServices ) {
     super(ac);
     this.representanteService.onCurrentVisitaSet().subscribe(me=>{
-      console.log(me);
       this.currentVisita=me;
       this.currentVisita.lineas=[];
       this.currentArticulo={};
       this.setDetalleUnidad();
+    });
+    this.headerService.onPageChanged().subscribe(page=>{
+      if(page='/tabs/registrarVisitaDetalle'){
+        this.currentVisita=VisitaServices.cacheVisita;
+        VisitaServices.cacheVisita={};
+        console.log(this.currentVisita);
+      }
+    });
+    this.notificationService.onItemEdit().subscribe(me=>{
+      this.currentVisita=me;
+      console.log(me);
     });
   }
 
@@ -44,16 +58,13 @@ export class RegistroVMPage extends BasePage implements OnInit {
     //console.log(this.inventario);
   }
   setDetalleUnidad(){
-    console.log(this.currentVisita);
     if(this.currentVisita.tipoUnidad=='medico'){
       const medicos = this.catalogService.getCatalogByName('medicos');
       this.detalleUnidad=medicos.find(m=>m.id==this.currentVisita.idUnidad);
-      console.log(this.detalleUnidad);
     }
     if(this.currentVisita.tipoUnidad=='farmacia'){
       const farmacias = this.catalogService.getCatalogByName('farmacias');
       this.detalleUnidad=farmacias.find(m=>m.id==this.currentVisita.idUnidad);
-      console.log(this.detalleUnidad);
     }
   }
   extraerArticulosDeInventario(){
@@ -160,17 +171,19 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.currentVisita.id = StringUtils.getUnicKey();
     
     console.log(this.currentVisita);
-    this.visitaService.saveVisita(this.currentVisita).subscribe(me=>{
+    this.notificationService.saveItemOnCache(this.currentVisita,'visitas');
+    this.show("Se ha Guardado la visita exitosamente. Recuerde Sincronizarla para que se registre en planta central!!");
+    /*this.visitaService.saveVisita(this.currentVisita).subscribe(me=>{
       if(me && me.error)
         this.show(me.error);
       console.log(me);
       if(me && me.id){
-        this.show("Se ha Guardado la visita exitosamente!!")
+        this.show("Se ha Guardado la visita exitosamente. Recuerde Sincronizarla para que se registre en planta central!!")
         this.encerarPantalla();
         this.route.navigateByUrl('tabs/registrarVisita'); //en la subscripcion de headerServices se inyecta el valor 
       }
         
-    });
+    });*/
   }
   encerarPantalla(){
     this.currentVisita={};

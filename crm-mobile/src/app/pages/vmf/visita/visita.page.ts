@@ -7,6 +7,7 @@ import { ActionSheetController, AlertController } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { RepresentanteServices } from 'src/app/services/representanteServices';
 import { HeaderServices } from 'src/app/services/headerServices';
+import { CatalogServices } from 'src/app/services/catalogServices';
 
 @Component({
   selector: 'app-visita',
@@ -15,7 +16,6 @@ import { HeaderServices } from 'src/app/services/headerServices';
 })
 export class VisitaPage extends BasePage implements OnInit {
 
-  trayendoUnidades:boolean;
   porVisitar:any;
   currentVisita:any;
   
@@ -26,6 +26,7 @@ export class VisitaPage extends BasePage implements OnInit {
     public representanteService: RepresentanteServices,
     public actionSheetController: ActionSheetController,
     public headerService: HeaderServices,
+    private catalogService: CatalogServices,
     public visitaService: VisitaServices) {
     super(ac);
 
@@ -37,26 +38,10 @@ export class VisitaPage extends BasePage implements OnInit {
   }
 
   ngOnInit() {
-  }
-  getUnidadesPorVisitar(){
+    if(!RepresentanteServices.currentVisitador)
+      this.representanteService.setcurrentVisitador();
     this.porVisitar=null;
-    this.trayendoUnidades=true;
-    this.visitaService.getUnidadesPorVisitar().subscribe(resp=>{
-      this.trayendoUnidades=false;
-      if(resp && resp.error){
-        console.log(resp.error);
-        this.show(resp.error);
-      }
-      else{
-        this.porVisitar=resp;
-      }
-    }, error=>{
-      this.trayendoUnidades=false;
-      if(error && error.message)
-        this.show(error.message);
-      else
-        this.show('error al conectarse con el servidor!!');
-    });
+    this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
   }
   visitar(ruta){
     //this.registrarVisita(ruta);
@@ -95,8 +80,6 @@ export class VisitaPage extends BasePage implements OnInit {
     window.open(urlMapa, '_blank');      
   }
   registrarVisita(ruta){
-    console.log(ruta);
-    console.log(ruta.tipo);
     this.currentVisita = {
       idRepresentante: RepresentanteServices.currentVisitador.id,
       idCiclo: this.porVisitar.cicloActual.id,
@@ -106,8 +89,6 @@ export class VisitaPage extends BasePage implements OnInit {
       unidadVisita: ruta.unidadVisita,
       tipoUnidad: ruta.tipo,
     };
-    console.log(this.currentVisita);
-    console.log(this.currentVisita.tipoUnidad);
     this.route.navigateByUrl('tabs/registrarVisitaDetalle'); //en la subscripcion de headerServices se inyecta el valor 
   }
   

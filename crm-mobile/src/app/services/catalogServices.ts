@@ -26,6 +26,8 @@ export class CatalogServices{
         {name: "Médicos", catalogName: 'medicos', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Farmacias", catalogName: 'farmacias', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Inventario", catalogName: 'inventario', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
+        {name: "Visitas Pendientes", catalogName: 'visitasPendientes', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
+        
         {name: "Distribuidores", catalogName: 'distribuidores', data:null, date: null, requireVendor:false, ver:false},
         {name: "Artículos Venta", catalogName: 'articulosVenta', data:null, date: null, requireVendor:false, ver:false},
         
@@ -137,6 +139,7 @@ export class CatalogServices{
                ||catalogName=="inventario"
                ||catalogName=="distribuidores"
                ||catalogName=="articulosVenta"
+               ||catalogName=="visitasPendientes"
                )
                 return true;
         }

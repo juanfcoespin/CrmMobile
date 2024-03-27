@@ -23,7 +23,7 @@
           <div style="width: 100%;">
             <table width="100%">
               <tr>
-                <td width="80%" class="productName">{{l.articulo.name}}</td>
+                <td width="70%" class="productName">{{l.articulo.name}}</td>
                 <td valign="top">
                   <table>
                     <tr>
@@ -56,6 +56,32 @@
                     <tr>
                       <td class="orderItem" >
                         {{l.subtotal.toFixed(2)}}
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td valign="top" colspan="3" align="right" *ngIf="l.descuentos">
+                  <table>
+                    <tr>
+                      <td class="orderItemHeader">Descuentos:</td>
+                    </tr>
+                    <tr>
+                      <td class="orderItem" >
+                        {{l.descuentos.toFixed(2)}}
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td valign="top" *ngIf="l.subtotalMenosDescuentos">
+                  <table>
+                    <tr>
+                      <td class="orderItemHeader">Total:</td>
+                    </tr>
+                    <tr>
+                      <td class="orderItem" >
+                        {{l.subtotalMenosDescuentos.toFixed(2)}}
                       </td>
                     </tr>
                   </table>

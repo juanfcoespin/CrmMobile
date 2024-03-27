@@ -63,7 +63,7 @@ export class CacheItemsComponent extends BasePage implements OnInit {
     if(!this.cacheName)
       return;
     const actionSheet = await this.actionSheetController.create({
-      header: 'Esta Seguro de borrar esta orden?',
+      header: 'Esta Seguro de borrar?',
       cssClass: 'my-custom-class',
       buttons: [{
         text: 'Borrar',

@@ -11,6 +11,7 @@ import { ConfigUtils } from '../utils/configUtils';
 import { CatalogServices } from './catalogServices';
 import { ReaccionServices } from './reaccionServices';
 import { UserServices } from './userServices';
+import { VisitaServices } from './visitaServices';
 
 
 @Injectable()
@@ -19,15 +20,20 @@ export class NotificationServices{
     orders: any[]=[];
     pagos:  PagoMsg[]=[];
     reacciones: any[]=[]; // reacciones adversas a medicamentos notificados por visitadores medicos
+    visitas: any[]=[]; // reacciones adversas a medicamentos notificados por visitadores medicos
     changeNumNotification: Subject<number>=new Subject<number>();
     numNotifactions: number=0;
     online: boolean;
     private itemsSetted: Subject<any>=new Subject<any>();
+    private itemEdit: Subject<any>=new Subject<any>();
     private showMessage: Subject<any>=new Subject<string>();
     private showStatusMessage: Subject<string>=new Subject<string>();
     private busy: Subject<boolean>=new Subject<boolean>();
     private itemCacheSaved:Subject<any>=new Subject<any>();
     
+    onItemEdit():Observable<any>{
+        return this.itemEdit.asObservable();
+    }
     onItemCacheSaved():Observable<any>{
         return this.itemCacheSaved.asObservable();
     }
@@ -70,6 +76,11 @@ export class NotificationServices{
                 this.route.navigateByUrl('tabs/reacciones');
                 this.reaccionServices.editReaccion();
                 break;
+            case 'visitas':
+                this.route.navigateByUrl('tabs/registrarVisitaDetalle');
+                this.itemEdit.next(cacheItemToEdit.cacheItem);
+                VisitaServices.cacheVisita=cacheItemToEdit.cacheItem;
+                break;
         }
     }
    
@@ -77,6 +88,7 @@ export class NotificationServices{
         this.prepareNotification('orders');
         this.prepareNotification('pagos');
         this.prepareNotification('reacciones');
+        this.prepareNotification('visitas');
     }
     async prepareNotification(cacheName){
         let items= await this.storageService.prepareGetObject2(cacheName);
@@ -112,6 +124,7 @@ export class NotificationServices{
             items.push(item);
         this.setColsInfo(cacheName,items);
         this.saveItemsOnCache(items,cacheName);
+        console.log(items);
     }
     
     setColsInfo(cacheName, items){
@@ -127,6 +140,12 @@ export class NotificationServices{
               item.col1= item.nombres +' '+item.apellidos;
               item.col2= item.fechaRegistro;
             });
+          case 'visitas':
+            items.forEach(item=>{
+              item.col1= 'Dia Ciclo:'+item.diaCicloActual;
+              item.col2= item.unidadVisita;
+            });
+            
             break;
         }
     }
@@ -149,17 +168,24 @@ export class NotificationServices{
             case 'reacciones':
                 this.reacciones=items;
                 break;
+            case 'visitas':
+                this.visitas=items;
+                break;
+                
         }
         let numOrders = 0;
         let numPagos = 0;
         let numReacciones = 0;
+        let numVisitas = 0;
         if(this.orders)
             numOrders=this.orders.length;
         if(this.pagos)
             numPagos=this.pagos.length;
         if(this.reacciones)
             numReacciones=this.reacciones.length;    
-        let numNotifactions=numOrders + numPagos + numReacciones;
+        if(this.visitas)
+            numVisitas=this.visitas.length;    
+        let numNotifactions=numOrders + numPagos + numReacciones + numVisitas;
         
         this.pushNotification(numNotifactions);
     }
@@ -174,6 +200,8 @@ export class NotificationServices{
                 break;
             case 'reacciones':
                 endPointName='reacciones';
+            case 'visitas':
+                endPointName='visitas';
                 break;
         }
         if(!endPointName)
@@ -188,6 +216,8 @@ export class NotificationServices{
                 return 'pagos';
             case 'reacciones':
                 return 'reacciones';
+            case 'visitas':
+                return 'visitas';
         }
         return 'items';
     }
@@ -221,13 +251,13 @@ export class NotificationServices{
       
         let call=this.http.post<any>(urlWs,items).subscribe(resps=>{
             call.unsubscribe();
+            console.log(resps);
             this.busy.next(false);
             this.showStatusMessage.next('');
             let i=0;
             let msgNotSync='';
 
             resps.forEach(resp=>{//always num resps are equal to items to Sync
-                console.log('resp SAP:')
                 console.log(resp);
                 if(resp=='ok' || resp=='Anteriormente ya se procesó este item!'){
                     items[i].synchronized=true;
@@ -320,6 +350,9 @@ export class NotificationServices{
                 break;
             case 'reacciones':
                 this.removeSyncronizedItemFromCacheItemsGiven(this.reacciones, sycronizedItems, cacheName)
+                break;
+            case 'visitas':
+                this.removeSyncronizedItemFromCacheItemsGiven(this.visitas, sycronizedItems, cacheName)
                 break;
         }
     }

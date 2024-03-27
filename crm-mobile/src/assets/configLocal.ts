@@ -100,6 +100,14 @@ const conf=[
                 "url": "http://localhost:3000/visitador"
             },
             {
+                "endPointName": "visitas",
+                "url": "http://localhost:3000/visitador/saveVisitas"
+            },
+            {
+                "endPointName": "visitasPendientes",
+                "url": "http://localhost:3000/visitador/getVisitasPendientesByEmailRepresentante"
+            },
+            {
                 "endPointName": "medicos",
                 "url": "http://localhost:3000/medico/getByEmailRepresentante"
             },
@@ -111,6 +119,8 @@ const conf=[
                 "endPointName": "inventario",
                 "url": "http://localhost:3000/articulo/getInventarioByEmailRepresentante"
             },
+            
+            
             {
                 "endPointName": "articulosVenta",
                 "url": "http://localhost:3000/articulo/getArticulosVenta"

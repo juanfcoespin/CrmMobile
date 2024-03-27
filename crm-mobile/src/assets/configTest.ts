@@ -100,8 +100,16 @@ const conf=[
                 "url": "http://servicesvmf.jbp.com.ec/visitador/getByMail"
             },
             {
+                "endPointName": "visitasPendientes",
+                "url": "http://servicesvmf.jbp.com.ec/visitador/getVisitasPendientesByEmailRepresentante"
+            },
+            {
                 "endPointName": "visitador",
                 "url": "http://servicesvmf.jbp.com.ec/visitador"
+            },
+            {
+                "endPointName": "visitas",
+                "url": "http://servicesvmf.jbp.com.ec/visitador/saveVisitas"
             },
             {
                 "endPointName": "medicos",
