@@ -82,6 +82,7 @@ export class VisitaPage extends BasePage implements OnInit {
   registrarVisita(ruta){
     this.currentVisita = {
       idRepresentante: RepresentanteServices.currentVisitador.id,
+      ciclo: this.porVisitar.cicloActual.name,
       idCiclo: this.porVisitar.cicloActual.id,
       //idRuta: ruta.idRuta, //no se manda porque no necesariamente se cumple la ruta con los ficheros planificados
       diaCicloActual: this.porVisitar.cicloActual.diaCicloActual,

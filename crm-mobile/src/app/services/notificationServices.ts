@@ -142,8 +142,13 @@ export class NotificationServices{
             });
           case 'visitas':
             items.forEach(item=>{
-              item.col1= 'Dia Ciclo:'+item.diaCicloActual;
-              item.col2= item.unidadVisita;
+              let tipoUnidad='';
+              if(item.tipoUnidad=='medico')
+                tipoUnidad = 'Médico';
+              if(item.tipoUnidad=='farmacia')
+                tipoUnidad = 'Farmacia';
+              item.col1= 'Ciclo: '+item.ciclo+' dia: '+item.diaCicloActual;
+              item.col2= item.unidadVisita+' ('+tipoUnidad+')';
             });
             
             break;

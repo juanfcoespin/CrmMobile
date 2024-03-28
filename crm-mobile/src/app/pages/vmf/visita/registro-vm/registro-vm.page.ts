@@ -41,9 +41,12 @@ export class RegistroVMPage extends BasePage implements OnInit {
     });
     this.headerService.onPageChanged().subscribe(page=>{
       if(page='/tabs/registrarVisitaDetalle'){
-        this.currentVisita=VisitaServices.cacheVisita;
-        VisitaServices.cacheVisita={};
-        console.log(this.currentVisita);
+        if(VisitaServices.cacheVisita && VisitaServices.cacheVisita.lineas){
+          this.currentVisita=VisitaServices.cacheVisita;
+          VisitaServices.cacheVisita={};
+          this.setDetalleUnidad();
+          console.log(this.currentVisita);
+        }
       }
     });
     this.notificationService.onItemEdit().subscribe(me=>{
@@ -61,6 +64,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
     if(this.currentVisita.tipoUnidad=='medico'){
       const medicos = this.catalogService.getCatalogByName('medicos');
       this.detalleUnidad=medicos.find(m=>m.id==this.currentVisita.idUnidad);
+      console.log(this.detalleUnidad);
     }
     if(this.currentVisita.tipoUnidad=='farmacia'){
       const farmacias = this.catalogService.getCatalogByName('farmacias');

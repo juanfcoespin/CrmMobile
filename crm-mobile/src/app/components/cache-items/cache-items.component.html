@@ -18,10 +18,10 @@
                 <!--checked-->
                 <ion-checkbox [(ngModel)] ="item.toSync"></ion-checkbox>
               </td>
-              <td>{{item.CodCliente}}<br>{{item.client}}</td>
-              <td>{{item.col1}}</td>
-              <td>{{item.col2}}</td>
-              <td>{{item.col3}}</td>
+              <td *ngIf="item.CodCliente">{{item.CodCliente}}<br>{{item.client}}</td>
+              <td *ngIf="item.col1">{{item.col1}}</td>
+              <td *ngIf="item.col2">{{item.col2}}</td>
+              <td *ngIf="item.col3">{{item.col3}}</td>
             </tr>
           </tbody>
         </table>
