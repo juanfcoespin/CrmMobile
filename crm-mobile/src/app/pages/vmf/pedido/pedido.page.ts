@@ -4,6 +4,9 @@ import { BasePage } from '../../basePage';
 import { ActionSheetController, AlertController } from '@ionic/angular';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
+import { NotificationServices } from 'src/app/services/notificationServices';
+import { HeaderServices } from 'src/app/services/headerServices';
+import { PedidoServices } from 'src/app/services/pedidoServices';
 
 @Component({
   selector: 'app-pedido',
@@ -18,9 +21,19 @@ export class PedidoPage extends BasePage implements OnInit {
   editando: boolean;
   currentLinea:any={};
   articulos:any[]=[];
-  constructor(ac:AlertController, private catalogService:CatalogServices,public actionSheetController: ActionSheetController,) { 
+  constructor(ac:AlertController, private catalogService:CatalogServices,public actionSheetController: ActionSheetController,
+     public notificationService: NotificationServices, private headerService:HeaderServices) { 
     super(ac);
     this.setCatalogos();
+    this.headerService.onPageChanged().subscribe(page=>{
+      if(page='/tabs/pedido'){
+        if(PedidoServices.cachePedido && PedidoServices.cachePedido.lineas){
+          this.current = PedidoServices.cachePedido;
+          PedidoServices.cachePedido = {};
+          console.log(this.current);
+        }
+      }
+    });
   }
 
   ngOnInit() {
@@ -149,8 +162,17 @@ export class PedidoPage extends BasePage implements OnInit {
   guardar(){
     console.log(this.current);
     if(this.valid()){
-      console.log('guardar pedido');
+      if(!this.current.id)
+      this.current.id = StringUtils.getUnicKey();
+      console.log(this.current);
+      this.notificationService.saveItemOnCache(this.current,'pedidos');
+      this.show("Se ha Guardado el pedido exitosamente. Recuerde Sincronizarla para que se registre en planta central!!");
+      this.encerarPantalla();
     }
+  }
+  encerarPantalla(){
+    this.current={};
+    this.currentLinea={};
   }
   valid(){
     if(!this.current.distribuidor){

@@ -12,6 +12,7 @@ import { CatalogServices } from './catalogServices';
 import { ReaccionServices } from './reaccionServices';
 import { UserServices } from './userServices';
 import { VisitaServices } from './visitaServices';
+import { PedidoServices } from './pedidoServices';
 
 
 @Injectable()
@@ -20,7 +21,8 @@ export class NotificationServices{
     orders: any[]=[];
     pagos:  PagoMsg[]=[];
     reacciones: any[]=[]; // reacciones adversas a medicamentos notificados por visitadores medicos
-    visitas: any[]=[]; // reacciones adversas a medicamentos notificados por visitadores medicos
+    visitas: any[]=[];
+    pedidos: any[]=[]; 
     changeNumNotification: Subject<number>=new Subject<number>();
     numNotifactions: number=0;
     online: boolean;
@@ -81,6 +83,11 @@ export class NotificationServices{
                 this.itemEdit.next(cacheItemToEdit.cacheItem);
                 VisitaServices.cacheVisita=cacheItemToEdit.cacheItem;
                 break;
+            case 'pedidos':
+                this.route.navigateByUrl('tabs/pedido');
+                this.itemEdit.next(cacheItemToEdit.cacheItem);
+                PedidoServices.cachePedido=cacheItemToEdit.cacheItem;
+                break;
         }
     }
    
@@ -89,6 +96,7 @@ export class NotificationServices{
         this.prepareNotification('pagos');
         this.prepareNotification('reacciones');
         this.prepareNotification('visitas');
+        this.prepareNotification('pedidos');
     }
     async prepareNotification(cacheName){
         let items= await this.storageService.prepareGetObject2(cacheName);
@@ -107,51 +115,66 @@ export class NotificationServices{
         if(!item)
             return;
         let items= await this.storageService.prepareGetObject2(cacheName);
+        console.log(items);
         if(!items)
             items=[];
-        let idItem=items.findIndex(p=> 
-            p.key==item.key);
-        if(idItem>=0){
-            if(deleteRequest){ //delete
-                console.log('after delete');
-                console.log(items);
-                items.splice(idItem,1);
-                
-            }else //edit
-                items[idItem]=item;
-        } 
-        else //insert
-            items.push(item);
+        if(!this.exiteItem(item, items))
+            items.push(item); //insert
+        else{
+            let idItem=items.findIndex(p=> p.key==item.key);
+            if(idItem>=0){
+                if(deleteRequest){ //delete
+                    items.splice(idItem,1);
+                }else //edit
+                    items[idItem]=item;
+            }
+        }
         this.setColsInfo(cacheName,items);
         this.saveItemsOnCache(items,cacheName);
         console.log(items);
     }
+    exiteItem(item, items){
+        if(!items)
+            return false;
+        if(item.length==0)
+            return false;
+        for(let obj of items){
+            if(obj.id==item.id)
+                return true;
+        }
+        return false;
+    }
     
     setColsInfo(cacheName, items){
         switch(cacheName){
-          case 'pagos':
+            case 'pagos':
             items.forEach(item=>{
-              item.col1= 'USD '+ item.totalPagado.toFixed(2);
-              item.col2= item.tipoPago;
+                item.col1= 'USD '+ item.totalPagado.toFixed(2);
+                item.col2= item.tipoPago;
             });
             break;
-          case 'reacciones':
+            case 'reacciones':
             items.forEach(item=>{
-              item.col1= item.nombres +' '+item.apellidos;
-              item.col2= item.fechaRegistro;
+                item.col1= item.nombres +' '+item.apellidos;
+                item.col2= item.fechaRegistro;
             });
-          case 'visitas':
+            break;
+            case 'visitas':
             items.forEach(item=>{
-              let tipoUnidad='';
-              if(item.tipoUnidad=='medico')
+                let tipoUnidad='';
+                if(item.tipoUnidad=='medico')
                 tipoUnidad = 'Médico';
-              if(item.tipoUnidad=='farmacia')
+                if(item.tipoUnidad=='farmacia')
                 tipoUnidad = 'Farmacia';
-              item.col1= 'Ciclo: '+item.ciclo+' dia: '+item.diaCicloActual;
-              item.col2= item.unidadVisita+' ('+tipoUnidad+')';
+                item.col1= 'Ciclo: '+item.ciclo+' dia: '+item.diaCicloActual;
+                item.col2= item.unidadVisita+' ('+tipoUnidad+')';
             });
-            
             break;
+            case 'pedidos':
+                items.forEach(item=>{
+                    item.col1= 'Distribuidor: '+item.distribuidor.name;
+                });
+                break;
         }
     }
     saveItemsOnCache(items, cacheName){
@@ -176,12 +199,16 @@ export class NotificationServices{
             case 'visitas':
                 this.visitas=items;
                 break;
+            case 'pedidos':
+                this.pedidos=items;
+                break;
                 
         }
         let numOrders = 0;
         let numPagos = 0;
         let numReacciones = 0;
         let numVisitas = 0;
+        let numPedidos = 0;
         if(this.orders)
             numOrders=this.orders.length;
         if(this.pagos)
@@ -190,7 +217,9 @@ export class NotificationServices{
             numReacciones=this.reacciones.length;    
         if(this.visitas)
             numVisitas=this.visitas.length;    
-        let numNotifactions=numOrders + numPagos + numReacciones + numVisitas;
+        if(this.pedidos)
+            numPedidos=this.pedidos.length;    
+        let numNotifactions=numOrders + numPagos + numReacciones + numVisitas + numPedidos;
         
         this.pushNotification(numNotifactions);
     }
@@ -205,8 +234,12 @@ export class NotificationServices{
                 break;
             case 'reacciones':
                 endPointName='reacciones';
+                break;
             case 'visitas':
                 endPointName='visitas';
+                break;
+            case 'pedidos':
+                endPointName='pedidos';
                 break;
         }
         if(!endPointName)
@@ -223,6 +256,8 @@ export class NotificationServices{
                 return 'reacciones';
             case 'visitas':
                 return 'visitas';
+            case 'pedidos':
+                return 'pedidos';
         }
         return 'items';
     }
@@ -358,6 +393,9 @@ export class NotificationServices{
                 break;
             case 'visitas':
                 this.removeSyncronizedItemFromCacheItemsGiven(this.visitas, sycronizedItems, cacheName)
+                break;
+            case 'pedidos':
+                this.removeSyncronizedItemFromCacheItemsGiven(this.pedidos, sycronizedItems, cacheName)
                 break;
         }
     }

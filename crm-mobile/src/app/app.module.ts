@@ -55,6 +55,7 @@ import { ProductInfoComponent } from './components/product-info/product-info.com
 import { MedicoServices } from './services/medicoServices';
 import { VisitaServices } from './services/visitaServices';
 import { RepresentanteServices } from './services/representanteServices';
+import { PedidoServices } from './services/pedidoServices';
 
 
 @NgModule({
@@ -118,6 +119,7 @@ import { RepresentanteServices } from './services/representanteServices';
     MedicoServices,
     VisitaServices,
     RepresentanteServices,
+    PedidoServices,
   ],
   bootstrap: [AppComponent]
 })

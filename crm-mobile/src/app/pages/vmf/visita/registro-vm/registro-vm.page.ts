@@ -177,17 +177,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
     console.log(this.currentVisita);
     this.notificationService.saveItemOnCache(this.currentVisita,'visitas');
     this.show("Se ha Guardado la visita exitosamente. Recuerde Sincronizarla para que se registre en planta central!!");
-    /*this.visitaService.saveVisita(this.currentVisita).subscribe(me=>{
-      if(me && me.error)
-        this.show(me.error);
-      console.log(me);
-      if(me && me.id){
-        this.show("Se ha Guardado la visita exitosamente. Recuerde Sincronizarla para que se registre en planta central!!")
-        this.encerarPantalla();
-        this.route.navigateByUrl('tabs/registrarVisita'); //en la subscripcion de headerServices se inyecta el valor 
-      }
-        
-    });*/
+    this.encerarPantalla();
   }
   encerarPantalla(){
     this.currentVisita={};
