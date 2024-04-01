@@ -3,6 +3,9 @@
         <ion-item-divider>
             <ion-label>Sincronizar Catalogos</ion-label>
         </ion-item-divider>
+        <div style="text-align: center;">
+            <ion-button (click)="sincronizarTodos()">Sincronizar Todos</ion-button>
+        </div>
         <div *ngFor="let cItem of catalogServices.catalogs">
             <app-sync-catalogs  *ngIf="cItem.ver" [catalog]="cItem"></app-sync-catalogs>
         </div>

@@ -15,7 +15,10 @@ export class ConfigPage implements OnInit {
 
   ngOnInit() {
   }
-
+  sincronizarTodos(){
+    console.log('sinc');
+    this.catalogServices.sincronizarTodos();
+  }
   
 
 }

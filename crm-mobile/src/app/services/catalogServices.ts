@@ -27,7 +27,6 @@ export class CatalogServices{
         {name: "Farmacias", catalogName: 'farmacias', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Inventario", catalogName: 'inventario', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Visitas Pendientes", catalogName: 'visitasPendientes', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
-        
         {name: "Distribuidores", catalogName: 'distribuidores', data:null, date: null, requireVendor:false, ver:false},
         {name: "Artículos Venta", catalogName: 'articulosVenta', data:null, date: null, requireVendor:false, ver:false},
         
@@ -103,6 +102,11 @@ export class CatalogServices{
          si no esta en cache lo trae del servidor
         */
         this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
+    }
+    sincronizarTodos(){
+        //borro todos los catalogos
+        this.catalogs.forEach(c=>c.data=null);
+        this.prepareCacheCatalogs();//mando a cargar
     }
     catalogoHabilitadoParaUsuarioLogeado(catalogName){
         if(this.userService.esUsuarioPublicoFarmacoVigilancia() && catalogName=='catalogReacciones')
