@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Route, Router } from '@angular/router';
 import { ActionSheetController, AlertController } from '@ionic/angular';
 import { BasePage } from 'src/app/pages/basePage';
 import { CatalogServices } from 'src/app/services/catalogServices';
@@ -26,15 +26,13 @@ export class RegistroVMPage extends BasePage implements OnInit {
   detalleUnidad:any;
   constructor(ac: AlertController, 
     private route: Router,
-    public actionSheetController: ActionSheetController,
-    public representanteService: RepresentanteServices,
-    public catalogService:CatalogServices,
-    private notificationService: NotificationServices,
-    public visitaService:VisitaServices,
-    private headerService: HeaderServices ) {
+    public actionSheetController: ActionSheetController, public representanteService: RepresentanteServices, 
+    public catalogService:CatalogServices,private notificationService: NotificationServices,public visitaService:VisitaServices,
+    private headerService: HeaderServices) {
     super(ac);
     this.representanteService.onCurrentVisitaSet().subscribe(me=>{
       this.currentVisita=me;
+      console.log(me);
       this.currentVisita.lineas=[];
       this.currentArticulo={};
       this.setDetalleUnidad();
@@ -64,7 +62,6 @@ export class RegistroVMPage extends BasePage implements OnInit {
     if(this.currentVisita.tipoUnidad=='medico'){
       const medicos = this.catalogService.getCatalogByName('medicos');
       this.detalleUnidad=medicos.find(m=>m.id==this.currentVisita.idUnidad);
-      console.log(this.detalleUnidad);
     }
     if(this.currentVisita.tipoUnidad=='farmacia'){
       const farmacias = this.catalogService.getCatalogByName('farmacias');
@@ -173,11 +170,26 @@ export class RegistroVMPage extends BasePage implements OnInit {
   guardar(){
     if(!this.currentVisita.id)
       this.currentVisita.id = StringUtils.getUnicKey();
-    
     console.log(this.currentVisita);
+    let call=this.notificationService.onItemCacheSaved().subscribe(me=>{
+      call.unsubscribe();
+      console.log(me);
+      this.quitarVisitaDelCache();
+      this.show("Se ha Guardado la visita exitosamente. Recuerde Sincronizarla para que se registre en planta central!!");
+      this.encerarPantalla();
+      this.route.navigateByUrl('tabs/home');
+    });
     this.notificationService.saveItemOnCache(this.currentVisita,'visitas');
-    this.show("Se ha Guardado la visita exitosamente. Recuerde Sincronizarla para que se registre en planta central!!");
-    this.encerarPantalla();
+  }
+  quitarVisitaDelCache(){
+    let visitasPendientes = this.catalogService.getCatalogByName('visitasPendientes');
+    console.log(visitasPendientes);
+    const index = visitasPendientes.findIndex(v=>v.idRuta==this.currentVisita.idRuta 
+      && v.idUnidadVisita==this.currentVisita.idUnidadVisita
+      && v.tipoUnidad==this.currentVisita.tipoUnidad);
+    console.log(index);
+    visitasPendientes.splice(index,1);
+    console.log(visitasPendientes);
   }
   encerarPantalla(){
     this.currentVisita={};

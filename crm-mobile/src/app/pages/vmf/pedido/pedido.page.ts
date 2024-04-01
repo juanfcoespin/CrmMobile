@@ -48,7 +48,6 @@ export class PedidoPage extends BasePage implements OnInit {
     var ms=[];
     let farmacias = this.catalogService.getCatalogByName('farmacias');
     farmacias.forEach(farmacia => {
-      if(farmacia.tipoFarmacia == 'Independiente' || farmacia.tipoFarmacia == 'Distribuidor')
         ms.push({
           id: farmacia.id,
           name: farmacia.farmacia
@@ -66,13 +65,6 @@ export class PedidoPage extends BasePage implements OnInit {
     this.currentLinea.subtotalMenosDescuentos=0;
     if(this.currentLinea.porcentajeDescuento)
       this.currentLinea.descuentos = this.currentLinea.subtotal * this.currentLinea.porcentajeDescuento/100
-    if(this.currentLinea.bonificacion){
-      const descuentoBon = this.currentLinea.bonificacion*this.currentLinea.articulo.precio;
-      if(this.currentLinea.descuentos>0)
-        this.currentLinea.descuentos+=descuentoBon;
-      else
-        this.currentLinea.descuentos=descuentoBon;
-    }
     if(this.currentLinea.descuentos){
       this.currentLinea.subtotalMenosDescuentos=this.currentLinea.subtotal-this.currentLinea.descuentos
     }
