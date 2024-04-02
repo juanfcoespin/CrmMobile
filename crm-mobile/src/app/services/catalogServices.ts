@@ -103,10 +103,17 @@ export class CatalogServices{
         */
         this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
     }
-    sincronizarTodos(){
+    async sincronizarTodos(){
         //borro todos los catalogos
-        this.catalogs.forEach(c=>c.data=null);
-        this.prepareCacheCatalogs();//mando a cargar
+        const catalogosConDatos=this.catalogs.filter(c=>c.data);
+        console.log(catalogosConDatos);
+        let toProcess=[]
+        catalogosConDatos.forEach(c=>{toProcess.push(c.catalogName)});
+        for(let catalogName of toProcess){
+            console.log('eliminando: '+catalogName);
+            await this.storageService.removeObject(catalogName);
+        }
+        this.syncCatalog(toProcess[0],toProcess);
     }
     catalogoHabilitadoParaUsuarioLogeado(catalogName){
         if(this.userService.esUsuarioPublicoFarmacoVigilancia() && catalogName=='catalogReacciones')

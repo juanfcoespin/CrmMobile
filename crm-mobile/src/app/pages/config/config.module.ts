@@ -10,6 +10,7 @@ import { ConfigPage } from './config.page';
 import { SyncCatalogsPage } from '../configPages/sync-catalogs/sync-catalogs.page';
 import { ConfigVendorPageModule } from '../configPages/config-vendor/config-vendor.module';
 import { SyncCatalogsPageModule } from '../configPages/sync-catalogs/sync-catalogs.module';
+import { LoadingComponent } from 'src/app/components/loading/loading.component';
 
 @NgModule({
   imports: [
@@ -20,6 +21,6 @@ import { SyncCatalogsPageModule } from '../configPages/sync-catalogs/sync-catalo
     ConfigVendorPageModule,
     SyncCatalogsPageModule
   ],
-  declarations: [ConfigPage]
+  declarations: [ConfigPage, LoadingComponent]
 })
 export class ConfigPageModule {}

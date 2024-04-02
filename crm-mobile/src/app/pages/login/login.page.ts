@@ -93,12 +93,10 @@ export class LoginPage extends BasePage implements OnInit {
       call3.unsubscribe();
       this.busy=true;
     });
-    this.catalogService.onCatalogLoaded().subscribe(()=>{
-      /*call1.unsubscribe();
-      call2.unsubscribe();
-      call3.unsubscribe();*/
+    let call4 = this.catalogService.onCatalogLoaded().subscribe(()=>{
       this.busy=false;
       this.goToHome();
+      call4.unsubscribe();
     });
   }
   ngOnInit() { 
