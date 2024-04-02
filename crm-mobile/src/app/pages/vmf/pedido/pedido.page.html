@@ -23,8 +23,8 @@
           <div style="width: 100%;">
             <table width="100%">
               <tr>
-                <td width="70%" class="productName">{{l.articulo.name}}</td>
-                <td valign="top">
+                <td class="productName">{{l.articulo.name}}</td>
+                <td valign="top" width="30%">
                   <table>
                     <tr>
                       <td class="orderItemHeader">Cantidad:</td>
@@ -99,11 +99,29 @@
           </ion-item-option>
         </ion-item-options>
       </ion-item-sliding>
+      
     </div>
     <div style="text-align: center;">
       <ion-button *ngIf="!editando"
         fill="outline" (click)="agregar()">Agregar</ion-button>
     </div>
+    <table width="100%">
+      <tr>
+        <td align="right" *ngIf="current.lineas && current.lineas.length>0" style="padding-right:10px; padding-bottom:10px; font-size: 12px;">
+          <table>
+            <tr>
+              <td align="right">Subtotal: {{current.subtotal.toFixed(2)}} USD</td>
+            </tr>
+            <tr>
+              <td align="right">Descuentos: {{current.descuentos.toFixed(2)}} USD</td>
+            </tr>
+            <tr>
+              <td align="right" style="border-top: solid 1px #000;"><b>Total: {{current.total.toFixed(2)}} USD</b></td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
   </ion-item-group>
   <ion-item-divider>
     <ion-label>
@@ -113,6 +131,7 @@
   <ion-item>
     <ion-textarea [(ngModel)]="current.observaciones" placeholder="Observaciones"></ion-textarea>
   </ion-item>
+  
   <div style="text-align: center;">
     <ion-button (click)="guardar()">Guardar</ion-button>
   </div>

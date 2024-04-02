@@ -59,7 +59,6 @@ export class PedidoPage extends BasePage implements OnInit {
     this.editando=true;
   }
   setSubtotal(){
-    //toFixed(2);
     this.currentLinea.subtotal=this.currentLinea.cantidad*this.currentLinea.articulo.precio;;
     this.currentLinea.descuentos=0;
     this.currentLinea.subtotalMenosDescuentos=0;
@@ -68,6 +67,19 @@ export class PedidoPage extends BasePage implements OnInit {
     if(this.currentLinea.descuentos){
       this.currentLinea.subtotalMenosDescuentos=this.currentLinea.subtotal-this.currentLinea.descuentos
     }
+    
+  }
+  setTotalPedido(){
+    console.log('entro');
+    this.current.total=0;
+    this.current.subtotal=0;
+    this.current.descuentos=0;
+    this.current.lineas.forEach(linea => {
+      this.current.subtotal+=linea.subtotal;
+      this.current.descuentos+=linea.descuentos;
+    });
+    this.current.total=this.current.subtotal-this.current.descuentos;
+
   }
   guardarArticulo(){
     if(this.articuloValido()){
@@ -82,7 +94,7 @@ export class PedidoPage extends BasePage implements OnInit {
         this.current.lineas[index]=linea;
       }
       this.cancelar();
-      console.log(this.current);
+      this.setTotalPedido();
     }
   }
   articuloValido() {
@@ -149,18 +161,19 @@ export class PedidoPage extends BasePage implements OnInit {
   borrar(linea){
     const index = this.current.lineas.findIndex(l=>l.id==linea.id);
     this.current.lineas.splice(index,1);
+    this.setTotalPedido();
   }
   
   guardar(){
     console.log(this.current);
-    if(this.valid()){
+    /*if(this.valid()){
       if(!this.current.id)
       this.current.id = StringUtils.getUnicKey();
       console.log(this.current);
       this.notificationService.saveItemOnCache(this.current,'pedidos');
       this.show("Se ha Guardado el pedido exitosamente. Recuerde Sincronizarla para que se registre en planta central!!");
       this.encerarPantalla();
-    }
+    }*/
   }
   encerarPantalla(){
     this.current={};
