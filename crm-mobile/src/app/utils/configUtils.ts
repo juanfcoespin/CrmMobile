@@ -1,6 +1,4 @@
-//import conf from '../../assets/configProduccion';
-//import conf from '../../assets/configTest';
-import conf from '../../assets/configLocal';
+import conf from '../../assets/config';
 
 export class ConfigUtils {
     static altoEtiqueta:number=140;

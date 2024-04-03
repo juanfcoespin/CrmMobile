@@ -7,6 +7,7 @@ import { StringUtils } from 'src/app/utils/stringUtils';
 import { NotificationServices } from 'src/app/services/notificationServices';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { PedidoServices } from 'src/app/services/pedidoServices';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-pedido',
@@ -22,7 +23,7 @@ export class PedidoPage extends BasePage implements OnInit {
   currentLinea:any={};
   articulos:any[]=[];
   constructor(ac:AlertController, private catalogService:CatalogServices,public actionSheetController: ActionSheetController,
-     public notificationService: NotificationServices, private headerService:HeaderServices) { 
+    private route: Router, public notificationService: NotificationServices, private headerService:HeaderServices) { 
     super(ac);
     this.setCatalogos();
     this.headerService.onPageChanged().subscribe(page=>{
@@ -166,20 +167,28 @@ export class PedidoPage extends BasePage implements OnInit {
   
   guardar(){
     console.log(this.current);
-    /*if(this.valid()){
+    const visitador = this.catalogService.getCatalogObjByName('infoVisitador');
+    this.current.idRepresentante = visitador.id; 
+    if(this.valid()){
       if(!this.current.id)
-      this.current.id = StringUtils.getUnicKey();
+        this.current.id = StringUtils.getUnicKey();
+      
       console.log(this.current);
       this.notificationService.saveItemOnCache(this.current,'pedidos');
       this.show("Se ha Guardado el pedido exitosamente. Recuerde Sincronizarla para que se registre en planta central!!");
       this.encerarPantalla();
-    }*/
+      this.route.navigateByUrl('tabs/home');
+    }
   }
   encerarPantalla(){
     this.current={};
     this.currentLinea={};
   }
   valid(){
+    if(!this.current.idRepresentante){
+      this.show("No se ha registrado en representante responsable de este pedido, sincronice el catálogo (Información del Visitador) y vuelva a intentar")
+      return false;
+    }
     if(!this.current.distribuidor){
       this.show("Debe registrar el distribuidor!!")
       return false;

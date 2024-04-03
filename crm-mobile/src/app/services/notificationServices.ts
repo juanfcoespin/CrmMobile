@@ -173,6 +173,8 @@ export class NotificationServices{
             case 'pedidos':
                 items.forEach(item=>{
                     item.col1= 'Distribuidor: '+item.distribuidor.name;
+                    item.col2= 'Farmacia: '+item.farmacia.name;
+                    item.col3= 'USD '+ item.total.toFixed(2);
                 });
                 break;
         }
@@ -304,7 +306,7 @@ export class NotificationServices{
                     
                 }else{
                     items[i].synchronized=false;
-                    msgNotSync+=items[i].CodCliente+items[i].col1+ ': '+resp;
+                    msgNotSync+=items[i].col1+ ': '+resp;
                 }
                 i++;
             });
