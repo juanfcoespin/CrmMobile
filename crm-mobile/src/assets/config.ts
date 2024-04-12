@@ -117,9 +117,14 @@ const conf=[
                 "endPointName": "pedidos",
                 "url": "http://"+urlVmf+"/visitador/savePedidos"
             },
+            
             {
                 "endPointName": "visitasPendientes",
                 "url": "http://"+urlVmf+"/visitador/getVisitasPendientesByEmailRepresentante"
+            },
+            {
+                "endPointName": "pedidosPorRepresentante",
+                "url": "http://"+urlVmf+"/pedido/getByEmailRepresentante"
             },
             {
                 "endPointName": "medicos",

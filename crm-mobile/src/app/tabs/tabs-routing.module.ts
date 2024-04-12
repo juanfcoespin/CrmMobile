@@ -120,6 +120,12 @@ const routes: Routes = [
         .then(m => m.PedidoPageRoutingModule)
       },
       {
+        path: 'registroFactura',
+        loadChildren: () => 
+        import('../pages/vmf/pedido/registro-factura/registro-factura.module')
+        .then(m => m.RegistroFacturaPageModule)
+      },
+      {
         path: 'ficheros',
         loadChildren: () => 
         import('../pages/vmf/ficheros/ficheros-routing.module')

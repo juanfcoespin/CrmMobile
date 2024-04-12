@@ -22,7 +22,6 @@ export class SearchComboComponent implements OnInit {
   
   _selectedItem:any={};
   @Input()
-  
   get selectedItem():any{
     return this._selectedItem;
   }
@@ -34,6 +33,7 @@ export class SearchComboComponent implements OnInit {
     this.selectItem(value);
   }
   @Output() selectedItemChange = new EventEmitter<any>();
+  @Output() onCancel = new EventEmitter<any>();
 
   dataResp: any[]=[];
   
@@ -78,6 +78,7 @@ export class SearchComboComponent implements OnInit {
   }
   cancel(e){
     this._selectedItem={};
+    this.onCancel.emit();
   }
   filter(token, data){
     let ms=[];

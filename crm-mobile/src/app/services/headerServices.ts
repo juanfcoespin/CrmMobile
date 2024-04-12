@@ -88,6 +88,11 @@ export class HeaderServices{
           case '/tabs/registrarVisitaDetalle':
             title="Registro Visita";
             break;
+          case '/tabs/registroFactura':
+            title="Registro de Facturas";
+            subTitle="en Pedidos";
+            break;
+            
         }
         this.pageChange.next(pageUrl);
         let ms= {titulo: title, subtitulo: subTitle};

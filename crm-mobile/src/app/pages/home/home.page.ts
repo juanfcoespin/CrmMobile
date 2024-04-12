@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { BasePage } from '../basePage';
-import { AlertController } from '@ionic/angular';
+import { ActionSheetController, AlertController } from '@ionic/angular';
 import { NetworkServices } from 'src/app/services/networkServices';
 import { Router } from '@angular/router';
 import { HeaderServices } from 'src/app/services/headerServices';
@@ -17,6 +17,7 @@ export class HomePage extends BasePage implements OnInit {
   menu:any[];
   constructor(ac:AlertController, 
               private route: Router, 
+              public actionSheetController: ActionSheetController,
               private reaccionService: ReaccionServices,
               private headerService: HeaderServices,
               private tabService: TabServices,
@@ -76,7 +77,7 @@ export class HomePage extends BasePage implements OnInit {
     this.userService.setModuloAutorizado(modulo);
   }
   ngOnInit() {}
-  goToPage(menuItemName){
+  async goToPage(menuItemName){
     let path='';
     switch(menuItemName){
       case 'Cliente':
@@ -112,7 +113,8 @@ export class HomePage extends BasePage implements OnInit {
         path='tabs/registrarVisita';
         break;
       case 'Pedidos':
-        path='tabs/pedido';
+        path='';
+        await this.showMenuPedidos();
         break;
       case 'Ficheros':
         path='tabs/ficheros';
@@ -120,6 +122,28 @@ export class HomePage extends BasePage implements OnInit {
           
         
     }
-    this.route.navigateByUrl(path);
+    if(path!='')
+      this.route.navigateByUrl(path);
+  }
+  async showMenuPedidos(){
+    let menus=[{
+      text: 'Registrar Pedido',
+      handler: () => {
+        this.route.navigateByUrl('tabs/pedido');
+      }
+    },
+    {
+      text: 'Registrar Facturas de pedido',
+      handler: () => {
+        this.route.navigateByUrl('tabs/registroFactura');
+        }
+    }];
+    
+    let actionSheet = await this.actionSheetController.create({
+      header: 'Menu  Visita',
+      cssClass: 'my-custom-class',
+      buttons: menus,
+    });
+    await actionSheet.present();
   }
 }

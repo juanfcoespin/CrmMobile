@@ -7,6 +7,10 @@ const routes: Routes = [
   {
     path: '',
     component: PedidoPage
+  },
+  {
+    path: 'registro-factura',
+    loadChildren: () => import('./registro-factura/registro-factura.module').then( m => m.RegistroFacturaPageModule)
   }
 ];
 
