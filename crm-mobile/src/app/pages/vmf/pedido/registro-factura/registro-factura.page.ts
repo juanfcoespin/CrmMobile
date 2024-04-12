@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AlertController, AngularDelegate } from '@ionic/angular';
 import { utils } from 'protractor';
 import { BasePage } from 'src/app/pages/basePage';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { PedidoServices } from 'src/app/services/pedidoServices';
 
 @Component({
   selector: 'app-registro-factura',
@@ -16,7 +18,7 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
   farmacias:any[]=[];
   pedidos:any[]=[];
   pedidosEncontrados:any[]=[];
-  constructor(private catalogService:CatalogServices, public ac:AlertController) {
+  constructor(private catalogService:CatalogServices, public ac:AlertController, private route:Router) {
     super(ac);
     this.setCatalogos();  
   }
@@ -77,5 +79,9 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
   }
   clear(){
     this.pedidosEncontrados=[];
+  }
+  editarPedido(pedido){
+    PedidoServices.cachePedido=pedido;
+    this.route.navigateByUrl('/tabs/pedido');
   }
 }
