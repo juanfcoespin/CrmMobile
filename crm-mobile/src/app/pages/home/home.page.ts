@@ -7,6 +7,8 @@ import { HeaderServices } from 'src/app/services/headerServices';
 import { TabServices } from 'src/app/services/tabServices';
 import { ReaccionServices } from 'src/app/services/reaccionServices';
 import { UserServices } from 'src/app/services/userServices';
+import { CatalogServices } from 'src/app/services/catalogServices';
+import { PedidoServices } from 'src/app/services/pedidoServices';
 
 @Component({
   selector: 'app-home',
@@ -129,6 +131,7 @@ export class HomePage extends BasePage implements OnInit {
     let menus=[{
       text: 'Registrar Pedido',
       handler: () => {
+        PedidoServices.nuevoPedido=true;
         this.route.navigateByUrl('tabs/pedido');
       }
     },
@@ -136,7 +139,7 @@ export class HomePage extends BasePage implements OnInit {
       text: 'Registrar Facturas de pedido',
       handler: () => {
         this.route.navigateByUrl('tabs/registroFactura');
-        }
+      }
     }];
     
     let actionSheet = await this.actionSheetController.create({

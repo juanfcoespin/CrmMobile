@@ -20,7 +20,9 @@ export class PedidoPage extends BasePage implements OnInit {
   distribuidores:any[]=[];
   farmacias:any[]=[];
   editando: boolean;
+  editandoFactura: boolean;
   currentLinea:any={};
+  currentFactura:any={};
   articulos:any[]=[];
   constructor(ac:AlertController, private catalogService:CatalogServices,public actionSheetController: ActionSheetController,
     private route: Router, public notificationService: NotificationServices, private headerService:HeaderServices) { 
@@ -33,6 +35,11 @@ export class PedidoPage extends BasePage implements OnInit {
           PedidoServices.cachePedido = {};
           console.log(this.current);
         }
+        if(PedidoServices.nuevoPedido){
+          PedidoServices.nuevoPedido=false;
+          console.log('entro');
+          this.encerarPantalla();
+        }
       }
     });
   }
@@ -41,6 +48,7 @@ export class PedidoPage extends BasePage implements OnInit {
   }
 
   setCatalogos() {
+    console.log('catalogos')
     this.distribuidores = this.catalogService.getCatalogByName('distribuidores');
     this.farmacias = this.getFarmaciasPedido();
     this.articulos = this.catalogService.getCatalogByName('articulosVenta');
@@ -84,7 +92,7 @@ export class PedidoPage extends BasePage implements OnInit {
   }
   guardarArticulo(){
     if(this.articuloValido()){
-      const linea = ObjectUtils.getObjectCopy(this.currentLinea);
+      let linea = ObjectUtils.getObjectCopy(this.currentLinea);
       if(!this.current.lineas)
         this.current.lineas=[];
       if(!linea.id && !this.existeArticulo()){//nuevo
@@ -164,10 +172,84 @@ export class PedidoPage extends BasePage implements OnInit {
     this.current.lineas.splice(index,1);
     this.setTotalPedido();
   }
-  
+  guardarFactura(){
+    if(this.facturaValida()){
+      let factura = ObjectUtils.getObjectCopy(this.currentFactura);
+      if(!this.current.facturas)
+        this.current.facturas=[];
+      if(!factura.id){//nuevo
+        factura.id = StringUtils.getUnicKey();
+        this.current.facturas.push(factura);
+      }else{ //actualizar
+        var index=this.current.facturas.findIndex(f=>f.id==factura.id);
+        this.current.facturas[index]=factura;
+      }
+      console.log(this.current);
+      this.cancelarFactura();
+    }
+  }
+  facturaValida(){
+    if(!this.currentFactura.fecha){
+      this.show("Debe registrar la fecha!!");
+      return false;
+    }
+    if(!this.currentFactura.numFactura){
+      this.show("Debe registrar el número de Factura!!");
+      return false;
+    }
+    if(!this.currentFactura.valor){
+      this.show("Debe el valor de la factura!!");
+      return false;
+    }
+    return true;
+  }
+  cancelarFactura(){
+    this.editandoFactura=false;
+    this.currentFactura={};
+  }
+  editFactura(factura){
+    this.currentFactura=factura;
+    this.editandoFactura=true;
+
+  }
+  deseaBorrarFactura(factura){
+    this.opcionesBorrarFactura(factura);
+  }
+  async opcionesBorrarFactura(factura) {
+    if(!factura)
+      return;
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Esta Seguro de borrar?',
+      cssClass: 'my-custom-class',
+      buttons: [{
+        text: 'Borrar',
+        role: 'destructive',
+        icon: 'trash',
+        handler: () => {
+          this.borrarFactura(factura);
+        }
+      }, {
+        text: 'Cancel',
+        icon: 'close',
+        role: 'cancel',
+        handler: () => {}
+      }]
+    });
+    await actionSheet.present();
+  }
+  borrarFactura(factura){
+    const index = this.current.facturas.findIndex(f=>f.id==factura.id);
+    this.current.facturas.splice(index,1);
+  }
+  agregarFactura(){
+    this.editandoFactura=true;
+  }
+
+  //En caché
   guardar(){
     console.log(this.current);
-    const visitador = this.catalogService.getCatalogObjByName('infoVisitador');
+    const visitador = this.catalogService.getCatalogByName('infoVisitador');
+    console.log(visitador);
     this.current.idRepresentante = visitador.id; 
     if(this.valid()){
       if(!this.current.id)
@@ -183,6 +265,7 @@ export class PedidoPage extends BasePage implements OnInit {
   encerarPantalla(){
     this.current={};
     this.currentLinea={};
+    this.currentFactura={};
   }
   valid(){
     if(!this.current.idRepresentante){
@@ -203,5 +286,4 @@ export class PedidoPage extends BasePage implements OnInit {
     }
     return true;
   }
-
 }
