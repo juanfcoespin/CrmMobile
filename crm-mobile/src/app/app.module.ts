@@ -56,6 +56,7 @@ import { MedicoServices } from './services/medicoServices';
 import { VisitaServices } from './services/visitaServices';
 import { RepresentanteServices } from './services/representanteServices';
 import { PedidoServices } from './services/pedidoServices';
+import { ProgressKpiComponent } from './components/progress-kpi/progress-kpi.component';
 
 
 @NgModule({
@@ -68,7 +69,9 @@ import { PedidoServices } from './services/pedidoServices';
     ReadQRComponent, 
     BuscaBodegaComponent, 
     SearchComboComponent, 
-    EscogerDocOrigenComponent],
+    EscogerDocOrigenComponent,
+    ProgressKpiComponent
+  ],
   entryComponents: [],
   imports: [
     BrowserModule, 

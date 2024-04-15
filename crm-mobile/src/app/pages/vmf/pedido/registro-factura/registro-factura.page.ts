@@ -18,14 +18,23 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
   farmacias:any[]=[];
   pedidos:any[]=[];
   pedidosEncontrados:any[]=[];
+  cargandoPedidos:boolean=false;
   constructor(private catalogService:CatalogServices, public ac:AlertController, private route:Router) {
     super(ac);
+    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='pedidosPorRepresentante' || catalogName=='distribuidores' || catalogName=='farmacias'){
+        this.setCatalogos();
+      }
+    });
     this.setCatalogos();  
   }
 
   ngOnInit() {
   }
   setCatalogos(){
+    this.distribuidores=[];
+    this.farmacias=[];
+    this.pedidos=[];
     //distribuidores y farmacias que tienen pedidos
     this.pedidos=this.catalogService.getCatalogByName('pedidosPorRepresentante');
     const distribuidores=this.catalogService.getCatalogByName('distribuidores');
@@ -52,6 +61,7 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
     });
   }
   buscar(){
+    this.cargandoPedidos=true;
     this.clear();
     let porDistribuidor=false;
     let porFarmacia = false;
@@ -60,20 +70,24 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
     if(this.current.farmacia)
       porFarmacia=true;
     if(!porDistribuidor && !porFarmacia){
-      this.show('Debe seleccionar el distribuidor o la farmacia para encontrar el pedido!!')
+      this.show('Debe seleccionar el distribuidor o la farmacia para encontrar el pedido!!');
+      this.cargandoPedidos=false;
       return;
     }
     //llena los pedidos correspondiente a la búsqueda
     if(porDistribuidor && porFarmacia){
       this.pedidosEncontrados=this.pedidos.filter(p=>p.distribuidor_id==this.current.distribuidor.id && p.farmacia_id==this.current.farmacia.id);
+      this.cargandoPedidos=false;
       return;  
     }
     if(porDistribuidor){
       this.pedidosEncontrados=this.pedidos.filter(p=>p.distribuidor_id==this.current.distribuidor.id);
+      this.cargandoPedidos=false;
       return;  
     }
     if(porFarmacia){
       this.pedidosEncontrados=this.pedidos.filter(p=>p.farmacia_id==this.current.farmacia.id);
+      this.cargandoPedidos=false;
       return;  
     }
   }

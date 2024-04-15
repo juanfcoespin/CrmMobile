@@ -63,26 +63,26 @@
                     </td>
                   </tr>
                   <tr>
-                    <td valign="top" colspan="3" align="right" *ngIf="l.descuentos">
+                    <td valign="top" colspan="3" align="right" *ngIf="l.descuento">
                       <table>
                         <tr>
-                          <td class="orderItemHeader">Descuentos:</td>
+                          <td class="orderItemHeader">Descuento:</td>
                         </tr>
                         <tr>
                           <td class="orderItem" >
-                            {{l.descuentos.toFixed(2)}}
+                            {{l.descuento.toFixed(2)}}
                           </td>
                         </tr>
                       </table>
                     </td>
-                    <td valign="top" *ngIf="l.subtotalMenosDescuentos">
+                    <td valign="top" *ngIf="l.total">
                       <table>
                         <tr>
                           <td class="orderItemHeader">Total:</td>
                         </tr>
                         <tr>
                           <td class="orderItem" >
-                            {{l.subtotalMenosDescuentos.toFixed(2)}}
+                            {{l.total.toFixed(2)}}
                           </td>
                         </tr>
                       </table>
@@ -106,10 +106,10 @@
             <td align="right" *ngIf="current.lineas && current.lineas.length>0" style="padding-right:10px; padding-bottom:10px; font-size: 12px;">
               <table>
                 <tr>
-                  <td align="right">Subtotal: {{current.subtotal.toFixed(2)}} USD</td>
+                  <td align="right" style="padding-top: 15px;">Subtotal: {{current.subtotal.toFixed(2)}} USD</td>
                 </tr>
-                <tr *ngIf="current.descuentos">
-                  <td align="right">Descuentos: {{current.descuentos.toFixed(2)}} USD</td>
+                <tr *ngIf="current.descuento">
+                  <td align="right" style="color: green;"><b>Descuento: {{current.descuento.toFixed(2)}} USD</b></td>
                 </tr>
                 <tr>
                   <td align="right" style="border-top: solid 1px #000;"><b>Total: {{current.total.toFixed(2)}} USD</b></td>
@@ -223,7 +223,7 @@
     </ion-item>
     <ion-item>
     <ion-label>Bonificación:</ion-label>
-    <ion-input type="number" [(ngModel)]="currentLinea.bonificacion" (ionChange)="setSubtotal()"></ion-input>
+    <ion-input type="number" [(ngModel)]="currentLinea.bonificacion"></ion-input>
   </ion-item>
   <ion-item>
     <ion-label>% Descuento:</ion-label>
@@ -232,11 +232,11 @@
   <ion-item *ngIf="currentLinea.subtotal">
     <ion-label>Subtotal: {{currentLinea.subtotal.toFixed(2)}} USD</ion-label>
   </ion-item>
-  <ion-item *ngIf="currentLinea.descuentos">
-    <ion-label>Descuentos: {{currentLinea.descuentos.toFixed(2)}} USD</ion-label>
+  <ion-item *ngIf="currentLinea.descuento">
+    <ion-label>Descuento: {{currentLinea.descuento.toFixed(2)}} USD</ion-label>
   </ion-item>
-  <ion-item *ngIf="currentLinea.subtotalMenosDescuentos">
-    <ion-label>Subtotal-Descuentos: {{currentLinea.subtotalMenosDescuentos.toFixed(2)}} USD</ion-label>
+  <ion-item *ngIf="currentLinea.total">
+    <ion-label>Total: {{currentLinea.total.toFixed(2)}} USD</ion-label>
   </ion-item>
     <div style="text-align: center;">
       <ion-button fill="outline" (click)="guardarArticulo()">Aceptar</ion-button>

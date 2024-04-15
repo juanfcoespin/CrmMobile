@@ -115,7 +115,7 @@ const conf=[
             },
             {
                 "endPointName": "pedidos",
-                "url": "http://"+urlVmf+"/visitador/savePedidos"
+                "url": "http://"+urlVmf+"/pedido/savePedidos"
             },
             
             {

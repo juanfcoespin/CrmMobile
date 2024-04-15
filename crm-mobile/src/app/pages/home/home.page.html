@@ -1,5 +1,7 @@
 <ion-content [fullscreen]="true">
   <h1>Menú General</h1>
+  <app-progress-kpi meta="250" valor="185" icon="briefcase" label="Avance de Visitas"></app-progress-kpi>
+  <app-progress-kpi meta="30000" valor="12000" icon="cart" label="Avance de Pedidos"></app-progress-kpi> 
  <div *ngFor="let item of menu">
   <ion-item *ngIf="item.visible" (click)="goToPage(item.name)">
     <ion-avatar slot="start">
@@ -11,4 +13,7 @@
     </ion-label>
   </ion-item>
  </div>
+ 
+ 
+ 
 </ion-content>

@@ -7,9 +7,10 @@
       (selectedItemChange)="clear()" (onCancel)="clear()"></app-search-combo>
     <app-search-combo [data]="farmacias" [(selectedItem)]="current.farmacia" label="Farmacia"
       (selectedItemChange)="clear()" (onCancel)="clear()"></app-search-combo>
-    <div style="text-align: center;">
+    <div *ngIf="!cargandoPedidos" style="text-align: center;">
       <ion-button fill="outline" (click)="buscar()">Buscar Pedidos</ion-button>
     </div>
+    <app-loading [show]="cargandoPedidos" text="Cargando Pedidos ..."></app-loading>
     <ion-item-divider *ngIf="pedidosEncontrados && pedidosEncontrados.length>0">
       <ion-label>Pedidos Encontrados:</ion-label>
     </ion-item-divider>

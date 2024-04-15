@@ -37,7 +37,6 @@ export class PedidoPage extends BasePage implements OnInit {
         }
         if(PedidoServices.nuevoPedido){
           PedidoServices.nuevoPedido=false;
-          console.log('entro');
           this.encerarPantalla();
         }
       }
@@ -48,7 +47,6 @@ export class PedidoPage extends BasePage implements OnInit {
   }
 
   setCatalogos() {
-    console.log('catalogos')
     this.distribuidores = this.catalogService.getCatalogByName('distribuidores');
     this.farmacias = this.getFarmaciasPedido();
     this.articulos = this.catalogService.getCatalogByName('articulosVenta');
@@ -69,25 +67,24 @@ export class PedidoPage extends BasePage implements OnInit {
   }
   setSubtotal(){
     this.currentLinea.subtotal=this.currentLinea.cantidad*this.currentLinea.articulo.precio;;
-    this.currentLinea.descuentos=0;
-    this.currentLinea.subtotalMenosDescuentos=0;
+    this.currentLinea.descuento=0;
+    this.currentLinea.total=0;
     if(this.currentLinea.porcentajeDescuento)
-      this.currentLinea.descuentos = this.currentLinea.subtotal * this.currentLinea.porcentajeDescuento/100
-    if(this.currentLinea.descuentos){
-      this.currentLinea.subtotalMenosDescuentos=this.currentLinea.subtotal-this.currentLinea.descuentos
+      this.currentLinea.descuento = this.currentLinea.subtotal * this.currentLinea.porcentajeDescuento/100;
+    if(this.currentLinea.descuento){
+      this.currentLinea.total=this.currentLinea.subtotal-this.currentLinea.descuento
     }
     
   }
   setTotalPedido(){
-    console.log('entro');
     this.current.total=0;
     this.current.subtotal=0;
-    this.current.descuentos=0;
+    this.current.descuento=0;
     this.current.lineas.forEach(linea => {
       this.current.subtotal+=linea.subtotal;
-      this.current.descuentos+=linea.descuentos;
+      this.current.descuento+=linea.descuento;
     });
-    this.current.total=this.current.subtotal-this.current.descuentos;
+    this.current.total=this.current.subtotal-this.current.descuento;
 
   }
   guardarArticulo(){

@@ -8,6 +8,7 @@ import { RegistroFacturaPageRoutingModule } from './registro-factura-routing.mod
 
 import { RegistroFacturaPage } from './registro-factura.page';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
+import { LoadingComponent } from 'src/app/components/loading/loading.component';
 
 @NgModule({
   imports: [
@@ -16,6 +17,6 @@ import { SearchComboComponent } from 'src/app/components/search-combo/search-com
     IonicModule,
     RegistroFacturaPageRoutingModule
   ],
-  declarations: [RegistroFacturaPage, SearchComboComponent]
+  declarations: [RegistroFacturaPage, SearchComboComponent, LoadingComponent]
 })
 export class RegistroFacturaPageModule {}
