@@ -1,3 +1,10 @@
+3.4.5.16 (19 Abr 2024)
+-bodega
+	- se hace mas pequeña la etiqueta QR
+-visitas
+	- se incorporan pedidos
+	- gestión ofline de transacciones
+	- dashboard mock en la página de inicio
 3.4.5.14 (13 Mar 2024):
 - visitas
 	- se incorpora el módulo de visitas humanos

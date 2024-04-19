@@ -46,8 +46,18 @@
           <td>{{data.LoteFabricante}}</td>
         </tr>
         <tr>
-          <td><b>CodArticulo</b>: {{data.CodArticulo}}</td>
-          <td width="100" style="padding-left: 5px; font-size: 8px;"><b>Lote</b>: {{data.Lote}}</td>
+          <td>
+            <table>
+              <tr><td><b>CodArticulo</b>:</td></tr>
+              <tr><td>{{data.CodArticulo}}</td></tr>
+            </table>
+          </td>
+          <td>
+            <table>
+              <tr><td><b>Lote</b>:</td></tr>
+              <tr><td>{{data.Lote}}</td></tr>
+            </table>
+          </td>
         </tr>
         <tr>
           <td><b>Cant.</b>: {{data.Cantidad+' '+data.UnidadMedida}}</td>
@@ -71,7 +81,7 @@
 <div id="{{idComponent}}" *ngIf="this.base64Img">
   <ion-item-sliding #slidingItem *ngFor="let b of this.bultos | slice:pageStart:pageStart+records">
     <ion-item>
-      <div style="padding-top: 30px; padding-left: 30px;">
+      <div style="padding-top: 30px; padding-left: 30px">
         <table cellpadding="0" cellspacing="0">
           <tr>
             <td>

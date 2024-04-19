@@ -1,7 +1,7 @@
 import conf from '../../assets/config';
 
 export class ConfigUtils {
-    static altoEtiqueta:number=140;
+    static altoEtiqueta:number=120;
     static appName:string='JB - Mobile';
     static getUrlFromEndPointName(endPointName){
         let endPoints= conf.filter(c=>c.name=='urlWebServices').shift();
