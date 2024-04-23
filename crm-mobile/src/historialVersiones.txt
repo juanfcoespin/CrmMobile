@@ -1,3 +1,6 @@
+3.4.5.17 (23 Abr 2024)
+- Ventas
+	- se corrige un bug de cartera (no estaba sumando el último item)
 3.4.5.16 (19 Abr 2024)
 -bodega
 	- se hace mas pequeña la etiqueta QR

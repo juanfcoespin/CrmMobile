@@ -105,15 +105,15 @@ export class CarteraPage extends BasePage implements OnInit {
     this.carteraDate=carteraObj.date;
   }
   setCarteraByClient(){
+    console.log('Entro a cartera de cliente!!');
     this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
-    //console.log(this.cartera);
     this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
     this.mapCartera();
+    console.log(this.cartera);
   }
   mapCartera(){
-    //console.log(this.cartera);
+    //ordena cartera por tipo de documento y rango
     this.cartera=this.carteraService.mapCartera(this.cartera);
-    //console.log(this.cartera);
   }
   showDocs(range){
     range.showDocs=!range.showDocs
@@ -124,34 +124,38 @@ export class CarteraPage extends BasePage implements OnInit {
   docChek(){
     //para que facturaChecked solo se dispare con el checkbox no al dar click en range
     this.docChecked=true;
-    console.log('check factura');
   }
   facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex){
     if(!this.docChecked){ //cuando se da click en el rango por alguna rara razón entra a esta función
       console.log("entro check factura");
       return;
     } 
-      
     this.docChecked=false;
-    
     let document=ranges[rangeIndex].docs[docIndex];
     if(ranges.length==1 && ranges[0].docs.length==1){ //si solo hay un documento y un solo rango
+      console.log("si solo hay un documento y un solo rango");
       this.processPayDocument(document,null, null, document.selected);
       return;
     }
     let antDocument=this.getAntDocument(ranges, rangeIndex, docIndex);
-    
-    
     // si hay mas facturas en este rango (depende del docIndex)
     if(ranges[rangeIndex].docs.length>docIndex +1){
+      console.log("si hay mas facturas en este rango (depende del docIndex)");
       let nextDocument=ranges[rangeIndex].docs[docIndex+1];
       this.processPayDocument(document, antDocument, nextDocument, document.selected);
     }
     else{
+      console.log("si hay otro rango");
       //si hay otro rango
       if(ranges.length>rangeIndex + 1){
+        console.log('checkPoint');
         let nextDocument=ranges[rangeIndex+1].docs[0];
         this.processPayDocument(document,antDocument, nextDocument, document.selected);
+      }
+      //si no hay mas documentos despues del seleccionado
+      if(ranges.length==rangeIndex + 1){
+        console.log('si no hay mas documentos despues del seleccionado');
+        this.processPayDocument(document,antDocument, null, document.selected);
       }
     }
     this.setTotalAPagar();

@@ -10,14 +10,13 @@
         <div *ngFor="let cItem of catalogService.catalogs">
             <app-sync-catalogs  *ngIf="cItem.ver" [catalog]="cItem"></app-sync-catalogs>
         </div>
-        <app-config-vendor></app-config-vendor>
         <ion-item-divider>
           <ion-label>Acerca de </ion-label>
         </ion-item-divider>
         <table align="center">
             <tr>
                 <td class="title" style="padding-top: 15px;" align="center">
-                    <h6>Versión: 3.4.5.16 (19 Abr 2024)</h6>
+                    <h6>Versión: 3.4.5.17 (23 Abr 2024)</h6>
                 </td>
             </tr>
             <tr>
@@ -30,10 +29,11 @@
             </tr>
             <tr>
                 <td class="title" style="padding-bottom: 10px" align="center">
-                    <a target="blank" href="http://techtoolsec.com">http://techtoolsec.com</a>
+                    <a target="blank" href="https://techtoolsec.com">https://techtoolsec.com</a>
                 </td>
             </tr>
         </table>
+        <app-config-vendor></app-config-vendor>
     </ion-item-group>
 </ion-content>
     
