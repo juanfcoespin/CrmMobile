@@ -29,7 +29,12 @@ export class VisitaPage extends BasePage implements OnInit {
     private catalogService: CatalogServices,
     public visitaService: VisitaServices) {
     super(ac);
-
+    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='visitasPendientes'){
+        this.porVisitar=null;
+        this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
+      }
+    });
     this.headerService.onPageChanged().subscribe(path=>{
       if(path==='/tabs/registrarVisitaDetalle'){ //cuando se navegue a la página de detalle
         this.representanteService.setCurrentVisita(this.currentVisita);

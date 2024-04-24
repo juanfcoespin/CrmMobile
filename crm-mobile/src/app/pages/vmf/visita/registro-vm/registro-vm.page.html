@@ -1,61 +1,122 @@
 <ion-content>
   <ion-item-group *ngIf="currentVisita">
-    <!-- Detalle de la unidad visitada-->
-    <ion-accordion-group>
-      <ion-accordion>
-        <ion-item slot="header" color="light">
-          <b>Unidad: {{currentVisita.unidadVisita}}</b>
+    <div *ngIf="!editando && !agregando">
+      <!-- Detalle de la unidad visitada-->
+      <ion-accordion-group>
+        <ion-accordion>
+          <ion-item slot="header" color="light">
+            <b>Unidad: {{currentVisita.unidadVisita}}</b>
+          </ion-item>
+          <ion-list slot="content" >
+            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
+              <b>Cod. Farmacia:&nbsp;</b>{{detalleUnidad.cod_farmacia}}
+            </ion-item>
+            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
+              <b>Lider Punto:&nbsp;</b>{{detalleUnidad.liderPunto}}
+            </ion-item>
+            <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
+              <b>Fecha Nacimiento:&nbsp;</b>{{detalleUnidad.fecha_nacimiento}}
+            </ion-item>
+            <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
+              <b>Especialidad:&nbsp;</b>{{detalleUnidad.especialidad}}
+            </ion-item>
+            <ion-item style="font-size: 14px;">
+              <b>Dirección:&nbsp;</b>{{detalleUnidad.direccion}}
+            </ion-item>
+            <ion-item style="font-size: 14px;">
+              <b>Celular:&nbsp;</b>{{detalleUnidad.celular}}
+            </ion-item>
+            <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
+              <b>Teléfono Consultorio:&nbsp;</b>{{detalleUnidad.telefono_consultorio}}
+            </ion-item>
+            <ion-item style="font-size: 14px;">
+              <b>Email:&nbsp;</b>{{detalleUnidad.email}}
+            </ion-item>
+            <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
+              <b>Horario de Atención:&nbsp;</b>{{detalleUnidad.horario_atencion}}
+            </ion-item>
+            <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
+              <b>Cédula:&nbsp;</b>{{detalleUnidad.cedula}}
+            </ion-item>
+            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
+              <b>Num. Dependientes:&nbsp;</b>{{detalleUnidad.num_dependientes}}
+            </ion-item>
+            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
+              <b>Num. Visitas Por ciclo:&nbsp;</b>{{detalleUnidad.num_visitas_por_ciclo}}
+            </ion-item>
+            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
+              <ion-label><b>Recibe Nuestra Médica:</b></ion-label>
+              <ion-toggle [checked]="detalleUnidad.recibe_muestra_medica" [disabled]="true"></ion-toggle>
+            </ion-item>
+            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
+              <ion-label><b>Recibe Mat. Promo:</b></ion-label>
+              <ion-toggle [checked]="detalleUnidad.recibe_material_promocional" [disabled]="true"></ion-toggle>
+            </ion-item>
+          </ion-list>
+        </ion-accordion>
+      </ion-accordion-group>
+      <!-- Detalle Articulos Entregados -->
+      <ion-item-group >
+        <ion-item-divider>
+          <ion-label>Detalle Artículos</ion-label>
+        </ion-item-divider>
+        <ion-item-sliding #slidingItem *ngFor="let l of currentVisita.lineas">
+          <ion-item>
+            <div style="width: 100%;">
+              <table width="100%">
+                <tr>
+                  <td width="80%" class="productName">{{l.articulo.name}}</td>
+                  <td valign="top">
+                    <table>
+                      <tr>
+                        <td class="orderItemHeader">Cantidad:</td>
+                      </tr>
+                      <tr>
+                        <td class="orderItem" >
+                          {{l.cantidad}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </ion-item>
+          <ion-item-options *ngIf="!viewingOrder">
+            <ion-item-option (click)="edit(l)">
+              Editar
+            </ion-item-option>
+            <ion-item-option style="background-color: red;" (click)="deseaBorrar(l)">
+              Borrar
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ion-item-group>
+      <!-- Agregar Otro -->
+      <div style="text-align: center;">
+        <ion-button 
+          fill="outline" (click)="agregar()">Agregar</ion-button>
+      </div>
+      <!-- Comentarios y guardar -->
+      <div>
+        <ion-item-divider>
+          <ion-label>
+            Resumen Visita
+          </ion-label>
+        </ion-item-divider>
+        <ion-item>
+          <ion-label position="floating">Comentario / Compromiso:</ion-label>
+          <ion-textarea [(ngModel)]="currentVisita.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
         </ion-item>
-        <ion-list slot="content" >
-          <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-            <b>Cod. Farmacia:&nbsp;</b>{{detalleUnidad.cod_farmacia}}
-          </ion-item>
-          <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-            <b>Lider Punto:&nbsp;</b>{{detalleUnidad.liderPunto}}
-          </ion-item>
-          <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-            <b>Fecha Nacimiento:&nbsp;</b>{{detalleUnidad.fecha_nacimiento}}
-          </ion-item>
-          <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-            <b>Especialidad:&nbsp;</b>{{detalleUnidad.especialidad}}
-          </ion-item>
-          <ion-item style="font-size: 14px;">
-            <b>Dirección:&nbsp;</b>{{detalleUnidad.direccion}}
-          </ion-item>
-          <ion-item style="font-size: 14px;">
-            <b>Celular:&nbsp;</b>{{detalleUnidad.celular}}
-          </ion-item>
-          <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-            <b>Teléfono Consultorio:&nbsp;</b>{{detalleUnidad.telefono_consultorio}}
-          </ion-item>
-          <ion-item style="font-size: 14px;">
-            <b>Email:&nbsp;</b>{{detalleUnidad.email}}
-          </ion-item>
-          <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-            <b>Horario de Atención:&nbsp;</b>{{detalleUnidad.horario_atencion}}
-          </ion-item>
-          <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-            <b>Cédula:&nbsp;</b>{{detalleUnidad.cedula}}
-          </ion-item>
-          <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-            <b>Num. Dependientes:&nbsp;</b>{{detalleUnidad.num_dependientes}}
-          </ion-item>
-          <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-            <b>Num. Visitas Por ciclo:&nbsp;</b>{{detalleUnidad.num_visitas_por_ciclo}}
-          </ion-item>
-          <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-            <ion-label><b>Recibe Nuestra Médica:</b></ion-label>
-            <ion-toggle [checked]="detalleUnidad.recibe_muestra_medica" [disabled]="true"></ion-toggle>
-          </ion-item>
-          <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-            <ion-label><b>Recibe Mat. Promo:</b></ion-label>
-            <ion-toggle [checked]="detalleUnidad.recibe_material_promocional" [disabled]="true"></ion-toggle>
-          </ion-item>
-        </ion-list>
-      </ion-accordion>
-    </ion-accordion-group>
+        <div style="text-align: center;">
+          <ion-button (click)="guardar()">Guardar Offline</ion-button>
+        </div>
+        
+      </div>
+    </div>
+    
     <!-- Agregar nuevo artículo -->
-    <div *ngIf="currentVisita.lineas.length==0 || agregando || editando">
+    <div *ngIf="agregando || editando">
       <app-search-combo [data]="articulos"
       [(selectedItem)]="currentArticulo.articulo"
        label="Artículo"
@@ -69,65 +130,6 @@
        <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="editando">Aceptar</ion-button>
        <ion-button fill="outline" *ngIf="editando" (click)="cancelar()">Cancelar</ion-button>
      </div>
-    </div>
-    <!-- Detalle Articulos Entregados -->
-    <ion-item-group *ngIf="currentVisita.lineas.length>0 && !editando && !agregando">
-      <ion-item-divider>
-        <ion-label>Detalle Artículos</ion-label>
-      </ion-item-divider>
-      <ion-item-sliding #slidingItem *ngFor="let l of currentVisita.lineas">
-        <ion-item>
-          <div style="width: 100%;">
-            <table width="100%">
-              <tr>
-                <td width="80%" class="productName">{{l.articulo.name}}</td>
-                <td valign="top">
-                  <table>
-                    <tr>
-                      <td class="orderItemHeader">Cantidad:</td>
-                    </tr>
-                    <tr>
-                      <td class="orderItem" >
-                        {{l.cantidad}}
-                      </td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
-            </table>
-          </div>
-        </ion-item>
-        <ion-item-options *ngIf="!viewingOrder">
-          <ion-item-option (click)="edit(l)">
-            Editar
-          </ion-item-option>
-          <ion-item-option style="background-color: red;" (click)="deseaBorrar(l)">
-            Borrar
-          </ion-item-option>
-        </ion-item-options>
-      </ion-item-sliding>
-    </ion-item-group>
-    <!-- Agregar Otro -->
-    <div style="text-align: center;">
-      <ion-button *ngIf="currentVisita.lineas.length>0 && !agregando && !editando"
-        fill="outline" (click)="agregar()">Agregar</ion-button>
-    </div>
-    
-    <!-- Comentarios y guardar -->
-    <div *ngIf="currentVisita.lineas.length>0 && !editando && !agregando">
-      <ion-item-divider>
-        <ion-label>
-          Resumen Visita
-        </ion-label>
-      </ion-item-divider>
-      <ion-item>
-        <ion-label position="floating">Comentario / Compromiso:</ion-label>
-        <ion-textarea [(ngModel)]="currentVisita.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
-      </ion-item>
-      <div style="text-align: center;">
-        <ion-button (click)="guardar()">Guardar</ion-button>
-      </div>
-      
     </div>
   </ion-item-group>
 </ion-content>

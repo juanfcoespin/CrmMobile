@@ -30,6 +30,11 @@ export class RegistroVMPage extends BasePage implements OnInit {
     public catalogService:CatalogServices,private notificationService: NotificationServices,public visitaService:VisitaServices,
     private headerService: HeaderServices) {
     super(ac);
+    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+        if(catalogName=='inventario'){
+          this.inventario = this.catalogService.getCatalogByName(catalogName);
+        }
+    });
     this.representanteService.onCurrentVisitaSet().subscribe(me=>{
       this.currentVisita=me;
       console.log(me);
@@ -168,30 +173,53 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.currentVisita.lineas.splice(index,1);
   }
   guardar(){
+    if(!this.visitaValida())
+      return;
     if(!this.currentVisita.id)
       this.currentVisita.id = StringUtils.getUnicKey();
     console.log(this.currentVisita);
     let call=this.notificationService.onItemCacheSaved().subscribe(me=>{
       call.unsubscribe();
       console.log(me);
-      this.quitarVisitaDelCache();
+      this.quitarVisitaDePendientesPorVisitar();
       this.show("Se ha Guardado la visita exitosamente. Recuerde Sincronizarla para que se registre en planta central!!");
       this.encerarPantalla();
       this.route.navigateByUrl('tabs/home');
     });
     this.notificationService.saveItemOnCache(this.currentVisita,'visitas');
   }
-  quitarVisitaDelCache(){
-    let visitasPendientes = this.catalogService.getCatalogByName('visitasPendientes');
+  visitaValida(){
+    if(!this.currentVisita.lineas || this.currentVisita.lineas.length==0){
+      this.show('Debe registrar al menos un artículo en la visita!!');
+      return false;
+    }
+    if(!this.currentVisita.comentario){
+      this.show('El comentario de la visita es obligatorio!!');
+      return false;
+    }
+    return true;
+  }
+  quitarVisitaDePendientesPorVisitar(){
+    const catalogoVisitasPendientes = this.catalogService.getCatalogByName('visitasPendientes');
+    let visitasPendientes=ObjectUtils.getObjectCopy(catalogoVisitasPendientes);
+    console.log(catalogoVisitasPendientes);
+    if(visitasPendientes.diasCiclo){
+      visitasPendientes.diasCiclo.forEach(dc => {
+        if(dc.rutas && dc.rutas.length>0){
+          const index = dc.rutas.findIndex(r=>
+            r.idUnidadVisita==this.currentVisita.idUnidadVisita
+            && r.tipo==this.currentVisita.tipoUnidad);
+          if(index > -1){
+            dc.rutas.splice(index,1);
+          }
+        }
+      });
+    }
     console.log(visitasPendientes);
-    const index = visitasPendientes.findIndex(v=>v.idRuta==this.currentVisita.idRuta 
-      && v.idUnidadVisita==this.currentVisita.idUnidadVisita
-      && v.tipoUnidad==this.currentVisita.tipoUnidad);
-    console.log(index);
-    visitasPendientes.splice(index,1);
-    console.log(visitasPendientes);
+    this.catalogService.setLocalCatalog('visitasPendientes', visitasPendientes);
   }
   encerarPantalla(){
+    console.log('encerar pantalla!!')
     this.currentVisita={};
     this.currentVisita.lineas=[];
     this.currentArticulo={};
