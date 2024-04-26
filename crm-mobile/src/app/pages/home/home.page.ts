@@ -17,6 +17,7 @@ import { PedidoServices } from 'src/app/services/pedidoServices';
 })
 export class HomePage extends BasePage implements OnInit {
   menu:any[];
+  nombreUsuario:string;
   constructor(ac:AlertController, 
               private route: Router, 
               public actionSheetController: ActionSheetController,
@@ -26,6 +27,8 @@ export class HomePage extends BasePage implements OnInit {
               public userService: UserServices) { 
     super(ac);
     this.inicializarModulos();
+    if(this.userService && this.userService.currentUser)
+      this.nombreUsuario=this.userService.currentUser.Nombre;
   }
   inicializarModulos(){
     let verVentas=false;

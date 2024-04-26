@@ -1,4 +1,7 @@
 <ion-content [fullscreen]="true">
+  <div class="bienvenido" *ngIf="nombreUsuario">
+    Bienvenido {{nombreUsuario}}
+  </div>
   <h1>Menú General</h1>
   <!--app-progress-kpi meta="250" valor="185" icon="briefcase" label="% Cobertura de Visitas Médicos"></app-progress-kpi>
   <app-progress-kpi meta="300" valor="280" icon="briefcase" label="% Cobertura de Visitas Farmacias"></app-progress-kpi>

@@ -175,8 +175,8 @@ export class RegistroVMPage extends BasePage implements OnInit {
   guardar(){
     if(!this.visitaValida())
       return;
-    if(!this.currentVisita.id)
-      this.currentVisita.id = StringUtils.getUnicKey();
+    if(!this.currentVisita.key)
+      this.currentVisita.key = StringUtils.getUnicKey();
     console.log(this.currentVisita);
     let call=this.notificationService.onItemCacheSaved().subscribe(me=>{
       call.unsubscribe();

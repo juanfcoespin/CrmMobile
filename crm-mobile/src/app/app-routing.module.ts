@@ -53,7 +53,7 @@ const routes: Routes = [
   },
    {
     path: 'product',
-    loadChildren: () => import('./pages/product/product.module').then( m => m.ProductPageModule)
+    loadChildren: () => import('./pages/ventas/product/product.module').then( m => m.ProductPageModule)
   },
   {
     path: 'cartera-total',

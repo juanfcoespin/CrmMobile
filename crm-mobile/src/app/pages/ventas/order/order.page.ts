@@ -161,7 +161,7 @@ export class OrderPage extends BasePage implements OnInit {
     }
     return true;
   }
-  saveOrderLine(){
+  async saveOrderLine(){
     console.log(this.orderItem);
     if(this.validOrderItem()){
       this.orderItem.itemCssClass='';
@@ -172,14 +172,15 @@ export class OrderPage extends BasePage implements OnInit {
       this.saveOrderItem();
       this.orderService.isEditing=true; //to prevent lost data of current order
       this.viewingOrder=false;
-      this.saveOrder(true); //to prevent accidentally exit order form from user
+      await this.saveOrder(true); //to prevent accidentally exit order form from user
       this.editing=false;
     }
   }
-  saveOrder(invokedFromOrderLine=false){
+  async saveOrder(invokedFromOrderLine=false){
+    console.log('saveOrder');
     if(!this.order.key)
       this.order.setUniqueKey()
-    this.saveOrderOnCache(invokedFromOrderLine);
+    await this.saveOrderOnCache(invokedFromOrderLine);
     if(!invokedFromOrderLine){
       this.show("Pedido Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
       this.goToClientMenu();
@@ -251,13 +252,15 @@ export class OrderPage extends BasePage implements OnInit {
   }
 
   
-  saveOrderOnCache(invokedFromOrderLine){
+  async saveOrderOnCache(invokedFromOrderLine){
+    console.log('saveOrderOnCache');
     if(this.valid()){
+      console.log('saveOrderOnCache valid');
       this.order.CodCliente=this.cs.selectedClient.id;
       this.order.client=this.cs.selectedClient.name;
       if(!this.order.orderDate)
         this.order.orderDate=StringUtils.getCurrentDate();//only to new orders
-      this.notificationService.saveItemOnCache(this.order,'orders');
+      await this.notificationService.saveItemOnCache(this.order,'orders');
       this.orderService.isEditing=false; //allow to change page without risk of lost order data
       if(this.editingCacheOrder){
         this.removeOrderToUpdateFromCache();

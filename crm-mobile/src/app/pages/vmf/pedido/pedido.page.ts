@@ -249,8 +249,8 @@ export class PedidoPage extends BasePage implements OnInit {
     console.log(visitador);
     this.current.idRepresentante = visitador.id; 
     if(this.valid()){
-      if(!this.current.id)
-        this.current.id = StringUtils.getUnicKey();
+      if(!this.current.key)
+        this.current.key = StringUtils.getUnicKey();
       
       console.log(this.current);
       this.notificationService.saveItemOnCache(this.current,'pedidos');

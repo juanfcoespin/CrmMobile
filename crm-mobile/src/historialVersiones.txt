@@ -1,3 +1,12 @@
+3.4.5.19 (25 Abr 2024)
+-visitas
+ homologar las matrices de cache reemplazando el id por el key
+-ventas:
+ que aparezca el precio de la lista de precio del cliente por artículo
+3.4.5.18 (25 Abr 2024)
+- Ventas:
+ corrección bug pedido:
+	no se agregaba en caché mas de un pedido (utilizar el atributo key en vez de id para identificar localmente al registro)
 3.4.5.17 (23 Abr 2024)
 - Ventas
 	- se corrige un bug de cartera (no estaba sumando el último item)
