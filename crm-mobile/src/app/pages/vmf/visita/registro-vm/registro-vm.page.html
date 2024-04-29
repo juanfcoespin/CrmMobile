@@ -1,6 +1,6 @@
 <ion-content>
   <ion-item-group *ngIf="currentVisita">
-    <div *ngIf="!editando && !agregando">
+    <div *ngIf="!editando && !editandoCE">
       <!-- Detalle de la unidad visitada-->
       <ion-accordion-group>
         <ion-accordion>
@@ -55,7 +55,7 @@
           </ion-list>
         </ion-accordion>
       </ion-accordion-group>
-      <!-- Detalle Articulos Entregados -->
+      <!-- Detalle Articulos Entregados Visita-->
       <ion-item-group >
         <ion-item-divider>
           <ion-label>Detalle Artículos</ion-label>
@@ -86,17 +86,76 @@
             <ion-item-option (click)="edit(l)">
               Editar
             </ion-item-option>
-            <ion-item-option style="background-color: red;" (click)="deseaBorrar(l)">
+            <ion-item-option style="background-color: red;" (click)="deseaBorrar(l,false)">
               Borrar
             </ion-item-option>
           </ion-item-options>
         </ion-item-sliding>
       </ion-item-group>
-      <!-- Agregar Otro -->
+      <!-- Agregar Otro Artículo Visita-->
       <div style="text-align: center;">
         <ion-button 
-          fill="outline" (click)="agregar()">Agregar</ion-button>
+          fill="outline" (click)="agregarArticuloVisita()">Agregar</ion-button>
       </div>
+      
+      <!-- Detalle Articulos Control Exhibición -->
+      <div *ngIf="currentVisita.tipoUnidad=='farmacia'">
+        <ion-item-group >
+          <ion-item-divider>
+            <ion-label>Control y Exhición de Productos</ion-label>
+          </ion-item-divider>
+          <ion-item-sliding #slidingItem *ngFor="let l of currentVisita.lineasCE">
+            <ion-item>
+              <div style="width: 100%;">
+                <table width="100%">
+                  <tr>
+                    <td width="60%" class="productName">{{l.articulo.name}}</td>
+                    <td valign="top">
+                      <table>
+                        <tr>
+                          <td class="orderItemHeader">Tipo:</td>
+                        </tr>
+                        <tr>
+                          <td class="orderItem" >
+                            {{l.tipoCE}}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                    <td valign="top">
+                      <table>
+                        <tr>
+                          <td class="orderItemHeader">Cantidad:</td>
+                        </tr>
+                        <tr>
+                          <td class="orderItem" >
+                            {{l.cantidad}}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </ion-item>
+            <ion-item-options *ngIf="!viewingOrder">
+              <ion-item-option (click)="editCE(l)">
+                Editar
+              </ion-item-option>
+              <ion-item-option style="background-color: red;" (click)="deseaBorrar(l,true)">
+                Borrar
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        </ion-item-group>
+        <!-- Agregar Registro Control Exhibición -->
+        <div style="text-align: center;">
+          <ion-button 
+            fill="outline" (click)="agregarArticuloCE()">Agregar</ion-button>
+        </div>
+      </div>
+      
+      
       <!-- Comentarios y guardar -->
       <div>
         <ion-item-divider>
@@ -115,8 +174,8 @@
       </div>
     </div>
     
-    <!-- Agregar nuevo artículo -->
-    <div *ngIf="agregando || editando">
+    <!-- Agregar nuevo artículo Visita-->
+    <div *ngIf="editando">
       <app-search-combo [data]="articulos"
       [(selectedItem)]="currentArticulo.articulo"
        label="Artículo"
@@ -129,6 +188,56 @@
        <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="!editando">Agregar</ion-button>
        <ion-button fill="outline" (click)="guardarArticulo()" *ngIf="editando">Aceptar</ion-button>
        <ion-button fill="outline" *ngIf="editando" (click)="cancelar()">Cancelar</ion-button>
+     </div>
+    </div>
+    <!-- Agregar nuevo artículo Control de Exhibición-->
+    <div *ngIf="editandoCE">
+     <ion-radio-group [(ngModel)]="currentControlExhibicion.tipoCE">
+      <ion-list-header>
+        <ion-label>
+          Seleccione el tipo de artículo: 
+        </ion-label>
+      </ion-list-header>
+      <ion-item *ngFor="let tipo of tipoCE">
+        <ion-label class="wrap">
+          {{tipo}}
+        </ion-label>
+        <ion-radio [value]="tipo"></ion-radio>
+      </ion-item>
+     </ion-radio-group>
+     <app-search-combo [data]="articulos"
+      [(selectedItem)]="currentControlExhibicion.articulo"
+       label="Artículo"
+       (selectedItemChange)="onArticuloCEChange($event)"></app-search-combo>
+     <ion-item>
+       <ion-label>Cantidad:</ion-label>
+       <ion-input type="number" [(ngModel)]="currentControlExhibicion.cantidad"></ion-input>
+     </ion-item>
+     <ion-item>
+      <ion-label>Precio:</ion-label>
+      <ion-input type="number" [(ngModel)]="currentControlExhibicion.precio"></ion-input>
+     </ion-item>
+     <ion-radio-group [(ngModel)]="currentControlExhibicion.estadoArticuloCE">
+      <ion-list-header>
+        <ion-label>
+          Estado: 
+        </ion-label>
+      </ion-list-header>
+      <ion-item *ngFor="let estado of estadoArticuloCE">
+        <ion-label class="wrap">
+          {{estado}}
+        </ion-label>
+        <ion-radio [value]="estado"></ion-radio>
+      </ion-item>
+    </ion-radio-group>
+    <ion-item>
+      <ion-label position="floating">Comentario:</ion-label>
+      <ion-textarea [(ngModel)]="currentControlExhibicion.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
+    </ion-item>
+     <div style="text-align: center;">
+       <ion-button fill="outline" (click)="guardarArticuloCE()" *ngIf="!editandoCE">Agregar</ion-button>
+       <ion-button fill="outline" (click)="guardarArticuloCE()" *ngIf="editandoCE">Aceptar</ion-button>
+       <ion-button fill="outline" *ngIf="editandoCE" (click)="cancelarCE()">Cancelar</ion-button>
      </div>
     </div>
   </ion-item-group>

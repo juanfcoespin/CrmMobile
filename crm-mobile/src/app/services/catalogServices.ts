@@ -30,7 +30,7 @@ export class CatalogServices{
         {name: "Visitas Pendientes", catalogName: 'visitasPendientes', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Distribuidores", catalogName: 'distribuidores', data:null, date: null, requireVendor:false, ver:false},
         {name: "Artículos Venta", catalogName: 'articulosVenta', data:null, date: null, requireVendor:false, ver:false},
-        
+        {name: "Material Promocional", catalogName: 'materialPromocional', data:null, date: null, requireVendor:false, ver:false},
       ];
     online: boolean=false;
     //syncOrders
@@ -153,6 +153,7 @@ export class CatalogServices{
                ||catalogName=="distribuidores"
                ||catalogName=="articulosVenta"
                ||catalogName=="visitasPendientes"
+               ||catalogName=="materialPromocional"
                )
                 return true;
         }

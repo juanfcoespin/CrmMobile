@@ -140,11 +140,13 @@ const conf=[
                 "endPointName": "inventario",
                 "url": "http://"+urlVmf+"/articulo/getInventarioByEmailRepresentante"
             },
-            
-            
             {
                 "endPointName": "articulosVenta",
                 "url": "http://"+urlVmf+"/articulo/getArticulosVenta"
+            },
+            {
+                "endPointName": "materialPromocional",
+                "url": "http://"+urlVmf+"/articulo/getMaterialPromocional"
             },
             {
                 "endPointName": "distribuidores",

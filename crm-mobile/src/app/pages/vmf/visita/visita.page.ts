@@ -65,14 +65,6 @@ export class VisitaPage extends BasePage implements OnInit {
         this.abrirMaps(ruta);
       }
     }];
-    if(ruta.tipo=='farmacia'){
-      menus.push({
-        text: 'Hacer Pedido',
-        handler: () => {
-          this.hacerPedido(ruta);
-        }
-      });
-    }
     let actionSheet = await this.actionSheetController.create({
       header: 'Menu  Visita',
       cssClass: 'my-custom-class',

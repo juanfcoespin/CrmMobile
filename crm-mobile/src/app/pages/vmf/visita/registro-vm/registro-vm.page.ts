@@ -19,10 +19,13 @@ export class RegistroVMPage extends BasePage implements OnInit {
   
   currentVisita:any;
   currentArticulo:any={};
+  currentControlExhibicion:any={};
   inventario:any[];
   articulos: any[]=[];
+  tipoCE: string[]=['Propio', 'Competencia', 'Material Exhibición'];
+  estadoArticuloCE: string[]=['Bueno', 'Malo'];
   editando:boolean;
-  agregando:boolean;
+  editandoCE:boolean;
   detalleUnidad:any;
   constructor(ac: AlertController, 
     private route: Router,
@@ -39,6 +42,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.currentVisita=me;
       console.log(me);
       this.currentVisita.lineas=[];
+      this.currentVisita.lineasCE=[];
       this.currentArticulo={};
       this.setDetalleUnidad();
     });
@@ -84,27 +88,46 @@ export class RegistroVMPage extends BasePage implements OnInit {
       });
     };
   }
-  agregar(){//solo para el efecto visual... se agrega en guardar artículo
-    this.agregando=true;
+  agregarArticuloVisita(){
+    this.editando=true;
+  }
+  agregarArticuloCE(){
+    this.editandoCE=true;
   }
   guardarArticulo(){
     if(!this.articuloValido())
       return;
     let linea = ObjectUtils.getObjectCopy(this.currentArticulo);
     if(!linea.id){ //inserción
-      if(!this.existeArticulo()){
-        linea.id=StringUtils.getUnicKey();
-        this.currentVisita.lineas.push(linea);
-      }
+      linea.id=StringUtils.getUnicKey();
+      this.currentVisita.lineas.push(linea);
     }else{//actualizacion
       var index=this.currentVisita.lineas.findIndex(l=>l.id==linea.id);
       this.currentVisita.lineas[index]=linea;
     } 
     this.cancelar();
   }
+  guardarArticuloCE(){
+    if(!this.articuloCEValido())
+      return;
+    let linea = ObjectUtils.getObjectCopy(this.currentControlExhibicion);
+    if(!linea.id){ //inserción
+      linea.id=StringUtils.getUnicKey();
+      this.currentVisita.lineasCE.push(linea);
+    }else{//actualizacion
+      var index=this.currentVisita.lineasCE.findIndex(l=>l.id==linea.id);
+      this.currentVisita.lineasCE[index]=linea;
+    } 
+    this.cancelarCE();
+  }
   onArticuloChange(e){
     if(this.currentArticulo && this.currentArticulo.articulo && this.currentArticulo.articulo.name){
       this.editando=true;
+    }
+  }
+  onArticuloCEChange(e){
+    if(this.currentControlExhibicion && this.currentControlExhibicion.articulo && this.currentControlExhibicion.articulo.name){
+      this.editandoCE=true;
     }
   }
   cancelar(){
@@ -112,13 +135,20 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.currentArticulo.articulo={};
     this.currentArticulo.articulo.name=null;
     this.editando=false;
-    this.agregando=false;
+  }
+  cancelarCE(){
+    this.currentControlExhibicion={};
+    this.currentControlExhibicion.articulo={};
+    this.currentControlExhibicion.articulo.name=null;
+    this.editandoCE=false;
   }
   articuloValido(){
-    if(!this.currentArticulo.articulo){
+    if(!(this.currentArticulo.articulo && this.currentArticulo.articulo.name)){
       this.show('Debe seleccionar el artículo a agregarse!!');
       return false;
     }
+    if(this.existeArticulo(this.currentVisita.lineas, this.currentArticulo.articulo, this.currentArticulo.id))
+      return false;
     if(!this.currentArticulo.cantidad || this.currentArticulo.cantidad<=0){
       this.show('Debe ingresar una cantidad válida');
       return false;
@@ -130,10 +160,39 @@ export class RegistroVMPage extends BasePage implements OnInit {
     } 
     return true;
   }
-  existeArticulo(){
-    for(let l of this.currentVisita.lineas){
-      if(this.currentArticulo.articulo.id === l.articulo.id){
-        this.show('Ya está registrado este artículo. Si desea puede modificar la cantidad registrada!!');
+  articuloCEValido(){
+    if(!this.currentControlExhibicion.tipoCE){
+      this.show('Debe seleccionar el tipo de artículo!!');
+      return false;
+    }
+    if(!(this.currentControlExhibicion.articulo && this.currentControlExhibicion.articulo.name)){
+      this.show('Debe seleccionar el artículo a agregarse!!');
+      return false;
+    }
+    if(this.existeArticulo(this.currentVisita.lineasCE, this.currentControlExhibicion.articulo, this.currentControlExhibicion.id))
+      return false;
+
+    if(!this.currentControlExhibicion.cantidad || this.currentControlExhibicion.cantidad<=0){
+      this.show('Debe ingresar una cantidad válida');
+      return false;
+    }
+    
+    if(!this.currentControlExhibicion.estadoArticuloCE){
+      this.show('Debe seleccionar el estado del artículo!!');
+      return false;
+    } 
+    if(!this.currentControlExhibicion.comentario){
+      this.show('Debe registrar un comentario !!');
+      return false;
+    } 
+    return true;
+  }
+  existeArticulo(lineas, articulo, idLinea){
+    if(idLinea)
+      return false;
+    for(let l of lineas){
+      if(articulo.id === l.articulo.id){
+        this.show('Ya está registrado este artículo en el listado anterior!!');
         return true;
       }
     }
@@ -143,10 +202,14 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.currentArticulo=linea;
     this.editando=true;
   }
-  deseaBorrar(linea){
-    this.opcionesBorrar(linea);
+  editCE(linea){
+    this.currentControlExhibicion=linea;
+    this.editandoCE=true;
   }
-  async opcionesBorrar(linea) {
+  deseaBorrar(linea, ce){
+    this.opcionesBorrar(linea,ce);
+  }
+  async opcionesBorrar(linea, ce) {
     if(!linea)
       return;
     const actionSheet = await this.actionSheetController.create({
@@ -157,7 +220,10 @@ export class RegistroVMPage extends BasePage implements OnInit {
         role: 'destructive',
         icon: 'trash',
         handler: () => {
-          this.borrar(linea);
+          if(!ce)
+            this.borrar(linea);
+          else
+            this.borrarCE(linea);
         }
       }, {
         text: 'Cancel',
@@ -171,6 +237,10 @@ export class RegistroVMPage extends BasePage implements OnInit {
   borrar(linea){
     const index = this.currentVisita.lineas.findIndex(l=>l.id==linea.id);
     this.currentVisita.lineas.splice(index,1);
+  }
+  borrarCE(linea){
+    const index = this.currentVisita.lineasCE.findIndex(l=>l.id==linea.id);
+    this.currentVisita.lineasCE.splice(index,1);
   }
   guardar(){
     if(!this.visitaValida())
@@ -223,6 +293,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.currentVisita={};
     this.currentVisita.lineas=[];
     this.currentArticulo={};
+    this.currentControlExhibicion={};
   }
 
 }
