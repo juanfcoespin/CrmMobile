@@ -30,7 +30,6 @@ export class PhotoService {
   
     var data = image.base64String;
     if(data){
-      console.log(data);
       this._photoTaked.next(data);
     }
   };

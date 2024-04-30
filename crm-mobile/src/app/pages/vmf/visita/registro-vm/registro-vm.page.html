@@ -109,7 +109,8 @@
               <div style="width: 100%;">
                 <table width="100%">
                   <tr>
-                    <td width="60%" class="productName">{{l.articulo.name}}</td>
+                    <td *ngIf="l.tipoCE!='Competencia'" width="60%" class="productName">{{l.articulo.name}}</td>
+                    <td *ngIf="l.tipoCE=='Competencia'" width="60%" class="productName">{{l.articulo}}</td>
                     <td valign="top">
                       <table>
                         <tr>
@@ -192,23 +193,22 @@
     </div>
     <!-- Agregar nuevo artículo Control de Exhibición-->
     <div *ngIf="editandoCE">
-     <ion-radio-group [(ngModel)]="currentControlExhibicion.tipoCE">
-      <ion-list-header>
-        <ion-label>
-          Seleccione el tipo de artículo: 
-        </ion-label>
-      </ion-list-header>
-      <ion-item *ngFor="let tipo of tipoCE">
-        <ion-label class="wrap">
-          {{tipo}}
-        </ion-label>
-        <ion-radio [value]="tipo"></ion-radio>
-      </ion-item>
-     </ion-radio-group>
-     <app-search-combo [data]="articulos"
+     <ion-item>
+      <ion-label>
+        Tipo Artículo: 
+      </ion-label>
+      <ion-select (ionChange)="setArticuloCE($event)" [(ngModel)]="currentControlExhibicion.tipoCE">
+        <ion-select-option *ngFor="let tipo of tipoCE" [value]="tipo">{{tipo}}</ion-select-option>
+      </ion-select>
+     </ion-item>
+     <app-search-combo *ngIf="articulosCE && articulosCE.length>0" [data]="articulosCE"
       [(selectedItem)]="currentControlExhibicion.articulo"
        label="Artículo"
        (selectedItemChange)="onArticuloCEChange($event)"></app-search-combo>
+     <ion-item *ngIf="articulosCE && articulosCE.length==0">
+        <ion-label>Articulo:</ion-label>
+        <ion-input [(ngModel)]="currentControlExhibicion.articulo"></ion-input>
+      </ion-item>
      <ion-item>
        <ion-label>Cantidad:</ion-label>
        <ion-input type="number" [(ngModel)]="currentControlExhibicion.cantidad"></ion-input>
@@ -217,23 +217,23 @@
       <ion-label>Precio:</ion-label>
       <ion-input type="number" [(ngModel)]="currentControlExhibicion.precio"></ion-input>
      </ion-item>
-     <ion-radio-group [(ngModel)]="currentControlExhibicion.estadoArticuloCE">
-      <ion-list-header>
-        <ion-label>
-          Estado: 
-        </ion-label>
-      </ion-list-header>
-      <ion-item *ngFor="let estado of estadoArticuloCE">
-        <ion-label class="wrap">
-          {{estado}}
-        </ion-label>
-        <ion-radio [value]="estado"></ion-radio>
-      </ion-item>
-    </ion-radio-group>
-    <ion-item>
+     <ion-item>
+      <ion-label>
+        Estado: 
+      </ion-label>
+      <ion-select [(ngModel)]="currentControlExhibicion.estadoArticuloCE">
+        <ion-select-option *ngFor="let estado of estadoArticuloCE" [value]="estado">{{estado}}</ion-select-option>
+      </ion-select>
+     </ion-item>
+     <ion-item>
       <ion-label position="floating">Comentario:</ion-label>
       <ion-textarea [(ngModel)]="currentControlExhibicion.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
-    </ion-item>
+     </ion-item>
+     <ion-img *ngIf="currentControlExhibicion.foto" [src]="photoService.getPhoto(currentControlExhibicion.foto)"></ion-img>
+     <ion-button expand="block" fill="clear" (click)="tomarFoto();">
+      <ion-icon name="camera"></ion-icon>
+      Tomar Foto
+     </ion-button>
      <div style="text-align: center;">
        <ion-button fill="outline" (click)="guardarArticuloCE()" *ngIf="!editandoCE">Agregar</ion-button>
        <ion-button fill="outline" (click)="guardarArticuloCE()" *ngIf="editandoCE">Aceptar</ion-button>

@@ -5,6 +5,7 @@ import { BasePage } from 'src/app/pages/basePage';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { NotificationServices } from 'src/app/services/notificationServices';
+import { PhotoService } from 'src/app/services/photo.service';
 import { RepresentanteServices } from 'src/app/services/representanteServices';
 import { VisitaServices } from 'src/app/services/visitaServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
@@ -22,6 +23,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
   currentControlExhibicion:any={};
   inventario:any[];
   articulos: any[]=[];
+  articulosCE: any[]=[];
   tipoCE: string[]=['Propio', 'Competencia', 'Material Exhibición'];
   estadoArticuloCE: string[]=['Bueno', 'Malo'];
   editando:boolean;
@@ -29,6 +31,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
   detalleUnidad:any;
   constructor(ac: AlertController, 
     private route: Router,
+    private photoService: PhotoService,
     public actionSheetController: ActionSheetController, public representanteService: RepresentanteServices, 
     public catalogService:CatalogServices,private notificationService: NotificationServices,public visitaService:VisitaServices,
     private headerService: HeaderServices) {
@@ -37,6 +40,9 @@ export class RegistroVMPage extends BasePage implements OnInit {
         if(catalogName=='inventario'){
           this.inventario = this.catalogService.getCatalogByName(catalogName);
         }
+    });
+    this.photoService.onPhotoTaked().subscribe(photoData=>{
+      this.currentControlExhibicion.foto=photoData;
     });
     this.representanteService.onCurrentVisitaSet().subscribe(me=>{
       this.currentVisita=me;
@@ -118,6 +124,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
       var index=this.currentVisita.lineasCE.findIndex(l=>l.id==linea.id);
       this.currentVisita.lineasCE[index]=linea;
     } 
+    console.log(linea);
     this.cancelarCE();
   }
   onArticuloChange(e){
@@ -138,9 +145,8 @@ export class RegistroVMPage extends BasePage implements OnInit {
   }
   cancelarCE(){
     this.currentControlExhibicion={};
-    this.currentControlExhibicion.articulo={};
-    this.currentControlExhibicion.articulo.name=null;
     this.editandoCE=false;
+    console.log(this.currentControlExhibicion);
   }
   articuloValido(){
     if(!(this.currentArticulo.articulo && this.currentArticulo.articulo.name)){
@@ -165,18 +171,27 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.show('Debe seleccionar el tipo de artículo!!');
       return false;
     }
-    if(!(this.currentControlExhibicion.articulo && this.currentControlExhibicion.articulo.name)){
-      this.show('Debe seleccionar el artículo a agregarse!!');
-      return false;
+    if(this.currentControlExhibicion.tipoCE=='Competencia'){
+      if(!this.currentControlExhibicion.articulo){
+        this.show('Debe registrar el artículo de la competencia!!');
+        return false;
+      }
+    }else{
+      if(!(this.currentControlExhibicion.articulo && this.currentControlExhibicion.articulo.name)){
+        this.show('Debe seleccionar el artículo a agregarse!!');
+        return false;
+      }
+      if(this.existeArticulo(this.currentVisita.lineasCE, this.currentControlExhibicion.articulo, this.currentControlExhibicion.id))
+        return false;
     }
-    if(this.existeArticulo(this.currentVisita.lineasCE, this.currentControlExhibicion.articulo, this.currentControlExhibicion.id))
-      return false;
-
     if(!this.currentControlExhibicion.cantidad || this.currentControlExhibicion.cantidad<=0){
       this.show('Debe ingresar una cantidad válida');
       return false;
     }
-    
+    if(this.currentControlExhibicion.tipoCE!='Material Exhibición' && !this.currentControlExhibicion.precio){
+      this.show('Debe registrar el precio!!');
+      return false;
+    }
     if(!this.currentControlExhibicion.estadoArticuloCE){
       this.show('Debe seleccionar el estado del artículo!!');
       return false;
@@ -205,6 +220,22 @@ export class RegistroVMPage extends BasePage implements OnInit {
   editCE(linea){
     this.currentControlExhibicion=linea;
     this.editandoCE=true;
+  }
+  setArticuloCE(e){
+    this.articulosCE=[];
+    this.currentControlExhibicion.articulo=null;
+    this.currentControlExhibicion.precio=null;
+    if(e && e.detail){
+      const tipoArticuloCE=e.detail.value;
+      let catalogName;
+      if(tipoArticuloCE=='Propio')
+        catalogName='articulosVenta';
+      if(tipoArticuloCE=='Material Exhibición')
+        catalogName='materialPromocional';
+      if(catalogName){
+        this.articulosCE=this.catalogService.getCatalogByName(catalogName);
+      }
+    }
   }
   deseaBorrar(linea, ce){
     this.opcionesBorrar(linea,ce);
@@ -295,5 +326,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.currentArticulo={};
     this.currentControlExhibicion={};
   }
-
+  tomarFoto(){
+    this.photoService.takePhoto();
+  }
 }
