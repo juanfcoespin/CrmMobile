@@ -24,7 +24,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
   inventario:any[];
   articulos: any[]=[];
   articulosCE: any[]=[];
-  tipoCE: string[]=['Propio', 'Competencia', 'Material Exhibición'];
+  tipoCE: string[]=['Producto en Percha', 'Alquileres', 'Competencia'];
   estadoArticuloCE: string[]=['Bueno', 'Malo'];
   editando:boolean;
   editandoCE:boolean;
@@ -184,14 +184,10 @@ export class RegistroVMPage extends BasePage implements OnInit {
       if(this.existeArticulo(this.currentVisita.lineasCE, this.currentControlExhibicion.articulo, this.currentControlExhibicion.id))
         return false;
     }
-    if(!this.currentControlExhibicion.cantidad || this.currentControlExhibicion.cantidad<=0){
-      this.show('Debe ingresar una cantidad válida');
-      return false;
-    }
-    if(this.currentControlExhibicion.tipoCE!='Material Exhibición' && !this.currentControlExhibicion.precio){
+    /*if(this.currentControlExhibicion.tipoCE!='Material Exhibición' && !this.currentControlExhibicion.precio){
       this.show('Debe registrar el precio!!');
       return false;
-    }
+    }*/
     if(!this.currentControlExhibicion.estadoArticuloCE){
       this.show('Debe seleccionar el estado del artículo!!');
       return false;
@@ -218,23 +214,23 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.editando=true;
   }
   editCE(linea){
+    this.setArticuloCE2(linea.tipoCE);
     this.currentControlExhibicion=linea;
     this.editandoCE=true;
   }
   setArticuloCE(e){
+    const tipoArticuloCE=e.detail.value;
+    this.setArticuloCE2(tipoArticuloCE);
+  }
+  setArticuloCE2(tipoArticuloCE){
     this.articulosCE=[];
-    this.currentControlExhibicion.articulo=null;
-    this.currentControlExhibicion.precio=null;
-    if(e && e.detail){
-      const tipoArticuloCE=e.detail.value;
-      let catalogName;
-      if(tipoArticuloCE=='Propio')
-        catalogName='articulosVenta';
-      if(tipoArticuloCE=='Material Exhibición')
-        catalogName='materialPromocional';
-      if(catalogName){
-        this.articulosCE=this.catalogService.getCatalogByName(catalogName);
-      }
+    let catalogName;
+    if(tipoArticuloCE=='Producto en Percha')
+      catalogName='articulosVenta';
+    if(tipoArticuloCE=='Alquileres')
+      catalogName='materialPromocional';
+    if(catalogName){
+      this.articulosCE=this.catalogService.getCatalogByName(catalogName);
     }
   }
   deseaBorrar(linea, ce){
@@ -278,7 +274,6 @@ export class RegistroVMPage extends BasePage implements OnInit {
       return;
     if(!this.currentVisita.key)
       this.currentVisita.key = StringUtils.getUnicKey();
-    console.log(this.currentVisita);
     let call=this.notificationService.onItemCacheSaved().subscribe(me=>{
       call.unsubscribe();
       console.log(me);
@@ -290,8 +285,10 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.notificationService.saveItemOnCache(this.currentVisita,'visitas');
   }
   visitaValida(){
-    if(!this.currentVisita.lineas || this.currentVisita.lineas.length==0){
-      this.show('Debe registrar al menos un artículo en la visita!!');
+    console.log(this.currentVisita);
+    const hayLineas=(this.currentVisita.lineas && this.currentVisita.lineas.length>0) || (this.currentVisita.lineasCE && this.currentVisita.lineasCE.length>0)
+    if(!hayLineas){
+      this.show('Debe registrar al menos un artículo en la visita o el control de exhibición!!');
       return false;
     }
     if(!this.currentVisita.comentario){

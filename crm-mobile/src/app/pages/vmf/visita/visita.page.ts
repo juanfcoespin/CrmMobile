@@ -52,8 +52,18 @@ export class VisitaPage extends BasePage implements OnInit {
     //this.registrarVisita(ruta);
     this.showMenuVisita(ruta);
   }
+  analisisPreVisita(ruta){
+    console.log(ruta);
+  }
   async showMenuVisita(ruta){
-    let menus=[{
+    let menus=[
+    {
+      text: 'Análisis Pre-Visita',
+      handler: () => {
+        this.analisisPreVisita(ruta);
+      }
+    },
+    {
       text: 'Registrar Visita',
       handler: () => {
         this.registrarVisita(ruta);

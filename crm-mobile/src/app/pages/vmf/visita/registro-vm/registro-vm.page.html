@@ -58,7 +58,7 @@
       <!-- Detalle Articulos Entregados Visita-->
       <ion-item-group >
         <ion-item-divider>
-          <ion-label>Detalle Artículos</ion-label>
+          <ion-label>Entrega de Producto</ion-label>
         </ion-item-divider>
         <ion-item-sliding #slidingItem *ngFor="let l of currentVisita.lineas">
           <ion-item>
@@ -195,7 +195,7 @@
     <div *ngIf="editandoCE">
      <ion-item>
       <ion-label>
-        Tipo Artículo: 
+        Exhibición: 
       </ion-label>
       <ion-select (ionChange)="setArticuloCE($event)" [(ngModel)]="currentControlExhibicion.tipoCE">
         <ion-select-option *ngFor="let tipo of tipoCE" [value]="tipo">{{tipo}}</ion-select-option>
@@ -213,7 +213,7 @@
        <ion-label>Cantidad:</ion-label>
        <ion-input type="number" [(ngModel)]="currentControlExhibicion.cantidad"></ion-input>
      </ion-item>
-     <ion-item>
+     <ion-item *ngIf="currentControlExhibicion.tipoCE!='Alquileres'">
       <ion-label>Precio:</ion-label>
       <ion-input type="number" [(ngModel)]="currentControlExhibicion.precio"></ion-input>
      </ion-item>

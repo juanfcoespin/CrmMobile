@@ -16,6 +16,9 @@ export class HeaderServices{
       const subtituloFV='FOR-ARH-007 Recepción de eventos adversos y reacciones adversas de medicamentos'
       //console.log(pageUrl);
       switch(pageUrl){
+          case '/tabs/home':
+            title="";
+            break;
           case '/tabs/cartera':
             title="Cartera";
             break;
