@@ -95,6 +95,10 @@ export class HeaderServices{
             title="Registro de Facturas";
             subTitle="en Pedidos";
             break;
+          case '/tabs/vmfReportes':
+            title="Reportes";
+            subTitle="Kpis y Consultas";
+            break;
             
         }
         this.pageChange.next(pageUrl);

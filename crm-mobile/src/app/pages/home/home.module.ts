@@ -4,9 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { HomePageRoutingModule } from './home-routing.module';
 import { HomePage } from './home.page';
-import { ProgressKpiComponent } from 'src/app/components/progress-kpi/progress-kpi.component';
-
-
 
 @NgModule({
   imports: [
@@ -15,6 +12,6 @@ import { ProgressKpiComponent } from 'src/app/components/progress-kpi/progress-k
     IonicModule,
     HomePageRoutingModule
   ],
-  declarations: [HomePage, ProgressKpiComponent]
+  declarations: [HomePage]
 })
 export class HomePageModule {}

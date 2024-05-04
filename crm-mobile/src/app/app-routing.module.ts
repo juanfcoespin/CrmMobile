@@ -130,7 +130,11 @@ const routes: Routes = [
   {
     path: 'pedido',
     loadChildren: () => import('./pages/vmf/pedido/pedido.module').then( m => m.PedidoPageModule)
+  },  {
+    path: 'vmf-reportes',
+    loadChildren: () => import('./pages/vmf/vmf-reportes/vmf-reportes.module').then( m => m.VmfReportesPageModule)
   }
+
 
 
 

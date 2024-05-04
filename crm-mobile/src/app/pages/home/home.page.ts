@@ -62,9 +62,8 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Picking Producción', description: 'Picking de Materia Prima y material de empaque para producción', icon:'cart', visible: verBodega},
       {name: 'Registrar Visita', description: 'Registrar la visita a médicos o farmacias', icon:'briefcase', visible: verVisitadores},
       {name: 'Pedidos', description: 'Registro de pedidos de distribuidores de farmacias', icon:'cart', visible: verVisitadores},
+      {name: 'Reporteria', description: 'Kpis y reporteria VMF', icon:'pulse', visible: verVisitadores},
       {name: 'Ficheros', description: 'Actualizar información de médicos y farmacias', icon:'pricetags', visible: verVisitadores},
-      {name: 'Reporteria', description: 'Kpis y reporteria VMF', icon:'pulse', visible: verVisitadores}
-      
     ]
   }
   setModuloAutorizado(verVentas, verFarmacoVigilancia, verBodega, verVisitadores){
@@ -122,6 +121,9 @@ export class HomePage extends BasePage implements OnInit {
       case 'Pedidos':
         path='';
         await this.showMenuPedidos();
+        break;
+      case 'Reporteria':
+        path='tabs/vmfReportes';
         break;
       case 'Ficheros':
         path='tabs/ficheros';

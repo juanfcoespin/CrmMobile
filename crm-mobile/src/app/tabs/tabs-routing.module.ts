@@ -126,6 +126,12 @@ const routes: Routes = [
         .then(m => m.RegistroFacturaPageModule)
       },
       {
+        path: 'vmfReportes',
+        loadChildren: () => 
+        import('../pages/vmf/vmf-reportes/vmf-reportes-routing.module')
+        .then(m => m.VmfReportesPageRoutingModule)
+      },
+      {
         path: 'ficheros',
         loadChildren: () => 
         import('../pages/vmf/ficheros/ficheros-routing.module')
