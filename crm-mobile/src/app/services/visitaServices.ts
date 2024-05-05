@@ -6,7 +6,7 @@ import { RepresentanteServices } from './representanteServices';
 @Injectable()
 export class VisitaServices{
   static cacheVisita:any={};
-
+  static currentRuta:any={};
   constructor(public http: HttpClient, private representanteServices:RepresentanteServices){}
 
 }

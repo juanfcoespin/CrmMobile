@@ -114,6 +114,12 @@ const routes: Routes = [
         .then(m => m.RegistroVMPageRoutingModule)
       },
       {
+        path: 'analisisPreVisita',
+        loadChildren: () => 
+        import('../pages/vmf/visita/analisis-pre-visita/analisis-pre-visita-routing.module')
+        .then(m => m.AnalisisPreVisitaPageRoutingModule)
+      },
+      {
         path: 'pedido',
         loadChildren: () => 
         import('../pages/vmf/pedido/pedido-routing.module')

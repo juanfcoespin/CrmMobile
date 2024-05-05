@@ -88,6 +88,10 @@ export class HeaderServices{
             title="Visitas";
             subTitle="Médicos y Farmacias";
             break;
+          case '/tabs/analisisPreVisita':
+            title="Análisis Pre-Visita";
+            subTitle="Médicos y Farmacias";
+            break;
           case '/tabs/registrarVisitaDetalle':
             title="Registro Visita";
             break;

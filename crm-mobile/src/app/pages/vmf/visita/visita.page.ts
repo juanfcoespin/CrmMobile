@@ -53,7 +53,8 @@ export class VisitaPage extends BasePage implements OnInit {
     this.showMenuVisita(ruta);
   }
   analisisPreVisita(ruta){
-    console.log(ruta);
+    VisitaServices.currentRuta=ruta;
+    this.route.navigateByUrl('tabs/analisisPreVisita');
   }
   async showMenuVisita(ruta){
     let menus=[

@@ -7,6 +7,10 @@ const routes: Routes = [
   {
     path: '',
     component: VisitaPage
+  },
+  {
+    path: 'analisis-pre-visita',
+    loadChildren: () => import('./analisis-pre-visita/analisis-pre-visita.module').then( m => m.AnalisisPreVisitaPageModule)
   }
 ];
 

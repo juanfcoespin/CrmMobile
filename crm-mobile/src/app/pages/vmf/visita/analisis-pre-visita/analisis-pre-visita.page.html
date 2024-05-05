@@ -1,0 +1,25 @@
+<ion-content>
+  <ion-item>
+    Visitas anteriores de <b>&nbsp;{{this.currentRuta.unidadVisita}}</b>:
+  </ion-item>
+  <ion-item *ngFor="let v of visitasAnteriores">
+    <ion-label>
+      <h2>{{v.ciclo}}</h2>
+      <p style="text-wrap: wrap;">
+        <b>Fecha Visita:</b> {{v.fechaVisita}}<br>
+        <b>Comentario:</b> {{v.comentario}}
+      </p>
+    </ion-label>
+    <ion-button  (click)="verVisita(v)" fill="outline" color="success" slot="end">
+      <ion-icon slot="start" name="search"></ion-icon>
+      Ver
+    </ion-button>
+  </ion-item>
+  <ion-item *ngIf="visitasAnteriores.length==0">
+    <ion-label>
+      <p style="text-wrap: wrap;">
+        No existen visitas anteriores registradas para &nbsp;<b>{{this.currentRuta.unidadVisita}}!!</b>
+      </p>
+    </ion-label>
+  </ion-item>
+</ion-content>
