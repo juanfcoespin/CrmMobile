@@ -46,19 +46,17 @@ export class RegistroVMPage extends BasePage implements OnInit {
     });
     this.representanteService.onCurrentVisitaSet().subscribe(me=>{
       this.currentVisita=me;
-      console.log(me);
       this.currentVisita.lineas=[];
       this.currentVisita.lineasCE=[];
       this.currentArticulo={};
       this.setDetalleUnidad();
     });
-    this.headerService.onPageChanged().subscribe(page=>{
-      if(page='/tabs/registrarVisitaDetalle'){
+    this.headerService.onPageChanged().subscribe(pageUrl=>{
+      if(pageUrl == '/tabs/registrarVisitaDetalle'){
         if(VisitaServices.cacheVisita && VisitaServices.cacheVisita.lineas){
           this.currentVisita=VisitaServices.cacheVisita;
           VisitaServices.cacheVisita={};
           this.setDetalleUnidad();
-          console.log(this.currentVisita);
         }
       }
     });
@@ -274,6 +272,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
       return;
     if(!this.currentVisita.key)
       this.currentVisita.key = StringUtils.getUnicKey();
+    console.log(this.currentVisita);
     let call=this.notificationService.onItemCacheSaved().subscribe(me=>{
       call.unsubscribe();
       console.log(me);

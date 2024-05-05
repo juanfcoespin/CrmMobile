@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { VisitaServices } from 'src/app/services/visitaServices';
@@ -11,7 +12,7 @@ import { VisitaServices } from 'src/app/services/visitaServices';
 export class AnalisisPreVisitaPage implements OnInit {
   public visitasAnteriores:any[]=[];
   public currentRuta:any={};
-  constructor(private catalogService:CatalogServices, private headerService: HeaderServices) {
+  constructor(private catalogService:CatalogServices, private headerService: HeaderServices, private ruter:Router) {
     this.headerService.onPageChanged().subscribe(pageUrl=>{
       if(pageUrl=='/tabs/analisisPreVisita'){
         this.currentRuta=VisitaServices.currentRuta;
@@ -27,7 +28,28 @@ export class AnalisisPreVisitaPage implements OnInit {
       this.visitasAnteriores=visitas.filter(v=>v.idUnidadVisita==this.currentRuta.idUnidadVisita && v.tipo==this.currentRuta.tipo)
     }
   }
-  verVisita(v){
-    console.log(v);
+  verVisita(visita){
+    const cacheVisita = this.mapVisita(visita);
+    VisitaServices.cacheVisita=cacheVisita;
+    this.ruter.navigateByUrl('/tabs/registrarVisitaDetalle');
+  }
+  mapVisita(visita){
+    var lineas=[];
+    visita.lineas.forEach(l=>{
+      lineas.push({
+        articulo: {id: l.articulo_id, name: l.articulo},
+        cantidad: l.cantidad
+      });
+    })
+    return {
+      esPrevisita: true,
+      ciclo: visita.ciclo,
+      fechaVisita: visita.fechaVisita,
+      comentario: visita.comentario,
+      idUnidad: visita.idUnidadVisita,
+      tipoUnidad: visita.tipo,
+      lineas: lineas,
+      unidadVisita: visita.unidadVisita
+    };
   }
 }

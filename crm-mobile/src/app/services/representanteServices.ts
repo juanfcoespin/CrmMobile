@@ -15,7 +15,8 @@ export class RepresentanteServices{
     return this.sCurrentVisita.asObservable();
   }
   setCurrentVisita(me){
-    this.sCurrentVisita.next(me);
+    if(me && me.lineas)
+      this.sCurrentVisita.next(me);
   }
   setcurrentVisitador(){
     RepresentanteServices.currentVisitador = this.catalogServices.getCatalogByName("infoVisitador");

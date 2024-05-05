@@ -1,5 +1,11 @@
 <ion-content>
   <ion-item-group *ngIf="currentVisita">
+    <ion-item>
+      <h2>Ciclo Visita: {{currentVisita.ciclo}}</h2>
+    </ion-item>
+    <ion-item *ngIf="currentVisita.fechaVisita">
+      <b>Fecha Visita:</b>&nbsp;{{currentVisita.fechaVisita}}
+    </ion-item>
     <div *ngIf="!editando && !editandoCE">
       <!-- Detalle de la unidad visitada-->
       <ion-accordion-group>
@@ -82,7 +88,7 @@
               </table>
             </div>
           </ion-item>
-          <ion-item-options *ngIf="!viewingOrder">
+          <ion-item-options *ngIf="!currentVisita.esPrevisita">
             <ion-item-option (click)="edit(l)">
               Editar
             </ion-item-option>
@@ -93,7 +99,7 @@
         </ion-item-sliding>
       </ion-item-group>
       <!-- Agregar Otro Artículo Visita-->
-      <div style="text-align: center;">
+      <div style="text-align: center;" *ngIf="!currentVisita.esPrevisita">
         <ion-button 
           fill="outline" (click)="agregarArticuloVisita()">Agregar</ion-button>
       </div>
@@ -139,7 +145,7 @@
                 </table>
               </div>
             </ion-item>
-            <ion-item-options *ngIf="!viewingOrder">
+            <ion-item-options *ngIf="!currentVisita.esPrevisita">
               <ion-item-option (click)="editCE(l)">
                 Editar
               </ion-item-option>
@@ -150,7 +156,7 @@
           </ion-item-sliding>
         </ion-item-group>
         <!-- Agregar Registro Control Exhibición -->
-        <div style="text-align: center;">
+        <div style="text-align: center;" *ngIf="!currentVisita.esPrevisita">
           <ion-button 
             fill="outline" (click)="agregarArticuloCE()">Agregar</ion-button>
         </div>
@@ -168,7 +174,7 @@
           <ion-label position="floating">Comentario / Compromiso:</ion-label>
           <ion-textarea [(ngModel)]="currentVisita.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
         </ion-item>
-        <div style="text-align: center;">
+        <div style="text-align: center;" *ngIf="!currentVisita.esPrevisita">
           <ion-button (click)="guardar()">Guardar Offline</ion-button>
         </div>
         
@@ -234,7 +240,7 @@
       <ion-icon name="camera"></ion-icon>
       Tomar Foto
      </ion-button>
-     <div style="text-align: center;">
+     <div style="text-align: center;" *ngIf="!currentVisita.esPrevisita"> 
        <ion-button fill="outline" (click)="guardarArticuloCE()" *ngIf="!editandoCE">Agregar</ion-button>
        <ion-button fill="outline" (click)="guardarArticuloCE()" *ngIf="editandoCE">Aceptar</ion-button>
        <ion-button fill="outline" *ngIf="editandoCE" (click)="cancelarCE()">Cancelar</ion-button>
