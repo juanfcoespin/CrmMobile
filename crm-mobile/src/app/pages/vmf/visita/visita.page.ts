@@ -98,6 +98,7 @@ export class VisitaPage extends BasePage implements OnInit {
       idUnidad: ruta.idUnidadVisita,
       unidadVisita: ruta.unidadVisita,
       tipoUnidad: ruta.tipo,
+      lineas: []
     };
     this.route.navigateByUrl('tabs/registrarVisitaDetalle'); //en la subscripcion de headerServices se inyecta el valor 
   }
