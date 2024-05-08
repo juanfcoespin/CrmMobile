@@ -4,7 +4,7 @@
   </tr>
   <tr>
     <td>
-      <ion-searchbar #clientInput #sb *ngIf="this.data.length>0" [value]="selectedItem.name" [placeholder]="label" animated="false"
+      <ion-searchbar #clientInput #sb *ngIf="this.data.length>0" [value]="textoIngresado" [placeholder]="label" animated="false"
         (ionChange)="search($event);" (click)="mostrarTodos()" (ionClear)="cancel($event)"></ion-searchbar>   
     </td>
   </tr>

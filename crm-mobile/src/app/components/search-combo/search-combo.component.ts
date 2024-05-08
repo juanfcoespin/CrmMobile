@@ -8,6 +8,7 @@ import { ArrayUtils } from 'src/app/utils/arrayUtils';
   styleUrls: ['./search-combo.component.scss'],
 })
 export class SearchComboComponent implements OnInit {
+  token:string;
   @Input()
   data: any[]=[]; //el arreglo debe tener un miembro name sino da error
   
@@ -42,8 +43,7 @@ export class SearchComboComponent implements OnInit {
     this._selectedItem=item;
     this.dataResp=[];
     this.selectedItemChange.emit(item);
-    //if(item && !item.name)
-    //  this.cancel()
+    this.cancel(null);
   }
   
   ngOnInit() {}
@@ -54,17 +54,17 @@ export class SearchComboComponent implements OnInit {
       data = this.data.slice(0, 10); //toma los 10 primeros registros para mostrar
     else
       data=this.data;
-    this.searchByToken(' ', data);
+    if(this.token) //si tiene texto en el searchbar al click muestra denuevo la búsqueda
+      this.searchByToken(this.token, this.data);
+    else
+      this.searchByToken(' ', data);
   }
   
   search(e){
+    this.token = e.detail.value;
     if(!this.data)
       return;
-    //si ya se selecciono el item no busa
-    if(this._selectedItem.name)
-      return;
-    let token = e.detail.value;
-    this.searchByToken(token, this.data);
+    this.searchByToken(this.token, this.data);
   }
   searchByToken(token, data){
     if(token && token!=''){
@@ -77,7 +77,9 @@ export class SearchComboComponent implements OnInit {
     }
   }
   cancel(e){
+    console.log('cancel');
     this._selectedItem={};
+    this.dataResp=[];
     this.onCancel.emit();
   }
   filter(token, data){

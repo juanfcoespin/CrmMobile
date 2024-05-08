@@ -124,8 +124,8 @@ export class OrderPage extends BasePage implements OnInit {
   }
   
   onProductSelected(product){
-    if(this.editing)
-      return;
+    //if(this.editing)
+    //  return;
     if(this.existProductOnLines(product)){
       this.show('Ya esta registrado este producto, edítelo en su lugar!!');
       return;

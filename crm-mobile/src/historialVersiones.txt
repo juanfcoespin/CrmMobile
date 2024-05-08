@@ -1,3 +1,8 @@
+3.4.5.20 (07 May 2024)
+ - componentes
+	en el buscador permite buscar después de seleccionar el item
+ - ventas:
+  se corrige bug por seleccion de producto anterior en pedidos
 3.4.5.19 (25 Abr 2024)
 -visitas
  homologar las matrices de cache reemplazando el id por el key
