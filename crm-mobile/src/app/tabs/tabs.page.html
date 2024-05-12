@@ -1,23 +1,18 @@
 <ion-tabs>
   <ion-tab-bar slot="bottom">
-    <ion-tab-button [class]="homeCss" (click)="selectTab('Inicio')">
-      <ion-icon name="home"></ion-icon>
-      <ion-label>Inicio</ion-label>
-    </ion-tab-button>
     <ion-tab-button *ngIf="userServices.currentUser.ModulosAcceso.Ventas" [class]="clientCss" (click)="selectTab('Cliente')">
       <ion-icon name="person-circle-outline"></ion-icon>
       <ion-label>Cliente</ion-label>
     </ion-tab-button>
-
     <ion-tab-button [class]="notificationCss" (click)="selectTab('Notificaciones')">
-      <ion-icon name="notifications"></ion-icon>
-      <ion-badge *ngIf="numNotifications>0" id="notifications-badge" color="danger">{{numNotifications}}</ion-badge>
-      <ion-label>Notificaciones</ion-label>
+      <ion-icon src="../../assets/img/vmf/notificaciones.svg"></ion-icon>
+      <ion-badge *ngIf="numNotifications>0" id="notifications-badge" color="danger">{{numNotifications}}</ion-badge>     
     </ion-tab-button>
-    
+    <ion-tab-button [class]="homeCss" (click)="selectTab('Inicio')">
+      <ion-icon style="width: 50px; height: 50px;" src="../../assets/img/vmf/home.svg"></ion-icon>
+    </ion-tab-button>
     <ion-tab-button [class]="configCss" (click)="selectTab('Configuraciones')">
-      <ion-icon name="settings"></ion-icon>
-      <ion-label>Configuraciones</ion-label>
+      <ion-icon src="../../assets/img/vmf/ajustes.svg"></ion-icon>
     </ion-tab-button>
   </ion-tab-bar>
 </ion-tabs>

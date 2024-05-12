@@ -1,6 +1,19 @@
+ion-tab-bar {
+    position: relative;
+    border-radius: 20px;
+    box-shadow: 2px 2px 5px #999999;
+    width: 95%;
+    height: 60px;
+    margin: 0 auto;
+    bottom: 10px;
+}
+ion-icon{
+    height: 35px;
+    width: 35px;
+}
 .selected{
-    color: rgb(65, 140, 225);
+    color: #1b7ffcff;
 }
 .unselected{
-    color: rgb(148, 148, 148);
-}
+    color: #545454
+}   
