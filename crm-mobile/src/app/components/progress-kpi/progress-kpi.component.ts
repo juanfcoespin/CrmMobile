@@ -40,8 +40,8 @@ export class ProgressKpiComponent implements OnInit {
   }
   setColor(){
     if(this.avance<=25){
-      this.color='red';
-      this.color2='pink';
+      this.color='#7c0303'; //rojo
+      this.color2='#49363f';
       return;
     }
     if(this.avance<=40){
