@@ -1,19 +1,43 @@
 <ion-content [fullscreen]="true">
   <div class="bienvenido" *ngIf="nombreUsuario">
-    Bienvenido {{nombreUsuario}}
+    Hola, <span style="font-weight: 800;">{{nombreUsuario}}</span> 
   </div>
-  <h1>Menú General</h1>
- <div *ngFor="let item of menu">
+  <div class="kpiContainer">
+    <app-progress-kpi meta="250" valor="185" label="Visitas Médicos"></app-progress-kpi>
+    <app-progress-kpi meta="300" valor="280" label="Visitas Farmacias"></app-progress-kpi>
+    <app-progress-kpi meta="30000" valor="12000" label="Pedidos"></app-progress-kpi> 
+  </div>
+  <ion-grid [fixed]="true">
+    <ion-row *ngFor="let i of rows">
+      <ion-col *ngIf="2*i<menuToShow.length">
+        <div (click)="goToPage(menuToShow[2*i].name)">
+          <ion-icon *ngIf="menuToShow[2*i].src" src="{{menuToShow[2*i].src}}"></ion-icon>
+          <ion-icon *ngIf="menuToShow[2*i].icon" name="{{menuToShow[2*i].icon}}"></ion-icon>
+          <br><span class="titulo">{{menuToShow[2*i].name}}</span>
+          <br><span class="descripcion">{{menuToShow[2*i].description}}</span>
+        </div>
+      </ion-col>
+      <ion-col *ngIf="(2*i+1)<menuToShow.length">
+        <div (click)="goToPage(menuToShow[2*i+1].name)">
+          <ion-icon *ngIf="menuToShow[2*i+1].src" src="{{menuToShow[2*i+1].src}}"></ion-icon>
+          <ion-icon *ngIf="menuToShow[2*i+1].icon" name="{{menuToShow[2*i+1].icon}}"></ion-icon>
+          <br><span class="titulo">{{menuToShow[2*i+1].name}}</span>
+          <br><span class="descripcion">{{menuToShow[2*i+1].description}}</span>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+ <!--div *ngFor="let item of menuToShow; let i = index">
   <ion-item *ngIf="item.visible" (click)="goToPage(item.name)">
     <ion-avatar slot="start">
       <ion-icon style="zoom:2.0; color:rgb(5, 26, 83)" name="{{item.icon}}"></ion-icon>
     </ion-avatar>
     <ion-label>
       <h3>{{item.name}}</h3>
-      <p class="ion-text-wrap">{{item.description}}</p>
+      <p class="ion-text-wrap">{{i}} {{i%2}} {{item.description}}</p>
     </ion-label>
   </ion-item>
- </div>
+ </div-->
  
  
  

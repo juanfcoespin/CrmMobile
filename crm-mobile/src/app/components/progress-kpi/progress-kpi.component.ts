@@ -20,7 +20,7 @@ export class ProgressKpiComponent implements OnInit {
 
   avance:number;
   color:string;
-  colorText:string;
+  color2:string;
   constructor() {
     
   }
@@ -39,20 +39,22 @@ export class ProgressKpiComponent implements OnInit {
     }
   }
   setColor(){
-    this.colorText='white';
     if(this.avance<=25){
       this.color='red';
+      this.color2='pink';
       return;
     }
     if(this.avance<=40){
-      this.color='orange';
+      this.color='#f99f46'; //tomate
+      this.color2='#48363f';
       return;
     }
     if(this.avance<=75){
-      this.color='yellow';
-      this.colorText='black';
+      this.color='#fbce64'; //amarillo
+      this.color2='#554e48';
       return;
     }  
-    this.color='green';
+    this.color='#7ad67d'; //verde
+    this.color2='#294c4f';
   }
 }

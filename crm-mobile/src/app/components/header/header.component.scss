@@ -1,6 +1,11 @@
+div{
+    padding-left: 10px;
+    padding-top: 10px;
+    padding-right: 10px;
+}
 .online{
     text-align: right; 
-    color:green;
+    color:#58d814;
     font-size: 14px;
 }
 .offline{
@@ -8,8 +13,7 @@
     color:red;
     font-size: 14px;
 }
-.icon{
+.text{
     padding-left: 5px;
-    padding-right: 10px;
-    font-size: 25px;
+    font-weight:400;
 }

@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { VmfReportesPageRoutingModule } from './vmf-reportes-routing.module';
 import { VmfReportesPage } from './vmf-reportes.page';
-import { ProgressKpiComponent } from 'src/app/components/progress-kpi/progress-kpi.component';
 
 @NgModule({
   imports: [
@@ -13,6 +12,6 @@ import { ProgressKpiComponent } from 'src/app/components/progress-kpi/progress-k
     IonicModule,
     VmfReportesPageRoutingModule
   ],
-  declarations: [VmfReportesPage, ProgressKpiComponent]
+  declarations: [VmfReportesPage]
 })
 export class VmfReportesPageModule {}

@@ -17,6 +17,8 @@ import { PedidoServices } from 'src/app/services/pedidoServices';
 })
 export class HomePage extends BasePage implements OnInit {
   menu:any[];
+  menuToShow:any[];
+  rows:number[]=[];
   nombreUsuario:string;
   constructor(ac:AlertController, 
               private route: Router, 
@@ -60,11 +62,16 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Imprimir QR Entrada Mercancía', description: 'Impresión de QR asociados a articulos de Entrada de mercancía', icon:'qr-code-outline', visible: verBodega},
       {name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega o hacer muestreos de control de calidad', icon:'move-outline', visible: verBodega || verControlCalidad},
       {name: 'Picking Producción', description: 'Picking de Materia Prima y material de empaque para producción', icon:'cart', visible: verBodega},
-      {name: 'Registrar Visita', description: 'Registrar la visita a médicos o farmacias', icon:'briefcase', visible: verVisitadores},
-      {name: 'Pedidos', description: 'Registro de pedidos de distribuidores de farmacias', icon:'cart', visible: verVisitadores},
-      {name: 'Reporteria', description: 'Kpis y reporteria VMF', icon:'pulse', visible: verVisitadores},
-      {name: 'Ficheros', description: 'Actualizar información de médicos y farmacias', icon:'pricetags', visible: verVisitadores},
+      {name: 'Visitas', description: 'Registro de visita a médicos o farmacias', src:'../../../assets/img/vmf/visitas.svg', visible: verVisitadores},
+      {name: 'Pedidos', description: 'Solicitud de pedidos', src:'../../../assets/img/vmf/pedidos.svg', visible: verVisitadores},
+      {name: 'Ficheros', description: 'Información de médicos y farmacias', src:'../../../assets/img/vmf/fichero.svg', visible: verVisitadores},
+      {name: 'Reporteria', description: 'Kpis y reporteria VMF', src:'../../../assets/img/vmf/reporteria.svg', visible: verVisitadores},
     ]
+    this.menuToShow=this.menu.filter(p=>p.visible);
+    const menuRows = parseInt((this.menuToShow.length/2).toFixed(0));
+    for(let i=0; i<menuRows; i++){
+      this.rows.push(i);
+    }
   }
   setModuloAutorizado(verVentas, verFarmacoVigilancia, verBodega, verVisitadores){
     var modulo='';
@@ -115,7 +122,7 @@ export class HomePage extends BasePage implements OnInit {
       case 'Picking Producción':
           path='tabs/pickingProduccion';
           break;
-      case 'Registrar Visita':
+      case 'Visitas':
         path='tabs/registrarVisita';
         break;
       case 'Pedidos':
