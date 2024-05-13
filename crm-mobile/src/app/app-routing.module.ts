@@ -133,6 +133,10 @@ const routes: Routes = [
   },  {
     path: 'vmf-reportes',
     loadChildren: () => import('./pages/vmf/vmf-reportes/vmf-reportes.module').then( m => m.VmfReportesPageModule)
+  },
+  {
+    path: 'splash',
+    loadChildren: () => import('./pages/splash/splash.module').then( m => m.SplashPageModule)
   }
 
 

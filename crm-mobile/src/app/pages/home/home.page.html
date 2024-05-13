@@ -1,6 +1,7 @@
-<ion-content [fullscreen]="true">
+<ion-content>
   <div class="bienvenido" *ngIf="nombreUsuario">
     Hola, <span style="font-weight: 800;">{{nombreUsuario}}</span> 
+    <br><span class="ciclo" *ngIf="porVisitar && porVisitar.cicloActual">{{porVisitar.cicloActual.name}}</span>
   </div>
   <div class="kpiContainer">
     <app-progress-kpi meta="250" valor="185" label="Visitas Médicos"></app-progress-kpi>
@@ -38,7 +39,4 @@
     </ion-label>
   </ion-item>
  </div-->
- 
- 
- 
-</ion-content>
+ </ion-content>

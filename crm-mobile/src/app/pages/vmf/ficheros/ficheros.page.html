@@ -1,3 +1,14 @@
 <ion-content>
-  En construcción
+  <ion-item>
+    <ion-label>Tipo Fichero</ion-label>
+    <ion-select placeholder="Seleccione" [(ngModel)]="tipoFichero" (ionChange)="onFicheroSelected($event)">
+      <ion-select-option value="medico">Médico</ion-select-option>
+      <ion-select-option value="farmacia">Farmacia</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <app-search-combo *ngIf="dataFichero && dataFichero.length>0" [data]="dataFichero" [(selectedItem)]="unidadSeleccionada" label="Buscar"></app-search-combo>
+  <!-- Farmacias -->
+  <app-detalle-ficheros *ngIf="tipoFichero=='farmacia'" [data]="farmacias" tipoUnidad="farmacia"></app-detalle-ficheros>
+  <!-- Médicos -->
+  <app-detalle-ficheros *ngIf="tipoFichero=='medico'" [data]="medicos" tipoUnidad="medico"></app-detalle-ficheros>
 </ion-content>

@@ -1,26 +1,22 @@
 <ion-content>
-  <app-loading [show]="busy" [text]="catalogMessage"></app-loading>
-  <h3>Bienvenido {{userName}}</h3>
-  <ion-item *ngIf="!busy">
-    <table width="100%">
-      <tr>
-        <td width="100%">
-          <ion-label position="floating">Pin de acceso</ion-label>
-          <!--ion-input #inputPin autofocus="true" type="number" [(ngModel)]="pin" (keyup.enter)="login()"></ion-input-->
-          <ion-input #inputPin [type]="hide ? 'password' : 'number'" [(ngModel)]="pin" (keyup.enter)="login(false)"></ion-input>
-        </td>
-        <td valign="bottom">
-          <ion-button (click)="hide=!hide;" fill="clear">
-            <ion-icon [name]="hide ? 'eye-off-outline' : 'eye-outline'"></ion-icon>      
-          </ion-button>
-        </td>
-      </tr>
-    </table>
-  </ion-item>
-  <div style="padding-top: 40px;"></div>
-  <ion-button *ngIf="!busy" expand="block" fill="clear" (click)="login();">
-    Ingresar
-  </ion-button>
-  
+  <div class="fullheight xc">
+    <div>
+      <div class="image-container">
+        <img width="100px" src="../../../assets/img/vmf/logo.png">
+      </div>
+      <app-loading [show]="busy" [text]="catalogMessage"></app-loading>
+      <h3>Bienvenido {{userName}}</h3>
+      <ion-item *ngIf="!busy" style="color: #fff;">
+        <ion-label>Pin de acceso</ion-label>
+        <ion-input  #inputPin [type]="hide ? 'password' : 'number'" [(ngModel)]="pin" (keyup.enter)="login(false)"></ion-input>
+        <ion-icon  (click)="hide=!hide;" [name]="hide ? 'eye-off-outline' : 'eye-outline'" slot="end"></ion-icon>      
+      </ion-item>
+      <div style="padding-top: 5px; text-align: center;">
+        <ion-button class="boton" *ngIf="!busy" (click)="login();">
+          Ingresar
+        </ion-button>
+      </div>
+    </div>
+  </div>
 </ion-content>
 

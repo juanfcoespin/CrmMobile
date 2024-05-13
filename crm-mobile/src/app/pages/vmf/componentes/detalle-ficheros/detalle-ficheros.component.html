@@ -1,0 +1,53 @@
+<ion-accordion-group>
+  <ion-accordion *ngFor="let detalleUnidad of data">
+    <ion-item  slot="header" color="light">
+      <span ><b>{{detalleUnidad.name}}</b></span>
+    </ion-item>
+    <ion-list slot="content" >
+      <ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+        <b>Cod. Farmacia:&nbsp;</b>{{detalleUnidad.cod_farmacia}}
+      </ion-item>
+      <ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+        <b>Lider Punto:&nbsp;</b>{{detalleUnidad.liderPunto}}
+      </ion-item>
+      <ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
+        <b>Fecha Nacimiento:&nbsp;</b>{{detalleUnidad.fecha_nacimiento}}
+      </ion-item>
+      <ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
+        <b>Especialidad:&nbsp;</b>{{detalleUnidad.especialidad}}
+      </ion-item>
+      <ion-item style="font-size: 14px;">
+        <b>Dirección:&nbsp;</b>{{detalleUnidad.direccion}}
+      </ion-item>
+      <ion-item style="font-size: 14px;">
+        <b>Celular:&nbsp;</b>{{detalleUnidad.celular}}
+      </ion-item>
+      <ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
+        <b>Teléfono Consultorio:&nbsp;</b>{{detalleUnidad.telefono_consultorio}}
+      </ion-item>
+      <ion-item style="font-size: 14px;">
+        <b>Email:&nbsp;</b>{{detalleUnidad.email}}
+      </ion-item>
+      <ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
+        <b>Horario de Atención:&nbsp;</b>{{detalleUnidad.horario_atencion}}
+      </ion-item>
+      <ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
+        <b>Cédula:&nbsp;</b>{{detalleUnidad.cedula}}
+      </ion-item>
+      <ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+        <b>Num. Dependientes:&nbsp;</b>{{detalleUnidad.num_dependientes}}
+      </ion-item>
+      <ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+        <b>Num. Visitas Por ciclo:&nbsp;</b>{{detalleUnidad.num_visitas_por_ciclo}}
+      </ion-item>
+      <ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+        <ion-label><b>Recibe Nuestra Médica:</b></ion-label>
+        <ion-toggle [checked]="detalleUnidad.recibe_muestra_medica" [disabled]="true"></ion-toggle>
+      </ion-item>
+      <ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+        <ion-label><b>Recibe Mat. Promo:</b></ion-label>
+        <ion-toggle [checked]="detalleUnidad.recibe_material_promocional" [disabled]="true"></ion-toggle>
+      </ion-item>
+    </ion-list>
+  </ion-accordion>
+</ion-accordion-group>

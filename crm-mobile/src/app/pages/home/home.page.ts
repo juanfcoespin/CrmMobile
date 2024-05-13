@@ -20,17 +20,25 @@ export class HomePage extends BasePage implements OnInit {
   menuToShow:any[];
   rows:number[]=[];
   nombreUsuario:string;
+  porVisitar:any;
   constructor(ac:AlertController, 
               private route: Router, 
               public actionSheetController: ActionSheetController,
               private reaccionService: ReaccionServices,
               private headerService: HeaderServices,
               private tabService: TabServices,
+              private catalogService: CatalogServices,
               public userService: UserServices) { 
     super(ac);
     this.inicializarModulos();
     if(this.userService && this.userService.currentUser)
       this.nombreUsuario=this.userService.currentUser.Nombre;
+    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='visitasPendientes'){
+        this.porVisitar=null;
+        this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
+      }
+    });
   }
   inicializarModulos(){
     let verVentas=false;
@@ -89,7 +97,9 @@ export class HomePage extends BasePage implements OnInit {
     }
     this.userService.setModuloAutorizado(modulo);
   }
-  ngOnInit() {}
+  ngOnInit() {
+    this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
+  }
   async goToPage(menuItemName){
     let path='';
     switch(menuItemName){

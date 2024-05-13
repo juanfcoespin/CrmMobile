@@ -1,29 +1,22 @@
 <ion-app>
-  <ion-header>
-    <table *ngIf="esBddPruebas" align="center" width="100%" border="1">
-      <tr>
-        <td align="center" style="background-color: rgb(67, 6, 75); color: white;">Ambiente Pruebas</td>
-      </tr>
-    </table>
-    <ion-toolbar>
-      <ion-back-button 
-        text="" 
-        *ngIf="viewBackButton && !this.orderService.isEditing" 
-        defaultHref="/tabs/home" slot="start" (click)="myGoBack()"></ion-back-button>
-      
-      <ion-title >
-        <table align="center">
-          <tr>
-            <td align="center" class="toolbar-title">{{appTitle}}</td>
-          </tr>
-          <tr>
-            <td align="center" class="toolbar-subtitle">{{appSubTitle}}</td>
-          </tr>
-        </table>
-        
-      </ion-title>
-      <app-header></app-header>
-    </ion-toolbar>
+  <ion-header> <!--translucent="true"-->
+    <ion-grid *ngIf="mostrarHeader">
+      <!--ion-row *ngIf="esBddPruebas">
+        <ion-col class="pruebas">Ambiente Pruebas</ion-col>
+      </ion-row-->
+      <ion-row>
+        <ion-col *ngIf="viewBackButton" size="auto" (click)="myGoBack()">
+          <img src="../assets/img/vmf/atras.svg">
+        </ion-col>
+        <ion-col [ngStyle]="{'padding-left': paddingTitle}">
+          <span class="title">{{appTitle}}</span>
+          <br><span class="subtitle">{{appSubTitle}}</span>
+        </ion-col>
+        <ion-col  size="auto">
+          <app-header></app-header>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
   </ion-header>
   <ion-content>
     <ion-router-outlet></ion-router-outlet>

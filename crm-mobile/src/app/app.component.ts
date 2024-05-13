@@ -25,11 +25,14 @@ export class AppComponent {
   online:boolean=false;
   statusMessage:string=null;
   esBddPruebas=false;
+  paddingTitle:string;
+  mostrarHeader:boolean=true;
   
   private _previousUrl: string;
   private _currentUrl: string;
   private _routeHistory: string[];
   private redirectedTologin: boolean;
+
   constructor(
       private platform: Platform,
       private splashScreen: SplashScreen,
@@ -39,9 +42,14 @@ export class AppComponent {
       public orderService: OrderServices,
       private headerServices: HeaderServices
   ) {
+    this.headerServices.onPageChanged().subscribe(pageUrl=>{
+      if(pageUrl=='/splash' || pageUrl=='/login')
+        this.mostrarHeader=false;
+      else
+        this.mostrarHeader=true;
+    });
     this.initializeApp();
     this.initNavigation();
-    this.appTitle='JB - Mobile';
     this.viewBackButton=false;
     this.orderService.onShowStatusMessage().subscribe(msg=>this.statusMessage=msg);
     this.checkSiEsBddPruebas();
@@ -65,27 +73,30 @@ export class AppComponent {
     const pagesToHideBackButton=[
         'home',
         'login',
+        'tabs',
+        'splash',
         'first-login',
         'reacciones'
       ];
+
     const tempUrl = this._currentUrl;
     if(tempUrl!='/')
       this._previousUrl = tempUrl;
     this._currentUrl = event.url;
     this._routeHistory.push(this._previousUrl);
-    //console.log('current:',this._currentUrl);
-    //console.log('prev:',this._previousUrl);
     this.changePageTitle(this._currentUrl);
     let pageName=this.getPageName(this._currentUrl);
     if(pageName!=''){
       let bloquedPage= (pagesToHideBackButton.find(u=>u==pageName));
       this.viewBackButton=(!bloquedPage);
+      
     }else{ // porque siempre que se cambia de página primero pasa por la pagina vacía
       if(!this.redirectedTologin){
         this.redirectedTologin=true;
         this.router.navigateByUrl('login');
       }
     }
+    this.paddingTitle=(this.viewBackButton)?'40px':'70px';
   }
 
   changePageTitle(pageUrl){

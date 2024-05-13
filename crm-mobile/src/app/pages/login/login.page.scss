@@ -1,5 +1,34 @@
+ion-content {
+    --ion-padding: 0; /* Establece el relleno a 0 */
+    --ion-background-color: #010a3c;
+    color: #FFF;
+}
 h3{
     text-align: center;
     padding-top:30px;
     padding-bottom:30px;
+    color: #FFF;
 }
+.boton{
+    --background: #0c1548; /* Cambia el color de fondo del botón */
+    --ion-color-base: #ffffff; /* Cambia el color del texto del botón */
+    --border-radius: 12px;
+}
+.fullheight {
+    height: 80%;
+}
+.xc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .image-container img {
+    max-width: 100%; /* Ajusta el tamaño de la imagen al contenedor */
+    height: auto; /* Mantiene la proporción de la imagen */
+  }

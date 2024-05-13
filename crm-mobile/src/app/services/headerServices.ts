@@ -10,100 +10,111 @@ export class HeaderServices{
     constructor(){}
     
     getPageTitle(pageUrl){
-      let title="JB - Mobile";
+      let title="ReportApp";
       let subTitle='';
       const tituloFV='Farmacovigilancia';
       const subtituloFV='FOR-ARH-007 Recepción de eventos adversos y reacciones adversas de medicamentos'
       //console.log(pageUrl);
       switch(pageUrl){
-          case '/tabs/home':
-            title="";
+        case '/tabs':
+            title="Home";
+            break;  
+        case '/tabs/home':
+            title="Home";
             break;
-          case '/tabs/cartera':
-            title="Cartera";
-            break;
-          case '/tabs/pago':
-            title="Registrar Pago";
-            break;
-          case '/tabs/order':
-            title="Pedido";
-            break;
-          case '/tabs/order_report':
-            title="Pedidos Sincronizados";
-            break;
-          case '/tabs/notification':
-            title="Notificaciones";
-            break;
-          case '/tabs/client':
-            title="Menú Cliente";
-            break;
-          case '/tabs/config':
-            title="Configuraciones";
-            break;
-          case '/tabs/reacciones':
-            title=tituloFV;
-            subTitle=subtituloFV;
-            break;
-          case '/reacciones':
-            title=tituloFV;
-            subTitle=subtituloFV;
-            break;
-          case '/tabs/emCompra':
-            title="Entrada de Mercancía";
-            subTitle="Por Compra";
-            break;
-          case '/tabs/registroEm':
-            title="Registrar Mercancía";
-            if(BodegaServices.currentSolicitudEM && BodegaServices.currentSolicitudEM.tipo)
-              subTitle="Por "+BodegaServices.currentSolicitudEM.tipo;
-            break;
-          case '/tabs/emFRCompra':
-            title="Registrar Mercancía";
-            subTitle="Por Factura de reserva de Compra";
-            break;
-          case '/tabs/tipoEmImp':
-            title="Imprimir QR Entrada de Mercancia";
-            break;
-          case '/tabs/listadoEmPorProveedor':
-            title="Imprimir Etiqueta";
-            subTitle="Entradas de Mercancía con stock por Proveedor";
-            break;
-          case '/tabs/listadoEmPorArticulo':
-            title="Imprimir Etiqueta";
-            subTitle="Entradas de Mercancía con stock por Artículo";
-            break;
-          case '/tabs/moverArticulos':
-            title="Mover Articulos";
-            subTitle="Dentro de la bodega";
-            break;
-          case '/tabs/pickingProduccion':
-            title="Picking Producción";
-            subTitle="Materia Prima - Material de Empaque";
-            break;
-          case '/tabs/procesarPickingProduccion':
-            title="Procesar Picking";
-            subTitle="Producción";
-            break;
-          case '/tabs/registrarVisita':
-            title="Visitas";
-            subTitle="Médicos y Farmacias";
-            break;
-          case '/tabs/analisisPreVisita':
-            title="Análisis Pre-Visita";
-            subTitle="Médicos y Farmacias";
-            break;
-          case '/tabs/registrarVisitaDetalle':
-            title="Registro Visita";
-            break;
-          case '/tabs/registroFactura':
-            title="Registro de Facturas";
-            subTitle="en Pedidos";
-            break;
-          case '/tabs/vmfReportes':
-            title="Reportes";
-            subTitle="Kpis y Consultas";
-            break;
-            
+        case '/tabs/cartera':
+          title="Cartera";
+          break;
+        case '/tabs/pago':
+          title="Registrar Pago";
+          break;
+        case '/tabs/order':
+          title="Pedido";
+          break;
+        case '/tabs/order_report':
+          title="Pedidos Sincronizados";
+          break;
+        case '/tabs/notification':
+          title="Notificaciones";
+          break;
+        case '/tabs/client':
+          title="Menú Cliente";
+          break;
+        case '/tabs/config':
+          title="Configuraciones";
+          break;
+        case '/tabs/reacciones':
+          title=tituloFV;
+          subTitle=subtituloFV;
+          break;
+        case '/reacciones':
+          title=tituloFV;
+          subTitle=subtituloFV;
+          break;
+        case '/tabs/emCompra':
+          title="Entrada de Mercancía";
+          subTitle="Por Compra";
+          break;
+        case '/tabs/registroEm':
+          title="Registrar Mercancía";
+          if(BodegaServices.currentSolicitudEM && BodegaServices.currentSolicitudEM.tipo)
+            subTitle="Por "+BodegaServices.currentSolicitudEM.tipo;
+          break;
+        case '/tabs/emFRCompra':
+          title="Registrar Mercancía";
+          subTitle="Por Factura de reserva de Compra";
+          break;
+        case '/tabs/tipoEmImp':
+          title="Imprimir QR Entrada de Mercancia";
+          break;
+        case '/tabs/listadoEmPorProveedor':
+          title="Imprimir Etiqueta";
+          subTitle="Entradas de Mercancía con stock por Proveedor";
+          break;
+        case '/tabs/listadoEmPorArticulo':
+          title="Imprimir Etiqueta";
+          subTitle="Entradas de Mercancía con stock por Artículo";
+          break;
+        case '/tabs/moverArticulos':
+          title="Mover Articulos";
+          subTitle="Dentro de la bodega";
+          break;
+        case '/tabs/pickingProduccion':
+          title="Picking Producción";
+          subTitle="Materia Prima - Material de Empaque";
+          break;
+        case '/tabs/procesarPickingProduccion':
+          title="Procesar Picking";
+          subTitle="Producción";
+          break;
+        case '/tabs/registrarVisita':
+          title="Visitas";
+          subTitle="Médicos y Farmacias";
+          break;
+        case '/tabs/analisisPreVisita':
+          title="Análisis Pre-Visita";
+          subTitle="Médicos y Farmacias";
+          break;
+        case '/tabs/registrarVisitaDetalle':
+          title="Registro Visita";
+          break;
+        case '/tabs/pedido':
+          title="Pedido";
+          subTitle="Farmacia";
+          break;
+        case '/tabs/registroFactura':
+          title="Registro de Facturas";
+          subTitle="en Pedidos";
+          break;
+        case '/tabs/ficheros':
+          title="Ficheros";
+          subTitle="Médicos y Farmacias";
+          break;
+          
+        case '/tabs/vmfReportes':
+          title="Reportes";
+          subTitle="Kpis y Consultas";
+          break;
         }
         this.pageChange.next(pageUrl);
         let ms= {titulo: title, subtitulo: subTitle};

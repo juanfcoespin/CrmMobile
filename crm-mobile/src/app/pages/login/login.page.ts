@@ -126,7 +126,7 @@ export class LoginPage extends BasePage implements OnInit {
     return true;
   }
   goToHome(){
-    this.route.navigateByUrl('tabs');
+    this.route.navigateByUrl('splash');
   }
 
   //Funciones y algoritmos de pruebas de desarrollo de software
