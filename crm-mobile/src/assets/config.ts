@@ -156,6 +156,10 @@ const conf=[
                 "endPointName": "distribuidores",
                 "url": "http://"+urlVmf+"/distribuidor/getall"
             },
+            {
+                "endPointName": "ciclos",
+                "url": "http://"+urlVmf+"/ciclo/getCiclos"
+            },
         ]
     },
     {

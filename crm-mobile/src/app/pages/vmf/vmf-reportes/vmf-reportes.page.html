@@ -1,3 +1,43 @@
 <ion-content>
-  en construcción
+  
+  <ion-radio-group [(ngModel)]="reporteEscogido">
+    <ion-list-header>
+      <ion-label>
+        Seleccione el Reporte requerido 
+      </ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-label class="wrap">
+        Visitas
+      </ion-label>
+      <ion-radio value="visitas"></ion-radio>
+    </ion-item>
+    <ion-item>
+      <ion-label class="wrap">
+        Pedidos
+      </ion-label>
+      <ion-radio value="pedidos"></ion-radio>
+    </ion-item>
+    <ion-item>
+      <ion-label class="wrap">
+       Stock de Artículos
+      </ion-label>
+      <ion-radio value="productos"></ion-radio>
+    </ion-item>
+  </ion-radio-group>
+  <div *ngIf="reporteEscogido">
+    <ion-list-header>
+      <ion-label>
+        Filtros
+      </ion-label>
+    </ion-list-header>
+    <app-search-combo *ngIf="ciclos && ciclos.length>0 && reporteEscogido!='pedidos'" [data]="ciclos" [(selectedItem)]="filtro.cicloSeleccionado" label="Ciclo"></app-search-combo>
+    <app-date label="Fecha Desde" [(dateValue)]="filtro.fechaDesde"></app-date>
+    <app-date label="Fecha Hasta" [(dateValue)]="filtro.fechaHasta"></app-date>
+    <div style="text-align: center;">
+      <ion-button (click)="generarReporte()">Generar Reporte</ion-button>
+    </div>
+  </div>
+  
 </ion-content>
+

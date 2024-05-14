@@ -9,6 +9,7 @@ import { ArrayUtils } from 'src/app/utils/arrayUtils';
 })
 export class SearchComboComponent implements OnInit {
   token:string;
+  selectedItemString: string
   @Input()
   data: any[]=[]; //el arreglo debe tener un miembro name sino da error
   
@@ -31,6 +32,7 @@ export class SearchComboComponent implements OnInit {
       return;
     if(this._selectedItem && this._selectedItem.name==value.name)
       return;
+    this.selectedItemString=value.name;
     this.selectItem(value);
   }
   @Output() selectedItemChange = new EventEmitter<any>();
@@ -77,7 +79,6 @@ export class SearchComboComponent implements OnInit {
     }
   }
   cancel(e){
-    console.log('cancel');
     this._selectedItem={};
     this.dataResp=[];
     this.onCancel.emit();
