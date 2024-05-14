@@ -144,6 +144,18 @@ const routes: Routes = [
         .then(m => m.RptProductosPageRoutingModule)
       },
       {
+        path: 'rptVisitas',
+        loadChildren: () => 
+        import('../pages/vmf/vmf-reportes/rpt-visitas/rpt-visitas-routing.module')
+        .then(m => m.RptVisitasPageRoutingModule)
+      },
+      {
+        path: 'rptPedidos',
+        loadChildren: () => 
+        import('../pages/vmf/vmf-reportes/rpt-pedidos/rpt-pedidos-routing.module')
+        .then(m => m.RptPedidosPageRoutingModule)
+      },
+      {
         path: 'ficheros',
         loadChildren: () => 
         import('../pages/vmf/ficheros/ficheros-routing.module')

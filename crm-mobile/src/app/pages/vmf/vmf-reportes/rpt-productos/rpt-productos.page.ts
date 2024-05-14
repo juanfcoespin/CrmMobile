@@ -10,7 +10,6 @@ export class RptProductosPage implements OnInit {
   productos:any[]=[];
   constructor(private catalogService:CatalogServices) { 
     const inventario=this.catalogService.getCatalogByName('inventario');
-    console.log(inventario);
     let tipoArticulos=[];
     inventario.forEach(i=>{
       if(!tipoArticulos.includes(i.tipoArticulo))
@@ -24,10 +23,6 @@ export class RptProductosPage implements OnInit {
         }
       );
     });
-    console.log(this.productos);
   }
-
-  ngOnInit() {
-  }
-
+  ngOnInit() {}
 }

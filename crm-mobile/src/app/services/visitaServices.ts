@@ -7,8 +7,13 @@ import { RepresentanteServices } from './representanteServices';
 export class VisitaServices{
   static cacheVisita:any={};
   static currentRuta:any={};
+  static filtroReporte:any={};
   constructor(public http: HttpClient, private representanteServices:RepresentanteServices){}
-
+  getVisitas(filtro){
+    let url = ConfigUtils.getUrlFromEndPointName('visitador');
+    url+='/getVisitasByIdCicloYEmail';
+    return this.http.post<any>(url,filtro);
+  }
 }
 
 

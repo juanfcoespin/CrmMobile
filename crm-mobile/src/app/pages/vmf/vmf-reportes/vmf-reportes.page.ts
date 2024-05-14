@@ -4,6 +4,8 @@ import { BasePage } from '../../basePage';
 import { AlertController } from '@ionic/angular';
 import { NetworkServices } from 'src/app/services/networkServices';
 import { Router } from '@angular/router';
+import { VisitaServices } from 'src/app/services/visitaServices';
+import { UserServices } from 'src/app/services/userServices';
 
 @Component({
   selector: 'app-vmf-reportes',
@@ -16,7 +18,8 @@ export class VmfReportesPage extends BasePage implements OnInit {
   online:boolean;
   reporteEscogido:string;
   
-  constructor(ac:AlertController, private catalogService:CatalogServices, ns: NetworkServices, private router: Router) {
+  constructor(ac:AlertController, private catalogService:CatalogServices, ns: NetworkServices,
+     private router: Router, private us:UserServices) {
     super(ac);
     this.ciclos=this.catalogService.getCatalogByName('ciclos');
     ns.onNetworkChange().subscribe(online=>this.online=online);
@@ -28,7 +31,21 @@ export class VmfReportesPage extends BasePage implements OnInit {
     if(!this.valid())
       return;
     if(this.reporteEscogido=='productos')
-      this.router.navigateByUrl('tabs/rptProductos')
+      this.router.navigateByUrl('tabs/rptProductos');
+    if(this.reporteEscogido=='visitas'){
+      VisitaServices.filtroReporte={
+        email: this.us.currentUser.correo,
+        idCiclo: this.filtro.cicloSeleccionado.id,
+        fechaDesde: this.filtro.fechaDesde,
+        fechaHasta: this.filtro.fechaHasta
+      };
+      console.log(VisitaServices.filtroReporte);
+      this.router.navigateByUrl('tabs/rptVisitas');
+    }
+    if(this.reporteEscogido=='pedidos'){
+      //VisitaServices.filtroReporte=this.filtro;
+      this.router.navigateByUrl('tabs/rptPedidos');
+    }  
     console.log('generar');
   }
   valid(){
