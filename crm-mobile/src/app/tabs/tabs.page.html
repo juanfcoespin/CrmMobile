@@ -1,9 +1,5 @@
 <ion-tabs>
   <ion-tab-bar slot="bottom">
-    <ion-tab-button *ngIf="userServices.currentUser.ModulosAcceso.Ventas" [class]="clientCss" (click)="selectTab('Cliente')">
-      <ion-icon name="person-circle-outline"></ion-icon>
-      <ion-label>Cliente</ion-label>
-    </ion-tab-button>
     <ion-tab-button [class]="notificationCss" (click)="selectTab('Notificaciones')">
       <ion-icon src="../../assets/img/vmf/notificaciones.svg"></ion-icon>
       <ion-badge *ngIf="numNotifications>0" id="notifications-badge" color="danger">{{numNotifications}}</ion-badge>     

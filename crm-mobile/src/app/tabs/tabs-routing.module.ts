@@ -138,11 +138,18 @@ const routes: Routes = [
         .then(m => m.VmfReportesPageRoutingModule)
       },
       {
+        path: 'rptProductos',
+        loadChildren: () => 
+        import('../pages/vmf/vmf-reportes/rpt-productos/rpt-productos-routing.module')
+        .then(m => m.RptProductosPageRoutingModule)
+      },
+      {
         path: 'ficheros',
         loadChildren: () => 
         import('../pages/vmf/ficheros/ficheros-routing.module')
         .then(m => m.FicherosPageRoutingModule)
       },
+      
       {
         path: '',
         redirectTo: '/tabs/home',
@@ -150,11 +157,6 @@ const routes: Routes = [
       }
     ]
   },
-  // {
-  //   path: '',
-  //   redirectTo: '/tabs/home',
-  //   pathMatch: 'full'
-  // }
 ];
 
 @NgModule({

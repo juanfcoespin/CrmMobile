@@ -3,6 +3,7 @@ import { CatalogServices } from 'src/app/services/catalogServices';
 import { BasePage } from '../../basePage';
 import { AlertController } from '@ionic/angular';
 import { NetworkServices } from 'src/app/services/networkServices';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-vmf-reportes',
@@ -14,18 +15,20 @@ export class VmfReportesPage extends BasePage implements OnInit {
   filtro:any={};
   online:boolean;
   reporteEscogido:string;
-  constructor(ac:AlertController, private catalogService:CatalogServices, ns: NetworkServices) {
+  
+  constructor(ac:AlertController, private catalogService:CatalogServices, ns: NetworkServices, private router: Router) {
     super(ac);
     this.ciclos=this.catalogService.getCatalogByName('ciclos');
     ns.onNetworkChange().subscribe(online=>this.online=online);
   }
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
 
   generarReporte(){
     if(!this.valid())
       return;
+    if(this.reporteEscogido=='productos')
+      this.router.navigateByUrl('tabs/rptProductos')
     console.log('generar');
   }
   valid(){
@@ -34,23 +37,23 @@ export class VmfReportesPage extends BasePage implements OnInit {
       this.show("Debe seleccionar el tipo de reporte a generarse!!");
       return false;
     }
-    if(!this.filtro.cicloSeleccionado && this.reporteEscogido!='pedidos'){
+    if(this.reporteEscogido=='visitas' && !this.filtro.cicloSeleccionado){
       this.show("Debe seleccionar el ciclo del reporte!!");
       return false;
     }
-    if(!this.filtro.fechaDesde){
+    if(this.reporteEscogido!='productos' && !this.filtro.fechaDesde){
       this.show("Debe seleccionar la fecha desde!!");
       return false;
     }
-    if(!this.filtro.fechaHasta){
+    if(this.reporteEscogido!='productos' && !this.filtro.fechaHasta){
       this.show("Debe seleccionar la fecha Hasta!!");
       return false;
     }
-    if(this.filtro.fechaDesde > this.filtro.fechaHasta){
+    if(this.reporteEscogido!='productos' && this.filtro.fechaDesde > this.filtro.fechaHasta){
       this.show("La fecha desde debe ser menor que la fecha hasta!!");
       return false;
     }
-    if(!this.online){
+    if(this.reporteEscogido!='productos' && !this.online){
       this.show("Debe estar conectado a internet para generar los reportes!!");
       return false;
     }

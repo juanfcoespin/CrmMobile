@@ -4,7 +4,7 @@
       <div class="image-container">
         <img width="100px" src="../../../assets/img/vmf/logo.png">
       </div>
-      <app-loading [show]="busy" [text]="catalogMessage"></app-loading>
+      <app-loading class="loading" [show]="busy" [text]="catalogMessage"></app-loading>
       <h3>Bienvenido {{userName}}</h3>
       <ion-item *ngIf="!busy" style="color: #fff;">
         <ion-label>Pin de acceso</ion-label>

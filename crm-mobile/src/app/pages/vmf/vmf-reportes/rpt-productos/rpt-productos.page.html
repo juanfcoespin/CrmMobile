@@ -1,0 +1,19 @@
+<ion-content>
+  <ion-accordion-group>
+    <ion-accordion *ngFor="let item of productos">
+      <ion-item  slot="header" color="light">
+        <span ><b>{{item.tipoProducto}}</b></span>
+      </ion-item>
+      <ion-list slot="content">
+        <ion-item *ngFor="let p of item.productos">
+          <ion-label>
+            <h2>{{p.articulo}}</h2>
+            <p style="text-wrap: wrap;">
+              <b>Cantidad:</b>{{p.cantidad}}
+            </p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-accordion>
+  </ion-accordion-group>
+</ion-content>

@@ -26,18 +26,17 @@
     </ion-item>
   </ion-radio-group>
   <div *ngIf="reporteEscogido">
-    <ion-list-header>
+    <ion-list-header *ngIf="reporteEscogido!='productos'">
       <ion-label>
         Filtros
       </ion-label>
     </ion-list-header>
-    <app-search-combo *ngIf="ciclos && ciclos.length>0 && reporteEscogido!='pedidos'" [data]="ciclos" [(selectedItem)]="filtro.cicloSeleccionado" label="Ciclo"></app-search-combo>
-    <app-date label="Fecha Desde" [(dateValue)]="filtro.fechaDesde"></app-date>
-    <app-date label="Fecha Hasta" [(dateValue)]="filtro.fechaHasta"></app-date>
+    <app-search-combo *ngIf="reporteEscogido=='visitas'" [data]="ciclos" [(selectedItem)]="filtro.cicloSeleccionado" label="Ciclo"></app-search-combo>
+    <app-date *ngIf="reporteEscogido!='productos'" label="Fecha Desde" [(dateValue)]="filtro.fechaDesde"></app-date>
+    <app-date *ngIf="reporteEscogido!='productos'" label="Fecha Hasta" [(dateValue)]="filtro.fechaHasta"></app-date>
     <div style="text-align: center;">
       <ion-button (click)="generarReporte()">Generar Reporte</ion-button>
     </div>
   </div>
-  
 </ion-content>
 

@@ -115,10 +115,13 @@ export class HeaderServices{
           title="Reportes";
           subTitle="Kpis y Consultas";
           break;
+        case '/tabs/rptProductos':
+          title="Reporte de Productos";
+          break;
         }
+        
         this.pageChange.next(pageUrl);
         let ms= {titulo: title, subtitulo: subTitle};
-        //console.log(ms);
         return ms;
     }
     onPageChanged():Observable<any>{

@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
-  
   {
     path: 'first-login',
     loadChildren: () => import('./pages/first-login/first-login.module').then( m => m.FirstLoginPageModule)
@@ -130,7 +129,8 @@ const routes: Routes = [
   {
     path: 'pedido',
     loadChildren: () => import('./pages/vmf/pedido/pedido.module').then( m => m.PedidoPageModule)
-  },  {
+  },
+  {
     path: 'vmf-reportes',
     loadChildren: () => import('./pages/vmf/vmf-reportes/vmf-reportes.module').then( m => m.VmfReportesPageModule)
   },
@@ -138,11 +138,6 @@ const routes: Routes = [
     path: 'splash',
     loadChildren: () => import('./pages/splash/splash.module').then( m => m.SplashPageModule)
   }
-
-
-
-
-
 ];
 @NgModule({
   imports: [
