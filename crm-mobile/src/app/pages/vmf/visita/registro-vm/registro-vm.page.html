@@ -103,7 +103,6 @@
         <ion-button 
           fill="outline" (click)="agregarArticuloVisita()">Agregar</ion-button>
       </div>
-      
       <!-- Detalle Articulos Control Exhibición -->
       <div *ngIf="currentVisita.tipoUnidad=='farmacia'">
         <ion-item-group >
@@ -161,8 +160,6 @@
             fill="outline" (click)="agregarArticuloCE()">Agregar</ion-button>
         </div>
       </div>
-      
-      
       <!-- Comentarios y guardar -->
       <div>
         <ion-item-divider>
@@ -175,7 +172,7 @@
           <ion-textarea [(ngModel)]="currentVisita.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
         </ion-item>
         <div style="text-align: center;" *ngIf="!currentVisita.esPrevisita">
-          <ion-button (click)="guardar()">Guardar Offline</ion-button>
+          <ion-button class="boton" (click)="guardar()">Guardar Offline</ion-button>
         </div>
         
       </div>
@@ -183,6 +180,19 @@
     
     <!-- Agregar nuevo artículo Visita-->
     <div *ngIf="editando">
+      <ion-radio-group [(ngModel)]="tipoArticuloSeleccionado" (ionChange)="onTipoProductoChange($event)">
+        <ion-list-header>
+          <ion-label>
+            Tipo Articulo 
+          </ion-label>
+        </ion-list-header>
+        <ion-item *ngFor="let tipo of tipoArticulo">
+          <ion-label class="wrap">
+            {{tipo}}
+          </ion-label>
+          <ion-radio [value]="tipo"></ion-radio>
+        </ion-item>
+      </ion-radio-group>
       <app-search-combo [data]="articulos"
       [(selectedItem)]="currentArticulo.articulo"
        label="Artículo"

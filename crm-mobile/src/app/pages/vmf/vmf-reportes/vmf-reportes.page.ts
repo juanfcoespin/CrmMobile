@@ -6,6 +6,7 @@ import { NetworkServices } from 'src/app/services/networkServices';
 import { Router } from '@angular/router';
 import { VisitaServices } from 'src/app/services/visitaServices';
 import { UserServices } from 'src/app/services/userServices';
+import { PedidoServices } from 'src/app/services/pedidoServices';
 
 @Component({
   selector: 'app-vmf-reportes',
@@ -35,21 +36,23 @@ export class VmfReportesPage extends BasePage implements OnInit {
     if(this.reporteEscogido=='visitas'){
       VisitaServices.filtroReporte={
         email: this.us.currentUser.correo,
+        ciclo: this.filtro.cicloSeleccionado.name,
         idCiclo: this.filtro.cicloSeleccionado.id,
         fechaDesde: this.filtro.fechaDesde,
         fechaHasta: this.filtro.fechaHasta
       };
-      console.log(VisitaServices.filtroReporte);
       this.router.navigateByUrl('tabs/rptVisitas');
     }
     if(this.reporteEscogido=='pedidos'){
-      //VisitaServices.filtroReporte=this.filtro;
+      PedidoServices.filtroReporte={
+        email: this.us.currentUser.correo,
+        fechaDesde: this.filtro.fechaDesde,
+        fechaHasta: this.filtro.fechaHasta
+      };
       this.router.navigateByUrl('tabs/rptPedidos');
     }  
-    console.log('generar');
   }
   valid(){
-    console.log(this.filtro);
     if(!this.reporteEscogido){
       this.show("Debe seleccionar el tipo de reporte a generarse!!");
       return false;

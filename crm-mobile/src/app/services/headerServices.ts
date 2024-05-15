@@ -118,6 +118,12 @@ export class HeaderServices{
         case '/tabs/rptProductos':
           title="Reporte de Productos";
           break;
+        case '/tabs/rptVisitas':
+          title="Reporte de Visitas";
+          break;
+        case '/tabs/rptPedidos':
+          title="Reporte de Pedidos";
+          break;
         }
         
         this.pageChange.next(pageUrl);

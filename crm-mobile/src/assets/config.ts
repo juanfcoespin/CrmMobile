@@ -129,6 +129,10 @@ const conf=[
                 "url": "http://"+urlVmf+"/visitador/getVisitasCicloAnteriorByEmailRepresentante"
             },
             {
+                "endPointName": "pedido",
+                "url": "http://"+urlVmf+"/pedido"
+            },
+            {
                 "endPointName": "pedidosPorRepresentante",
                 "url": "http://"+urlVmf+"/pedido/getByEmailRepresentante"
             },

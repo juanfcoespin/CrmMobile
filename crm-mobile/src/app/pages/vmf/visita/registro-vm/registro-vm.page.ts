@@ -23,12 +23,14 @@ export class RegistroVMPage extends BasePage implements OnInit {
   currentControlExhibicion:any={};
   inventario:any[];
   articulos: any[]=[];
-  articulosCE: any[]=[];
+  articulosCE: any[]=[]; //control de exhibición
   tipoCE: string[]=['Producto en Percha', 'Alquileres', 'Competencia'];
   estadoArticuloCE: string[]=['Bueno', 'Malo'];
   editando:boolean;
   editandoCE:boolean;
   detalleUnidad:any;
+  tipoArticulo:any[]=[];
+  tipoArticuloSeleccionado:string;
   constructor(ac: AlertController, 
     private route: Router,
     private photoService: PhotoService,
@@ -62,14 +64,16 @@ export class RegistroVMPage extends BasePage implements OnInit {
     });
     this.notificationService.onItemEdit().subscribe(me=>{
       this.currentVisita=me;
-      console.log(me);
     });
   }
 
   ngOnInit() {
     this.inventario = this.catalogService.getCatalogByName('inventario');
+    this.inventario.forEach(item=>{
+      if(!this.tipoArticulo.includes(item.tipoArticulo))
+        this.tipoArticulo.push(item.tipoArticulo);
+    })
     this.extraerArticulosDeInventario();
-    //console.log(this.inventario);
   }
   setDetalleUnidad(){
     if(this.currentVisita.tipoUnidad=='medico'){
@@ -81,9 +85,20 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.detalleUnidad=farmacias.find(m=>m.id==this.currentVisita.idUnidad);
     }
   }
+  onTipoProductoChange(e){
+    console.log(this.tipoArticuloSeleccionado);
+    this.extraerArticulosDeInventario();
+    console.log(this.articulos);
+  }
   extraerArticulosDeInventario(){
+    this.articulos=[];
     if(this.inventario && this.inventario.length>0){
-      this.inventario.forEach(item=>{
+      let dataSource=[];
+      if(this.tipoArticuloSeleccionado)
+        dataSource=this.inventario.filter(item=>item.tipoArticulo==this.tipoArticuloSeleccionado);
+      else
+        dataSource = this.inventario;
+      dataSource.forEach(item=>{
         this.articulos.push({
           id: item.idArticulo,
           name: item.articulo + ' ('+item.cantidad+' Und)',
