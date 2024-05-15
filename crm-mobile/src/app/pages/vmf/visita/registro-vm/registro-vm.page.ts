@@ -283,11 +283,11 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.currentVisita.lineasCE.splice(index,1);
   }
   guardar(){
+    console.log(this.currentVisita);
     if(!this.visitaValida())
       return;
     if(!this.currentVisita.key)
       this.currentVisita.key = StringUtils.getUnicKey();
-    console.log(this.currentVisita);
     let call=this.notificationService.onItemCacheSaved().subscribe(me=>{
       call.unsubscribe();
       console.log(me);

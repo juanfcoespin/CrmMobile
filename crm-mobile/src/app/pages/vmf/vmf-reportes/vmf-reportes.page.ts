@@ -73,7 +73,7 @@ export class VmfReportesPage extends BasePage implements OnInit {
       this.show("La fecha desde debe ser menor que la fecha hasta!!");
       return false;
     }
-    if(this.reporteEscogido!='productos' && !this.online){
+    if(!this.online){
       this.show("Debe estar conectado a internet para generar los reportes!!");
       return false;
     }

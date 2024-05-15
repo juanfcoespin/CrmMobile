@@ -1,9 +1,9 @@
 <ion-app>
   <ion-header> <!--translucent="true"-->
     <ion-grid *ngIf="mostrarHeader">
-      <!--ion-row *ngIf="esBddPruebas">
+      <ion-row *ngIf="esBddPruebas">
         <ion-col class="pruebas">Ambiente Pruebas</ion-col>
-      </ion-row-->
+      </ion-row>
       <ion-row>
         <ion-col *ngIf="viewBackButton" size="auto" (click)="myGoBack()">
           <img src="../assets/img/vmf/atras.svg">

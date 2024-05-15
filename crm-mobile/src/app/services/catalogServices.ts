@@ -194,7 +194,18 @@ export class CatalogServices{
         }else
             this.catalogLoaded.next(); // se cargaron todos los catalogos y finaliza el procesamiento    
     }
-    
+    getCatalogFromBdd(catalogName, requireVendor, requireEmailUser){
+        console.log(catalogName);
+        let url=ConfigUtils.getUrlFromEndPointName(catalogName);
+        if(!url)
+            return;
+        if(requireVendor)
+            url+='/'+this.userService.currentUser.IdVendor;
+        if(requireEmailUser)
+            url+='/'+this.userService.currentUser.correo;
+        console.log(url);
+        return this.http.get<any>(url);
+    }
     syncCatalog(catalogName,catalogsToProcess){
         /**
          * Se incorpora esta bandera porque se intenta sincronizar
@@ -217,17 +228,8 @@ export class CatalogServices{
         this.sincronizandoCatalogos.next();
         let cacheCatalog=this.catalogs.filter(c=>c.catalogName==catalogName).shift();
         this.syncMessage.next('Sincronizando '+cacheCatalog.name+'...');
-        console.log(catalogName);
-        let url=ConfigUtils.getUrlFromEndPointName(catalogName);
-        if(!url)
-            return;
-        if(cacheCatalog.requireVendor)
-            url+='/'+this.userService.currentUser.IdVendor;
-        if(cacheCatalog.requireEmailUser)
-            url+='/'+this.userService.currentUser.correo;
-        console.log(url);
-        let call=this.http.get<any>(url).subscribe(catalog=>{
-          console.log(catalogName);
+        
+        let call=this.getCatalogFromBdd(catalogName,cacheCatalog.requireVendor, cacheCatalog.requireEmailUser).subscribe(catalog=>{
           console.log(catalog);
           call.unsubscribe();
           if(catalog && catalog.error){
@@ -241,7 +243,6 @@ export class CatalogServices{
             console.log(error);
             return;
           }
-            
           if(catalog){
             this.removeCatalogToProcess(catalogName, catalogsToProcess);
             if(catalog.length==1 && catalog[0].error){ //si hay un error interno

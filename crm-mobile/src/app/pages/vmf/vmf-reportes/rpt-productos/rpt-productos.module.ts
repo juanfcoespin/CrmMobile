@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { RptProductosPageRoutingModule } from './rpt-productos-routing.module';
 
 import { RptProductosPage } from './rpt-productos.page';
+import { LoadingComponent } from 'src/app/components/loading/loading.component';
 
 @NgModule({
   imports: [
@@ -15,6 +16,6 @@ import { RptProductosPage } from './rpt-productos.page';
     IonicModule,
     RptProductosPageRoutingModule
   ],
-  declarations: [RptProductosPage]
+  declarations: [RptProductosPage, LoadingComponent]
 })
 export class RptProductosPageModule {}

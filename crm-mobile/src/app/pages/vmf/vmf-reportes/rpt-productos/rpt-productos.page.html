@@ -1,5 +1,6 @@
 <ion-content>
-  <ion-accordion-group>
+  <app-loading [show]="procesando" text="Procesando..."></app-loading>
+  <ion-accordion-group *ngIf="productos && productos.length>0">
     <ion-accordion *ngFor="let item of productos">
       <ion-item  slot="header" color="light">
         <span ><b>{{item.tipoProducto}}</b></span>
