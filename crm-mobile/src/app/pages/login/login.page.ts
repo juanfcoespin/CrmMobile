@@ -11,6 +11,7 @@ import { OrderServices } from 'src/app/services/orderServices';
 import { Subscriber, Subscription } from 'rxjs';
 import { config, rawListeners } from 'process';
 import { ConfigUtils } from 'src/app/utils/configUtils';
+import { LoginServices } from 'src/app/services/loginServices';
 
 @Component({
   selector: 'app-login',
@@ -42,12 +43,12 @@ export class LoginPage extends BasePage implements OnInit {
     });
     this.masterPwd =ConfigUtils.getStrConfValue("masterPwd");
   }
-
   setUserOnCacheAndSetCatalogs(cachePin, iniciadoDesdeConstructor){
     let call=this.storageService.onValueArrived().subscribe(currentUser=>{
       call.unsubscribe();
       if(currentUser){
-        //console.log(currentUser);
+        console.log(currentUser);
+        LoginServices.mostrarDashboards= currentUser.ModulosAcceso.VisitadoresMedicosFarmacias;
         this.userService.currentUser=currentUser;
         this.userName=currentUser.Nombre;
         if(!iniciadoDesdeConstructor && this.valid()){

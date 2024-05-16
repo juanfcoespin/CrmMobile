@@ -9,6 +9,7 @@ import { ReaccionServices } from 'src/app/services/reaccionServices';
 import { UserServices } from 'src/app/services/userServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { PedidoServices } from 'src/app/services/pedidoServices';
+import { LoginServices } from 'src/app/services/loginServices';
 
 @Component({
   selector: 'app-home',
@@ -21,6 +22,7 @@ export class HomePage extends BasePage implements OnInit {
   rows:number[]=[];
   nombreUsuario:string;
   porVisitar:any;
+  mostrarDashboards:boolean;
   constructor(ac:AlertController, 
               private route: Router, 
               public actionSheetController: ActionSheetController,
@@ -39,6 +41,7 @@ export class HomePage extends BasePage implements OnInit {
         this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
       }
     });
+    this.mostrarDashboards=LoginServices.mostrarDashboards;
   }
   inicializarModulos(){
     let verVentas=false;

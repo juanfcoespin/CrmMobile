@@ -9,6 +9,7 @@ enum eDocType{
 }
 @Injectable()
 export class LoginServices {
+  static mostrarDashboards:boolean;
   constructor(
     public http: HttpClient
   ){

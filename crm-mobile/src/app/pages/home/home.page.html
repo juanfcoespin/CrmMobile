@@ -3,7 +3,7 @@
     Hola, <span style="font-weight: 800;">{{nombreUsuario}}</span> 
     <br><span class="ciclo" *ngIf="porVisitar && porVisitar.cicloActual">{{porVisitar.cicloActual.name}}</span>
   </div>
-  <div class="kpiContainer">
+  <div class="kpiContainer" *ngIf="mostrarDashboards">
     <app-progress-kpi meta="250" valor="185" label="Visitas Médicos"></app-progress-kpi>
     <app-progress-kpi meta="300" valor="288" label="Visitas Farmacias"></app-progress-kpi>
     <app-progress-kpi meta="30000" valor="12000" label="Pedidos"></app-progress-kpi> 

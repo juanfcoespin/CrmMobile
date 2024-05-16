@@ -40,7 +40,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
     super(ac);
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
         if(catalogName=='inventario'){
-          this.inventario = this.catalogService.getCatalogByName(catalogName);
+          this.setInventario();
         }
     });
     this.photoService.onPhotoTaked().subscribe(photoData=>{
@@ -66,9 +66,13 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.currentVisita=me;
     });
   }
-
-  ngOnInit() {
+  setInventario(){
     this.inventario = this.catalogService.getCatalogByName('inventario');
+    this.inventario = this.inventario.filter(item=>item.tipoArticulo!='Producto Terminado');
+    console.log(this.inventario);
+  }
+  ngOnInit() {
+    this.setInventario();
     this.inventario.forEach(item=>{
       if(!this.tipoArticulo.includes(item.tipoArticulo))
         this.tipoArticulo.push(item.tipoArticulo);
