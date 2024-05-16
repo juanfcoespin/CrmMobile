@@ -64,6 +64,7 @@ export class PedidoPage extends BasePage implements OnInit {
   }
   agregar(){
     this.editando=true;
+    this.headerService.setViewBackButtonChange(false);
   }
   setSubtotal(){
     this.currentLinea.subtotal=this.currentLinea.cantidad*this.currentLinea.articulo.precio;;
@@ -133,6 +134,7 @@ export class PedidoPage extends BasePage implements OnInit {
   cancelar(){
     this.editando=false;
     this.currentLinea={};
+    this.headerService.setViewBackButtonChange(true);
   }
   edit(linea){
     this.currentLinea=linea;
@@ -203,6 +205,7 @@ export class PedidoPage extends BasePage implements OnInit {
   cancelarFactura(){
     this.editandoFactura=false;
     this.currentFactura={};
+    this.headerService.setViewBackButtonChange(true);
   }
   editFactura(factura){
     this.currentFactura=factura;
@@ -240,6 +243,7 @@ export class PedidoPage extends BasePage implements OnInit {
   }
   agregarFactura(){
     this.editandoFactura=true;
+    this.headerService.setViewBackButtonChange(false);
   }
 
   //En caché

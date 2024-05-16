@@ -6,6 +6,7 @@ import { RepresentanteServices } from './representanteServices';
 @Injectable()
 export class HeaderServices{
     private pageChange: Subject<string>=new Subject<string>();
+    public viewBackButtonChange: Subject<boolean>=new Subject<boolean>();
     
     constructor(){}
     
@@ -132,5 +133,11 @@ export class HeaderServices{
     }
     onPageChanged():Observable<any>{
       return this.pageChange.asObservable();
-  }
+    }
+    onViewBackButtonChange():Observable<any>{
+      return this.viewBackButtonChange.asObservable();
+    }
+    setViewBackButtonChange(ver){
+      this.viewBackButtonChange.next(ver);
+    }
 }

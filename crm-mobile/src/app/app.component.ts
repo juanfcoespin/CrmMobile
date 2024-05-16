@@ -48,6 +48,10 @@ export class AppComponent {
       else
         this.mostrarHeader=true;
     });
+    this.headerServices.onViewBackButtonChange().subscribe(ver=>{
+      this.viewBackButton=ver
+    });
+
     this.initializeApp();
     this.initNavigation();
     this.viewBackButton=false;

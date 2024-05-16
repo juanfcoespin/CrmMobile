@@ -108,9 +108,11 @@ export class RegistroVMPage extends BasePage implements OnInit {
     };
   }
   agregarArticuloVisita(){
+    this.headerService.setViewBackButtonChange(false);
     this.editando=true;
   }
   agregarArticuloCE(){
+    this.headerService.setViewBackButtonChange(false);
     this.editandoCE=true;
   }
   guardarArticulo(){
@@ -155,11 +157,12 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.currentArticulo.articulo={};
     this.currentArticulo.articulo.name=null;
     this.editando=false;
+    this.headerService.setViewBackButtonChange(true);
   }
   cancelarCE(){
     this.currentControlExhibicion={};
     this.editandoCE=false;
-    console.log(this.currentControlExhibicion);
+    this.headerService.setViewBackButtonChange(true);
   }
   articuloValido(){
     if(!(this.currentArticulo.articulo && this.currentArticulo.articulo.name)){
