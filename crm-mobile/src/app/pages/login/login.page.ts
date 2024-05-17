@@ -47,8 +47,7 @@ export class LoginPage extends BasePage implements OnInit {
     let call=this.storageService.onValueArrived().subscribe(currentUser=>{
       call.unsubscribe();
       if(currentUser){
-        console.log(currentUser);
-        LoginServices.mostrarDashboards= currentUser.ModulosAcceso.VisitadoresMedicosFarmacias;
+        LoginServices.mostrarDashboardsVmf= currentUser.ModulosAcceso.VisitadoresMedicosFarmacias;
         this.userService.currentUser=currentUser;
         this.userName=currentUser.Nombre;
         if(!iniciadoDesdeConstructor && this.valid()){

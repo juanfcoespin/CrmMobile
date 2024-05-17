@@ -22,7 +22,7 @@ export class HomePage extends BasePage implements OnInit {
   rows:number[]=[];
   nombreUsuario:string;
   porVisitar:any;
-  mostrarDashboards:boolean;
+  kpisVmf:any[]=[];
   constructor(ac:AlertController, 
               private route: Router, 
               public actionSheetController: ActionSheetController,
@@ -41,7 +41,22 @@ export class HomePage extends BasePage implements OnInit {
         this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
       }
     });
-    this.mostrarDashboards=LoginServices.mostrarDashboards;
+    this.setKpis();
+  }
+  setKpis(){
+    if(LoginServices.mostrarDashboardsVmf){
+      this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+        if(catalogName=='infoVisitador')
+          this.setKpisVmf();
+      });
+      this.setKpisVmf();
+    }
+  }
+  setKpisVmf(){
+    const infoVisitador = this.catalogService.getCatalogByName('infoVisitador');
+    if(infoVisitador && infoVisitador.kpis){
+      this.kpisVmf=infoVisitador.kpis;
+    }
   }
   inicializarModulos(){
     let verVentas=false;

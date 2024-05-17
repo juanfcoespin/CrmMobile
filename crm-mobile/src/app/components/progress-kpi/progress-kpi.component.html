@@ -13,7 +13,7 @@
                       <span class="valor">{{valor}}</span><span class="meta">/{{meta}}</span>
                     </div>
                   </td>
-                  <td class="porcentaje" [ngStyle]="{'color': color}">{{avance.toFixed(2)}} %</td>
+                  <td class="porcentaje" [ngStyle]="{'color': color}">{{avanceStr}} %</td>
                 </tr>
               </table>
             </td>
@@ -22,7 +22,7 @@
           <tr>
             <td>
               <div class="progressBar" [ngStyle]="{'background-color': color2}">
-                <table width="100%">
+                <table width="100%" *ngIf="avance>0">
                   <tr>
                     <td width="{{avance}}%" align="right" class="contenedor" [ngStyle]="{'background-color': color}"></td>
                     <td></td>

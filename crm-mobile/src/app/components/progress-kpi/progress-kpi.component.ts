@@ -19,6 +19,7 @@ export class ProgressKpiComponent implements OnInit {
   valor:number;
 
   avance:number;
+  avanceStr:string;
   color:string;
   color2:string;
   constructor() {
@@ -29,16 +30,22 @@ export class ProgressKpiComponent implements OnInit {
     this.setAvance();
   }
   setAvance(){
-    if(this.meta && this.valor){
+    if(this.meta >0){
       if(parseFloat(this.valor.toString()) > parseFloat(this.meta.toString())){
         this.avance=100;
       }else{
         this.avance=(100*this.valor)/this.meta;
       }
+      if(this.avance>0)
+        this.avanceStr=this.avance.toFixed(2)
+      else
+        this.avanceStr="0";
       this.setColor();
     }
   }
   setColor(){
+    console.log(this.label);
+    console.log(this.avance);
     if(this.avance<=25){
       this.color='#7c0303'; //rojo
       this.color2='#49363f';
