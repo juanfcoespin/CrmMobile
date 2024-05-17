@@ -6,26 +6,29 @@
   <div class="kpiContainer" *ngIf="kpisVmf.length>0">
     <app-progress-kpi *ngFor="let kpi of kpisVmf" [meta]="kpi.meta" [valor]="kpi.valor" [label]="kpi.nombre"></app-progress-kpi>
   </div>
-  <ion-grid [fixed]="true">
-    <ion-row *ngFor="let i of rows">
-      <ion-col *ngIf="2*i<menuToShow.length">
-        <div (click)="goToPage(menuToShow[2*i].name)">
-          <ion-icon *ngIf="menuToShow[2*i].src" src="{{menuToShow[2*i].src}}"></ion-icon>
-          <ion-icon *ngIf="menuToShow[2*i].icon" name="{{menuToShow[2*i].icon}}"></ion-icon>
-          <br><span class="titulo">{{menuToShow[2*i].name}}</span>
-          <br><span class="descripcion">{{menuToShow[2*i].description}}</span>
-        </div>
-      </ion-col>
-      <ion-col *ngIf="(2*i+1)<menuToShow.length">
-        <div (click)="goToPage(menuToShow[2*i+1].name)">
-          <ion-icon *ngIf="menuToShow[2*i+1].src" src="{{menuToShow[2*i+1].src}}"></ion-icon>
-          <ion-icon *ngIf="menuToShow[2*i+1].icon" name="{{menuToShow[2*i+1].icon}}"></ion-icon>
-          <br><span class="titulo">{{menuToShow[2*i+1].name}}</span>
-          <br><span class="descripcion">{{menuToShow[2*i+1].description}}</span>
-        </div>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+  <div class="center-horizontal">
+    <ion-grid [fixed]="true">
+      <ion-row *ngFor="let i of rows">
+        <ion-col *ngIf="2*i<menuToShow.length">
+          <div (click)="goToPage(menuToShow[2*i].name)">
+            <ion-icon *ngIf="menuToShow[2*i].src" src="{{menuToShow[2*i].src}}"></ion-icon>
+            <ion-icon *ngIf="menuToShow[2*i].icon" name="{{menuToShow[2*i].icon}}"></ion-icon>
+            <br><span class="titulo">{{menuToShow[2*i].name}}</span>
+            <br><span class="descripcion">{{menuToShow[2*i].description}}</span>
+          </div>
+        </ion-col>
+        <ion-col *ngIf="(2*i+1)<menuToShow.length">
+          <div (click)="goToPage(menuToShow[2*i+1].name)">
+            <ion-icon *ngIf="menuToShow[2*i+1].src" src="{{menuToShow[2*i+1].src}}"></ion-icon>
+            <ion-icon *ngIf="menuToShow[2*i+1].icon" name="{{menuToShow[2*i+1].icon}}"></ion-icon>
+            <br><span class="titulo">{{menuToShow[2*i+1].name}}</span>
+            <br><span class="descripcion">{{menuToShow[2*i+1].description}}</span>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+  
  <!--div *ngFor="let item of menuToShow; let i = index">
   <ion-item *ngIf="item.visible" (click)="goToPage(item.name)">
     <ion-avatar slot="start">

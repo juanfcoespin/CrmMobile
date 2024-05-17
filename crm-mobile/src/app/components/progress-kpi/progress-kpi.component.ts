@@ -44,8 +44,6 @@ export class ProgressKpiComponent implements OnInit {
     }
   }
   setColor(){
-    console.log(this.label);
-    console.log(this.avance);
     if(this.avance<=25){
       this.color='#7c0303'; //rojo
       this.color2='#49363f';

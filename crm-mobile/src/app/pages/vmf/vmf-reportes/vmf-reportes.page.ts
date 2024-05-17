@@ -61,15 +61,15 @@ export class VmfReportesPage extends BasePage implements OnInit {
       this.show("Debe seleccionar el ciclo del reporte!!");
       return false;
     }
-    if(this.reporteEscogido!='productos' && !this.filtro.fechaDesde){
+    if(this.reporteEscogido=='pedidos'  && !this.filtro.fechaDesde){ 
       this.show("Debe seleccionar la fecha desde!!");
       return false;
     }
-    if(this.reporteEscogido!='productos' && !this.filtro.fechaHasta){
+    if(this.reporteEscogido=='pedidos' && !this.filtro.fechaHasta){
       this.show("Debe seleccionar la fecha Hasta!!");
       return false;
     }
-    if(this.reporteEscogido!='productos' && this.filtro.fechaDesde > this.filtro.fechaHasta){
+    if(this.reporteEscogido=='pedidos' && this.filtro.fechaDesde > this.filtro.fechaHasta){
       this.show("La fecha desde debe ser menor que la fecha hasta!!");
       return false;
     }

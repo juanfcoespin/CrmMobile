@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 import { RepresentanteServices } from 'src/app/services/representanteServices';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { NotificationServices } from 'src/app/services/notificationServices';
 
 @Component({
   selector: 'app-visita',
@@ -23,6 +24,7 @@ export class VisitaPage extends BasePage implements OnInit {
     
     ac: AlertController, 
     private route: Router,
+    private notificacionService: NotificationServices,
     public representanteService: RepresentanteServices,
     public actionSheetController: ActionSheetController,
     public headerService: HeaderServices,
@@ -40,13 +42,21 @@ export class VisitaPage extends BasePage implements OnInit {
         this.representanteService.setCurrentVisita(this.currentVisita);
       }
     });
+    this.notificacionService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
+      if(cacheName=='visitas'){
+        console.log("Actualizó catalogo pendientes")
+        this.catalogService.syncOneCatalog('visitasPendientes');
+      }
+    });
   }
+  
 
   ngOnInit() {
     if(!RepresentanteServices.currentVisitador)
       this.representanteService.setcurrentVisitador();
     this.porVisitar=null;
     this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
+    console.log(this.porVisitar);
   }
   visitar(ruta){
     //this.registrarVisita(ruta);

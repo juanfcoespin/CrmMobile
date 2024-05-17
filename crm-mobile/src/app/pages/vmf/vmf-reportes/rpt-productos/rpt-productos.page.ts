@@ -27,18 +27,18 @@ export class RptProductosPage extends BasePage implements OnInit {
   ngOnInit() {}
   async cartgarReporte(){
     this.procesando=true;
-    const catalogName='inventario';
-    let call = this.catalogService.getCatalogFromBdd(catalogName,false,true).subscribe(inventario=>{
-      this.procesando=false;
-      console.log(inventario);
-      call.unsubscribe();
-      if(inventario.error)
-        this.show(inventario.error);
-      else{
-        this.catalogService.setLocalCatalog(catalogName, inventario)
+    const catalogName= 'inventario';
+    let call = this.catalogService.onCacheCatalogUpdated().subscribe(me=>{
+      if(me==catalogName){
+        call.unsubscribe();
+        this.procesando=false;
+        const inventario = this.catalogService.getCatalogByName(catalogName);
+        console.log(inventario);
         this.mapInventario(inventario);
       }
     });
+    this.catalogService.syncOneCatalog(catalogName);
+    this.procesando=true;
   }
   mapInventario(inventario){
     let tipoArticulos=[];

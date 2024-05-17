@@ -33,7 +33,8 @@
           <ion-list slot="content" >
             <ion-item *ngFor="let r of diaCiclo.rutas">
               <ion-label>
-                <h3>{{r.unidadVisita}}</h3>
+                <h3 *ngIf="r.tipo=='medico'"><ion-icon src="../../../../assets/img/vmf/medico.svg"></ion-icon>{{r.unidadVisita}}</h3>
+                <h3 *ngIf="r.tipo=='farmacia'"><ion-icon src="../../../../assets/img/vmf/farmacia.svg"></ion-icon>{{r.unidadVisita}}</h3>
                 <p style="text-wrap: wrap;">{{r.direccion}}</p>
               </ion-label>
               <ion-button  (click)="visitar(r)" fill="outline" color="success" slot="end">

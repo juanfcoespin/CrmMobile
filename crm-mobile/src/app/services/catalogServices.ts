@@ -206,6 +206,9 @@ export class CatalogServices{
         console.log(url);
         return this.http.get<any>(url);
     }
+    syncOneCatalog(catalogName){
+        this.syncCatalog(catalogName, [catalogName]);
+    }
     syncCatalog(catalogName,catalogsToProcess){
         /**
          * Se incorpora esta bandera porque se intenta sincronizar

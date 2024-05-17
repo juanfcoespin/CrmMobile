@@ -32,12 +32,16 @@ export class NotificationServices{
     private showStatusMessage: Subject<string>=new Subject<string>();
     private busy: Subject<boolean>=new Subject<boolean>();
     private itemCacheSaved:Subject<any>=new Subject<any>();
+    private itemCacheSavedOnBdd:Subject<any>=new Subject<any>();
     
     onItemEdit():Observable<any>{
         return this.itemEdit.asObservable();
     }
     onItemCacheSaved():Observable<any>{
         return this.itemCacheSaved.asObservable();
+    }
+    onItemCacheSavedOnBdd():Observable<any>{
+        return this.itemCacheSavedOnBdd.asObservable();
     }
     onItemssSetted():Observable<any>{
         return this.itemsSetted.asObservable();
@@ -188,7 +192,7 @@ export class NotificationServices{
         let call=this.storageService.onObjSetted().subscribe(()=>{
             call.unsubscribe();
             this.showItems(items,cacheName);
-            this.itemCacheSaved.next();
+            this.itemCacheSaved.next(cacheName);
         });
         this.storageService.setObject(cacheName,items);
     }
@@ -316,6 +320,7 @@ export class NotificationServices{
                 i++;
             });
             let sycronizedItems=items.filter(o=>o.synchronized);
+            this.itemCacheSavedOnBdd.next(cacheName);
             console.log('Items sincronizados:');
             console.log(sycronizedItems);
             if(cacheName=='reacciones'){

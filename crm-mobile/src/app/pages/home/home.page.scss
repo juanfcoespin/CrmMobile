@@ -21,6 +21,10 @@ h1{
   border-bottom-left-radius: 30px; /* Radio de esquina inferior izquierda */
   border-bottom-right-radius: 30px; /* Radio de esquina inferior derecha */
 }
+.center-horizontal {
+  display: flex;
+  justify-content: center;
+}
 ion-grid{
   padding: 0px;
 }

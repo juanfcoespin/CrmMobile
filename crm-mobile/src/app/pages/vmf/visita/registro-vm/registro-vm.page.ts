@@ -47,16 +47,16 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.currentControlExhibicion.foto=photoData;
     });
     this.representanteService.onCurrentVisitaSet().subscribe(me=>{
+      console.log("onCurrentVisitaSet linea 50");
       this.currentVisita=me;
-      this.currentVisita.lineas=[];
-      this.currentVisita.lineasCE=[];
       this.currentArticulo={};
       this.setDetalleUnidad();
     });
     this.headerService.onPageChanged().subscribe(pageUrl=>{
       if(pageUrl == '/tabs/registrarVisitaDetalle'){
         if(VisitaServices.cacheVisita && VisitaServices.cacheVisita.lineas){
-          this.currentVisita=VisitaServices.cacheVisita;
+          console.log(VisitaServices.cacheVisita);
+          this.currentVisita = ObjectUtils.getObjectCopy(VisitaServices.cacheVisita) ;
           VisitaServices.cacheVisita={};
           this.setDetalleUnidad();
         }
@@ -306,7 +306,6 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.notificationService.saveItemOnCache(this.currentVisita,'visitas');
   }
   visitaValida(){
-    console.log(this.currentVisita);
     const hayLineas=(this.currentVisita.lineas && this.currentVisita.lineas.length>0) || (this.currentVisita.lineasCE && this.currentVisita.lineasCE.length>0)
     if(!hayLineas){
       this.show('Debe registrar al menos un artículo en la visita o el control de exhibición!!');
