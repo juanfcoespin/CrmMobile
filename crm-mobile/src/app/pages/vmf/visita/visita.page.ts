@@ -19,9 +19,11 @@ export class VisitaPage extends BasePage implements OnInit {
 
   porVisitar:any;
   currentVisita:any;
+  rutasBuscador:any[]=[];
+  rutaEncontrada:any;
+  diaSeleccionado:any;
   
   constructor(
-    
     ac: AlertController, 
     private route: Router,
     private notificacionService: NotificationServices,
@@ -33,8 +35,7 @@ export class VisitaPage extends BasePage implements OnInit {
     super(ac);
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       if(catalogName=='visitasPendientes'){
-        this.porVisitar=null;
-        this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
+        this.setVisitasPendientes();
       }
     });
     this.headerService.onPageChanged().subscribe(path=>{
@@ -54,9 +55,36 @@ export class VisitaPage extends BasePage implements OnInit {
   ngOnInit() {
     if(!RepresentanteServices.currentVisitador)
       this.representanteService.setcurrentVisitador();
-    this.porVisitar=null;
+    this.setVisitasPendientes();
+    
+  }
+  onRutaBuscadaSelected(e){
+    console.log(this.rutaEncontrada);
+    this.diaSeleccionado=this.rutaEncontrada.dia;
+  }
+  setVisitasPendientes(){
     this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
     console.log(this.porVisitar);
+    this.setDataBuscador();
+    this.diaSeleccionado=this.porVisitar.cicloActual.diaCicloActual;
+    console.log(this.diaSeleccionado);
+  }
+  setDataBuscador(){
+    if(!this.porVisitar || !this.porVisitar.diasCiclo)
+      return;
+    this.porVisitar.diasCiclo.forEach(dc => {
+      if(dc.rutas){
+        dc.rutas.forEach(ruta=>{
+          const index = this.rutasBuscador.findIndex(p=>p.unidadVisita==ruta.unidadVisita);
+          if(index==-1){//si no lo encontró
+            ruta.dia=dc.dia;   
+            this.rutasBuscador.push(ruta);
+          }
+        });
+      }
+    });
+    this.rutasBuscador.forEach(r=>r.name=r.unidadVisita);
+    console.log(this.rutasBuscador);
   }
   visitar(ruta){
     //this.registrarVisita(ruta);

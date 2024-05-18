@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { VisitaPageRoutingModule } from './visita-routing.module';
 
 import { VisitaPage } from './visita.page';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 
 @NgModule({
   imports: [
@@ -15,6 +16,6 @@ import { VisitaPage } from './visita.page';
     IonicModule,
     VisitaPageRoutingModule
   ],
-  declarations: [VisitaPage]
+  declarations: [VisitaPage, SearchComboComponent]
 })
 export class VisitaPageModule {}

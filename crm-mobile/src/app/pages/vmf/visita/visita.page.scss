@@ -4,3 +4,10 @@ h3 > ion-icon {
     color: #1b7ffcff;
     padding-right: 10px;
 }
+.item-green {
+--ion-background-color: rgb(211, 245, 211);
+}
+ion-item-divider {
+    --background: #0c1548; /* Fondo verde */
+    color: white; /* Texto blanco */
+}

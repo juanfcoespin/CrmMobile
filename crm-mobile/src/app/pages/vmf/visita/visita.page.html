@@ -21,17 +21,21 @@
       </ion-accordion-group>
       <ion-item-divider>
         <ion-label>
-          <u>Unidades por Visitar</u>:
+          Unidades por Visitar:
         </ion-label>
       </ion-item-divider>
-      <ion-accordion-group value="{{porVisitar.cicloActual.diaCicloActual}}">
+      <app-search-combo [data]="rutasBuscador"
+      [(selectedItem)]="rutaEncontrada"
+       label="Unidad"
+       (selectedItemChange)="onRutaBuscadaSelected($event)"></app-search-combo>
+      <ion-accordion-group [value]="diaSeleccionado">
         <ion-accordion [value]="diaCiclo.dia" *ngFor="let diaCiclo of porVisitar.diasCiclo">
           <ion-item slot="header" color="light" >
             <ion-badge slot="end">{{diaCiclo.rutas.length}}</ion-badge>
             <ion-label><b>Día: {{diaCiclo.dia}}</b></ion-label>
           </ion-item>
           <ion-list slot="content" >
-            <ion-item *ngFor="let r of diaCiclo.rutas">
+            <ion-item *ngFor="let r of diaCiclo.rutas" [ngClass]="{'item-green': rutaEncontrada && r.unidadVisita==rutaEncontrada.name}">
               <ion-label>
                 <h3 *ngIf="r.tipo=='medico'"><ion-icon src="../../../../assets/img/vmf/medico.svg"></ion-icon>{{r.unidadVisita}}</h3>
                 <h3 *ngIf="r.tipo=='farmacia'"><ion-icon src="../../../../assets/img/vmf/farmacia.svg"></ion-icon>{{r.unidadVisita}}</h3>

@@ -31,6 +31,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
   detalleUnidad:any;
   tipoArticulo:any[]=[];
   tipoArticuloSeleccionado:string;
+  tituloUnidad:string;
   constructor(ac: AlertController, 
     private route: Router,
     private photoService: PhotoService,
@@ -68,6 +69,15 @@ export class RegistroVMPage extends BasePage implements OnInit {
     console.log(me);
     this.currentArticulo={};
     this.currentVisita=me;
+    switch(me.tipoUnidad){
+      case 'medico':
+        this.tituloUnidad="Médico";
+        break;
+      case 'farmacia':
+        this.tituloUnidad="Farmacia";
+        break;
+
+    }
     this.setDetalleUnidad();
   }
   setInventario(){

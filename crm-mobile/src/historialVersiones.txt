@@ -1,3 +1,6 @@
+3.4.5.23 (17 May 2024)
+ vmf
+  - correciones generales para pruebs
 3.4.5.22 (16 May 2024)
  vmf:
  - que no aparezca la flecha atras en ventanas secundarias

@@ -11,7 +11,7 @@
       <ion-accordion-group>
         <ion-accordion>
           <ion-item slot="header" color="light">
-            <b>Unidad: {{currentVisita.unidadVisita}}</b>
+            <b>{{tituloUnidad}}: {{currentVisita.unidadVisita}}</b>
           </ion-item>
           <ion-list slot="content" >
             <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
