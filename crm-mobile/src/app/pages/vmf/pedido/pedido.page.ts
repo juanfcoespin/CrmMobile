@@ -32,6 +32,7 @@ export class PedidoPage extends BasePage implements OnInit {
       if(page='/tabs/pedido'){
         if(PedidoServices.cachePedido && PedidoServices.cachePedido.lineas){
           this.current = PedidoServices.cachePedido;
+          console.log(this.current);
           PedidoServices.cachePedido = {};
           console.log(this.current);
         }

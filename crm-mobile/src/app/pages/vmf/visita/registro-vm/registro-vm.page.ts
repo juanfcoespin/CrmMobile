@@ -46,19 +46,17 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.photoService.onPhotoTaked().subscribe(photoData=>{
       this.currentControlExhibicion.foto=photoData;
     });
+
     this.representanteService.onCurrentVisitaSet().subscribe(me=>{
-      console.log("onCurrentVisitaSet linea 50");
-      this.currentVisita=me;
-      this.currentArticulo={};
-      this.setDetalleUnidad();
+      console.log("cuando la página anterior es visitas");
+      this.setCurrentVisita(me);
     });
     this.headerService.onPageChanged().subscribe(pageUrl=>{
       if(pageUrl == '/tabs/registrarVisitaDetalle'){
         if(VisitaServices.cacheVisita && VisitaServices.cacheVisita.lineas){
-          console.log(VisitaServices.cacheVisita);
-          this.currentVisita = ObjectUtils.getObjectCopy(VisitaServices.cacheVisita) ;
+          let me = ObjectUtils.getObjectCopy(VisitaServices.cacheVisita) ;
           VisitaServices.cacheVisita={};
-          this.setDetalleUnidad();
+          this.setCurrentVisita(me);
         }
       }
     });
@@ -66,10 +64,15 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.currentVisita=me;
     });
   }
+  setCurrentVisita(me){
+    console.log(me);
+    this.currentArticulo={};
+    this.currentVisita=me;
+    this.setDetalleUnidad();
+  }
   setInventario(){
     this.inventario = this.catalogService.getCatalogByName('inventario');
     this.inventario = this.inventario.filter(item=>item.tipoArticulo!='Producto Terminado');
-    console.log(this.inventario);
   }
   ngOnInit() {
     this.setInventario();
@@ -133,6 +136,8 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.cancelar();
   }
   guardarArticuloCE(){
+    if(!this.currentVisita.lineasCE)
+      this.currentVisita.lineasCE=[];
     if(!this.articuloCEValido())
       return;
     let linea = ObjectUtils.getObjectCopy(this.currentControlExhibicion);
@@ -219,6 +224,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
     return true;
   }
   existeArticulo(lineas, articulo, idLinea){
+    console.log(lineas);
     if(idLinea)
       return false;
     for(let l of lineas){

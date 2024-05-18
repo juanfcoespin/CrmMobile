@@ -10,6 +10,7 @@ import { UserServices } from 'src/app/services/userServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { PedidoServices } from 'src/app/services/pedidoServices';
 import { LoginServices } from 'src/app/services/loginServices';
+import { NotificationServices } from 'src/app/services/notificationServices';
 
 @Component({
   selector: 'app-home',
@@ -30,6 +31,7 @@ export class HomePage extends BasePage implements OnInit {
               private headerService: HeaderServices,
               private tabService: TabServices,
               private catalogService: CatalogServices,
+              private notificationService: NotificationServices,
               public userService: UserServices) { 
     super(ac);
     this.inicializarModulos();
@@ -42,6 +44,17 @@ export class HomePage extends BasePage implements OnInit {
       }
     });
     this.setKpis();
+    this.actualizarCatalogosDespuesSincronizarCache();
+  }
+  actualizarCatalogosDespuesSincronizarCache(){
+    this.notificationService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
+      if(cacheName=='visitas')
+        this.catalogService.syncOneCatalog('infoVisitador'); //para que se actualize el dashboard una vez sincronizadas las visitas o los pedidos
+    });
+    this.notificationService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
+      if(cacheName=='pedidos')
+        this.catalogService.sincronizarTodos(['infoVisitador','pedidosPorRepresentante']);
+    });
   }
   setKpis(){
     if(LoginServices.mostrarDashboardsVmf){

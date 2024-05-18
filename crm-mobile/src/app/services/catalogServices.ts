@@ -106,14 +106,14 @@ export class CatalogServices{
         */
         this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
     }
-    async sincronizarTodos(){
+    async sincronizarTodos(toProcess=null){
         //borro todos los catalogos
-        const catalogosConDatos=this.catalogs.filter(c=>c.data);
-        console.log(catalogosConDatos);
-        let toProcess=[]
-        catalogosConDatos.forEach(c=>{toProcess.push(c.catalogName)});
+        if(!toProcess){
+            const catalogosConDatos=this.catalogs.filter(c=>c.data);
+            toProcess=[]
+            catalogosConDatos.forEach(c=>{toProcess.push(c.catalogName)});
+        }
         for(let catalogName of toProcess){
-            console.log('eliminando: '+catalogName);
             await this.storageService.removeObject(catalogName);
         }
         this.syncCatalog(toProcess[0],toProcess);

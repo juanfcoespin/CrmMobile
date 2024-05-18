@@ -18,7 +18,8 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
   farmacias:any[]=[];
   pedidos:any[]=[];
   pedidosEncontrados:any[]=[];
-  cargandoPedidos:boolean=false;
+  cargandoPedidos:boolean;
+  buscarPress:boolean;
   constructor(private catalogService:CatalogServices, public ac:AlertController, private route:Router) {
     super(ac);
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
@@ -32,12 +33,20 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
   ngOnInit() {
   }
   setCatalogos(){
+    this.distribuidores=this.catalogService.getCatalogByName('distribuidores');
+    this.farmacias=this.catalogService.getCatalogByName('farmacias');
+    this.farmacias.forEach(f=>f.name=f.farmacia);
+    this.pedidos=this.catalogService.getCatalogByName('pedidosPorRepresentante');
+  }
+  setCatalogosBK(){
     this.distribuidores=[];
     this.farmacias=[];
     this.pedidos=[];
     //distribuidores y farmacias que tienen pedidos
     this.pedidos=this.catalogService.getCatalogByName('pedidosPorRepresentante');
+    console.log(this.pedidos);
     const distribuidores=this.catalogService.getCatalogByName('distribuidores');
+    console.log(distribuidores);
     const farmacias=this.catalogService.getCatalogByName('farmacias');
     let distribuidoresConPedidos=[];
     let farmaciasConPedidos=[];
@@ -61,6 +70,7 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
     });
   }
   buscar(){
+    this.buscarPress=true;
     this.cargandoPedidos=true;
     this.clear();
     let porDistribuidor=false;
@@ -82,6 +92,7 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
     }
     if(porDistribuidor){
       this.pedidosEncontrados=this.pedidos.filter(p=>p.distribuidor_id==this.current.distribuidor.id);
+      console.log(this.pedidosEncontrados);
       this.cargandoPedidos=false;
       return;  
     }

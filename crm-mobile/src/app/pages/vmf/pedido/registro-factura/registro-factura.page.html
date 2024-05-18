@@ -25,6 +25,11 @@
         <ion-icon slot="start" name="create-outline"></ion-icon>
         Editar
       </ion-button>
+      
+
+    </ion-item>
+    <ion-item *ngIf="buscarPress && (!pedidosEncontrados || pedidosEncontrados.length==0)">
+      No se han encontrado registros para el filtro aplicado!!
     </ion-item>
   </ion-item-group>
 </ion-content>

@@ -91,7 +91,7 @@
                 </table>
               </div>
             </ion-item>
-            <ion-item-options *ngIf="!viewingOrder">
+            <ion-item-options *ngIf="!viewingOrder && !current.idBdd">
               <ion-item-option (click)="edit(l)">
                 Editar
               </ion-item-option>

@@ -66,6 +66,25 @@
         <ion-item-divider>
           <ion-label>Entrega de Producto</ion-label>
         </ion-item-divider>
+        <ion-item>
+          <span class="subtitulo">Tipo Articulo :</span>
+        </ion-item>
+        <ion-radio-group [(ngModel)]="tipoArticuloSeleccionado" (ionChange)="onTipoProductoChange($event)">
+          <ion-item *ngFor="let tipo of tipoArticulo">
+            <ion-label class="wrap">
+              {{tipo}}
+            </ion-label>
+            <ion-radio [value]="tipo"></ion-radio>
+          </ion-item>
+        </ion-radio-group>
+        <!-- Agregar Otro Artículo Visita-->
+        <div style="text-align: center;" *ngIf="!currentVisita.esPrevisita">
+          <ion-button 
+            fill="outline" (click)="agregarArticuloVisita()">Agregar</ion-button>
+        </div>
+        <ion-item *ngIf="currentVisita.lineas && currentVisita.lineas.length>0">
+          <span class="subtitulo">Artículos Entregados:</span>
+        </ion-item>
         <ion-item-sliding #slidingItem *ngFor="let l of currentVisita.lineas">
           <ion-item>
             <div style="width: 100%;">
@@ -98,11 +117,7 @@
           </ion-item-options>
         </ion-item-sliding>
       </ion-item-group>
-      <!-- Agregar Otro Artículo Visita-->
-      <div style="text-align: center;" *ngIf="!currentVisita.esPrevisita">
-        <ion-button 
-          fill="outline" (click)="agregarArticuloVisita()">Agregar</ion-button>
-      </div>
+      
       <!-- Detalle Articulos Control Exhibición -->
       <div *ngIf="currentVisita.tipoUnidad=='farmacia'">
         <ion-item-group >
@@ -180,19 +195,7 @@
     
     <!-- Agregar nuevo artículo Visita-->
     <div *ngIf="editando">
-      <ion-radio-group [(ngModel)]="tipoArticuloSeleccionado" (ionChange)="onTipoProductoChange($event)">
-        <ion-list-header>
-          <ion-label>
-            Tipo Articulo 
-          </ion-label>
-        </ion-list-header>
-        <ion-item *ngFor="let tipo of tipoArticulo">
-          <ion-label class="wrap">
-            {{tipo}}
-          </ion-label>
-          <ion-radio [value]="tipo"></ion-radio>
-        </ion-item>
-      </ion-radio-group>
+      
       <app-search-combo [data]="articulos"
       [(selectedItem)]="currentArticulo.articulo"
        label="Artículo"
