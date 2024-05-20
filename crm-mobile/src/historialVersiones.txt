@@ -1,3 +1,9 @@
+3.4.5.24 (19 May 2024)
+ general:
+  - encerar buscador combo	
+ vmf
+  - sincronizar catalogos de productos venta en pedidos
+  - agregar diseño a pantalla de visitas
 3.4.5.23 (17 May 2024)
  vmf
   - correciones generales para pruebs

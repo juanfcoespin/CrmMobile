@@ -6,7 +6,7 @@
       </div>
       <app-loading class="loading" [show]="busy" [text]="catalogMessage"></app-loading>
       <h3>Bienvenido {{userName}}</h3>
-      <ion-item *ngIf="!busy" style="color: #fff;">
+      <ion-item *ngIf="!busy">
         <ion-label>Pin de acceso</ion-label>
         <ion-input  #inputPin [type]="hide ? 'password' : 'number'" [(ngModel)]="pin" (keyup.enter)="login(false)"></ion-input>
         <ion-icon  (click)="hide=!hide;" [name]="hide ? 'eye-off-outline' : 'eye-outline'" slot="end"></ion-icon>      

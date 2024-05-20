@@ -58,6 +58,20 @@
                 </p>
               </ion-label>
             </ion-item>
+            <ion-item-divider *ngIf="item.facturas && item.facturas.length>0">
+              Facturas
+            </ion-item-divider>
+            <ion-item *ngFor="let factura of item.facturas">
+              <ion-label>
+                <h2>Valor: {{factura.valor}} USD</h2>
+                <p style="text-wrap: wrap;">
+                  <b>Fecha:</b>&nbsp;{{factura.fecha}}
+                </p>
+                <p style="text-wrap: wrap;">
+                  <b>Num. Fact:</b>&nbsp;{{factura.numFactura}}
+                </p>
+              </ion-label>
+            </ion-item>
           </ion-item-group>
         </ion-list>
       </ion-accordion>

@@ -1,8 +1,19 @@
 <ion-content>
   <div class="bienvenido" *ngIf="nombreUsuario">
     Hola, <span style="font-weight: 800;">{{nombreUsuario}}</span> 
-    <br><span class="ciclo" *ngIf="porVisitar && porVisitar.cicloActual">{{porVisitar.cicloActual.name}}</span>
+    <br><span class="ciclo" *ngIf="porVisitar && porVisitar.cicloActual"><b>{{porVisitar.cicloActual.name}}</b> ({{porVisitar.cicloActual.fechaInicio}}  -  {{porVisitar.cicloActual.fechaFin}})</span>
   </div>
+  <!--app-search-combo [data]="data"
+      [(selectedItem)]="testItem"
+       label="Test"></app-search-combo>
+  <div style="padding-top: 5px; text-align: center;">
+    <ion-button class="boton" (click)="test();">
+      Test
+    </ion-button>
+    <ion-button class="boton" (click)="test2();">
+      Test2
+    </ion-button>
+  </div-->
   <div class="kpiContainer" *ngIf="kpisVmf.length>0">
     <app-progress-kpi *ngFor="let kpi of kpisVmf" [meta]="kpi.meta" [valor]="kpi.valor" [label]="kpi.nombre"></app-progress-kpi>
   </div>

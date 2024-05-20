@@ -25,6 +25,8 @@ export class CatalogServices{
         {name: "Información del Visitador", catalogName: 'infoVisitador', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Médicos", catalogName: 'medicos', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Farmacias", catalogName: 'farmacias', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
+        {name: "Espacios Contratados", catalogName: 'espaciosContratados', data:null, date: null, requireVendor:false, ver:false},
+        
         {name: "Inventario", catalogName: 'inventario', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Pedidos por Representante", catalogName: 'pedidosPorRepresentante', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Visitas Pendientes", catalogName: 'visitasPendientes', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
@@ -158,6 +160,7 @@ export class CatalogServices{
                ||catalogName=="materialPromocional"
                ||catalogName=="visitasCicloAnterior"
                ||catalogName=="ciclos"
+               ||catalogName=="espaciosContratados"
                )
                 return true;
         }

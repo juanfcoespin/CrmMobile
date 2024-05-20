@@ -22,8 +22,10 @@ export class HomePage extends BasePage implements OnInit {
   menuToShow:any[];
   rows:number[]=[];
   nombreUsuario:string;
-  porVisitar:any;
   kpisVmf:any[]=[];
+  data: any[]=[];
+  testItem:any;
+  porVisitar:any;
   constructor(ac:AlertController, 
               private route: Router, 
               public actionSheetController: ActionSheetController,
@@ -46,9 +48,29 @@ export class HomePage extends BasePage implements OnInit {
     this.setKpis();
     this.actualizarCatalogosDespuesSincronizarCache();
   }
+  ngOnInit() {
+    this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); //para cargar la info del ciclo actual
+    this.setTestData();
+  }
+  //Funciones y algoritmos de pruebas de desarrollo de software
+  test(){
+    console.log('test');
+    this.testItem=null;
+  }
+  test2(){
+    console.log('test2');
+    this.testItem={id:2, "name":'Item2'};
+  }
+  setTestData(){
+    this.data.push({id:1, "name":'Alcazar'});
+    this.data.push({id:2, "name":'Item2'});
+    this.data.push({id:3, "name":'Almendro'});
+  }
   actualizarCatalogosDespuesSincronizarCache(){
     this.notificationService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
-      if(cacheName=='visitas')
+      if(cacheName=='visitas'){
+        this.catalogService.sincronizarTodos(['infoVisitador','visitasPendientes']);
+      }
         this.catalogService.syncOneCatalog('infoVisitador'); //para que se actualize el dashboard una vez sincronizadas las visitas o los pedidos
     });
     this.notificationService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
@@ -127,9 +149,6 @@ export class HomePage extends BasePage implements OnInit {
       modulo='Visita Medicos y Farmacias';
     }
     this.userService.setModuloAutorizado(modulo);
-  }
-  ngOnInit() {
-    this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
   }
   async goToPage(menuItemName){
     let path='';

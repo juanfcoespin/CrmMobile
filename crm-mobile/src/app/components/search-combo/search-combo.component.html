@@ -1,10 +1,13 @@
 <table cellpadding="0" cellspacing="0" width="100%">
   <tr *ngIf="showLabel">
-    <td style="padding-top: 10px; padding-left: 15px;"><b>{{label}}:</b> {{selectedItemString}}</td>
+    <td style="padding-top: 10px; padding-left: 15px;">
+      <b>{{label}}:</b> {{selectedItemString}}
+      <ion-icon *ngIf="selectedItemString" name="trash-outline" (click)="borrarSeleccionado()"></ion-icon>
+    </td>
   </tr>
   <tr>
     <td>
-      <ion-searchbar #clientInput #sb *ngIf="this.data.length>0" [value]="textoIngresado" [placeholder]="label" animated="false"
+      <ion-searchbar #searchbar *ngIf="this.data.length>0" [placeholder]="label" animated="false"
         (ionChange)="search($event);" (click)="mostrarTodos()" (ionClear)="cancel($event)"></ion-searchbar>   
     </td>
   </tr>

@@ -7,7 +7,46 @@ h3 > ion-icon {
 .item-green {
 --ion-background-color: rgb(211, 245, 211);
 }
+ion-content{
+  --background: #f9f9f9;
+  padding-top: 10px;
+}
 ion-item-divider {
-    --background: #0c1548; /* Fondo verde */
+    --background: #0c1548;
     color: white; /* Texto blanco */
 }
+ion-grid{
+    padding: 0px;
+  }
+  ion-col {
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;;
+  }
+  ion-col > div{
+    background-color: #fff;
+    color:#0c1548;
+    border-radius: 15px;
+    padding: 10px;
+    width: 100px;
+    height: 100px;
+    //border: solid 0.3px #0c1548;
+    text-align: center;
+  }
+  .titulo{
+    font-size: 50px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .subtitulo{
+    font-size: 10px;
+    font-weight: lighter;
+    text-align: center;
+  }
+  .scrollable-div {
+    height: 100%; //Define la altura del div
+    overflow-y: scroll; // Habilita el scroll vertical
+    -webkit-overflow-scrolling: touch; // Asegura un scroll suave en dispositivos táctiles 
+  }
+  

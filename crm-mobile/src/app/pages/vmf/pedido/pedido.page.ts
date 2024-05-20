@@ -42,6 +42,10 @@ export class PedidoPage extends BasePage implements OnInit {
         }
       }
     });
+    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='articulosVenta' || catalogName=='distribuidores')
+        this.setCatalogos();
+    });
   }
 
   ngOnInit() {

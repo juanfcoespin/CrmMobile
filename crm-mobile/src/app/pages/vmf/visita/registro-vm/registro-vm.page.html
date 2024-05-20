@@ -21,7 +21,7 @@
               <b>Lider Punto:&nbsp;</b>{{detalleUnidad.liderPunto}}
             </ion-item>
             <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-              <b>Fecha Nacimiento:&nbsp;</b>{{detalleUnidad.fecha_nacimiento}}
+              <b>Fecha Nacimiento:&nbsp;</b><span *ngIf="detalleUnidad.fecha_nacimiento">{{detalleUnidad.fecha_nacimiento.substring(0,10)}}</span>
             </ion-item>
             <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
               <b>Especialidad:&nbsp;</b>{{detalleUnidad.especialidad}}
@@ -124,6 +124,22 @@
           <ion-item-divider>
             <ion-label>Control y Exhición de Productos</ion-label>
           </ion-item-divider>
+          <ion-item>
+            <span class="subtitulo">Tipo Exhibición :</span>
+          </ion-item>
+          <ion-radio-group [(ngModel)]="this.currentControlExhibicion.tipoCE" (ionChange)="setArticuloCE($event)">
+            <ion-item *ngFor="let tipo of tipoCE">
+              <ion-label class="wrap">
+                {{tipo}}
+              </ion-label>
+              <ion-radio [value]="tipo"></ion-radio>
+            </ion-item>
+          </ion-radio-group>
+          <!-- Agregar Registro Control Exhibición -->
+          <div style="text-align: center;" *ngIf="!currentVisita.esPrevisita">
+            <ion-button 
+              fill="outline" (click)="agregarArticuloCE()">Agregar</ion-button>
+          </div>
           <ion-item-sliding #slidingItem *ngFor="let l of currentVisita.lineasCE">
             <ion-item>
               <div style="width: 100%;">
@@ -169,11 +185,7 @@
             </ion-item-options>
           </ion-item-sliding>
         </ion-item-group>
-        <!-- Agregar Registro Control Exhibición -->
-        <div style="text-align: center;" *ngIf="!currentVisita.esPrevisita">
-          <ion-button 
-            fill="outline" (click)="agregarArticuloCE()">Agregar</ion-button>
-        </div>
+        
       </div>
       <!-- Comentarios y guardar -->
       <div>
@@ -195,7 +207,6 @@
     
     <!-- Agregar nuevo artículo Visita-->
     <div *ngIf="editando">
-      
       <app-search-combo [data]="articulos"
       [(selectedItem)]="currentArticulo.articulo"
        label="Artículo"
@@ -212,17 +223,9 @@
     </div>
     <!-- Agregar nuevo artículo Control de Exhibición-->
     <div *ngIf="editandoCE">
-     <ion-item>
-      <ion-label>
-        Exhibición: 
-      </ion-label>
-      <ion-select (ionChange)="setArticuloCE($event)" [(ngModel)]="currentControlExhibicion.tipoCE">
-        <ion-select-option *ngFor="let tipo of tipoCE" [value]="tipo">{{tipo}}</ion-select-option>
-      </ion-select>
-     </ion-item>
      <app-search-combo *ngIf="articulosCE && articulosCE.length>0" [data]="articulosCE"
       [(selectedItem)]="currentControlExhibicion.articulo"
-       label="Artículo"
+       [label]="currentControlExhibicion.tipoCE"
        (selectedItemChange)="onArticuloCEChange($event)"></app-search-combo>
      <ion-item *ngIf="articulosCE && articulosCE.length==0">
         <ion-label>Articulo:</ion-label>
@@ -232,12 +235,12 @@
        <ion-label>Cantidad:</ion-label>
        <ion-input type="number" [(ngModel)]="currentControlExhibicion.cantidad"></ion-input>
      </ion-item>
-     <ion-item *ngIf="currentControlExhibicion.tipoCE!='Alquileres'">
+     <ion-item *ngIf="tipoCESelccionado!='Alquileres'">
       <ion-label>Precio:</ion-label>
       <ion-input type="number" [(ngModel)]="currentControlExhibicion.precio"></ion-input>
      </ion-item>
-     <ion-item>
-      <ion-label>
+     <ion-item *ngIf="tipoCESelccionado!='Competencia'">
+      <ion-label >
         Estado: 
       </ion-label>
       <ion-select [(ngModel)]="currentControlExhibicion.estadoArticuloCE">

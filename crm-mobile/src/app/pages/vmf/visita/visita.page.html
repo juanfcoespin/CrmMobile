@@ -1,54 +1,50 @@
 <ion-content>
-   <div *ngIf="porVisitar">
-    <ion-item-group>
-      <ion-item>
-        <h1><u>Día Actual de ciclo</u>: {{porVisitar.cicloActual.diaCicloActual}}</h1>
-      </ion-item>
-      <ion-accordion-group>
-        <ion-accordion>
-          <ion-item slot="header" color="light">
-            <b>Ciclo Actual: {{porVisitar.cicloActual.name}}</b>
+  <ion-grid>
+    <ion-row>
+      <ion-col style="padding-left: 20px;">
+        <div> 
+          <span class="subtitulo">Ciclo</span><br>
+          <span class="titulo">{{numCiclo}}</span>
+        </div>
+      </ion-col>
+      <ion-col>
+        <div>
+          <span class="subtitulo">Día</span><br>
+          <span class="titulo">{{porVisitar.cicloActual.diaCicloActual}}</span>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-item-divider>
+    <ion-label>
+      Unidades por Visitar:
+    </ion-label>
+  </ion-item-divider>
+  <app-search-combo [data]="rutasBuscador"
+  [(selectedItem)]="rutaEncontrada"
+    label="Unidad"
+    (selectedItemChange)="onRutaBuscadaSelected($event)"></app-search-combo>
+  <div class="scrollable-div">
+    <ion-accordion-group [value]="diaSeleccionado">
+      <ion-accordion [value]="diaCiclo.dia" *ngFor="let diaCiclo of porVisitar.diasCiclo">
+        <ion-item slot="header" color="light" >
+          <ion-badge slot="end">{{diaCiclo.rutas.length}}</ion-badge>
+          <ion-label><b>Día: {{diaCiclo.dia}}</b></ion-label>
+        </ion-item>
+        <ion-list slot="content" >
+          <ion-item *ngFor="let r of diaCiclo.rutas" [ngClass]="{'item-green': rutaEncontrada && r.unidadVisita==rutaEncontrada.name}">
+            <ion-label>
+              <h3 *ngIf="r.tipo=='medico'"><ion-icon src="../../../../assets/img/vmf/medico.svg"></ion-icon>{{r.unidadVisita}}</h3>
+              <h3 *ngIf="r.tipo=='farmacia'"><ion-icon src="../../../../assets/img/vmf/farmacia.svg"></ion-icon>{{r.unidadVisita}}</h3>
+              <p style="text-wrap: wrap;">{{r.direccion}}</p>
+            </ion-label>
+            <ion-button  (click)="visitar(r)" fill="outline" color="success" slot="end">
+              <ion-icon slot="start" name="car"></ion-icon>
+              Visitar
+            </ion-button>
           </ion-item>
-          <ion-list slot="content" >
-            <ion-item style="font-size: 14px;">
-              <b>Fecha Desde:&nbsp;</b>{{porVisitar.cicloActual.fechaInicio}}
-            </ion-item>
-            <ion-item style="font-size: 14px;">
-              <b>Fecha Hasta:&nbsp;</b>{{porVisitar.cicloActual.fechaFin}}
-            </ion-item>
-          </ion-list>
-        </ion-accordion>
-      </ion-accordion-group>
-      <ion-item-divider>
-        <ion-label>
-          Unidades por Visitar:
-        </ion-label>
-      </ion-item-divider>
-      <app-search-combo [data]="rutasBuscador"
-      [(selectedItem)]="rutaEncontrada"
-       label="Unidad"
-       (selectedItemChange)="onRutaBuscadaSelected($event)"></app-search-combo>
-      <ion-accordion-group [value]="diaSeleccionado">
-        <ion-accordion [value]="diaCiclo.dia" *ngFor="let diaCiclo of porVisitar.diasCiclo">
-          <ion-item slot="header" color="light" >
-            <ion-badge slot="end">{{diaCiclo.rutas.length}}</ion-badge>
-            <ion-label><b>Día: {{diaCiclo.dia}}</b></ion-label>
-          </ion-item>
-          <ion-list slot="content" >
-            <ion-item *ngFor="let r of diaCiclo.rutas" [ngClass]="{'item-green': rutaEncontrada && r.unidadVisita==rutaEncontrada.name}">
-              <ion-label>
-                <h3 *ngIf="r.tipo=='medico'"><ion-icon src="../../../../assets/img/vmf/medico.svg"></ion-icon>{{r.unidadVisita}}</h3>
-                <h3 *ngIf="r.tipo=='farmacia'"><ion-icon src="../../../../assets/img/vmf/farmacia.svg"></ion-icon>{{r.unidadVisita}}</h3>
-                <p style="text-wrap: wrap;">{{r.direccion}}</p>
-              </ion-label>
-              <ion-button  (click)="visitar(r)" fill="outline" color="success" slot="end">
-                <ion-icon slot="start" name="car"></ion-icon>
-                Visitar
-              </ion-button>
-            </ion-item>
-          </ion-list>
-        </ion-accordion>
-      </ion-accordion-group>
-    </ion-item-group>
+        </ion-list>
+      </ion-accordion>
+    </ion-accordion-group>
   </div>
 </ion-content>

@@ -22,6 +22,7 @@ export class VisitaPage extends BasePage implements OnInit {
   rutasBuscador:any[]=[];
   rutaEncontrada:any;
   diaSeleccionado:any;
+  numCiclo:string;
   
   constructor(
     ac: AlertController, 
@@ -64,12 +65,13 @@ export class VisitaPage extends BasePage implements OnInit {
   }
   setVisitasPendientes(){
     this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 
-    console.log(this.porVisitar);
+    if(this.porVisitar && this.porVisitar.cicloActual && this.porVisitar.cicloActual.name)
+      this.numCiclo = this.porVisitar.cicloActual.name.toLowerCase().replace('ciclo','');
     this.setDataBuscador();
     this.diaSeleccionado=this.porVisitar.cicloActual.diaCicloActual;
-    console.log(this.diaSeleccionado);
   }
   setDataBuscador(){
+    this.rutasBuscador=[];
     if(!this.porVisitar || !this.porVisitar.diasCiclo)
       return;
     this.porVisitar.diasCiclo.forEach(dc => {
@@ -84,7 +86,6 @@ export class VisitaPage extends BasePage implements OnInit {
       }
     });
     this.rutasBuscador.forEach(r=>r.name=r.unidadVisita);
-    console.log(this.rutasBuscador);
   }
   visitar(ruta){
     //this.registrarVisita(ruta);

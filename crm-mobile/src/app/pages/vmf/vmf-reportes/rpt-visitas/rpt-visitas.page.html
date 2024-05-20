@@ -6,10 +6,10 @@
       <p style="text-wrap: wrap;">
         <b>Ciclo:</b>{{filtroAplicado.ciclo}}
       </p>
-      <p style="text-wrap: wrap;">
+      <p style="text-wrap: wrap;" *ngIf="filtroAplicado.fechaDesde">
         <b>Fecha Desde:</b>&nbsp;{{filtroAplicado.fechaDesde.substring(0,10)}}
       </p>
-      <p style="text-wrap: wrap;">
+      <p style="text-wrap: wrap;" *ngIf="filtroAplicado.fechaHasta">
         <b>Fecha Hasta:</b>&nbsp;{{filtroAplicado.fechaHasta.substring(0,10)}}
       </p>
     </ion-label>

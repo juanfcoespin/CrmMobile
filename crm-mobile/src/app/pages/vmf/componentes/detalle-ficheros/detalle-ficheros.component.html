@@ -11,7 +11,7 @@
         <b>Lider Punto:&nbsp;</b>{{detalleUnidad.liderPunto}}
       </ion-item>
       <ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
-        <b>Fecha Nacimiento:&nbsp;</b>{{detalleUnidad.fecha_nacimiento}}
+        <b>Fecha Nacimiento:&nbsp;</b><span *ngIf="detalleUnidad.fecha_nacimiento">{{detalleUnidad.fecha_nacimiento.substring(0,10)}}</span>
       </ion-item>
       <ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
         <b>Especialidad:&nbsp;</b>{{detalleUnidad.especialidad}}
@@ -23,7 +23,7 @@
         <b>Celular:&nbsp;</b>{{detalleUnidad.celular}}
       </ion-item>
       <ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
-        <b>Teléfono Consultorio:&nbsp;</b>{{detalleUnidad.telefono_consultorio}}
+        <b>Teléfono Convencional:&nbsp;</b>{{detalleUnidad.telefono_consultorio}}
       </ion-item>
       <ion-item style="font-size: 14px;">
         <b>Email:&nbsp;</b>{{detalleUnidad.email}}
@@ -42,11 +42,11 @@
       </ion-item>
       <ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
         <ion-label><b>Recibe Nuestra Médica:</b></ion-label>
-        <ion-toggle [checked]="detalleUnidad.recibe_muestra_medica" [disabled]="true"></ion-toggle>
+        <ion-checkbox [checked]="detalleUnidad.recibe_muestra_medica" [disabled]="true"></ion-checkbox>
       </ion-item>
       <ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
         <ion-label><b>Recibe Mat. Promo:</b></ion-label>
-        <ion-toggle [checked]="detalleUnidad.recibe_material_promocional" [disabled]="true"></ion-toggle>
+        <ion-checkbox [checked]="detalleUnidad.recibe_material_promocional" [disabled]="true"></ion-checkbox>
       </ion-item>
     </ion-list>
   </ion-accordion>

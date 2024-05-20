@@ -30,6 +30,7 @@ export class RptPedidosPage extends BasePage implements OnInit {
             else{
               PedidoServices.filtroReporte=null;
               this.pedidos=me;
+              console.log(me);
             }
           });
         }

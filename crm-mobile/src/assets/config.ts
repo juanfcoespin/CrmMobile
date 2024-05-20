@@ -145,6 +145,10 @@ const conf=[
                 "url": "http://"+urlVmf+"/farmacia/getByEmailRepresentante"
             },
             {
+                "endPointName": "espaciosContratados",
+                "url": "http://"+urlVmf+"/farmacia/getEspaciosContratados"
+            },
+            {
                 "endPointName": "inventario",
                 "url": "http://"+urlVmf+"/articulo/getInventarioByEmailRepresentante"
             },

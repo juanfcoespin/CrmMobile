@@ -151,6 +151,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
     if(!this.articuloCEValido())
       return;
     let linea = ObjectUtils.getObjectCopy(this.currentControlExhibicion);
+    
     if(!linea.id){ //inserción
       linea.id=StringUtils.getUnicKey();
       this.currentVisita.lineasCE.push(linea);
@@ -158,7 +159,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
       var index=this.currentVisita.lineasCE.findIndex(l=>l.id==linea.id);
       this.currentVisita.lineasCE[index]=linea;
     } 
-    console.log(linea);
+    console.log(this.currentVisita);
     this.cancelarCE();
   }
   onArticuloChange(e){
@@ -202,10 +203,8 @@ export class RegistroVMPage extends BasePage implements OnInit {
     return true;
   }
   articuloCEValido(){
-    if(!this.currentControlExhibicion.tipoCE){
-      this.show('Debe seleccionar el tipo de artículo!!');
-      return false;
-    }
+    console.log(this.currentControlExhibicion);
+    
     if(this.currentControlExhibicion.tipoCE=='Competencia'){
       if(!this.currentControlExhibicion.articulo){
         this.show('Debe registrar el artículo de la competencia!!');
@@ -219,11 +218,15 @@ export class RegistroVMPage extends BasePage implements OnInit {
       if(this.existeArticulo(this.currentVisita.lineasCE, this.currentControlExhibicion.articulo, this.currentControlExhibicion.id))
         return false;
     }
-    /*if(this.currentControlExhibicion.tipoCE!='Material Exhibición' && !this.currentControlExhibicion.precio){
+    if(!this.currentControlExhibicion.cantidad){
+      this.show('Debe registrar la cantidad!!');
+      return false;
+    }
+    if(this.currentControlExhibicion.tipoCE!='Alquileres' && !this.currentControlExhibicion.precio){
       this.show('Debe registrar el precio!!');
       return false;
-    }*/
-    if(!this.currentControlExhibicion.estadoArticuloCE){
+    }
+    if(this.currentControlExhibicion.tipoCE!='Competencia' && !this.currentControlExhibicion.estadoArticuloCE){
       this.show('Debe seleccionar el estado del artículo!!');
       return false;
     } 
@@ -264,7 +267,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
     if(tipoArticuloCE=='Producto en Percha')
       catalogName='articulosVenta';
     if(tipoArticuloCE=='Alquileres')
-      catalogName='materialPromocional';
+      catalogName='espaciosContratados';
     if(catalogName){
       this.articulosCE=this.catalogService.getCatalogByName(catalogName);
     }

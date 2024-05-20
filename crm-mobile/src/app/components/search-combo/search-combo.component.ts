@@ -1,5 +1,6 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
+import { IonSearchbar } from '@ionic/angular';
 import { ArrayUtils } from 'src/app/utils/arrayUtils';
 
 @Component({
@@ -9,7 +10,7 @@ import { ArrayUtils } from 'src/app/utils/arrayUtils';
 })
 export class SearchComboComponent implements OnInit {
   token:string;
-  selectedItemString: string
+  selectedItemString: string;
   @Input()
   data: any[]=[]; //el arreglo debe tener un miembro name sino da error
   
@@ -28,24 +29,42 @@ export class SearchComboComponent implements OnInit {
     return this._selectedItem;
   }
   set selectedItem(value){
-    if(!value)
+    if(!value){
+      this.encerarComponente();
       return;
-    if(this._selectedItem && this._selectedItem.name==value.name)
-      return;
-    this.selectedItemString=value.name;
+    }
+    if(value && value.name){
+      if(this._selectedItem && this._selectedItem.name==value.name)
+        return;
+      this.selectedItemString=value.name;
+    }
+      
     this.selectItem(value);
   }
   @Output() selectedItemChange = new EventEmitter<any>();
   @Output() onCancel = new EventEmitter<any>();
 
   dataResp: any[]=[];
-  
+
+  @ViewChild('searchbar', { static: false }) searchbar: IonSearchbar;
+   
   constructor() { }
+  
   selectItem(item){
+    console.log(item);
     this._selectedItem=item;
     this.dataResp=[];
     this.selectedItemChange.emit(item);
     this.cancel(null);
+  }
+  borrarSeleccionado(){
+    this.encerarComponente();
+    this.selectItem(null);
+  }
+  encerarComponente(){
+    this.selectedItemString=null;
+    if(this.searchbar)
+      this.searchbar.value=null;
   }
   
   ngOnInit() {}
@@ -79,6 +98,7 @@ export class SearchComboComponent implements OnInit {
     }
   }
   cancel(e){
+    //this.encerarComponente();
     this._selectedItem={};
     this.dataResp=[];
     this.onCancel.emit();

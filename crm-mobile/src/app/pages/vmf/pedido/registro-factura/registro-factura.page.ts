@@ -75,6 +75,7 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
     this.clear();
     let porDistribuidor=false;
     let porFarmacia = false;
+    console.log(this.current);
     if(this.current.distribuidor)
       porDistribuidor=true;
     if(this.current.farmacia)

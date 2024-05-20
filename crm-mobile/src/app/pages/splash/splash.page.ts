@@ -11,7 +11,7 @@ export class SplashPage implements OnInit {
   constructor(private router:Router) { 
     setTimeout(() => {
       this.goHome();
-    }, 1800);
+    }, 1000);
   }
 
   ngOnInit() {
