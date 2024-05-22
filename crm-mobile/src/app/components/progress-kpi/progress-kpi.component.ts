@@ -20,6 +20,7 @@ export class ProgressKpiComponent implements OnInit {
 
   avance:number;
   avanceStr:string;
+  valorStr:string;
   color:string;
   color2:string;
   constructor() {
@@ -40,6 +41,10 @@ export class ProgressKpiComponent implements OnInit {
         this.avanceStr=this.avance.toFixed(2)
       else
         this.avanceStr="0";
+      if(this.valor>0)
+        this.valorStr=Math.round(this.valor).toString()
+      else
+        this.valorStr="0";
       this.setColor();
     }
   }

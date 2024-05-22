@@ -8,6 +8,7 @@ import { RegistroVMPageRoutingModule } from './registro-vm-routing.module';
 
 import { RegistroVMPage } from './registro-vm.page';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
+import { FicheroComponent } from '../../componentes/fichero/fichero.component';
 
 @NgModule({
   imports: [
@@ -16,6 +17,6 @@ import { SearchComboComponent } from 'src/app/components/search-combo/search-com
     IonicModule,
     RegistroVMPageRoutingModule
   ],
-  declarations: [RegistroVMPage, SearchComboComponent]
+  declarations: [RegistroVMPage, SearchComboComponent, FicheroComponent]
 })
 export class RegistroVMPageModule {}

@@ -1,0 +1,51 @@
+
+   
+<ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+  <b>Cod. Farmacia:&nbsp;</b>{{detalleUnidad.cod_farmacia}}
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+  <b>Ruc:&nbsp;</b>{{detalleUnidad.ruc}}
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+  <b>Lider Punto:&nbsp;</b>{{detalleUnidad.liderPunto}}
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
+  <b>Fecha Nacimiento:&nbsp;</b><span *ngIf="detalleUnidad.fecha_nacimiento">{{detalleUnidad.fecha_nacimiento.substring(0,10)}}</span>
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
+  <b>Especialidad:&nbsp;</b>{{detalleUnidad.especialidad}}
+</ion-item>
+<ion-item style="font-size: 14px;">
+  <b>Dirección:&nbsp;</b>{{detalleUnidad.direccion}}
+</ion-item>
+<ion-item style="font-size: 14px;">
+  <b>Celular:&nbsp;</b>{{detalleUnidad.celular}}
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
+  <b>Teléfono Convencional:&nbsp;</b>{{detalleUnidad.telefono_consultorio}}
+</ion-item>
+<ion-item style="font-size: 14px;">
+  <b>Email:&nbsp;</b>{{detalleUnidad.email}}
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
+  <b>Horario de Atención:&nbsp;</b>{{detalleUnidad.horario_atencion}}
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='medico'" style="font-size: 14px;">
+  <b>Cédula:&nbsp;</b>{{detalleUnidad.cedula}}
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+  <b>Num. Dependientes:&nbsp;</b>{{detalleUnidad.num_dependientes}}
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+  <b>Num. Visitas Por ciclo:&nbsp;</b>{{detalleUnidad.num_visitas_por_ciclo}}
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+  <ion-label><b>Recibe Nuestra Médica:</b></ion-label>
+  <ion-checkbox [checked]="detalleUnidad.recibe_muestra_medica" [disabled]="true"></ion-checkbox>
+</ion-item>
+<ion-item *ngIf="tipoUnidad=='farmacia'" style="font-size: 14px;">
+  <ion-label><b>Recibe Mat. Promo:</b></ion-label>
+  <ion-checkbox [checked]="detalleUnidad.recibe_material_promocional" [disabled]="true"></ion-checkbox>
+</ion-item>
+
+  

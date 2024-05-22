@@ -8,7 +8,7 @@
   </ion-item>
   <app-search-combo *ngIf="dataFichero && dataFichero.length>0" [data]="dataFichero" [(selectedItem)]="unidadSeleccionada" label="Buscar"></app-search-combo>
   <!-- Farmacias -->
-  <app-detalle-ficheros *ngIf="tipoFichero=='farmacia'" [data]="farmacias" tipoUnidad="farmacia"></app-detalle-ficheros>
+  <app-contenedor-ficheros *ngIf="tipoFichero=='farmacia'" [data]="farmacias" tipoUnidad="farmacia"></app-contenedor-ficheros>
   <!-- Médicos -->
-  <app-detalle-ficheros *ngIf="tipoFichero=='medico'" [data]="medicos" tipoUnidad="medico"></app-detalle-ficheros>
+  <app-contenedor-ficheros *ngIf="tipoFichero=='medico'" [data]="medicos" tipoUnidad="medico"></app-contenedor-ficheros>
 </ion-content>

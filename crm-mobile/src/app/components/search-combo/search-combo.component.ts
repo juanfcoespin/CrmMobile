@@ -51,7 +51,7 @@ export class SearchComboComponent implements OnInit {
   constructor() { }
   
   selectItem(item){
-    console.log(item);
+    //console.log(item);
     this._selectedItem=item;
     this.dataResp=[];
     this.selectedItemChange.emit(item);
@@ -70,22 +70,19 @@ export class SearchComboComponent implements OnInit {
   ngOnInit() {}
   
   mostrarTodos(){
-    let data =[];
-    if(this.data.length>10)
-      data = this.data.slice(0, 10); //toma los 10 primeros registros para mostrar
-    else
-      data=this.data;
-    if(this.token) //si tiene texto en el searchbar al click muestra denuevo la búsqueda
-      this.searchByToken(this.token, this.data);
-    else
-      this.searchByToken(' ', data);
+    //cuando hay muchos registros, toma los primeros 200 para que la app no se cuelgue
+    this.dataResp=this.data.slice(0,200);
   }
   
   search(e){
     this.token = e.detail.value;
+    console.log(this.token);
     if(!this.data)
       return;
-    this.searchByToken(this.token, this.data);
+    if(this.token && this.token!='')
+      this.searchByToken(this.token, this.data);
+    else
+     this.dataResp=[];
   }
   searchByToken(token, data){
     if(token && token!=''){

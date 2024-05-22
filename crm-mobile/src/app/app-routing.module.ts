@@ -119,10 +119,6 @@ const routes: Routes = [
     loadChildren: () => import('./pages/vmf/visita/visita.module').then( m => m.VisitaPageModule)
   },
   {
-    path: 'ficheros',
-    loadChildren: () => import('./pages/vmf/ficheros/ficheros.module').then( m => m.FicherosPageModule)
-  },
-  {
     path: 'registro-vm',
     loadChildren: () => import('./pages/vmf/visita/registro-vm/registro-vm.module').then( m => m.RegistroVMPageModule)
   },
@@ -137,6 +133,14 @@ const routes: Routes = [
   {
     path: 'splash',
     loadChildren: () => import('./pages/splash/splash.module').then( m => m.SplashPageModule)
+  },
+  {
+    path: 'contenedor-ficheros',
+    loadChildren: () => import('./pages/vmf/componentes/contenedor-ficheros/contenedor-ficheros.module').then( m => m.ContenedorFicherosPageModule)
+  },
+  {
+    path: 'ficheros',
+    loadChildren: () => import('./pages/vmf/ficheros/ficheros.module').then( m => m.FicherosPageModule)
   }
 ];
 @NgModule({

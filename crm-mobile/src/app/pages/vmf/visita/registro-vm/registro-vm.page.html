@@ -14,50 +14,7 @@
             <b>{{tituloUnidad}}: {{currentVisita.unidadVisita}}</b>
           </ion-item>
           <ion-list slot="content" >
-            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-              <b>Cod. Farmacia:&nbsp;</b>{{detalleUnidad.cod_farmacia}}
-            </ion-item>
-            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-              <b>Lider Punto:&nbsp;</b>{{detalleUnidad.liderPunto}}
-            </ion-item>
-            <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-              <b>Fecha Nacimiento:&nbsp;</b><span *ngIf="detalleUnidad.fecha_nacimiento">{{detalleUnidad.fecha_nacimiento.substring(0,10)}}</span>
-            </ion-item>
-            <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-              <b>Especialidad:&nbsp;</b>{{detalleUnidad.especialidad}}
-            </ion-item>
-            <ion-item style="font-size: 14px;">
-              <b>Dirección:&nbsp;</b>{{detalleUnidad.direccion}}
-            </ion-item>
-            <ion-item style="font-size: 14px;">
-              <b>Celular:&nbsp;</b>{{detalleUnidad.celular}}
-            </ion-item>
-            <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-              <b>Teléfono Consultorio:&nbsp;</b>{{detalleUnidad.telefono_consultorio}}
-            </ion-item>
-            <ion-item style="font-size: 14px;">
-              <b>Email:&nbsp;</b>{{detalleUnidad.email}}
-            </ion-item>
-            <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-              <b>Horario de Atención:&nbsp;</b>{{detalleUnidad.horario_atencion}}
-            </ion-item>
-            <ion-item *ngIf="currentVisita.tipoUnidad=='medico'" style="font-size: 14px;">
-              <b>Cédula:&nbsp;</b>{{detalleUnidad.cedula}}
-            </ion-item>
-            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-              <b>Num. Dependientes:&nbsp;</b>{{detalleUnidad.num_dependientes}}
-            </ion-item>
-            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-              <b>Num. Visitas Por ciclo:&nbsp;</b>{{detalleUnidad.num_visitas_por_ciclo}}
-            </ion-item>
-            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-              <ion-label><b>Recibe Nuestra Médica:</b></ion-label>
-              <ion-toggle [checked]="detalleUnidad.recibe_muestra_medica" [disabled]="true"></ion-toggle>
-            </ion-item>
-            <ion-item *ngIf="currentVisita.tipoUnidad=='farmacia'" style="font-size: 14px;">
-              <ion-label><b>Recibe Mat. Promo:</b></ion-label>
-              <ion-toggle [checked]="detalleUnidad.recibe_material_promocional" [disabled]="true"></ion-toggle>
-            </ion-item>
+            <app-fichero [detalleUnidad] = "detalleUnidad" [tipoUnidad]="currentVisita.tipoUnidad"></app-fichero>
           </ion-list>
         </ion-accordion>
       </ion-accordion-group>
@@ -145,8 +102,7 @@
               <div style="width: 100%;">
                 <table width="100%">
                   <tr>
-                    <td *ngIf="l.tipoCE!='Competencia'" width="60%" class="productName">{{l.articulo.name}}</td>
-                    <td *ngIf="l.tipoCE=='Competencia'" width="60%" class="productName">{{l.articulo}}</td>
+                    <td width="60%" class="productName">{{l.articulo.name}}</td>
                     <td valign="top">
                       <table>
                         <tr>
@@ -227,19 +183,15 @@
       [(selectedItem)]="currentControlExhibicion.articulo"
        [label]="currentControlExhibicion.tipoCE"
        (selectedItemChange)="onArticuloCEChange($event)"></app-search-combo>
-     <ion-item *ngIf="articulosCE && articulosCE.length==0">
-        <ion-label>Articulo:</ion-label>
-        <ion-input [(ngModel)]="currentControlExhibicion.articulo"></ion-input>
-      </ion-item>
      <ion-item>
        <ion-label>Cantidad:</ion-label>
        <ion-input type="number" [(ngModel)]="currentControlExhibicion.cantidad"></ion-input>
      </ion-item>
-     <ion-item *ngIf="tipoCESelccionado!='Alquileres'">
+     <ion-item *ngIf="this.currentControlExhibicion.tipoCE!='Alquileres'">
       <ion-label>Precio:</ion-label>
       <ion-input type="number" [(ngModel)]="currentControlExhibicion.precio"></ion-input>
      </ion-item>
-     <ion-item *ngIf="tipoCESelccionado!='Competencia'">
+     <ion-item>
       <ion-label >
         Estado: 
       </ion-label>

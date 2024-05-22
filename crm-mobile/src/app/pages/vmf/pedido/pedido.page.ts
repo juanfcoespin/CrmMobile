@@ -60,10 +60,10 @@ export class PedidoPage extends BasePage implements OnInit {
     var ms=[];
     let farmacias = this.catalogService.getCatalogByName('farmacias');
     farmacias.forEach(farmacia => {
-        ms.push({
-          id: farmacia.id,
-          name: farmacia.farmacia
-        });
+        var item={id: farmacia.id,name: farmacia.farmacia};
+        if(farmacia.ruc)
+          item.name+=" ("+farmacia.ruc+")";
+        ms.push(item);
     });
     return ms;
   }

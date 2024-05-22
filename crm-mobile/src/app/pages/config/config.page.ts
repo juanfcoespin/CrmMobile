@@ -21,6 +21,7 @@ export class ConfigPage extends BasePage implements OnInit {
   }
   sincronizarTodos(){
     this.catalogService.sincronizarTodos();
+    //this.catalogService.sincronizarTodos(['infoVisitador','visitasPendientes']);
   }
   setCatalogServiceSubscriptions(){
     this.catalogService.onSyncMessage().subscribe(msg=>{

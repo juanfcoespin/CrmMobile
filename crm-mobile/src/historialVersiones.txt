@@ -1,3 +1,13 @@
+3.4.5.26 (22 May 2024)
+ grl:
+  optimizar buscador
+ vmf:
+  que se muestren las visitas después de sincronizar
+3.4.5.25 (20 May 2024)
+ vmf:
+  - que se actualice automáticamente los pedidos
+  - tener catálogo de la competencia
+  - visualizar ruc farmacia y unificar vistas en un control
 3.4.5.24 (19 May 2024)
  general:
   - encerar buscador combo	

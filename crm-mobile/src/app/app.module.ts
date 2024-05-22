@@ -57,7 +57,7 @@ import { VisitaServices } from './services/visitaServices';
 import { RepresentanteServices } from './services/representanteServices';
 import { PedidoServices } from './services/pedidoServices';
 import { ProgressKpiComponent } from './components/progress-kpi/progress-kpi.component';
-
+import { FicheroComponent } from './pages/vmf/componentes/fichero/fichero.component';
 
 @NgModule({
   declarations: [
@@ -69,8 +69,9 @@ import { ProgressKpiComponent } from './components/progress-kpi/progress-kpi.com
     ReadQRComponent, 
     BuscaBodegaComponent, 
     SearchComboComponent, 
+    FicheroComponent,
     EscogerDocOrigenComponent,
-    ProgressKpiComponent
+    ProgressKpiComponent,
   ],
   entryComponents: [],
   imports: [

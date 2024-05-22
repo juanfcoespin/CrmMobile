@@ -68,15 +68,13 @@ export class HomePage extends BasePage implements OnInit {
   }
   actualizarCatalogosDespuesSincronizarCache(){
     this.notificationService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
+      console.log(cacheName);
       if(cacheName=='visitas'){
         this.catalogService.sincronizarTodos(['infoVisitador','visitasPendientes']);
       }
-        this.catalogService.syncOneCatalog('infoVisitador'); //para que se actualize el dashboard una vez sincronizadas las visitas o los pedidos
-    });
-    this.notificationService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
       if(cacheName=='pedidos')
         this.catalogService.sincronizarTodos(['infoVisitador','pedidosPorRepresentante']);
-    });
+      });
   }
   setKpis(){
     if(LoginServices.mostrarDashboardsVmf){

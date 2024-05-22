@@ -66,7 +66,6 @@ export class RegistroVMPage extends BasePage implements OnInit {
     });
   }
   setCurrentVisita(me){
-    console.log(me);
     this.currentArticulo={};
     this.currentVisita=me;
     switch(me.tipoUnidad){
@@ -125,10 +124,19 @@ export class RegistroVMPage extends BasePage implements OnInit {
     };
   }
   agregarArticuloVisita(){
+    if(!this.tipoArticuloSeleccionado){
+      this.show("Debe seleccionar el tipo de artículo!!");
+      return;
+    }
+
     this.headerService.setViewBackButtonChange(false);
     this.editando=true;
   }
   agregarArticuloCE(){
+    if(!this.currentControlExhibicion.tipoCE){
+      this.show("Debe selecciona el tipo exhibición!!")
+      return;
+    }
     this.headerService.setViewBackButtonChange(false);
     this.editandoCE=true;
   }
@@ -204,20 +212,13 @@ export class RegistroVMPage extends BasePage implements OnInit {
   }
   articuloCEValido(){
     console.log(this.currentControlExhibicion);
-    
-    if(this.currentControlExhibicion.tipoCE=='Competencia'){
-      if(!this.currentControlExhibicion.articulo){
-        this.show('Debe registrar el artículo de la competencia!!');
-        return false;
-      }
-    }else{
-      if(!(this.currentControlExhibicion.articulo && this.currentControlExhibicion.articulo.name)){
-        this.show('Debe seleccionar el artículo a agregarse!!');
-        return false;
-      }
-      if(this.existeArticulo(this.currentVisita.lineasCE, this.currentControlExhibicion.articulo, this.currentControlExhibicion.id))
-        return false;
+    if(!(this.currentControlExhibicion.articulo && this.currentControlExhibicion.articulo.name)){
+      this.show('Debe seleccionar el artículo a agregarse!!');
+      return false;
     }
+    if(this.existeArticulo(this.currentVisita.lineasCE, this.currentControlExhibicion.articulo, this.currentControlExhibicion.id))
+      return false;
+    
     if(!this.currentControlExhibicion.cantidad){
       this.show('Debe registrar la cantidad!!');
       return false;
@@ -268,6 +269,8 @@ export class RegistroVMPage extends BasePage implements OnInit {
       catalogName='articulosVenta';
     if(tipoArticuloCE=='Alquileres')
       catalogName='espaciosContratados';
+    if(tipoArticuloCE=='Competencia')
+      catalogName='articulosCompetencia';
     if(catalogName){
       this.articulosCE=this.catalogService.getCatalogByName(catalogName);
     }

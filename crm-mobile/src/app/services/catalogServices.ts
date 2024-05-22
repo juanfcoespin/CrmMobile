@@ -26,12 +26,12 @@ export class CatalogServices{
         {name: "Médicos", catalogName: 'medicos', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Farmacias", catalogName: 'farmacias', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Espacios Contratados", catalogName: 'espaciosContratados', data:null, date: null, requireVendor:false, ver:false},
-        
         {name: "Inventario", catalogName: 'inventario', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Pedidos por Representante", catalogName: 'pedidosPorRepresentante', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Visitas Pendientes", catalogName: 'visitasPendientes', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Distribuidores", catalogName: 'distribuidores', data:null, date: null, requireVendor:false, ver:false},
         {name: "Artículos Venta", catalogName: 'articulosVenta', data:null, date: null, requireVendor:false, ver:false},
+        {name: "Artículos Competencia", catalogName: 'articulosCompetencia', data:null, date: null, requireVendor:false, ver:false},
         {name: "Material Promocional", catalogName: 'materialPromocional', data:null, date: null, requireVendor:false, ver:false},
         {name: "Visitas Ciclo Anterior", catalogName: 'visitasCicloAnterior', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Ciclos", catalogName: 'ciclos', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:false},
@@ -109,12 +109,13 @@ export class CatalogServices{
         this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
     }
     async sincronizarTodos(toProcess=null){
-        //borro todos los catalogos
-        if(!toProcess){
+        //this.prepareCacheCatalogs();
+        if(!toProcess){ // si no paso nada como parametro manda a sincronizar  todo catálogo con datos
             const catalogosConDatos=this.catalogs.filter(c=>c.data);
             toProcess=[]
             catalogosConDatos.forEach(c=>{toProcess.push(c.catalogName)});
         }
+        //borro todos los catalogos
         for(let catalogName of toProcess){
             await this.storageService.removeObject(catalogName);
         }
@@ -161,6 +162,7 @@ export class CatalogServices{
                ||catalogName=="visitasCicloAnterior"
                ||catalogName=="ciclos"
                ||catalogName=="espaciosContratados"
+               ||catalogName=="articulosCompetencia"
                )
                 return true;
         }

@@ -44,14 +44,7 @@ export class VisitaPage extends BasePage implements OnInit {
         this.representanteService.setCurrentVisita(this.currentVisita);
       }
     });
-    this.notificacionService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
-      if(cacheName=='visitas'){
-        console.log("Actualizó catalogo pendientes")
-        this.catalogService.syncOneCatalog('visitasPendientes');
-      }
-    });
   }
-  
 
   ngOnInit() {
     if(!RepresentanteServices.currentVisitador)

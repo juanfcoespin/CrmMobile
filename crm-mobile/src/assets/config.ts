@@ -1,14 +1,14 @@
 //local
-/*const url="localhost:53628";
-const urlVmf="localhost:3000";*/
+const url="localhost:53628";
+const urlVmf="localhost:3000";
 
 //pruebas
 /*const url="test.jbp.com.ec";
 const urlVmf="servicesvmf.jbp.com.ec";*/
 
 //produccion
-const url="services.jbp.com.ec";
-const urlVmf="servicesvmf.jbp.com.ec";
+/*const url="services.jbp.com.ec";
+const urlVmf="servicesvmf.jbp.com.ec";*/
 
 const conf=[
     {
@@ -156,6 +156,11 @@ const conf=[
                 "endPointName": "articulosVenta",
                 "url": "http://"+urlVmf+"/articulo/getArticulosVenta"
             },
+            {
+                "endPointName": "articulosCompetencia",
+                "url": "http://"+urlVmf+"/articulo/getArticulosCompetencia"
+            },
+            
             {
                 "endPointName": "materialPromocional",
                 "url": "http://"+urlVmf+"/articulo/getMaterialPromocional"

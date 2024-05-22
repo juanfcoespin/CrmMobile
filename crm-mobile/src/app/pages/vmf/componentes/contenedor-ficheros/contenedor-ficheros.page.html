@@ -1,0 +1,10 @@
+<ion-accordion-group>
+  <ion-accordion *ngFor="let detalleUnidad of data">
+    <ion-item  slot="header" color="light">
+      <span ><b>{{detalleUnidad.name}}</b></span>
+    </ion-item>
+    <ion-list slot="content" >
+      <app-fichero [detalleUnidad] = "detalleUnidad" [tipoUnidad]="tipoUnidad"></app-fichero>
+    </ion-list>
+  </ion-accordion>
+</ion-accordion-group>

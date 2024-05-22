@@ -27,16 +27,16 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
         this.setCatalogos();
       }
     });
-    this.setCatalogos();  
   }
-
   ngOnInit() {
+    this.setCatalogos();  
   }
   setCatalogos(){
     this.distribuidores=this.catalogService.getCatalogByName('distribuidores');
     this.farmacias=this.catalogService.getCatalogByName('farmacias');
     this.farmacias.forEach(f=>f.name=f.farmacia);
     this.pedidos=this.catalogService.getCatalogByName('pedidosPorRepresentante');
+    console.log(this.pedidos);
   }
   setCatalogosBK(){
     this.distribuidores=[];

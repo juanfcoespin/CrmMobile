@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { DetalleFicherosComponent } from './detalle-ficheros.component';
+import { ContenedorFicherosPage } from './contenedor-ficheros.page';
 
-describe('DetalleFicherosComponent', () => {
-  let component: DetalleFicherosComponent;
-  let fixture: ComponentFixture<DetalleFicherosComponent>;
+describe('ContenedorFicherosPage', () => {
+  let component: ContenedorFicherosPage;
+  let fixture: ComponentFixture<ContenedorFicherosPage>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DetalleFicherosComponent ],
+      declarations: [ ContenedorFicherosPage ],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DetalleFicherosComponent);
+    fixture = TestBed.createComponent(ContenedorFicherosPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));
