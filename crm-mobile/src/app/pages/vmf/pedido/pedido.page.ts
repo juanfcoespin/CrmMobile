@@ -197,8 +197,8 @@ export class PedidoPage extends BasePage implements OnInit {
       this.show("Debe registrar la fecha!!");
       return false;
     }
-    if(!this.currentFactura.numFactura){
-      this.show("Debe registrar el número de Factura!!");
+    if(!this.currentFactura.numFactura && !this.currentFactura.numPedido){
+      this.show("Debe registrar el número de Factura ó pedido!!");
       return false;
     }
     if(!this.currentFactura.valor){

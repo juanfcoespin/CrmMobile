@@ -35,6 +35,14 @@
                 </p>
               </ion-label>
             </ion-item>
+            <ion-item *ngIf="item.tipo=='farmacia'">
+              <ion-label>
+                <b>Personas Visita:</b> {{item.personasVisita}}
+                <p style="text-wrap: wrap;">
+                  <b>Comentario:</b>{{item.comentario}}
+                </p>
+              </ion-label>
+            </ion-item>
             <ion-item-divider>
               Productos
             </ion-item-divider>

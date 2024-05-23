@@ -41,6 +41,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
     super(ac);
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
         if(catalogName=='inventario'){
+          console.log("actualizo inventario registro VM");
           this.setInventario();
         }
     });
@@ -68,6 +69,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
   setCurrentVisita(me){
     this.currentArticulo={};
     this.currentVisita=me;
+    console.log(this.currentVisita);
     switch(me.tipoUnidad){
       case 'medico':
         this.tituloUnidad="Médico";
@@ -82,6 +84,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
   setInventario(){
     this.inventario = this.catalogService.getCatalogByName('inventario');
     this.inventario = this.inventario.filter(item=>item.tipoArticulo!='Producto Terminado');
+    this.extraerArticulosDeInventario();
   }
   ngOnInit() {
     this.setInventario();
@@ -89,7 +92,6 @@ export class RegistroVMPage extends BasePage implements OnInit {
       if(!this.tipoArticulo.includes(item.tipoArticulo))
         this.tipoArticulo.push(item.tipoArticulo);
     })
-    this.extraerArticulosDeInventario();
   }
   setDetalleUnidad(){
     if(this.currentVisita.tipoUnidad=='medico'){
@@ -107,9 +109,12 @@ export class RegistroVMPage extends BasePage implements OnInit {
     console.log(this.articulos);
   }
   extraerArticulosDeInventario(){
+    console.log("extraer articulos");
+    console.log(this.inventario);
     this.articulos=[];
     if(this.inventario && this.inventario.length>0){
       let dataSource=[];
+      console.log(this.tipoArticuloSeleccionado);
       if(this.tipoArticuloSeleccionado)
         dataSource=this.inventario.filter(item=>item.tipoArticulo==this.tipoArticuloSeleccionado);
       else
@@ -121,6 +126,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
           stock: item.cantidad,
         });
       });
+      console.log(this.articulos);
     };
   }
   agregarArticuloVisita(){
@@ -335,6 +341,10 @@ export class RegistroVMPage extends BasePage implements OnInit {
     }
     if(!this.currentVisita.comentario){
       this.show('El comentario de la visita es obligatorio!!');
+      return false;
+    }
+    if(this.currentVisita.tipoUnidad=='farmacia' && !this.currentVisita.personasVisita){
+      this.show('Debe retistrar la(s) persona(s) que visitó!!');
       return false;
     }
     return true;

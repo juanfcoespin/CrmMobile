@@ -18,8 +18,12 @@
           </ion-list>
         </ion-accordion>
       </ion-accordion-group>
-      <!-- Detalle Articulos Entregados Visita-->
+      <!-- Detalle Articulos Entregados Visita -->
       <ion-item-group >
+        <ion-item *ngIf="tituloUnidad=='Farmacia'">
+          <ion-label position="floating">Persona(s) a la(s) que visito:</ion-label>
+          <ion-input [(ngModel)]="currentVisita.personasVisita"></ion-input>
+        </ion-item>
         <ion-item-divider>
           <ion-label>Entrega de Producto</ion-label>
         </ion-item-divider>

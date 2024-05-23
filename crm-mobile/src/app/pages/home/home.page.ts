@@ -70,7 +70,7 @@ export class HomePage extends BasePage implements OnInit {
     this.notificationService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
       console.log(cacheName);
       if(cacheName=='visitas'){
-        this.catalogService.sincronizarTodos(['infoVisitador','visitasPendientes']);
+        this.catalogService.sincronizarTodos(['infoVisitador','visitasPendientes','inventario']);
       }
       if(cacheName=='pedidos')
         this.catalogService.sincronizarTodos(['infoVisitador','pedidosPorRepresentante']);
