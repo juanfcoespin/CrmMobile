@@ -4,6 +4,7 @@ import { AlertController, AngularDelegate } from '@ionic/angular';
 import { utils } from 'protractor';
 import { BasePage } from 'src/app/pages/basePage';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { HeaderServices } from 'src/app/services/headerServices';
 import { PedidoServices } from 'src/app/services/pedidoServices';
 
 @Component({
@@ -20,12 +21,17 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
   pedidosEncontrados:any[]=[];
   cargandoPedidos:boolean;
   buscarPress:boolean;
-  constructor(private catalogService:CatalogServices, public ac:AlertController, private route:Router) {
+  constructor(private catalogService:CatalogServices, public ac:AlertController,
+     private route:Router, private headerService:HeaderServices) {
     super(ac);
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       if(catalogName=='pedidosPorRepresentante' || catalogName=='distribuidores' || catalogName=='farmacias'){
         this.setCatalogos();
       }
+    });
+    this.headerService.onPageChanged().subscribe(urlPage=>{
+      if(urlPage=='/tabs/registroFactura')
+        this.clear();
     });
   }
   ngOnInit() {
@@ -38,41 +44,10 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
     this.pedidos=this.catalogService.getCatalogByName('pedidosPorRepresentante');
     console.log(this.pedidos);
   }
-  setCatalogosBK(){
-    this.distribuidores=[];
-    this.farmacias=[];
-    this.pedidos=[];
-    //distribuidores y farmacias que tienen pedidos
-    this.pedidos=this.catalogService.getCatalogByName('pedidosPorRepresentante');
-    console.log(this.pedidos);
-    const distribuidores=this.catalogService.getCatalogByName('distribuidores');
-    console.log(distribuidores);
-    const farmacias=this.catalogService.getCatalogByName('farmacias');
-    let distribuidoresConPedidos=[];
-    let farmaciasConPedidos=[];
-    this.pedidos.forEach(pedido=>{
-      if(!distribuidoresConPedidos.includes(pedido.distribuidor_id))
-        distribuidoresConPedidos.push(pedido.distribuidor_id);
-      if(!farmaciasConPedidos.includes(pedido.farmacia_id))
-      farmaciasConPedidos.push(pedido.farmacia_id);
-    });
-    distribuidores.forEach(distribuidor=>{
-      distribuidoresConPedidos.forEach(dp=>{
-        if(distribuidor.id==dp)
-          this.distribuidores.push(distribuidor);
-      });
-    });
-    farmacias.forEach(farmacia=>{
-      farmaciasConPedidos.forEach(fp=>{
-        if(farmacia.id==fp)
-          this.farmacias.push({name:farmacia.farmacia, id: farmacia.id});
-      });
-    });
-  }
+  
   buscar(){
     this.buscarPress=true;
     this.cargandoPedidos=true;
-    this.clear();
     let porDistribuidor=false;
     let porFarmacia = false;
     console.log(this.current);
@@ -104,6 +79,9 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
     }
   }
   clear(){
+    console.log("clear")
+    this.buscarPress=false;
+    this.current={};
     this.pedidosEncontrados=[];
   }
   editarPedido(pedido){

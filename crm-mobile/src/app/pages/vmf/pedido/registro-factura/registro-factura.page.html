@@ -3,10 +3,8 @@
     <ion-item-divider>
       <ion-label>Filtrar Pedidos Por:</ion-label>
     </ion-item-divider>
-    <app-search-combo [data]="distribuidores" [(selectedItem)]="current.distribuidor"  label="Distribuidor" 
-      (selectedItemChange)="clear()" (onCancel)="clear()"></app-search-combo>
-    <app-search-combo [data]="farmacias" [(selectedItem)]="current.farmacia" label="Farmacia"
-      (selectedItemChange)="clear()" (onCancel)="clear()"></app-search-combo>
+    <app-search-combo [data]="distribuidores" [(selectedItem)]="current.distribuidor"  label="Distribuidor" ></app-search-combo>
+    <app-search-combo [data]="farmacias" [(selectedItem)]="current.farmacia" label="Farmacia"></app-search-combo>
     <div *ngIf="!cargandoPedidos" style="text-align: center;">
       <ion-button fill="outline" (click)="buscar()">Buscar Pedidos</ion-button>
     </div>

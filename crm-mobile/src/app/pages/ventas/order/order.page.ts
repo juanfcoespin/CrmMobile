@@ -40,6 +40,8 @@ export class OrderPage extends BasePage implements OnInit {
               private hs: HeaderServices,
               private tabService: TabServices) { 
     super(a);
+    console.log("pedido veterinaria");
+    console.log("editing");
     this.orderService.onClearCurrentOrder().subscribe(()=>{
       this.order=new Order();
       this.editing=true;

@@ -30,14 +30,9 @@
             <ion-item>
               <ion-label>
                 <b>Fecha Visita:</b> {{item.fechaVisita}}
-                <p style="text-wrap: wrap;">
-                  <b>Comentario:</b>{{item.comentario}}
+                <p *ngIf="item.tipo=='farmacia'" style="text-wrap: wrap;">
+                  <b>Personas Visita:</b>{{item.personasVisita}}
                 </p>
-              </ion-label>
-            </ion-item>
-            <ion-item *ngIf="item.tipo=='farmacia'">
-              <ion-label>
-                <b>Personas Visita:</b> {{item.personasVisita}}
                 <p style="text-wrap: wrap;">
                   <b>Comentario:</b>{{item.comentario}}
                 </p>

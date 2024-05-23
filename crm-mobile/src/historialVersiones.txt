@@ -1,8 +1,14 @@
+3.4.5.27 (23 May 2024)
+ vmf:
+  - que se encere los pedidos de facturas
 3.4.5.26 (22 May 2024)
  grl:
   optimizar buscador
  vmf:
-  que se muestren las visitas después de sincronizar
+  - que se muestren las visitas después de sincronizar
+  - que se registre las personas visitadas en farmacia
+  - que aparezca el inventario en las visitas despues de sincronizar
+  - al momento de registrar el pedido que se vea el ruc de la farmacia
 3.4.5.25 (20 May 2024)
  vmf:
   - que se actualice automáticamente los pedidos
