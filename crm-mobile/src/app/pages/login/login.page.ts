@@ -27,12 +27,12 @@ export class LoginPage extends BasePage implements OnInit {
   
   item: any={};
   masterPwd:string;
-  
+  mostrarLogoVmf:boolean;
   
   @ViewChild('inputPin', { static: false }) inputPin: IonInput;
 
   constructor(ac:AlertController, private storageService: StorageServices,
-              private route: Router, private userService: UserServices,
+              private route: Router, public userService: UserServices,
               private catalogService: CatalogServices,
               private router: Router,
               ) { 
@@ -44,11 +44,14 @@ export class LoginPage extends BasePage implements OnInit {
     });
     this.masterPwd =ConfigUtils.getStrConfValue("masterPwd");
   }
+
   setUserOnCacheAndSetCatalogs(cachePin, iniciadoDesdeConstructor){
     let call=this.storageService.onValueArrived().subscribe(currentUser=>{
+      console.log(currentUser);
       call.unsubscribe();
       if(currentUser){
         LoginServices.mostrarDashboardsVmf= currentUser.ModulosAcceso.VisitadoresMedicosFarmacias;
+        this.mostrarLogoVmf=LoginServices.mostrarDashboardsVmf;
         this.userService.currentUser=currentUser;
         this.userName=currentUser.Nombre;
         if(!iniciadoDesdeConstructor && this.valid()){

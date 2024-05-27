@@ -2,7 +2,8 @@
   <div class="fullheight xc">
     <div>
       <div class="image-container">
-        <img width="100px" src="../../../assets/img/vmf/logo.png">
+        <img *ngIf="mostrarLogoVmf" width="100px" src="../../../assets/img/vmf/logo.png">
+        <img *ngIf="!mostrarLogoVmf" width="100px" src="../../../assets/img/logo.svg">
       </div>
       <app-loading class="loading" [show]="busy" [text]="catalogMessage"></app-loading>
       <h3>Bienvenido {{userName}}</h3>

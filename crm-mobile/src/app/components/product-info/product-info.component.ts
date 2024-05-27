@@ -61,7 +61,6 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
   setPrice(){
     if(this.product && this.product.prices && this.cs.selectedClient){
       const priceObj=this.product.prices.filter(p=>p.id==this.cs.selectedClient.priceListId).shift();
-    
       if(!priceObj){
         this.porcentajeDescFin=0;
         this.show("El cliente no tiene asignado lista de precio para este producto");
@@ -72,8 +71,9 @@ export class ProductInfoComponent extends BasePage implements OnInit  {
         this.porcentajeDescFin=this.cs.selectedClient.porcentajeDescuentoFinanciero;
         if(this.porcentajeDescFin){
           const descuentoFinanciero=priceObj.price*(this.porcentajeDescFin/100);
-              this.product.price=priceObj.price-descuentoFinanciero;
-        }
+          this.product.price=priceObj.price-descuentoFinanciero;
+        }else
+          this.product.price=priceObj.price;
       }
     }
   }

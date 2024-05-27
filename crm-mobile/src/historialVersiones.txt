@@ -1,3 +1,9 @@
+3.4.5.28 (27 May 2024)
+ general:
+  - dejar menu clásico para módulos que no son vmf
+  - que cambie de logo dinámicamente
+ ventas:
+  - corregir precio cuando no tiene registrado descuento financiero
 3.4.5.27 (23 May 2024)
  vmf:
   - que se encere los pedidos de facturas

@@ -7,6 +7,7 @@ import { NotificationServices } from '../services/notificationServices';
 import { OrderServices } from '../services/orderServices';
 import { TabServices } from '../services/tabServices';
 import { UserServices } from '../services/userServices';
+import { LoginServices } from '../services/loginServices';
 
 @Component({
   selector: 'app-tabs',
@@ -20,6 +21,7 @@ export class TabsPage{
   clientCss='unselected';
   notificationCss='unselected';
   configCss='unselected';
+  mostrarLogoVmf:boolean;
   constructor(private headerServices: HeaderServices, 
               private notificacionService: NotificationServices,
               private orderService: OrderServices,
@@ -34,6 +36,7 @@ export class TabsPage{
       this.numNotifications=numNotifications;
     });
     notificacionService.prepareNotifications();
+    this.mostrarLogoVmf=LoginServices.mostrarDashboardsVmf;
   }
   selectTab(tabTitle){
     if(!this.orderService.isEditing){

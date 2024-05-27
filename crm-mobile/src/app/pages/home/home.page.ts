@@ -51,6 +51,7 @@ export class HomePage extends BasePage implements OnInit {
   ngOnInit() {
     this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); //para cargar la info del ciclo actual
     this.setTestData();
+    console.log(this.userService.currentUser);
   }
   //Funciones y algoritmos de pruebas de desarrollo de software
   test(){

@@ -70,8 +70,13 @@ export class SearchComboComponent implements OnInit {
   ngOnInit() {}
   
   mostrarTodos(){
-    //cuando hay muchos registros, toma los primeros 200 para que la app no se cuelgue
-    this.dataResp=this.data.slice(0,200);
+    if(!this.token){
+      //cuando hay muchos registros, toma los primeros 200 para que la app no se cuelgue
+      this.dataResp=this.data.slice(0,200);
+    }else{
+      this.searchByToken(this.token,this.data);
+    }
+    
   }
   
   search(e){
