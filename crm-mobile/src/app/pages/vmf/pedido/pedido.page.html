@@ -11,190 +11,188 @@
     <ion-label>Correo Adicional:</ion-label>
     <ion-input [(ngModel)]="current.correoAdicional"></ion-input>
   </ion-item>
-  <ion-accordion-group  value="lineas">
+  <ion-item-group >
+    <ion-item-divider>
+      <ion-label>
+        Detalle Productos
+      </ion-label>
+    </ion-item-divider>
     <!-- Lineas del pedido -->
-    <ion-accordion value="lineas">
-      <ion-item slot="header" color="light">
-        <ion-label><b>Detalle Productos</b></ion-label>
-      </ion-item>
-      <div slot="content">
-        <div>
-          <ion-item-sliding #slidingItem *ngFor="let l of current.lineas">
-            <ion-item>
-              <div style="width: 100%;">
-                <table width="100%">
-                  <tr>
-                    <td class="productName">{{l.articulo.name}}</td>
-                    <td valign="top" width="30%">
-                      <table>
-                        <tr>
-                          <td class="orderItemHeader">Cantidad:</td>
-                        </tr>
-                        <tr>
-                          <td class="orderItem" >
-                            {{l.cantidad}} <span *ngIf="l.bonificacion">+ {{l.bonificacion}}</span>
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                    <td valign="top">
-                      <table>
-                        <tr>
-                          <td class="orderItemHeader">PVF:</td>
-                        </tr>
-                        <tr>
-                          <td class="orderItem" >
-                            {{l.articulo.precio}}
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                    <td valign="top">
-                      <table>
-                        <tr>
-                          <td class="orderItemHeader">Subtotal:</td>
-                        </tr>
-                        <tr>
-                          <td class="orderItem" >
-                            {{l.subtotal.toFixed(2)}}
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td valign="top" colspan="3" align="right" *ngIf="l.descuento">
-                      <table>
-                        <tr>
-                          <td class="orderItemHeader">Descuento:</td>
-                        </tr>
-                        <tr>
-                          <td class="orderItem" >
-                            {{l.descuento.toFixed(2)}}
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                    <td valign="top" *ngIf="l.total">
-                      <table>
-                        <tr>
-                          <td class="orderItemHeader">Total:</td>
-                        </tr>
-                        <tr>
-                          <td class="orderItem" >
-                            {{l.total.toFixed(2)}}
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </ion-item>
-            <ion-item-options *ngIf="!viewingOrder && !current.idBdd">
-              <ion-item-option (click)="edit(l)">
-                Editar
-              </ion-item-option>
-              <ion-item-option style="background-color: red;" (click)="deseaBorrar(l)">
-                Borrar
-              </ion-item-option>
-            </ion-item-options>
-          </ion-item-sliding>
-        </div>
-        <table width="100%">
-          <tr>
-            <td align="right" *ngIf="current.lineas && current.lineas.length>0" style="padding-right:10px; padding-bottom:10px; font-size: 12px;">
-              <table>
+    <div>
+      <div>
+        <ion-item-sliding #slidingItem *ngFor="let l of current.lineas">
+          <ion-item>
+            <div style="width: 100%;">
+              <table width="100%">
                 <tr>
-                  <td align="right" style="padding-top: 15px;">Subtotal: {{current.subtotal.toFixed(2)}} USD</td>
-                </tr>
-                <tr *ngIf="current.descuento">
-                  <td align="right" style="color: green;"><b>Descuento: {{current.descuento.toFixed(2)}} USD</b></td>
+                  <td class="productName">{{l.articulo.name}}</td>
+                  <td valign="top" width="30%">
+                    <table>
+                      <tr>
+                        <td class="orderItemHeader">Cantidad:</td>
+                      </tr>
+                      <tr>
+                        <td class="orderItem" >
+                          {{l.cantidad}} <span *ngIf="l.bonificacion">+ {{l.bonificacion}}</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td valign="top">
+                    <table>
+                      <tr>
+                        <td class="orderItemHeader">PVF:</td>
+                      </tr>
+                      <tr>
+                        <td class="orderItem" >
+                          {{l.articulo.precio}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td valign="top">
+                    <table>
+                      <tr>
+                        <td class="orderItemHeader">Subtotal:</td>
+                      </tr>
+                      <tr>
+                        <td class="orderItem" >
+                          {{l.subtotal.toFixed(2)}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
                 </tr>
                 <tr>
-                  <td align="right" style="border-top: solid 1px #000;"><b>Total: {{current.total.toFixed(2)}} USD</b></td>
+                  <td valign="top" colspan="3" align="right" *ngIf="l.descuento">
+                    <table>
+                      <tr>
+                        <td class="orderItemHeader">Descuento:</td>
+                      </tr>
+                      <tr>
+                        <td class="orderItem" >
+                          {{l.descuento.toFixed(2)}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td valign="top" *ngIf="l.total">
+                    <table>
+                      <tr>
+                        <td class="orderItemHeader">Total:</td>
+                      </tr>
+                      <tr>
+                        <td class="orderItem" >
+                          {{l.total.toFixed(2)}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
                 </tr>
               </table>
-            </td>
-          </tr>
-        </table>
-        <div style="text-align: center;">
-          <ion-button *ngIf="!editando"
-            fill="outline" (click)="agregar()">Agregar</ion-button>
-        </div>
+            </div>
+          </ion-item>
+          <ion-item-options *ngIf="!viewingOrder && !current.idBdd">
+            <ion-item-option (click)="edit(l)">
+              Editar
+            </ion-item-option>
+            <ion-item-option style="background-color: red;" (click)="deseaBorrar(l)">
+              Borrar
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
       </div>
-    </ion-accordion>
+      <table width="100%">
+        <tr>
+          <td align="right" *ngIf="current.lineas && current.lineas.length>0" style="padding-right:10px; padding-bottom:10px; font-size: 12px;">
+            <table>
+              <tr>
+                <td align="right" style="padding-top: 15px;">Subtotal: {{current.subtotal.toFixed(2)}} USD</td>
+              </tr>
+              <tr *ngIf="current.descuento">
+                <td align="right" style="color: green;"><b>Descuento: {{current.descuento.toFixed(2)}} USD</b></td>
+              </tr>
+              <tr>
+                <td align="right" style="border-top: solid 1px #000;"><b>Total: {{current.total.toFixed(2)}} USD</b></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+      <div style="text-align: center;">
+        <ion-button *ngIf="!editando"
+          fill="outline" (click)="agregar()">Agregar</ion-button>
+      </div>
+    </div>
+    <ion-item-divider>
+      <ion-label>
+        Facturas de Distribuidor
+      </ion-label>
+    </ion-item-divider>
     <!-- Facturas -->
-    <ion-accordion value="facturas">
-      <ion-item slot="header" color="light">
-        <ion-label><b>Facturas de Distribuidor</b></ion-label>
-      </ion-item>
-      <div slot="content">
-        <div>
-          <ion-item-sliding #slidingItem *ngFor="let f of current.facturas">
-            <ion-item>
-              <div style="width: 100%;">
-                <table width="100%">
-                  <tr>
-                    <td valign="top">
-                      <table>
-                        <tr>
-                          <td class="orderItemHeader">Fecha:</td>
-                        </tr>
-                        <tr>
-                          <td class="orderItem" >
-                            {{f.fecha.substring(0,10)}}
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                    <td valign="top">
-                      <table>
-                        <tr>
-                          <td class="orderItemHeader">Num Factura Dist:</td>
-                        </tr>
-                        <tr>
-                          <td class="orderItem" >
-                            {{f.numFactura}}
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                    <td valign="top">
-                      <table>
-                        <tr>
-                          <td class="orderItemHeader">Valor(Sin Iva):</td>
-                        </tr>
-                        <tr>
-                          <td class="orderItem" >
-                            <b>{{f.valor.toFixed(2)}} USD</b>
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </ion-item>
-            <ion-item-options *ngIf="!viewingOrder">
-              <ion-item-option (click)="editFactura(f)">
-                Editar
-              </ion-item-option>
-              <ion-item-option style="background-color: red;" (click)="deseaBorrarFactura(f)">
-                Borrar
-              </ion-item-option>
-            </ion-item-options>
-          </ion-item-sliding>
-          
-        </div>
-        <div style="text-align: center;">
-          <ion-button *ngIf="!editandoFactura"
-            fill="outline" (click)="agregarFactura()">Agregar</ion-button>
-        </div>
-      </div>  
-    </ion-accordion>
-  </ion-accordion-group>
-  <ion-item-group >
+    <div>
+      <div>
+        <ion-item-sliding #slidingItem *ngFor="let f of current.facturas">
+          <ion-item>
+            <div style="width: 100%;">
+              <table width="100%">
+                <tr>
+                  <td valign="top">
+                    <table>
+                      <tr>
+                        <td class="orderItemHeader">Fecha:</td>
+                      </tr>
+                      <tr>
+                        <td class="orderItem" >
+                          {{f.fecha.substring(0,10)}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td valign="top">
+                    <table>
+                      <tr>
+                        <td class="orderItemHeader">Num Factura Dist:</td>
+                      </tr>
+                      <tr>
+                        <td class="orderItem" >
+                          {{f.numFactura}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td valign="top">
+                    <table>
+                      <tr>
+                        <td class="orderItemHeader">Valor(Sin Iva):</td>
+                      </tr>
+                      <tr>
+                        <td class="orderItem" >
+                          <b>{{f.valor.toFixed(2)}} USD</b>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </ion-item>
+          <ion-item-options *ngIf="!viewingOrder">
+            <ion-item-option (click)="editFactura(f)">
+              Editar
+            </ion-item-option>
+            <ion-item-option style="background-color: red;" (click)="deseaBorrarFactura(f)">
+              Borrar
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+        
+      </div>
+      <div style="text-align: center;">
+        <ion-button *ngIf="!editandoFactura"
+          fill="outline" (click)="agregarFactura()">Agregar</ion-button>
+      </div>
+    </div>  
     <ion-item-divider>
       <ion-label>
         Observaciones o Comentarios

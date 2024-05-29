@@ -2,6 +2,9 @@
  general:
   - dejar menu clásico para módulos que no son vmf
   - que cambie de logo dinámicamente
+  - search combo: poner label como seleccionado
+ vmf: 
+  - organizar pantalla pedidos
  ventas:
   - corregir precio cuando no tiene registrado descuento financiero
 3.4.5.27 (23 May 2024)

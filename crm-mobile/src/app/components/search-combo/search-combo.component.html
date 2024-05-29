@@ -8,7 +8,7 @@
   </tr>
   <tr *ngIf="selectedItemString">
     <td class="seleccionado">
-      <b>Seleccionado: </b><span>{{selectedItemString}}</span>
+      <b>{{label}}: </b><span>{{selectedItemString}}</span>
       <ion-icon *ngIf="selectedItemString" name="trash-outline" (click)="borrarSeleccionado()"></ion-icon>
     </td>
   </tr>
