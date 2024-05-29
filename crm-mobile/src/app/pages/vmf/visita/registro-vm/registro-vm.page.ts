@@ -339,10 +339,6 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.show('Debe retistrar la(s) persona(s) que visitó!!');
       return false;
     }
-    if(this.currentVisita.tipoUnidad=='medico' && !hayLineas){
-      this.show('Debe registrar al menos un artículo en la visita o el control de exhibición!!');
-      return false;
-    }
     if(!this.currentVisita.comentario){
       this.show('El comentario de la visita es obligatorio!!');
       return false;
