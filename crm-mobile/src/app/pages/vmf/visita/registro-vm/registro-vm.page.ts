@@ -335,16 +335,16 @@ export class RegistroVMPage extends BasePage implements OnInit {
   }
   visitaValida(){
     const hayLineas=(this.currentVisita.lineas && this.currentVisita.lineas.length>0) || (this.currentVisita.lineasCE && this.currentVisita.lineasCE.length>0)
-    if(!hayLineas){
+    if(this.currentVisita.tipoUnidad=='farmacia' && !this.currentVisita.personasVisita){
+      this.show('Debe retistrar la(s) persona(s) que visitó!!');
+      return false;
+    }
+    if(this.currentVisita.tipoUnidad=='medico' && !hayLineas){
       this.show('Debe registrar al menos un artículo en la visita o el control de exhibición!!');
       return false;
     }
     if(!this.currentVisita.comentario){
       this.show('El comentario de la visita es obligatorio!!');
-      return false;
-    }
-    if(this.currentVisita.tipoUnidad=='farmacia' && !this.currentVisita.personasVisita){
-      this.show('Debe retistrar la(s) persona(s) que visitó!!');
       return false;
     }
     return true;
