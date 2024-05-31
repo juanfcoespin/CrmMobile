@@ -167,6 +167,10 @@
     
     <!-- Agregar nuevo artículo Visita-->
     <div *ngIf="editando">
+      <app-search-combo *ngIf="tipoArticuloSeleccionado=='Muestra Médica'" [data]="especialidades"
+      [(selectedItem)]="currentEspecialidad"
+       label="Especialidad"
+       (selectedItemChange)="onEspecialidadChange($event)"></app-search-combo>
       <app-search-combo [data]="articulos"
       [(selectedItem)]="currentArticulo.articulo"
        label="Artículo"

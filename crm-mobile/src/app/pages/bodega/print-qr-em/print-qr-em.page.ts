@@ -6,7 +6,6 @@ import { StringUtils } from 'src/app/utils/stringUtils';
 import { BasePage } from '../../basePage';
 import * as htmlToImage from 'html-to-image';
 
-
 @Component({
   selector: 'app-print-qr-em',
   templateUrl: './print-qr-em.page.html',

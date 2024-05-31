@@ -20,9 +20,12 @@ export class RegistroVMPage extends BasePage implements OnInit {
   
   currentVisita:any;
   currentArticulo:any={};
+  currentEspecialidad:any={};
   currentControlExhibicion:any={};
   inventario:any[];
   articulos: any[]=[];
+  especialidades: any[]=[];
+
   articulosCE: any[]=[]; //control de exhibición
   tipoCE: string[]=['Producto en Percha', 'Alquileres', 'Competencia'];
   estadoArticuloCE: string[]=['Bueno', 'Malo'];
@@ -66,6 +69,28 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.currentVisita=me;
     });
   }
+  onEspecialidadChange(e){
+    this.extraerArticulosDeInventario();
+    var articulosPorEspecialidad=[];
+    if(this.tipoArticuloSeleccionado=='Muestra Médica'){
+      console.log(this.currentEspecialidad);
+      if(!this.currentEspecialidad)
+        return;
+      
+      this.articulos.forEach(a=>{
+        if(a.especialidades){
+          a.especialidades.forEach(idEspecialidad=>{
+            if(idEspecialidad==this.currentEspecialidad.id)
+              articulosPorEspecialidad.push(a);
+          });
+        }
+      });
+      console.log(this.articulos);
+      console.log(articulosPorEspecialidad);
+      this.articulos=articulosPorEspecialidad;
+      console.log(this.articulos);
+    }
+  }
   setCurrentVisita(me){
     this.currentArticulo={};
     this.currentVisita=me;
@@ -82,7 +107,9 @@ export class RegistroVMPage extends BasePage implements OnInit {
     this.setDetalleUnidad();
   }
   setInventario(){
+    this.especialidades = this.catalogService.getCatalogByName('especialidades');
     this.inventario = this.catalogService.getCatalogByName('inventario');
+    console.log(this.inventario);
     this.inventario = this.inventario.filter(item=>item.tipoArticulo!='Producto Terminado');
     this.extraerArticulosDeInventario();
   }
@@ -97,6 +124,13 @@ export class RegistroVMPage extends BasePage implements OnInit {
     if(this.currentVisita.tipoUnidad=='medico'){
       const medicos = this.catalogService.getCatalogByName('medicos');
       this.detalleUnidad=medicos.find(m=>m.id==this.currentVisita.idUnidad);
+      console.log(this.detalleUnidad);
+      if(this.detalleUnidad){
+        this.currentEspecialidad={id: this.detalleUnidad.especialidad_id, name:this.detalleUnidad.especialidad};
+        console.log(this.currentEspecialidad);
+      }
+        
+
     }
     if(this.currentVisita.tipoUnidad=='farmacia'){
       const farmacias = this.catalogService.getCatalogByName('farmacias');
@@ -123,6 +157,7 @@ export class RegistroVMPage extends BasePage implements OnInit {
         this.articulos.push({
           id: item.idArticulo,
           name: item.articulo + ' ('+item.cantidad+' Und)',
+          especialidades: item.especialidades,
           stock: item.cantidad,
         });
       });

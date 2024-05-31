@@ -35,6 +35,7 @@ export class CatalogServices{
         {name: "Material Promocional", catalogName: 'materialPromocional', data:null, date: null, requireVendor:false, ver:false},
         {name: "Visitas Ciclo Anterior", catalogName: 'visitasCicloAnterior', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:true},
         {name: "Ciclos", catalogName: 'ciclos', data:null, date: null, requireVendor:false, ver:false, requireEmailUser:false},
+        {name: "Especialidades", catalogName: 'especialidades', data:null, date: null, requireVendor:false},
       ];
     online: boolean=false;
     //syncOrders
@@ -163,6 +164,7 @@ export class CatalogServices{
                ||catalogName=="ciclos"
                ||catalogName=="espaciosContratados"
                ||catalogName=="articulosCompetencia"
+               ||catalogName=="especialidades"
                )
                 return true;
         }

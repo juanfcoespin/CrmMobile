@@ -53,8 +53,8 @@ export class VisitaPage extends BasePage implements OnInit {
     
   }
   onRutaBuscadaSelected(e){
-    console.log(this.rutaEncontrada);
-    this.diaSeleccionado=this.rutaEncontrada.dia;
+    if(this.rutaEncontrada)
+      this.diaSeleccionado=this.rutaEncontrada.dia;
   }
   setVisitasPendientes(){
     this.porVisitar = this.catalogService.getCatalogByName('visitasPendientes'); 

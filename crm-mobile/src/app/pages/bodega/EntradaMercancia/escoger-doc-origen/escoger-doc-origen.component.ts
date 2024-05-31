@@ -70,6 +70,8 @@ export class EscogerDocOrigenComponent extends BasePage implements OnInit {
   
   
   cargarFacturasPorProveedor(proveedor){
+    if(!proveedor || !proveedor.codProveedor)
+      return;
     this.cargandoDocumentosOrigen=true;
     this.bodegaService.getFacturasReservaPorProveedor(proveedor.codProveedor).subscribe(me=>{
       this.cargandoDocumentosOrigen=false;

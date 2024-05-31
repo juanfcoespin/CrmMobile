@@ -8,6 +8,8 @@
   - organizar pantalla pedidos
  ventas:
   - corregir precio cuando no tiene registrado descuento financiero
+ bodega
+  - corregir url QR
 3.4.5.27 (23 May 2024)
  vmf:
   - que se encere los pedidos de facturas

@@ -37,6 +37,7 @@ export class SearchComboComponent implements OnInit {
       if(this._selectedItem && this._selectedItem.name==value.name)
         return;
       this.selectedItemString=value.name;
+      //console.log(this.selectedItemString);
     }
       
     this.selectItem(value);
@@ -53,6 +54,8 @@ export class SearchComboComponent implements OnInit {
   selectItem(item){
     //console.log(item);
     this._selectedItem=item;
+    if(item)
+      this.selectedItemString=item.name;
     this.dataResp=[];
     this.selectedItemChange.emit(item);
     this.cancel(null);

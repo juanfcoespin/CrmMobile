@@ -47,7 +47,7 @@ export class LoginPage extends BasePage implements OnInit {
 
   setUserOnCacheAndSetCatalogs(cachePin, iniciadoDesdeConstructor){
     let call=this.storageService.onValueArrived().subscribe(currentUser=>{
-      console.log(currentUser);
+      //console.log(currentUser);
       call.unsubscribe();
       if(currentUser){
         LoginServices.mostrarDashboardsVmf= currentUser.ModulosAcceso.VisitadoresMedicosFarmacias;
