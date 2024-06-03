@@ -69,14 +69,17 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.currentVisita=me;
     });
   }
+  onEspecialidadClear(e){
+    console.log('clear');
+    this.articulos=[];
+  }
   onEspecialidadChange(e){
     this.extraerArticulosDeInventario();
     var articulosPorEspecialidad=[];
+    console.log(this.currentEspecialidad);
     if(this.tipoArticuloSeleccionado=='Muestra Médica'){
-      console.log(this.currentEspecialidad);
       if(!this.currentEspecialidad)
         return;
-      
       this.articulos.forEach(a=>{
         if(a.especialidades){
           a.especialidades.forEach(idEspecialidad=>{
@@ -85,16 +88,16 @@ export class RegistroVMPage extends BasePage implements OnInit {
           });
         }
       });
-      console.log(this.articulos);
       console.log(articulosPorEspecialidad);
-      this.articulos=articulosPorEspecialidad;
-      console.log(this.articulos);
+      if(articulosPorEspecialidad && articulosPorEspecialidad.length>0){
+        this.articulos=articulosPorEspecialidad;
+      }else
+        this.articulos=[];
     }
   }
   setCurrentVisita(me){
     this.currentArticulo={};
     this.currentVisita=me;
-    console.log(this.currentVisita);
     switch(me.tipoUnidad){
       case 'medico':
         this.tituloUnidad="Médico";
@@ -109,7 +112,6 @@ export class RegistroVMPage extends BasePage implements OnInit {
   setInventario(){
     this.especialidades = this.catalogService.getCatalogByName('especialidades');
     this.inventario = this.catalogService.getCatalogByName('inventario');
-    console.log(this.inventario);
     this.inventario = this.inventario.filter(item=>item.tipoArticulo!='Producto Terminado');
     this.extraerArticulosDeInventario();
   }
@@ -124,31 +126,24 @@ export class RegistroVMPage extends BasePage implements OnInit {
     if(this.currentVisita.tipoUnidad=='medico'){
       const medicos = this.catalogService.getCatalogByName('medicos');
       this.detalleUnidad=medicos.find(m=>m.id==this.currentVisita.idUnidad);
-      console.log(this.detalleUnidad);
       if(this.detalleUnidad){
         this.currentEspecialidad={id: this.detalleUnidad.especialidad_id, name:this.detalleUnidad.especialidad};
-        console.log(this.currentEspecialidad);
-      }
         
-
+      }
     }
     if(this.currentVisita.tipoUnidad=='farmacia'){
       const farmacias = this.catalogService.getCatalogByName('farmacias');
+      this.currentEspecialidad=this.especialidades.find(e=>e.name.toLowerCase()=='farmacia');
       this.detalleUnidad=farmacias.find(m=>m.id==this.currentVisita.idUnidad);
     }
   }
   onTipoProductoChange(e){
-    console.log(this.tipoArticuloSeleccionado);
     this.extraerArticulosDeInventario();
-    console.log(this.articulos);
   }
   extraerArticulosDeInventario(){
-    console.log("extraer articulos");
-    console.log(this.inventario);
     this.articulos=[];
     if(this.inventario && this.inventario.length>0){
       let dataSource=[];
-      console.log(this.tipoArticuloSeleccionado);
       if(this.tipoArticuloSeleccionado)
         dataSource=this.inventario.filter(item=>item.tipoArticulo==this.tipoArticuloSeleccionado);
       else
@@ -161,7 +156,6 @@ export class RegistroVMPage extends BasePage implements OnInit {
           stock: item.cantidad,
         });
       });
-      console.log(this.articulos);
     };
   }
   agregarArticuloVisita(){
@@ -169,7 +163,6 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.show("Debe seleccionar el tipo de artículo!!");
       return;
     }
-
     this.headerService.setViewBackButtonChange(false);
     this.editando=true;
   }

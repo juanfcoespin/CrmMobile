@@ -3,7 +3,7 @@
   <tr *ngIf="showLabel">
     <td width="100%">
       <ion-searchbar #searchbar *ngIf="this.data.length>0" [placeholder]="label" animated="false"
-        (ionChange)="search($event);" (click)="mostrarTodos()" (ionClear)="cancel($event)"></ion-searchbar>   
+        (ionChange)="search($event);" (click)="mostrarTodos()" (ionClear)="cancel($event)" show-clear-button="never"></ion-searchbar>   
     </td>
   </tr>
   <tr *ngIf="selectedItemString">
@@ -15,7 +15,7 @@
 </table>
 
 
-<ion-list *ngIf="dataResp && dataResp.length>0">
+<ion-list *ngIf="this.data && this.data.length>0 && dataResp && dataResp.length>0">
   <ion-item *ngFor="let item of dataResp" (click)="selectItem(item);">
     <ion-label class="ion-text-wrap">
       <ion-text color="primary">

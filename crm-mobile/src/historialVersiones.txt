@@ -1,4 +1,4 @@
-3.4.5.28 (27 May 2024)
+3.4.5.28 (02 Jun 2024)
  general:
   - dejar menu clásico para módulos que no son vmf
   - que cambie de logo dinámicamente
@@ -6,6 +6,7 @@
   - corregir url autenticacion usuarios
  vmf: 
   - organizar pantalla pedidos
+  - incluir filtrado de muestras médicas por especialidad
  ventas:
   - corregir precio cuando no tiene registrado descuento financiero
  bodega

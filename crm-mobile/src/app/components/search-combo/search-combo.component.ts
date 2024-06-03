@@ -11,8 +11,17 @@ import { ArrayUtils } from 'src/app/utils/arrayUtils';
 export class SearchComboComponent implements OnInit {
   token:string;
   selectedItemString: string;
+  
+  //el arreglo debe tener un miembro name sino da error
+  _data: any[]=[]
   @Input()
-  data: any[]=[]; //el arreglo debe tener un miembro name sino da error
+  get data(): any[]{
+    return this._data;
+  }
+  set data(value){
+    this.dataResp=[];
+    this._data=value;
+  } 
   
   @Input()
   showLabel:boolean=true;
@@ -48,6 +57,7 @@ export class SearchComboComponent implements OnInit {
   dataResp: any[]=[];
 
   @ViewChild('searchbar', { static: false }) searchbar: IonSearchbar;
+  clickMostrarTodos: boolean;
    
   constructor() { }
   
@@ -58,11 +68,11 @@ export class SearchComboComponent implements OnInit {
       this.selectedItemString=item.name;
     this.dataResp=[];
     this.selectedItemChange.emit(item);
-    this.cancel(null);
   }
   borrarSeleccionado(){
     this.encerarComponente();
     this.selectItem(null);
+    this.cancel(null);
   }
   encerarComponente(){
     this.selectedItemString=null;
@@ -73,6 +83,12 @@ export class SearchComboComponent implements OnInit {
   ngOnInit() {}
   
   mostrarTodos(){
+    if(this.clickMostrarTodos && this.dataResp && this.dataResp.length>0){ //para que se quite la data al dar otra vez click en el searchbar
+      this.dataResp=[];
+      this.clickMostrarTodos=false;
+      return;
+    }
+    this.clickMostrarTodos=true;
     if(!this.token){
       //cuando hay muchos registros, toma los primeros 200 para que la app no se cuelgue
       this.dataResp=this.data.slice(0,200);
