@@ -6,14 +6,19 @@
     font-size: 14px;
     font-weight: bold;
     text-align: center;
+    padding-top: 30px;
 }
 .subtitulo{
     font-size: 12px;
     font-weight: bold;
     text-align: center;
+    padding-top: 10px;
     border-bottom: solid 1px #000;
 }
 td{
     padding-left: 5px;
     padding-right: 5px;
+}
+.tp{
+    vertical-align: top;
 }

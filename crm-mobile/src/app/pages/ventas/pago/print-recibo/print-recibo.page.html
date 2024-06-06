@@ -5,10 +5,13 @@
   <div *ngIf="cargandoVistaPrevia">
     <ion-spinner name="crescent"></ion-spinner> Cargando Vista Previa...
   </div>
-  <div id="printHtmlArea" style="width: 190px;">
+  <div id="printHtmlArea" style="width: 210px;">
     <table class="recibo" align="center">
       <tr>
-        <td class="titulo">James Brown Pharma</td>
+        <td align="center" style="padding-top: 15px;">
+          <img src="../../../../../assets/img/logoLetraNegra.svg" width="80px">
+        </td>
+        
       </tr>
       <tr>
         <td class="subtitulo" >Recibo de Cobro</td>
@@ -20,6 +23,9 @@
           </p>
           <p>
             <b>Cliente:</b> {{pago.client}}
+          </p>
+          <p>
+            <b>Vendedor:</b> {{vendedor}}
           </p>
           <p>
             <b>Total Pagado:</b> USD {{pago.totalPagado}}
@@ -39,8 +45,8 @@
             </thead>
             <tbody>
               <tr *ngFor="let fact of pago.facturasAPagar">
-                <td>{{fact.numDoc}}</td>
-                <td>{{fact.date}}</td>
+                <td width="140px">{{fact.numDoc}}</td>
+                <td width="80px">{{fact.date}}</td>
                 <td>{{fact.toPay}}</td>
               </tr>
             </tbody>
@@ -53,16 +59,17 @@
       <tr>
         <td>
           <table border="1">
-            <thead>
-              <th>Tipo</th>
-              <th>Monto</th>
-              <th>Banco</th>
-            </thead>
             <tbody>
               <tr *ngFor="let tp of pago.tiposPago">
-                <td>{{tp.tipoPago}}</td>
-                <td>{{tp.monto}}</td>
-                <td>{{tp.bancoTxt}}</td>
+                <td class="tp"><b>Tipo:</b><br> {{tp.tipoPago}}</td>
+                <td class="tp"><b>Monto:</b><br> {{tp.monto}}</td>
+                <td class="tp"><b>Banco:</b><br> {{tp.bancoTxt}}</td>
+                <td class="tp" *ngIf="tp.NumTransferencia"><b>Num Transf:</b><br>{{tp.NumTransferencia}}</td>
+                <td class="tp" *ngIf="tp.NumCheque"><b>Num Cheque:</b><br>{{tp.NumCheque}}</td>
+                <td class="tp" *ngIf="tp.Posfechado"><b>Post<br>Fechado:</b><br>{{tp.Posfechado}}</td>
+                <td width="30px" *ngIf="tp.FechaVencimientoChequeStr"><b>F. Venc:</b><br>{{tp.FechaVencimientoChequeStr.substring(0,10)}}</td>
+                
+                
               </tr>
             </tbody>
           </table>

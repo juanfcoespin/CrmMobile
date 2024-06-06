@@ -55,8 +55,8 @@
     <ion-item *ngIf="currentTipoPago.tipoPago=='Cheque'">
       <ion-label>Posfechado?:</ion-label>
       <ion-select [(ngModel)]="currentTipoPago.Posfechado" okText="Aceptar" cancelText="Cancelar">
-        <ion-select-option value="S">SI</ion-select-option>
-        <ion-select-option value="N">NO</ion-select-option>
+        <ion-select-option value="Si">SI</ion-select-option>
+        <ion-select-option value="No">NO</ion-select-option>
       </ion-select>
     </ion-item>
     <ion-item *ngIf="currentTipoPago.tipoPago=='Cheque'">
@@ -85,6 +85,7 @@
         <th width="30px">Num Transfer</th>
         <th width="30px">Num Cheque</th>
         <th width="30px">Pos Fechado</th>
+        <th width="30px">F. Vence</th>
       </thead>
       <tbody>
         <tr *ngFor="let tp of pagoServices.pago.tiposPago">
@@ -94,6 +95,8 @@
           <td width="30px">{{tp.NumTransferencia}}</td>
           <td width="30px">{{tp.NumCheque}}</td>
           <td width="30px">{{tp.Posfechado}}</td>
+          <td width="30px" *ngIf="tp.FechaVencimientoChequeStr">{{tp.FechaVencimientoChequeStr.substring(0,10)}}</td>
+          
           <td>
             <ion-icon name="create" style="color: green; zoom:2.0;" (click)="editTipoPago(tp)"></ion-icon>
           </td>
@@ -116,9 +119,5 @@
     <ion-icon name="camera"></ion-icon>
     Tomar Foto Comprobantes Pago
   </ion-button>
-  <ion-button expand="block" (click)="registrarPago();">Guardar Pago</ion-button>
-  <ion-button expand="block" fill="clear" (click)="imprimirRecibo();">
-    <ion-icon name="print"></ion-icon>
-    Imprimir Recibo
-  </ion-button>
+  <ion-button expand="block" (click)="registrarPago();">Guardar Pago e imprimir</ion-button>
 </ion-content>

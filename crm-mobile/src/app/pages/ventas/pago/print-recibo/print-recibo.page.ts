@@ -3,6 +3,7 @@ import { PagoServices } from 'src/app/services/pagoServices';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import * as htmlToImage from 'html-to-image';
 import { Printer, PrintOptions } from '@awesome-cordova-plugins/printer/ngx';
+import { UserServices } from 'src/app/services/userServices';
 
 @Component({
   selector: 'app-print-recibo',
@@ -13,10 +14,13 @@ export class PrintReciboPage implements OnInit {
   cargandoVistaPrevia: boolean=false;
   fechaImpresion: string;
   base64Img:string;
+  vendedor:string;
   printerOption: PrintOptions={};
   pago: any={};
-  constructor(public pagoService: PagoServices, private printer: Printer) { 
-    
+  constructor(public pagoService: PagoServices, private printer: Printer, private userService: UserServices) { 
+    console.log(this.userService.currentUser);
+    if(this.userService.currentUser && this.userService.currentUser.Nombre)
+      this.vendedor= this.userService.currentUser.Nombre;
   }
 
   ngOnInit() {

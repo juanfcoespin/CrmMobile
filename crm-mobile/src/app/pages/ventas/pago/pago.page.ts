@@ -29,6 +29,7 @@ export class PagoPage extends BasePage implements OnInit {
      public a: AlertController, 
      public actionSheetController: ActionSheetController,
      public pagoServices: PagoServices,
+     private alertController: AlertController,
      public notificatioService: NotificationServices, public catalogService: CatalogServices,
      public photoService: PhotoService, private route: Router, private cs: ClientServices) {
     super(a);
@@ -304,9 +305,28 @@ export class PagoPage extends BasePage implements OnInit {
     this.pagoServices.pago.tiposPagoToSave = this.getTiposPagoToSave();
     console.log(this.pagoServices.pago);
     this.notificatioService.saveItemOnCache(this.pagoServices.pago, 'pagos');
-    this.show("Pago Guardado Correctamente. Recuerde sincronizarlo para que se envíe a planta central!!");
-    this.route.navigateByUrl('tabs/client');
+    this.confirmarImprimir();
   }
+  async confirmarImprimir() {
+    const alert = await this.alertController.create({
+      header: 'Pago Guardado Correctamente!!',
+      subHeader: 'Recuerde sincronizarlo para que se envíe a planta central. Desea Imprimir el recibo?',
+      buttons: [
+        {
+          text: 'No',
+          handler: () => {this.route.navigateByUrl('tabs/client');},
+        },
+        {
+          text: 'Si',
+          handler: () => {
+            this.imprimirRecibo();
+          },
+        },
+      ],
+    });
+    await alert.present();
+  }
+
   getTiposPagoToSave(){
     let ms=[];
     let cheques=this.pagoServices.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='N');
