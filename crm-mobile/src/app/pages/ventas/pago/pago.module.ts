@@ -6,6 +6,7 @@ import { PagoPageRoutingModule } from './pago-routing.module';
 import { PagoPage } from './pago.page';
 import { PagoItemModule } from 'src/app/components/pago-item/pago-item.module';
 import { DateComponent } from 'src/app/components/date/date.component';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 
 @NgModule({
   imports: [
@@ -16,6 +17,6 @@ import { DateComponent } from 'src/app/components/date/date.component';
     ReactiveFormsModule,
     PagoItemModule
   ],
-  declarations: [PagoPage, DateComponent]
+  declarations: [PagoPage, DateComponent, SearchComboComponent]
 })
 export class PagoPageModule {}

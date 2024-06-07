@@ -49,6 +49,80 @@ export class CarteraServices {
         item.ranges=[];
         ms.push(item);
       }
+      ms.forEach(item=>{
+        if(item.docType=='Nota Credito'){
+          item.notasCredito=cartera.filter(c=>c.TipoDocumento=='Nota Credito');
+        }
+      });
+      //documentos por tipo documento
+      ms.forEach(item=>{
+        if(item.docType==c.TipoDocumento){
+          if(!this.existRange(c.RangoDiasVencido, item.ranges) && c.TipoDocumento!='Nota Credito'){ //las notas de credito tienen un tratamiento diferente
+            let r:any={};
+            r.range=c.RangoDiasVencido;
+            r.totalRange=0;
+            r.docs=[];
+            // se requiere visualizar los cheques protestados 
+            // para que los vendedores muestren esta información al cliente.
+            r.showDocs=(c.TipoDocumento=='Factura' || c.TipoDocumento=='Cheque Protestado');
+            item.ranges.push(r);
+          }
+          item.ranges.forEach(obj=>{
+            if(obj.range==c.RangoDiasVencido){
+              let doc:DocCarteraMsg= new DocCarteraMsg();
+              obj.totalRange+=c.SaldoVencido;
+              /*if(c.TipoDocumento==eDocType.factura){
+                obj.totalRange+=c.SaldoVencido
+              }
+              if(c.TipoDocumento==eDocType.notaCredito){
+                obj.totalRange+=c.TotalDocumento
+              }*/
+              doc.total=c.TotalDocumento;
+              doc.toPay=c.SaldoVencido;
+              doc.numDoc=c.NumFolio;
+              doc.date=c.FechaDocumento;
+              doc.dueDate=c.FechaVencimiento;
+              doc.tipoDocumento=c.TipoDocumento;
+              doc = this.getCacheDocState(doc); //para habilitar el siguiente documento para edición
+              doc.retenciones=c.Retenciones;
+              doc.pagos=c.Pagos;
+              doc.toPayMasProntoPago=DocCarteraMsg.getToPayMasProntoPago(doc);
+              const sumRetenciones=DocCarteraMsg.getMontoRetenciones(doc);
+              if(NumberUtils.round(doc.toPayMasProntoPago,2) > 
+                NumberUtils.round(sumRetenciones,2))//si el saldo no es la retención
+                obj.docs.push(doc);
+              obj.docs= obj.docs.sort((a,b)=>{ //sort docs by numDoc
+                if(a.numDoc>b.numDoc)
+                  return 1;
+                return -1;
+              });
+            }
+          })
+        }
+      });
+    });
+    //se habilita el primer registro de cada tipo documento
+    ms.forEach(tipoDocumento=>{
+      if( (tipoDocumento.docType=='Factura' || tipoDocumento.docType=='Cheque Protestado') && tipoDocumento.ranges){
+        let firstDoc=tipoDocumento.ranges[0].docs[0];
+        if(firstDoc && !firstDoc.isOnCache)
+          firstDoc.habilitado=true;
+      }
+    });
+    return ms;
+  }
+  mapCarterabk(cartera){
+    console.log(cartera);
+    let ms=[];
+    cartera.forEach(c=>{
+      // se carga el tipo documento por cada item de cartera
+      // si no ha sido cargado previamente
+      if(!this.existDocType(c.TipoDocumento,ms)){
+        let item:any={};
+        item.docType=c.TipoDocumento;
+        item.ranges=[];
+        ms.push(item);
+      }
       //documentos por tipo documento
       ms.forEach(item=>{
         if(item.docType==c.TipoDocumento){

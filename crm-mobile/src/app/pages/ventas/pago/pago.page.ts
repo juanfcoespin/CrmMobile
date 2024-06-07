@@ -58,6 +58,7 @@ export class PagoPage extends BasePage implements OnInit {
 
     //bancos
     this.bancos=this.catalogService.getCatalogByName('banks');
+    this.bancos.forEach(b=>b.name=b.Nombre);
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       this.pagoServices.pago=new PagoMsg();
       if(catalogName=='banks'){
@@ -192,6 +193,11 @@ export class PagoPage extends BasePage implements OnInit {
       this.setBancoTxt2(tp);
     });
   }
+  onBancoSelected(e){
+    console.log(e);
+    this.currentTipoPago.CodigoBanco=e.Cod;
+    console.log(this.currentTipoPago);
+  }
   setBancoTxt2(tp){
     switch(tp.tipoPago){
       case "Transferencia":
@@ -210,6 +216,7 @@ export class PagoPage extends BasePage implements OnInit {
   }
   registrarTipoPago(){
     if(this.tipoPagoValid()){
+      console.log(this.currentTipoPago);
       //para que al limpiar currentTipoPago no se pierda la referencia del objeto
       //y se guarde una copia del objeto
       if(!this.isEditingTipoPago)

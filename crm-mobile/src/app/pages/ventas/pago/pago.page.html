@@ -46,12 +46,9 @@
       <ion-label>Num Transferencia:</ion-label>
       <ion-input type="number" min="0" [(ngModel)]="currentTipoPago.NumTransferencia"></ion-input>
     </ion-item>
-    <ion-item *ngIf="currentTipoPago.tipoPago=='Cheque'">
-      <ion-label>Banco Cheque:</ion-label>
-      <ion-select [(ngModel)]="currentTipoPago.CodigoBanco" okText="Aceptar" cancelText="Cancelar">
-        <ion-select-option *ngFor="let b of bancos" value="{{b.Cod}}">{{b.Nombre}}</ion-select-option>
-      </ion-select>
-    </ion-item>
+    <app-search-combo *ngIf="currentTipoPago.tipoPago=='Cheque'" [data]="bancos"
+        (selectedItemChange)="onBancoSelected($event)"
+          label="Banco Cheque"></app-search-combo>
     <ion-item *ngIf="currentTipoPago.tipoPago=='Cheque'">
       <ion-label>Posfechado?:</ion-label>
       <ion-select [(ngModel)]="currentTipoPago.Posfechado" okText="Aceptar" cancelText="Cancelar">
@@ -95,7 +92,9 @@
           <td width="30px">{{tp.NumTransferencia}}</td>
           <td width="30px">{{tp.NumCheque}}</td>
           <td width="30px">{{tp.Posfechado}}</td>
-          <td width="30px" *ngIf="tp.FechaVencimientoChequeStr">{{tp.FechaVencimientoChequeStr.substring(0,10)}}</td>
+          <td width="30px">
+            <span *ngIf="tp.FechaVencimientoChequeStr">{{tp.FechaVencimientoChequeStr.substring(0,10)}}</span>
+          </td>
           
           <td>
             <ion-icon name="create" style="color: green; zoom:2.0;" (click)="editTipoPago(tp)"></ion-icon>
