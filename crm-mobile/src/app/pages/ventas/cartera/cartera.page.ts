@@ -12,6 +12,7 @@ import { NumberUtils } from 'src/app/utils/numberUtils';
 import { PagoMsg } from 'src/app/msg/PagoMsg';
 import { NotificationServices } from 'src/app/services/notificationServices';
 import { StorageServices } from 'src/app/services/storageService';
+import { HeaderServices } from 'src/app/services/headerServices';
 
 
 @Component({
@@ -32,14 +33,19 @@ export class CarteraPage extends BasePage implements OnInit {
   constructor(ac:AlertController, private catalogService: CatalogServices,
               public carteraService: CarteraServices, private storageService: StorageServices,
               public clientService: ClientServices, public pagoServices: PagoServices,
-              public notificationService:NotificationServices, private route: Router) {
+              public notificationService:NotificationServices, private route: Router,
+            private headerService:HeaderServices) {
     super(ac);
+ 
     this.setCarteraCatalog();
     this.setCarteraByClient();
     this.clientService.onSelectedClient().subscribe(client=>{
       this.setCarteraByClient();
-      if(this.pagoServices.pago && this.pagoServices.pago.CodCliente!=client.id)
+      if(this.pagoServices.pago && this.pagoServices.pago.CodCliente!=client.id){
+        console.log('enceró pago');
         this.pagoServices.clearPago();
+      }
+        
     });
     carteraService.onCarteraClicked().subscribe(()=>{
       this.setPago();

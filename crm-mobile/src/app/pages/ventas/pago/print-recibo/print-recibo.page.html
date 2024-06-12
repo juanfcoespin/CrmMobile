@@ -6,20 +6,19 @@
     <ion-spinner name="crescent"></ion-spinner> Cargando Vista Previa...
   </div>
   <div id="printHtmlArea" style="width: 210px;">
-    <table class="recibo" align="center">
+    <table class="recibo" width="100%" align="center">
       <tr>
         <td align="center" style="padding-top: 15px;">
           <img src="../../../../../assets/img/logoLetraNegra.svg" width="80px">
         </td>
-        
       </tr>
       <tr>
         <td class="subtitulo" >Recibo de Cobro</td>
       </tr>
       <tr>
-        <td>
+        <td style="border-bottom: solid 1px #000;">
           <p>
-            <b>Fecha Impresion:</b> {{fechaImpresion}}
+            <b>Fecha Impresión:</b> {{fechaImpresion}}
           </p>
           <p>
             <b>Cliente:</b> {{pago.client}}
@@ -27,16 +26,16 @@
           <p>
             <b>Vendedor:</b> {{vendedor}}
           </p>
-          <p>
+          <p style="font-size: 13px;">
             <b>Total Pagado:</b> USD {{pago.totalPagado}}
           </p>
         </td>
       </tr>
       <tr>
-        <td><b>Facturas</b></td>
+        <td class="seccion">Facturas Pagadas:</td>
       </tr>
       <tr>
-        <td>
+        <td style="padding-top: 5px;">
           <table border="1">
             <thead>
               <th>Numero</th>
@@ -54,37 +53,31 @@
         </td>
       </tr>
       <tr>
-        <td style="padding-top:10px"><b>Pagos</b></td>
+        <td class="seccion">Pagos Registrados:</td>
       </tr>
       <tr>
         <td>
-          <table border="1">
-            <tbody>
-              <tr *ngFor="let tp of pago.tiposPago">
-                <td class="tp"><b>Tipo:</b><br> {{tp.tipoPago}}</td>
-                <td class="tp"><b>Monto:</b><br> {{tp.monto}}</td>
-                <td class="tp"><b>Banco:</b><br> {{tp.bancoTxt}}</td>
-                <td class="tp" *ngIf="tp.NumTransferencia"><b>Num Transf:</b><br>{{tp.NumTransferencia}}</td>
-                <td class="tp" *ngIf="tp.NumCheque"><b>Num Cheque:</b><br>{{tp.NumCheque}}</td>
-                <td class="tp" *ngIf="tp.Posfechado"><b>Post<br>Fechado:</b><br>{{tp.Posfechado}}</td>
-                <td width="30px" *ngIf="tp.FechaVencimientoChequeStr"><b>F. Venc:</b><br>{{tp.FechaVencimientoChequeStr.substring(0,10)}}</td>
-                
-                
-              </tr>
-            </tbody>
-          </table>
+          <div *ngFor="let tp of pago.tiposPago" style="border-bottom: solid 1px #000;">
+            <p><b>Tipo:</b> {{tp.tipoPago}}</p>
+            <p class="tp"><b>Monto:</b> {{tp.monto}} USD</p>
+            <p class="tp" *ngIf="tp.bancoTxt"><b>Banco:</b> {{tp.bancoTxt}}</p>
+            <p class="tp" *ngIf="tp.NumTransferencia"><b>Num Transf:</b> {{tp.NumTransferencia}}</p>
+            <p class="tp" *ngIf="tp.NumCheque"><b>Num Cheque:</b>{{tp.NumCheque}}</p>
+            <p class="tp" *ngIf="tp.Posfechado"><b>Post Fechado:</b>{{tp.Posfechado}}</p>
+            <p class="tp" *ngIf="tp.FechaVencimientoChequeStr"><b>F. Venc:</b>{{tp.FechaVencimientoChequeStr.substring(0,10)}}</p>
+          </div>
         </td>
       </tr>
       <tr>
-        <td style="padding-top:10px"><b>Comentarios</b></td>
+        <td class="seccion">Comentarios:</td>
       </tr>
       <tr>
         <td style="padding-bottom: 10px;">{{pago.comment}}</td>
       </tr>
     </table>
   </div>
-  <div id="printImgArea" style="padding-top: 10px;">
-    <img width="190px" [src]="base64Img">
+  <div id="printImgArea">
+    <img width="210px" [src]="base64Img">
   </div>
   
 </ion-content>

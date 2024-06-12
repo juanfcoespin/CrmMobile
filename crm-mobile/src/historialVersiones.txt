@@ -1,3 +1,8 @@
+3.4.5.30 (12 Jun 2024)
+ ventas:
+  - impresión de recibos de cobros
+  - cambio en edición de tipo de pago
+  
 3.4.5.28 (02 Jun 2024)
  general:
   - dejar menu clásico para módulos que no son vmf

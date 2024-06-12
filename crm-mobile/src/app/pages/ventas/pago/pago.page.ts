@@ -11,6 +11,7 @@ import { PhotoService } from 'src/app/services/photo.service';
 import { NumberUtils } from 'src/app/utils/numberUtils';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { BasePage } from '../../basePage';
+import { StringUtils } from 'src/app/utils/stringUtils';
 
 @Component({
   selector: 'app-pago',
@@ -214,20 +215,23 @@ export class PagoPage extends BasePage implements OnInit {
         break;
     }
   }
+  agregarTipoPago(){
+    this.isEditingTipoPago=true;
+  }
   registrarTipoPago(){
     if(this.tipoPagoValid()){
-      console.log(this.currentTipoPago);
       //para que al limpiar currentTipoPago no se pierda la referencia del objeto
       //y se guarde una copia del objeto
-      if(!this.isEditingTipoPago)
-        this.currentTipoPago.setUniqueKey();
       let tipoPago=ObjectUtils.getObjectCopy(this.currentTipoPago);
-      if(this.isEditingTipoPago){
-        let id=this.pagoServices.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
-        this.pagoServices.pago.tiposPago[id]=tipoPago;
-      }else{
+      console.log(tipoPago);
+      if(tipoPago.key){//edicion
+        let index=this.pagoServices.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
+        this.pagoServices.pago.tiposPago[index]=tipoPago;
+      }else{ //insersión
+        tipoPago.key=StringUtils.getUnicKey();
         this.pagoServices.pago.tiposPago.push(tipoPago);
       }
+      console.log(this.pagoServices.pago);
       this.cancelEditTipoPago();
     }else
       console.log('no valid');
