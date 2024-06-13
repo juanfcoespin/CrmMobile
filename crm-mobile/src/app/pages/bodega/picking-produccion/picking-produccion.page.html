@@ -23,7 +23,7 @@
         <ion-accordion *ngFor="let st of this.sts" [value]="st.NumST">
             <ion-item slot="header">
                 <ion-label>
-                  <h3>{{st.Articulo}}</h3>
+                  <h3 style="text-wrap: wrap;">{{st.Articulo}}</h3>
                   <p>Cant. Planif.: {{st.CantidadPlanificada}} {{st.UnidadMedida}}</p>
                   <p>Num OF.: {{st.NumOF}} Num ST.: {{st.NumST}} </p>
                   <p>Fecha Inicio.: {{st.FechaInicioOf}}</p>
