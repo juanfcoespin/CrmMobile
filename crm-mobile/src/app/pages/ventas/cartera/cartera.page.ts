@@ -28,24 +28,21 @@ export class CarteraPage extends BasePage implements OnInit {
   porcentajesProntoPago: any[]=[];
   comunPorcentajesProntoPago: any[]=[];
   otrosPorcentajesProntoPago: any[]=[];
+  facturasAPagar: any[]=[];
   docChecked: boolean=false;
 
   constructor(ac:AlertController, private catalogService: CatalogServices,
               public carteraService: CarteraServices, private storageService: StorageServices,
               public clientService: ClientServices, public pagoServices: PagoServices,
-              public notificationService:NotificationServices, private route: Router,
-            private headerService:HeaderServices) {
+              public notificationService:NotificationServices, private route: Router
+            ) {
     super(ac);
  
     this.setCarteraCatalog();
     this.setCarteraByClient();
     this.clientService.onSelectedClient().subscribe(client=>{
+      this.facturasAPagar=[]; //encero las facturas a pagar cada que se cambia de usuario
       this.setCarteraByClient();
-      if(this.pagoServices.pago && this.pagoServices.pago.CodCliente!=client.id){
-        console.log('enceró pago');
-        this.pagoServices.clearPago();
-      }
-        
     });
     carteraService.onCarteraClicked().subscribe(()=>{
       this.setPago();
@@ -181,18 +178,16 @@ export class CarteraPage extends BasePage implements OnInit {
   processPayDocument(document, antDocument, nextDocument, selected){
     // para chequear o deschequear el siguiente documento
     if(nextDocument){
-      this.pagoServices.pago.nextDocNum=nextDocument.numDoc;
       nextDocument.habilitado = selected;
     }
     if(antDocument)
       antDocument.habilitado = !selected; //para evitar que lo deseleccionen
     if(document.tipoDocumento== "Factura" || document.tipoDocumento== "Cheque Protestado"){
       if(selected){
-        this.pagoServices.pago.facturasAPagar.push(document);
+        this.facturasAPagar.push(document);
       }else{
-        console.log("Quitar factura");
         //quito la factura
-        this.pagoServices.pago.facturasAPagar=this.pagoServices.pago.facturasAPagar.filter(doc=>doc.numDoc!=document.numDoc);
+        this.facturasAPagar=this.facturasAPagar.filter(doc=>doc.numDoc!=document.numDoc);
       }
     }
   }

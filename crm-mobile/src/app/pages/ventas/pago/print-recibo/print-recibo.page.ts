@@ -24,14 +24,14 @@ export class PrintReciboPage implements OnInit {
   }
 
   ngOnInit() {
-    this.pagoService.onPrintRecibo().subscribe(()=>{
+    this.pagoService.onPrintRecibo().subscribe(pago=>{
+      this.pago=pago;
       this.base64Img=null;
       this.iniciar();  
     });
   }
   iniciar(){
     this.base64Img=null;
-    this.pago=this.pagoService.pago;
     console.log(this.pago);
     this.fechaImpresion=StringUtils.getCurrentDate();
   }

@@ -73,8 +73,7 @@ export class NotificationServices{
     editCacheItem(cacheItemToEdit){
         switch(cacheItemToEdit.cacheName){
             case 'pagos':
-                this.pagoService.pago=cacheItemToEdit.cacheItem;
-                this.clientService.selectClientById(this.pagoService.pago.CodCliente);
+                this.itemEdit.next(cacheItemToEdit.cacheItem);
                 this.route.navigateByUrl('tabs/pago');
                 break;
             case 'reacciones':
@@ -389,7 +388,6 @@ export class NotificationServices{
             });
             //actualizo el catalog de cartera
             this.catalogService.setLocalCatalog('cartera', cartera);
-            this.pagoService.clearPago();
         }
     }
     removeSyncronizedItemFromCache(sycronizedItems, cacheName){

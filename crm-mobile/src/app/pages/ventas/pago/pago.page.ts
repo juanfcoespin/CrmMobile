@@ -12,6 +12,7 @@ import { NumberUtils } from 'src/app/utils/numberUtils';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { BasePage } from '../../basePage';
 import { StringUtils } from 'src/app/utils/stringUtils';
+import { HeaderServices } from 'src/app/services/headerServices';
 
 @Component({
   selector: 'app-pago',
@@ -19,7 +20,7 @@ import { StringUtils } from 'src/app/utils/stringUtils';
   styleUrls: ['./pago.page.scss'],
 })
 export class PagoPage extends BasePage implements OnInit {
-
+  pago: any={};
   viewButtonCamara: boolean=false;
   bancos: any[]=[];
   isEditingTipoPago: boolean=false;
@@ -31,11 +32,19 @@ export class PagoPage extends BasePage implements OnInit {
      public actionSheetController: ActionSheetController,
      public pagoServices: PagoServices,
      private alertController: AlertController,
+     private headerService: HeaderServices,
      public notificatioService: NotificationServices, public catalogService: CatalogServices,
      public photoService: PhotoService, private route: Router, private cs: ClientServices) {
     super(a);
     this.photoService.onPhotoTaked().subscribe(photoData=>{
-      this.pagoServices.pago.fotosComprobantes.push(photoData);
+      this.pago.fotosComprobantes.push(photoData);
+    });
+    this.headerService.onPageChanged().subscribe(urlPage=>{
+      if(urlPage=='')
+        this.pago={};
+    });
+    this.notificatioService.onItemEdit().subscribe(pago=>{
+      this.pago=pago;
     });
     this.setCatalogos()
   }
@@ -61,7 +70,7 @@ export class PagoPage extends BasePage implements OnInit {
     this.bancos=this.catalogService.getCatalogByName('banks');
     this.bancos.forEach(b=>b.name=b.Nombre);
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
-      this.pagoServices.pago=new PagoMsg();
+      this.pago=new PagoMsg();
       if(catalogName=='banks'){
         this.bancos=this.catalogService.getCatalogByName('banks');
       }
@@ -75,7 +84,7 @@ export class PagoPage extends BasePage implements OnInit {
     return NumberUtils.transform(value);
   }
   tieneTipoPagoYBanco(){
-    for(let tp of this.pagoServices.pago.tiposPago){
+    for(let tp of this.pago.tiposPago){
       if(tp.tipoPago==this.currentTipoPago.tipoPago && tp.bancoTxt==this.currentTipoPago.bancoTxt){
         if(tp.tipoPago=='Transferencia' && tp.NumTransferencia==this.currentTipoPago.NumTransferencia)
           return true;
@@ -86,26 +95,26 @@ export class PagoPage extends BasePage implements OnInit {
     return false;
   }
   tieneTipoPago(tipoPago){
-    for(let tp of this.pagoServices.pago.tiposPago){
+    for(let tp of this.pago.tiposPago){
       if(tp.tipoPago==tipoPago)
         return true;
     }
     return false;
   }
   getTipoPago(tipoPago){
-    for(let tp of this.pagoServices.pago.tiposPago){
+    for(let tp of this.pago.tiposPago){
       if(tp.tipoPago==tipoPago)
         return tp;
     }
     return null;
   }
   valid(){
-    if(this.pagoServices.pago.totalPagado==0){
+    if(this.pago.totalPagado==0){
       this.show("Debe registrar el pago en al menos un tipo de pago",'Advertencia');
       return false;
     }
     
-    if(this.pagoServices.pago.tiposPago.length>0 && this.pagoServices.pago.fotosComprobantes.length==0){
+    if(this.pago.tiposPago.length>0 && this.pago.fotosComprobantes.length==0){
       if(this.tieneTipoPago('Transferencia') || this.tieneTipoPago('Cheque')){
         this.show("Debe tomar una foto al comprobante de pago",'Advertencia');
         return false;
@@ -113,9 +122,9 @@ export class PagoPage extends BasePage implements OnInit {
     }
     
     //que cubra algo de la última factura seleccionada
-    const idexUltimaFactura=this.pagoServices.pago.facturasAPagar.length-1;
-    let saldoUltimaFactura = DocCarteraMsg.getToPayMasProntoPago(this.pagoServices.pago.facturasAPagar[idexUltimaFactura]);
-    let pendienteDePago =  this.pagoServices.pago.totalAPagar-this.pagoServices.pago.totalPagado;
+    const idexUltimaFactura=this.pago.facturasAPagar.length-1;
+    let saldoUltimaFactura = DocCarteraMsg.getToPayMasProntoPago(this.pago.facturasAPagar[idexUltimaFactura]);
+    let pendienteDePago =  this.pago.totalAPagar-this.pago.totalPagado;
     //Si no se ha hecho ningún abono a la última factura
     
     let diff= Math.abs(saldoUltimaFactura-pendienteDePago);
@@ -136,13 +145,13 @@ export class PagoPage extends BasePage implements OnInit {
       this.show("Debe registrar el monto del pago!!");
       return false;
     }
-    if(NumberUtils.round(this.currentTipoPago.monto,2) > NumberUtils.round(this.pagoServices.pago.totalAPagar,2)){
+    if(NumberUtils.round(this.currentTipoPago.monto,2) > NumberUtils.round(this.pago.totalAPagar,2)){
       this.show("El monto del pago no puede ser superior al valor total de las facturas!!",'Advertencia');
       return false;
     }
     if(!this.isEditingTipoPago){
-      const sumaPagos=this.pagoServices.pago.totalPagado+this.currentTipoPago.monto;
-      if(NumberUtils.round(sumaPagos,2) > NumberUtils.round(this.pagoServices.pago.totalAPagar,2)){
+      const sumaPagos=this.pago.totalPagado+this.currentTipoPago.monto;
+      if(NumberUtils.round(sumaPagos,2) > NumberUtils.round(this.pago.totalAPagar,2)){
         this.show("La suma de los pagos no puede ser superior al valor total de las facturas!!",'Advertencia');
         return false;
       }
@@ -190,7 +199,7 @@ export class PagoPage extends BasePage implements OnInit {
   }
   setBancoTxt(){
     this.setBancoTxt2(this.currentTipoPago);
-    this.pagoServices.pago.tiposPago.forEach(tp=>{
+    this.pago.tiposPago.forEach(tp=>{
       this.setBancoTxt2(tp);
     });
   }
@@ -225,13 +234,13 @@ export class PagoPage extends BasePage implements OnInit {
       let tipoPago=ObjectUtils.getObjectCopy(this.currentTipoPago);
       console.log(tipoPago);
       if(tipoPago.key){//edicion
-        let index=this.pagoServices.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
-        this.pagoServices.pago.tiposPago[index]=tipoPago;
+        let index=this.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
+        this.pago.tiposPago[index]=tipoPago;
       }else{ //insersión
         tipoPago.key=StringUtils.getUnicKey();
-        this.pagoServices.pago.tiposPago.push(tipoPago);
+        this.pago.tiposPago.push(tipoPago);
       }
-      console.log(this.pagoServices.pago);
+      console.log(this.pago);
       this.cancelEditTipoPago();
     }else
       console.log('no valid');
@@ -270,20 +279,20 @@ export class PagoPage extends BasePage implements OnInit {
     await actionSheet.present();
   }
   deleteTipoPago(tipoPago){
-    let id=this.pagoServices.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
-    this.pagoServices.pago.tiposPago.splice(id,1);
+    let id=this.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
+    this.pago.tiposPago.splice(id,1);
     this.cancelEditTipoPago();
   }
   cancelEditTipoPago(){
     this.isEditingTipoPago=false;
     this.currentTipoPago=new TipoPagoMsg();
     this.setBancoTxt();
-    PagoMsg.setTotalPagado(this.pagoServices.pago);
+    PagoMsg.setTotalPagado(this.pago);
     this.setMontoTipoPago();
-    this.puedeRegistrarPago=this.pagoServices.pago.totalPagado<this.pagoServices.pago.totalAPagar;
+    this.puedeRegistrarPago=this.pago.totalPagado<this.pago.totalAPagar;
   }
   setMontoTipoPago(){
-    this.currentTipoPago.monto=this.pagoServices.pago.totalAPagar-this.pagoServices.pago.totalPagado;
+    this.currentTipoPago.monto=this.pago.totalAPagar-this.pago.totalPagado;
     if(this.currentTipoPago.monto<1) // por los decimales
       this.currentTipoPago.monto=0;
 
@@ -308,14 +317,14 @@ export class PagoPage extends BasePage implements OnInit {
   registrarPago(){
     if(!this.valid())
       return;
-    if(!this.pagoServices.pago.key){
-      this.pagoServices.pago.setUniqueKey();
-      this.pagoServices.pago.CodCliente=this.cs.selectedClient.id;
-      this.pagoServices.pago.client=this.cs.selectedClient.name;
+    if(!this.pago.key){
+      this.pago.setUniqueKey();
+      this.pago.CodCliente=this.cs.selectedClient.id;
+      this.pago.client=this.cs.selectedClient.name;
     }  
-    this.pagoServices.pago.tiposPagoToSave = this.getTiposPagoToSave();
-    console.log(this.pagoServices.pago);
-    this.notificatioService.saveItemOnCache(this.pagoServices.pago, 'pagos');
+    this.pago.tiposPagoToSave = this.getTiposPagoToSave();
+    console.log(this.pago);
+    this.notificatioService.saveItemOnCache(this.pago, 'pagos');
     this.confirmarImprimir();
   }
   async confirmarImprimir() {
@@ -340,10 +349,10 @@ export class PagoPage extends BasePage implements OnInit {
 
   getTiposPagoToSave(){
     let ms=[];
-    let cheques=this.pagoServices.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='N');
-    let chequesPosfechados=this.pagoServices.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='S');
+    let cheques=this.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='N');
+    let chequesPosfechados=this.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='S');
     //registro de pagos en efectivo y transferencias
-    this.pagoServices.pago.tiposPago.forEach(tp=>{
+    this.pago.tiposPago.forEach(tp=>{
       if(tp.tipoPago!='Cheque'){
         ms.push(tp);
       }
@@ -382,8 +391,7 @@ export class PagoPage extends BasePage implements OnInit {
   }
   imprimirRecibo(){
     this.route.navigateByUrl('tabs/printPago').then(()=>{
-      console.log('navego');
-      this.pagoServices.printRecibo();
+      this.pagoServices.printRecibo(this.pago);
     });
     
   }
