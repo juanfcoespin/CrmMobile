@@ -43,6 +43,8 @@ export class PagoPage extends BasePage implements OnInit {
       if(urlPage=='tabs/pago')
         this.pago={};
         this.pago.facturasAPagar=PagoServices.facturasAPagar;
+        this.pago.tiposPago=[];
+        console.log(this.pago);
         this.pago.totalAPagar=PagoMsg.getTotalAPagar(this.pago.facturasAPagar);
     });
     this.notificatioService.onItemEdit().subscribe(pago=>{
@@ -83,6 +85,8 @@ export class PagoPage extends BasePage implements OnInit {
     this.photoService.takePhoto();
   }
   transform(value){
+    if(!value)
+      return value;
     return NumberUtils.transform(value);
   }
   tieneTipoPagoYBanco(){
@@ -201,9 +205,11 @@ export class PagoPage extends BasePage implements OnInit {
   }
   setBancoTxt(){
     this.setBancoTxt2(this.currentTipoPago);
-    this.pago.tiposPago.forEach(tp=>{
-      this.setBancoTxt2(tp);
-    });
+    if(this.pago && this.pago.tiposPago){
+      this.pago.tiposPago.forEach(tp=>{
+        this.setBancoTxt2(tp);
+      });
+    }
   }
   onBancoSelected(e){
     console.log(e);
