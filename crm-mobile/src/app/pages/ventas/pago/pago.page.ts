@@ -40,8 +40,10 @@ export class PagoPage extends BasePage implements OnInit {
       this.pago.fotosComprobantes.push(photoData);
     });
     this.headerService.onPageChanged().subscribe(urlPage=>{
-      if(urlPage=='')
+      if(urlPage=='tabs/pago')
         this.pago={};
+        this.pago.facturasAPagar=PagoServices.facturasAPagar;
+        this.pago.totalAPagar=PagoMsg.getTotalAPagar(this.pago.facturasAPagar);
     });
     this.notificatioService.onItemEdit().subscribe(pago=>{
       this.pago=pago;

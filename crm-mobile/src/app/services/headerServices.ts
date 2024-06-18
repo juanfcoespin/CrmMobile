@@ -138,6 +138,7 @@ export class HeaderServices{
       return this.viewBackButtonChange.asObservable();
     }
     setViewBackButtonChange(ver){
+      console.log(ver);
       this.viewBackButtonChange.next(ver);
     }
 }

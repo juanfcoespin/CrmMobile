@@ -12,7 +12,7 @@ export class PagoServices{
   
   private _printRecibo:Subject<any>=new Subject<any>();
   constructor(){}
-  
+  static facturasAPagar: any[];
   printRecibo(pago){
     this._printRecibo.next(pago);
   }

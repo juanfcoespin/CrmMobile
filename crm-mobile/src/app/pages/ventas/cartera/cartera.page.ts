@@ -30,18 +30,24 @@ export class CarteraPage extends BasePage implements OnInit {
   otrosPorcentajesProntoPago: any[]=[];
   facturasAPagar: any[]=[];
   docChecked: boolean=false;
+  totalAPagar:number=0;
 
   constructor(ac:AlertController, private catalogService: CatalogServices,
               public carteraService: CarteraServices, private storageService: StorageServices,
               public clientService: ClientServices, public pagoServices: PagoServices,
-              public notificationService:NotificationServices, private route: Router
+              public notificationService:NotificationServices, private route: Router,
+              private headerService:HeaderServices
             ) {
     super(ac);
- 
+    this.headerService.onPageChanged().subscribe(pageUrl=>{
+      if(pageUrl=='tabs/cartera'){
+        this.encerar();
+      }
+    });
     this.setCarteraCatalog();
     this.setCarteraByClient();
     this.clientService.onSelectedClient().subscribe(client=>{
-      this.facturasAPagar=[]; //encero las facturas a pagar cada que se cambia de usuario
+      this.encerar();
       this.setCarteraByClient();
     });
     carteraService.onCarteraClicked().subscribe(()=>{
@@ -64,8 +70,9 @@ export class CarteraPage extends BasePage implements OnInit {
     this.setPorcentajeProntoPago();
     this.setPago();
   }
-  setTotalAPagar(){
-    PagoMsg.setTotalAPagar(this.pagoServices.pago);
+  encerar(){
+    this.facturasAPagar=[]; //encero las facturas a pagar cada que se cambia de usuario
+    this.totalAPagar=0;
   }
   setPorcentajeProntoPago(){
     /*
@@ -95,12 +102,10 @@ export class CarteraPage extends BasePage implements OnInit {
     if(cachePagos){
       cachePagos.forEach(pago => {
         if(this.clientService.selectedClient.id==pago.CodCliente){
-          this.pagoServices.pago=pago;
+          //this.pagoServices.pago=pago;
         }
       });
     }
-    if(!this.pagoServices.pago)
-      this.pagoServices.pago=new PagoMsg();
   }
   setCarteraCatalog(){
     let carteraObj= this.carteraService.getCarteraCatalog();
@@ -127,6 +132,11 @@ export class CarteraPage extends BasePage implements OnInit {
   docChek(){
     //para que facturaChecked solo se dispare con el checkbox no al dar click en range
     this.docChecked=true;
+  }
+  setTotalAPagar(){
+    console.log(this.facturasAPagar);
+    this.totalAPagar=PagoMsg.getTotalAPagar(this.facturasAPagar);
+    //PagoMsg.setTotalAPagar(this.pagoServices.pago);
   }
   facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex){
     if(!this.docChecked){ //cuando se da click en el rango por alguna rara razón entra a esta función
@@ -161,7 +171,6 @@ export class CarteraPage extends BasePage implements OnInit {
         this.processPayDocument(document,antDocument, null, document.selected);
       }
     }
-    this.setTotalAPagar();
   }
   getAntDocument(ranges, rangeIndex, docIndex){
     let antDocument=null;
@@ -190,6 +199,8 @@ export class CarteraPage extends BasePage implements OnInit {
         this.facturasAPagar=this.facturasAPagar.filter(doc=>doc.numDoc!=document.numDoc);
       }
     }
+    PagoServices.facturasAPagar=this.facturasAPagar;
+    this.setTotalAPagar();
   }
   registrarPago(){
     this.route.navigateByUrl('tabs/pago');

@@ -19,13 +19,17 @@ export class PagoMsg extends CacheItemMsg{
     }
     totalAPagar: number=0;
     static setTotalAPagar(me: PagoMsg){
-        me.totalAPagar=0;
-        me.facturasAPagar.forEach(fact=>{
-            me.totalAPagar+= DocCarteraMsg.getToPayMasProntoPago(fact);
-            me.totalAPagar=NumberUtils.round(me.totalAPagar,2);
+        me.totalAPagar=this.getTotalAPagar(me.facturasAPagar);
+    }
+    static getTotalAPagar(facturasAPagar){
+        var totalAPagar=0;
+        facturasAPagar.forEach(fact=>{
+            totalAPagar+= DocCarteraMsg.getToPayMasProntoPago(fact);
+            totalAPagar=NumberUtils.round(totalAPagar,2);
         });
-        if(me.totalAPagar<0)
-            me.totalAPagar=0;
+        if(totalAPagar<0)
+            totalAPagar=0;
+        return totalAPagar;
     }
     static setTotalPagado(me: PagoMsg){
         me.totalPagado=0;

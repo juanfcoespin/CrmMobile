@@ -50,6 +50,7 @@ export class AppComponent {
     });
     this.headerServices.onViewBackButtonChange().subscribe(ver=>{
       this.viewBackButton=ver
+      console.log(ver);
     });
 
     this.initializeApp();
@@ -80,7 +81,8 @@ export class AppComponent {
         'tabs',
         'splash',
         'first-login',
-        'reacciones'
+        'reacciones',
+        'client'
       ];
 
     const tempUrl = this._currentUrl;

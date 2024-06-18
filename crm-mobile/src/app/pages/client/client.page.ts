@@ -10,6 +10,7 @@ import { CarteraServices } from 'src/app/services/carteraServices';
 import { Browser } from 'protractor';
 import { UserServices } from 'src/app/services/userServices';
 import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx';
+import { HeaderServices } from 'src/app/services/headerServices';
 
 
 
@@ -40,7 +41,7 @@ export class ClientPage extends BasePage implements OnInit {
               public storageService: StorageServices,
               public userService: UserServices,
               public clientService: ClientServices,
-              private locationAcc: LocationAccuracy
+              private locationAcc: LocationAccuracy,
               ) { 
     super(ac);
     var catalogClients=catalogServices.getCatalogByName('clients');
