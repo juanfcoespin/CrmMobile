@@ -3,7 +3,6 @@ import { Injectable } from '@angular/core';
 import { StringUtils } from '../utils/stringUtils';
 import { DocCarteraMsg } from '../msg/carteraMsg';
 import { NotificationServices } from './notificationServices';
-import { PagoMsg } from '../msg/PagoMsg';
 import { CatalogServices } from './catalogServices';
 import { NumberUtils } from '../utils/numberUtils';
 

@@ -3,7 +3,6 @@ import { StorageServices } from './storageService';
 import { Subject, Observable} from 'rxjs';
 import { PagoServices } from './pagoServices';
 import { Router } from '@angular/router';
-import { PagoMsg } from '../msg/PagoMsg';
 import { ClientServices } from './clientServices';
 import { NetworkServices } from './networkServices';
 import { HttpClient } from '@angular/common/http';
@@ -19,7 +18,7 @@ import { PedidoServices } from './pedidoServices';
 export class NotificationServices{
     //list of items
     orders: any[]=[];
-    pagos:  PagoMsg[]=[];
+    pagos:  any[]=[];
     reacciones: any[]=[]; // reacciones adversas a medicamentos notificados por visitadores medicos
     visitas: any[]=[];
     pedidos: any[]=[]; 
@@ -359,7 +358,9 @@ export class NotificationServices{
         );
         
     }
-    updateCartera(pagos: PagoMsg[]){
+    updateCartera(pagos){
+        if(!pagos)
+            return;
         let carteraObj=this.catalogService.getCatalogObjByName('cartera');
         if(carteraObj && carteraObj.data){
             let cartera=carteraObj.data;

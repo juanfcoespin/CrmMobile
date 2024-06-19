@@ -9,7 +9,6 @@ import { CarteraServices } from 'src/app/services/carteraServices';
 import { PagoServices } from 'src/app/services/pagoServices';
 import { Router } from '@angular/router';
 import { NumberUtils } from 'src/app/utils/numberUtils';
-import { PagoMsg } from 'src/app/msg/PagoMsg';
 import { NotificationServices } from 'src/app/services/notificationServices';
 import { StorageServices } from 'src/app/services/storageService';
 import { HeaderServices } from 'src/app/services/headerServices';
