@@ -71,10 +71,12 @@ export class NotificationServices{
             });
     }
     editCacheItem(cacheItemToEdit){
+        console.log(cacheItemToEdit);
         switch(cacheItemToEdit.cacheName){
-            case 'pagos':
-                this.itemEdit.next(cacheItemToEdit.cacheItem);
-                this.route.navigateByUrl('tabs/pago');
+            case 'pagos': //tomar este como referencia para nuevos caches
+                this.route.navigateByUrl('tabs/pago').then(()=>{
+                    this.itemEdit.next(cacheItemToEdit);
+                });
                 break;
             case 'reacciones':
                 this.reaccionServices.reaccion=cacheItemToEdit.cacheItem;

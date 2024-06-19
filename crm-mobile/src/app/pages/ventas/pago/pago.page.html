@@ -5,16 +5,7 @@
     </div>
     <h3 class="totalSaldo2">A pagar: USD {{transform(pago.totalAPagar)}} </h3>
     <ion-item-divider>
-      <table width="100%">
-        <tr>
-          <td>Facturas a Pagar</td>
-          <td align="right">
-            <ion-fab-button (click)="modificarFacturasAPagar()">
-              <ion-icon name="pencil-outline"></ion-icon>
-            </ion-fab-button>
-          </td>
-        </tr>
-      </table>
+      Facturas a Pagar
     </ion-item-divider>
     <ion-item *ngFor="let doc of pago.facturasAPagar">
       <app-pago-item [doc]="doc"></app-pago-item>
@@ -76,7 +67,6 @@
     </ion-item>
     <ion-item>
       <ion-label>Monto Pago:</ion-label>
-      <ion-button  (click)="cancelEditTipoPago();">Llenar</ion-button>
       <ion-input type="number" min="0" [(ngModel)]="currentTipoPago.monto"></ion-input>
     </ion-item>
     <ion-item *ngIf="currentTipoPago.tipoPago=='Transferencia'">

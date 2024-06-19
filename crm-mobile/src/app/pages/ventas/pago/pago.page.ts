@@ -13,6 +13,7 @@ import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { BasePage } from '../../basePage';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { HeaderServices } from 'src/app/services/headerServices';
+import { url } from 'inspector';
 
 @Component({
   selector: 'app-pago',
@@ -24,9 +25,9 @@ export class PagoPage extends BasePage implements OnInit {
   viewButtonCamara: boolean=false;
   bancos: any[]=[];
   isEditingTipoPago: boolean=false;
-  currentTipoPago: TipoPagoMsg=new TipoPagoMsg();
+  currentTipoPago: any={};//TipoPagoMsg=new TipoPagoMsg();
   bancosJB: any[]=[];
-  puedeRegistrarPago:boolean=true;
+  
   constructor(
      public a: AlertController, 
      public actionSheetController: ActionSheetController,
@@ -40,20 +41,37 @@ export class PagoPage extends BasePage implements OnInit {
       this.pago.fotosComprobantes.push(photoData);
     });
     this.headerService.onPageChanged().subscribe(urlPage=>{
-      if(urlPage=='tabs/pago')
-        this.pago={};
-        this.pago.facturasAPagar=PagoServices.facturasAPagar;
-        this.pago.tiposPago=[];
-        console.log(this.pago);
-        this.pago.totalAPagar=PagoMsg.getTotalAPagar(this.pago.facturasAPagar);
+      console.log(urlPage);
+      if(urlPage=='/tabs/pago'){
+        console.log('por init por header')
+        this.inicializarPagina();
+      }
     });
-    this.notificatioService.onItemEdit().subscribe(pago=>{
-      this.pago=pago;
+    this.notificatioService.onItemEdit().subscribe(me=>{
+      console.log(me);
+      if(me && me.cacheName=='pagos'){
+        console.log('pago de cache');
+        this.pago=me.cacheItem;
+        console.log(this.pago);
+      }
+      
     });
     this.setCatalogos()
   }
-  ngOnInit() {
-    this.cancelEditTipoPago();
+  inicializarPagina(){
+    console.log('inicializarPagina');
+    this.pago={};
+    this.pago.facturasAPagar=PagoServices.facturasAPagar;
+    this.pago.totalPagado=0;
+    this.pago.tiposPago=[];
+    this.pago.fotosComprobantes=[];
+    this.pago.totalAPagar=PagoServices.getTotalAPagar(this.pago.facturasAPagar);
+    console.log(this.pago);
+    this.setBancoTxt();
+  }
+  ngOnInit() {}
+  cancelEditTipoPago(){
+    this.isEditingTipoPago=false;
   }
   setCatalogos(){
     //bancos JB
@@ -78,7 +96,6 @@ export class PagoPage extends BasePage implements OnInit {
       if(catalogName=='banks'){
         this.bancos=this.catalogService.getCatalogByName('banks');
       }
-      this.cancelEditTipoPago();
     });
   }
   tomarFoto(){
@@ -143,6 +160,8 @@ export class PagoPage extends BasePage implements OnInit {
   }
   
   tipoPagoValid(){
+    console.log(this.currentTipoPago);
+    console.log(this.pago);
     if(!this.currentTipoPago.tipoPago){
       this.show("Debe registrar el tipo de pago!!");
       return false;
@@ -151,7 +170,10 @@ export class PagoPage extends BasePage implements OnInit {
       this.show("Debe registrar el monto del pago!!");
       return false;
     }
-    if(NumberUtils.round(this.currentTipoPago.monto,2) > NumberUtils.round(this.pago.totalAPagar,2)){
+    if(
+      (NumberUtils.round(this.currentTipoPago.monto,2) > NumberUtils.round(this.pago.totalAPagar,2))
+      || (NumberUtils.round(this.pago.totalPagado+this.currentTipoPago.monto,2) > NumberUtils.round(this.pago.totalAPagar,2))
+    ){
       this.show("El monto del pago no puede ser superior al valor total de las facturas!!",'Advertencia');
       return false;
     }
@@ -233,6 +255,9 @@ export class PagoPage extends BasePage implements OnInit {
     }
   }
   agregarTipoPago(){
+    this.currentTipoPago=new TipoPagoMsg();
+    this.setMontoTipoPago();
+    console.log(this.pago);
     this.isEditingTipoPago=true;
   }
   registrarTipoPago(){
@@ -240,7 +265,6 @@ export class PagoPage extends BasePage implements OnInit {
       //para que al limpiar currentTipoPago no se pierda la referencia del objeto
       //y se guarde una copia del objeto
       let tipoPago=ObjectUtils.getObjectCopy(this.currentTipoPago);
-      console.log(tipoPago);
       if(tipoPago.key){//edicion
         let index=this.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
         this.pago.tiposPago[index]=tipoPago;
@@ -248,16 +272,17 @@ export class PagoPage extends BasePage implements OnInit {
         tipoPago.key=StringUtils.getUnicKey();
         this.pago.tiposPago.push(tipoPago);
       }
-      console.log(this.pago);
-      this.cancelEditTipoPago();
+      PagoMsg.setTotalPagado(this.pago);
+      this.isEditingTipoPago=false;
     }else
       console.log('no valid');
   }
   editTipoPago(tp){
     this.currentTipoPago=ObjectUtils.getObjectCopy(tp);
+    if(this.pago.totalPagado)
+      this.pago.totalPagado-=this.currentTipoPago.monto;
     console.log(this.currentTipoPago);
     this.isEditingTipoPago=true;
-    this.puedeRegistrarPago=true;
   }
   deseaBorrar(tipoPago){
     this.presentActionSheet(tipoPago);
@@ -289,16 +314,9 @@ export class PagoPage extends BasePage implements OnInit {
   deleteTipoPago(tipoPago){
     let id=this.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
     this.pago.tiposPago.splice(id,1);
-    this.cancelEditTipoPago();
-  }
-  cancelEditTipoPago(){
-    this.isEditingTipoPago=false;
-    this.currentTipoPago=new TipoPagoMsg();
-    this.setBancoTxt();
     PagoMsg.setTotalPagado(this.pago);
-    this.setMontoTipoPago();
-    this.puedeRegistrarPago=this.pago.totalPagado<this.pago.totalAPagar;
   }
+  
   setMontoTipoPago(){
     this.currentTipoPago.monto=this.pago.totalAPagar-this.pago.totalPagado;
     if(this.currentTipoPago.monto<1) // por los decimales
@@ -306,27 +324,13 @@ export class PagoPage extends BasePage implements OnInit {
 
     if(this.currentTipoPago.monto>0)
       this.currentTipoPago.monto=parseFloat(this.currentTipoPago.monto.toFixed(2));
-  }
-  modificarFacturasAPagar(){
-    /*
-      La facturas se modifican desde cartera
-
-      - cada documento tiene los campos
-        - inCache
-        - editedFromCache
-        - selected (cuando se selecciona el documento para pago)
-        - habilitado (para selecciona los documentos en orden de vencimiento)
-      - En carta los documentos se muestran si cumplen las siguientes condiciones
-        !inCache or editedFromCache
-      - 
-    */
-    this.route.navigateByUrl('tabs/cartera');
+    console.log(this.currentTipoPago);
   }
   registrarPago(){
     if(!this.valid())
       return;
     if(!this.pago.key){
-      this.pago.setUniqueKey();
+      this.pago.key=StringUtils.getUnicKey();
       this.pago.CodCliente=this.cs.selectedClient.id;
       this.pago.client=this.cs.selectedClient.name;
     }  

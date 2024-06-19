@@ -18,19 +18,6 @@ export class PagoMsg extends CacheItemMsg{
         this.fotosComprobantes=[];
     }
     totalAPagar: number=0;
-    static setTotalAPagar(me: PagoMsg){
-        me.totalAPagar=this.getTotalAPagar(me.facturasAPagar);
-    }
-    static getTotalAPagar(facturasAPagar){
-        var totalAPagar=0;
-        facturasAPagar.forEach(fact=>{
-            totalAPagar+= DocCarteraMsg.getToPayMasProntoPago(fact);
-            totalAPagar=NumberUtils.round(totalAPagar,2);
-        });
-        if(totalAPagar<0)
-            totalAPagar=0;
-        return totalAPagar;
-    }
     static setTotalPagado(me: PagoMsg){
         me.totalPagado=0;
         if(me.tiposPago && me.tiposPago.length>0){

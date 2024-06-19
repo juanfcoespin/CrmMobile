@@ -135,8 +135,7 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   setTotalAPagar(){
     console.log(this.facturasAPagar);
-    this.totalAPagar=PagoMsg.getTotalAPagar(this.facturasAPagar);
-    //PagoMsg.setTotalAPagar(this.pagoServices.pago);
+    this.totalAPagar=PagoServices.getTotalAPagar(this.facturasAPagar);
   }
   facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex){
     if(!this.docChecked){ //cuando se da click en el rango por alguna rara razón entra a esta función
