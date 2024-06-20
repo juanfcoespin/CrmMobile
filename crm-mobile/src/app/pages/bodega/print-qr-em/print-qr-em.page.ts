@@ -51,10 +51,12 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   
   ngOnInit() {
     if(this.data){
-      console.log(this.data);
       if(this.data.Lote){
-        this.stringData=ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo') + this.data.Lote+'&codArticulo=';
+        this.stringData=ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo') + this.data.Lote;
       }
+      if(this.data.CodArticulo)
+        this.stringData+='&codArticulo='+this.data.CodArticulo;
+      console.log(this.stringData);
       let cantBultos=this.data.Bultos;
       if(cantBultos==0){
         cantBultos=1;
