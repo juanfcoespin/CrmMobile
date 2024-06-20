@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ActionSheetController, AlertController } from '@ionic/angular';
 import { DocCarteraMsg } from 'src/app/msg/carteraMsg';
-import { PagoMsg, TipoPagoMsg } from 'src/app/msg/PagoMsg';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { ClientServices } from 'src/app/services/clientServices';
 import { NotificationServices } from 'src/app/services/notificationServices';
@@ -92,7 +91,6 @@ export class PagoPage extends BasePage implements OnInit {
     this.bancos=this.catalogService.getCatalogByName('banks');
     this.bancos.forEach(b=>b.name=b.Nombre);
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
-      this.pago=new PagoMsg();
       if(catalogName=='banks'){
         this.bancos=this.catalogService.getCatalogByName('banks');
       }
@@ -255,7 +253,7 @@ export class PagoPage extends BasePage implements OnInit {
     }
   }
   agregarTipoPago(){
-    this.currentTipoPago=new TipoPagoMsg();
+    this.currentTipoPago={};
     this.setMontoTipoPago();
     console.log(this.pago);
     this.isEditingTipoPago=true;
@@ -272,7 +270,7 @@ export class PagoPage extends BasePage implements OnInit {
         tipoPago.key=StringUtils.getUnicKey();
         this.pago.tiposPago.push(tipoPago);
       }
-      PagoMsg.setTotalPagado(this.pago);
+      PagoServices.setTotalPagado(this.pago);
       this.isEditingTipoPago=false;
     }else
       console.log('no valid');
@@ -314,7 +312,7 @@ export class PagoPage extends BasePage implements OnInit {
   deleteTipoPago(tipoPago){
     let id=this.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
     this.pago.tiposPago.splice(id,1);
-    PagoMsg.setTotalPagado(this.pago);
+    PagoServices.setTotalPagado(this.pago);
   }
   
   setMontoTipoPago(){

@@ -1,7 +1,6 @@
 import { Observable, Subject } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { StringUtils } from '../utils/stringUtils';
-import { PagoMsg } from '../msg/PagoMsg';
 import { HttpClient } from '@angular/common/http';
 import { NetworkServices } from './networkServices';
 import { NotificationServices } from './notificationServices';
@@ -32,6 +31,13 @@ export class PagoServices{
     if(totalAPagar<0)
         totalAPagar=0;
     return totalAPagar;
+  }
+  static setTotalPagado(me){
+    me.totalPagado=0;
+    if(me.tiposPago && me.tiposPago.length>0){
+        me.tiposPago.forEach(tp=>me.totalPagado+=tp.monto);
+        me.totalPagado=NumberUtils.round(me.totalPagado,2);
+    }
 }
 }
 
