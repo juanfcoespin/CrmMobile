@@ -1,5 +1,9 @@
-<div>Bultos: {{this.data.Bultos}}</div>
-<div>Bultos generados: {{this.imgBultos.length}}</div>
+<div style="padding-left: 15px;">
+  <span *ngIf="data.EsPT"><b>Bodega Destino:</b> {{this.data.BodegaDestino}}</span><br *ngIf="data.EsPT">
+  <span><b>Bultos:</b> {{this.data.Bultos}}</span><br>
+  <span><b>Bultos</b> generados: {{this.imgBultos.length}}</span>
+</div>
+
 <div *ngIf="this.base64Img && this.data.Bultos > records">Etiquetas por página: {{records}}</div>
 <table align="center" *ngIf="this.base64Img && this.data.Bultos > records && this.imgBultos.length==this.data.Bultos">
   <tr>
@@ -35,15 +39,34 @@
     <td id="image-section{{idComponent}}" class="contornoData" [height]="altoEtiqueta">
       <table cellpadding="0" cellspacing="0" >
         <tr>
+          <td colspan="2" align="center"><b>{{data.EsPT?data.CodPoePT:data.CodPoe}}</b></td>
+        </tr>
+        <tr>
           <td colspan="2" align="center"><b>{{data.Articulo}}</b></td>
         </tr>
-        <tr>
-          <td><b>Fabricante</b></td>
-          <td><b>Lote Fabricante</b></td>
+        <tr *ngIf="data.EsPT">
+          <td colspan="2"><b>Titular del Producto</b></td>
         </tr>
-        <tr>
-          <td>{{data.Fabricante}}</td>
-          <td>{{data.LoteFabricante}}</td>
+        <tr  *ngIf="data.EsPT">
+          <td colspan="2">{{data.Cliente}}</td>
+        </tr>
+        <tr *ngIf="data.EsPT">
+          <td colspan="2"><b>Cond. Almac.</b></td>
+        </tr>
+        <tr  *ngIf="data.EsPT">
+          <td colspan="2">{{data.CondicionAlmacenamientoPT}}</td>
+        </tr>
+        <tr *ngIf="!data.EsPT">
+          <td colspan="2"><b>Fabricante</b></td>
+        </tr>
+        <tr  *ngIf="!data.EsPT">
+          <td colspan="2">{{data.Fabricante}}</td>
+        </tr>
+        <tr *ngIf="!data.EsPT">
+          <td colspan="2"><b>Lote Fabricante</b></td>
+        </tr>
+        <tr *ngIf="!data.EsPT">
+          <td colspan="2">{{data.LoteFabricante}}</td>
         </tr>
         <tr>
           <td>
@@ -61,11 +84,13 @@
         </tr>
         <tr>
           <td><b>Cant.</b>: {{data.Cantidad+' '+data.UnidadMedida}}</td>
-          <td style="padding-left: 5px;"><b>FFab</b>: {{data.FechaFabricacion}}</td>
+          <td><b>FFab</b>: {{data.FechaFabricacion}}</td>
         </tr>
         <tr>
           <td><b>FVen</b>: {{data.FechaVencimiento}}</td>
-          <td style="padding-left: 5px;"><b>FRetest</b>: {{data.FechaRetest}}</td>
+          <td *ngIf="!data.EsPT"><b>FRetest</b>: {{data.FechaRetest}}</td>
+          <td *ngIf="data.EsPT"><b>Emp. Por</b>: {{data.ResponsableEmpaque}}</td>
+          
         </tr>
       </table>
     </td>
