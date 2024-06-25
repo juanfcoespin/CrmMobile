@@ -32,11 +32,7 @@ export class ProgressKpiComponent implements OnInit {
   }
   setAvance(){
     if(this.meta >0){
-      if(parseFloat(this.valor.toString()) > parseFloat(this.meta.toString())){
-        this.avance=100;
-      }else{
-        this.avance=(100*this.valor)/this.meta;
-      }
+      this.avance=(100*this.valor)/this.meta;
       if(this.avance>0)
         this.avanceStr=this.avance.toFixed(2)
       else
@@ -45,6 +41,8 @@ export class ProgressKpiComponent implements OnInit {
         this.valorStr=Math.round(this.valor).toString()
       else
         this.valorStr="0";
+      console.log(this.avance);
+      console.log(this.avanceStr);
       this.setColor();
     }
   }
