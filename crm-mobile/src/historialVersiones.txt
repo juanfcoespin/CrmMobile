@@ -1,3 +1,7 @@
+3.4.5.33 (27 Jun 2024)
+ bodega:
+ - corrección bug movimiento de artículos por incorporacion de codArticulo en el Qr para gestión de PT
+
 3.4.5.32 (24 Jun 2024)
  vmf:
  - corregir bug para que en el dashboard aparezca mas del 100%

@@ -54,9 +54,28 @@ export class BodegaServices{
     let url = ConfigUtils.getUrlFromEndPointName('entradaMercanciaCompra');
     return this.http.post<any>(url,documento)
   }
-  getUbicacionesYDetArticuloPorLote(lote){
+  getUbicacionesYDetArticuloPorLote(loteYcodArticulo){
+    //V2403330&codArticulo=80000343
+    console.log(loteYcodArticulo);
+    
+    var lote = loteYcodArticulo;
+    var codArticulo=null;
+    var matrix = loteYcodArticulo.split('&');
+    console.log(matrix);
+    console.log(matrix.length); 
+    if(matrix && matrix.length==2){// adicional al lote se pasa como parámetro el código del artículo
+      lote=matrix[0];
+      console.log(lote);
+      codArticulo=matrix[1];
+      codArticulo=codArticulo.replace('codArticulo=','');
+      console.log(codArticulo);
+    }
+    
     let url = ConfigUtils.getUrlFromEndPointName('bodega');
     url+='/getUbicacionesYDetArticuloPorLote/'+lote;
+    if(codArticulo)
+      url+='/'+codArticulo;
+    console.log(url);
     return this.http.get<any>(url);
   }
   transferirEntreUbicaciones(me){

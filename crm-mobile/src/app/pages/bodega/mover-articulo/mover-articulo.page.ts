@@ -40,12 +40,12 @@ export class MoverArticuloPage extends BasePage implements OnInit {
 
   ngOnInit() {}
  
-  loteArticuloChange(lote){
-    this.getUbicacionesYDetArticuloPorLote(lote);
+  loteArticuloChange(loteYcodArticulo){
+    this.getUbicacionesYDetArticuloPorLote(loteYcodArticulo);
   }
-  getUbicacionesYDetArticuloPorLote(lote){
+  getUbicacionesYDetArticuloPorLote(loteYcodArticulo){
     this.cargando=true;
-    this.bodegaService.getUbicacionesYDetArticuloPorLote(lote).subscribe(me=>{
+    this.bodegaService.getUbicacionesYDetArticuloPorLote(loteYcodArticulo).subscribe(me=>{
       if(me.Error){
         this.show(me.Error);
       }else{
