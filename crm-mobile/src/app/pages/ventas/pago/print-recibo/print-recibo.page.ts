@@ -15,10 +15,10 @@ export class PrintReciboPage implements OnInit {
   fechaImpresion: string;
   base64Img:string;
   vendedor:string;
+  numRecibo: string;
   printerOption: PrintOptions={};
   pago: any={};
   constructor(public pagoService: PagoServices, private printer: Printer, private userService: UserServices) { 
-    console.log(this.userService.currentUser);
     if(this.userService.currentUser && this.userService.currentUser.Nombre)
       this.vendedor= this.userService.currentUser.Nombre;
   }
@@ -34,6 +34,20 @@ export class PrintReciboPage implements OnInit {
     this.base64Img=null;
     console.log(this.pago);
     this.fechaImpresion=StringUtils.getCurrentDate();
+    this.setNumRecibo();
+  }
+  setNumRecibo(){
+    //2024-06-14 11:48:06 a.m
+    this.numRecibo=this.fechaImpresion;
+    this.numRecibo=this.numRecibo.replace('-','');
+    this.numRecibo=this.numRecibo.replace('-','');
+    this.numRecibo=this.numRecibo.replace(' ','');
+    this.numRecibo=this.numRecibo.replace(':','');
+    if(this.numRecibo.length>=5){
+      this.numRecibo=this.numRecibo.substring(2,this.numRecibo.length-9);
+    }
+    if(this.userService.currentUser && this.userService.currentUser.IdVendor)
+      this.numRecibo='RCJB'+this.userService.currentUser.IdVendor+this.numRecibo;
   }
   generateImageData(){
     if(this.base64Img){

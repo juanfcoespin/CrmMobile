@@ -1,3 +1,7 @@
+3.4.6.01 (28 Jun 2024)
+ bodega:
+ - quitar cantidad del la etiqueta de PT
+ 
 3.4.5.33 (27 Jun 2024)
  bodega:
  - corrección bug movimiento de artículos por incorporacion de codArticulo en el Qr para gestión de PT

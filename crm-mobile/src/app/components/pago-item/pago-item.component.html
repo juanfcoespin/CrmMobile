@@ -1,6 +1,6 @@
 <div style="padding-left: 20px;">
   <span class="docEnfasis">Num: {{doc.numDoc}}</span><br>
-  <span class="doc">Fecha: {{doc.date}} Venc: {{doc.dueDate}}</span><br>
+  <span class="doc"><b>Fecha:</b> {{doc.date}} Venc: {{doc.dueDate}}</span><br>
   <span class="docEnfasis">Total Factura: USD {{transform(doc.total.toFixed(2))}}</span>
   <span *ngIf="doc.pagos">
     <div *ngFor="let pago of doc.pagos" class="docEnfasis3">
@@ -12,6 +12,7 @@
       Valor Retencion: {{ret.Valor}} USD ({{ret.PorcentajeRet}}%)
     </div>
   </span>
-  <span class="docEnfasis4" *ngIf="doc.porcentajePP>0">Desc. Pronto Pago: {{doc.porcentajePP}} %<br></span>
-  <span class="saldo">Saldo: USD {{transform(doc.toPayMasProntoPago.toFixed(2))}}</span>
+  <span class="docEnfasis4" *ngIf="doc.porcentajePP>0">Desc. Pronto Pago: {{doc.porcentajePP}} %</span><br>
+  <span class="saldo">Saldo: USD {{transform(doc.toPayMasProntoPago.toFixed(2))}}</span><br>
+  <span class="doc"><b>Comentario:</b> {{doc.comentarios}}</span>
 </div>

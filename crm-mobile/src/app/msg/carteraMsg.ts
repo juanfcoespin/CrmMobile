@@ -11,6 +11,7 @@ export class DocCarteraMsg{
     tipoDocumento:string;
     editedFromCache:boolean;
     isOnCache: boolean;
+    comentarios:string;
     pagado: number=0;
     retenciones: any[]=[];
     pagos: any={};

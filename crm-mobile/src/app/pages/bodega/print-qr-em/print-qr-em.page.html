@@ -39,7 +39,14 @@
     <td id="image-section{{idComponent}}" class="contornoData" [height]="altoEtiqueta">
       <table cellpadding="0" cellspacing="0" >
         <tr>
-          <td colspan="2" align="center"><b>{{data.EsPT?data.CodPoePT:data.CodPoe}}</b></td>
+          <td colspan="2" align="center">
+            <table>
+              <tr>
+                <td style="padding-right: 10px;"><img src="../../../../assets/img/logo.svg" width="30px"></td>
+                <td><b>{{data.EsPT?data.CodPoePT:data.CodPoe}}</b></td>
+              </tr>
+            </table>
+          </td>
         </tr>
         <tr>
           <td colspan="2" align="center"><b>{{data.Articulo}}</b></td>
@@ -51,10 +58,7 @@
           <td colspan="2">{{data.Cliente}}</td>
         </tr>
         <tr *ngIf="data.EsPT">
-          <td colspan="2"><b>Cond. Almac.</b></td>
-        </tr>
-        <tr  *ngIf="data.EsPT">
-          <td colspan="2">{{data.CondicionAlmacenamientoPT}}</td>
+          <td colspan="2"><b>Cond. Almac.: </b>{{data.CondicionAlmacenamientoPT}}</td>
         </tr>
         <tr *ngIf="!data.EsPT">
           <td colspan="2"><b>Fabricante</b></td>
@@ -83,7 +87,7 @@
           </td>
         </tr>
         <tr>
-          <td><b>Cant.</b>: {{data.Cantidad+' '+data.UnidadMedida}}</td>
+          <td *ngIf="!data.EsPT"><b>Cant.</b>: {{data.Cantidad+' '+data.UnidadMedida}}</td>
           <td><b>FFab</b>: {{data.FechaFabricacion}}</td>
         </tr>
         <tr>
