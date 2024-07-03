@@ -19,7 +19,8 @@
                 <th *ngIf="l.EsPT">Titular</th>
                 <th>Lote</th>
                 <th *ngIf="!l.EsPT">F. Ingreso</th>
-                <th align="center">Cant.</th>
+                <th align="center" *ngIf="!l.EsPT">Cant.</th>
+                <th align="center" *ngIf="l.EsPT">Cant. Por Caja</th>
               </thead>
               <tbody>
                 <tr>
@@ -27,7 +28,8 @@
                   <td *ngIf="l.EsPT">{{l.Cliente}}</td>
                   <td width="100">{{l.Lote}}</td>
                   <td width="60" *ngIf="!l.EsPT">{{l.FechaIngreso}}</td>
-                  <td>{{l.Cantidad}}</td>
+                  <td *ngIf="!l.EsPT">{{l.Cantidad}}</td>
+                  <td *ngIf="l.EsPT">{{l.CantidadPT}}</td>
                 </tr>
               </tbody>
             </table>

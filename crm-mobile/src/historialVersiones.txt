@@ -1,3 +1,5 @@
+3.4.6.03 (03 Jul 2024)
+ - incluir la cant por caja en etiqueta de PT
 3.4.6.01 (28 Jun 2024)
  bodega:
  - quitar cantidad del la etiqueta de PT

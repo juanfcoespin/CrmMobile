@@ -88,6 +88,7 @@
         </tr>
         <tr>
           <td *ngIf="!data.EsPT"><b>Cant.</b>: {{data.Cantidad+' '+data.UnidadMedida}}</td>
+          <td *ngIf="data.EsPT"><b>Cant. Por Caja</b>: {{data.CantidadPT+' '+data.UnidadMedida}}</td>
           <td><b>FFab</b>: {{data.FechaFabricacion}}</td>
         </tr>
         <tr>
