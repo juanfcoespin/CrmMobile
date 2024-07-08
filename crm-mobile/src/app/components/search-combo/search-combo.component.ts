@@ -100,7 +100,6 @@ export class SearchComboComponent implements OnInit {
   
   search(e){
     this.token = e.detail.value;
-    console.log(this.token);
     if(!this.data)
       return;
     if(this.token && this.token!='')

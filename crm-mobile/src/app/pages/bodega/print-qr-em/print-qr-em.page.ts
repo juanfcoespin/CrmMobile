@@ -27,6 +27,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   
   pageStart = 0;
   records=200;
+  saldoEnCaja=0;
   
   constructor(ac: AlertController, private printer: Printer) {
     super(ac);
@@ -58,6 +59,17 @@ export class PrintQrEMPage extends BasePage implements OnInit {
         this.stringData+='&codArticulo='+this.data.CodArticulo;
       console.log(this.stringData);
       let cantBultos=this.data.Bultos;
+      if(this.data.EsPT && this.data.CantidadPT){
+        let cantBultosCalculada=this.data.Cantidad/this.data.CantidadPT; //la cantidad existente para la cantidad que biene en cada caja
+        const valorEnteroCantBultosCalculada = parseInt(cantBultosCalculada.toString());
+        let factorSaldoEnCaja=cantBultosCalculada - valorEnteroCantBultosCalculada;
+        if(factorSaldoEnCaja>0)
+          this.saldoEnCaja=Math.round(this.data.CantidadPT*factorSaldoEnCaja); //el saldo en cantidad de artículos del último bulto
+        
+        cantBultos = Math.round(cantBultosCalculada);
+      }
+      
+      
       if(cantBultos==0){
         cantBultos=1;
         this.data.Bultos=1;
@@ -83,15 +95,18 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   }
   async generateImgBultos(){
     try{
-      console.log(this.bultos);
-      console.log(this.data);
-      console.log(this.imgBultos);
       if(this.imgBultos.length==0){
         this.cargandoVistaPrevia=true;
         const cantBultos=this.data.Bultos;
         var node=document.getElementById(this.idComponent+'Tmp');
         for(let i=1;i<=cantBultos;i++){
-          var strHtml="<b>Bulto</b>: "+i+" de "+cantBultos;
+          var cantidad=0;
+          if(!this.data.EsPT) //para materia prima
+            cantidad=this.data.Cantidad;
+          else{
+            cantidad= (i == cantBultos)?this.saldoEnCaja:this.data.CantidadPT;
+          }
+          var strHtml="<b>Cant.: </b>"+cantidad+" "+this.data.UnidadMedida+", <b>Bulto</b>: "+i+" de "+cantBultos;
           node.innerHTML = strHtml;
           var base64Img = await htmlToImage.toPng(node);
           this.imgBultos.push(base64Img);
