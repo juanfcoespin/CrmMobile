@@ -13,6 +13,7 @@ import { BasePage } from '../../basePage';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { url } from 'inspector';
+import { UserServices } from 'src/app/services/userServices';
 
 @Component({
   selector: 'app-pago',
@@ -33,6 +34,7 @@ export class PagoPage extends BasePage implements OnInit {
      public pagoServices: PagoServices,
      private alertController: AlertController,
      private headerService: HeaderServices,
+     private userService: UserServices,
      public notificatioService: NotificationServices, public catalogService: CatalogServices,
      public photoService: PhotoService, private route: Router, private cs: ClientServices) {
     super(a);
@@ -334,8 +336,24 @@ export class PagoPage extends BasePage implements OnInit {
     }  
     this.pago.tiposPagoToSave = this.getTiposPagoToSave();
     console.log(this.pago);
+    this.setNumRecibo();
     this.notificatioService.saveItemOnCache(this.pago, 'pagos');
     this.confirmarImprimir();
+  }
+  setNumRecibo(){
+    this.pago.fechaImpresion=StringUtils.getCurrentDate();
+    //2024-06-14 11:48:06 a.m
+    var numRecibo=this.pago.fechaImpresion;
+    numRecibo=numRecibo.replace('-','');
+    numRecibo=numRecibo.replace('-','');
+    numRecibo=numRecibo.replace(' ','');
+    numRecibo=numRecibo.replace(':','');
+    if(numRecibo.length>=5){
+      numRecibo=numRecibo.substring(2,numRecibo.length-9);
+    }
+    if(this.userService.currentUser && this.userService.currentUser.IdVendor)
+      numRecibo='RCJB'+this.userService.currentUser.IdVendor+numRecibo;
+    this.pago.numRecibo= numRecibo;
   }
   async confirmarImprimir() {
     const alert = await this.alertController.create({
