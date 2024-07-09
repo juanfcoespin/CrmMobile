@@ -67,6 +67,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
           this.saldoEnCaja=Math.round(this.data.CantidadPT*factorSaldoEnCaja); //el saldo en cantidad de artículos del último bulto
         
         cantBultos = Math.round(cantBultosCalculada);
+        this.data.Bultos=cantBultos;
       }
       
       
@@ -98,6 +99,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
       if(this.imgBultos.length==0){
         this.cargandoVistaPrevia=true;
         const cantBultos=this.data.Bultos;
+        console.log(cantBultos);
         var node=document.getElementById(this.idComponent+'Tmp');
         for(let i=1;i<=cantBultos;i++){
           var cantidad=0;
@@ -107,6 +109,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
             cantidad= (i == cantBultos)?this.saldoEnCaja:this.data.CantidadPT;
           }
           var strHtml="<b>Cant.: </b>"+cantidad+" "+this.data.UnidadMedida+", <b>Bulto</b>: "+i+" de "+cantBultos;
+          console.log(strHtml);
           node.innerHTML = strHtml;
           var base64Img = await htmlToImage.toPng(node);
           this.imgBultos.push(base64Img);
