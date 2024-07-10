@@ -70,6 +70,7 @@ export class LoginPage extends BasePage implements OnInit {
   //valida si es la primera vez que se ingresa al sistema
   checkPin(iniciadoDesdeConstructor){
     let call=this.storageService.onValueArrived().subscribe(cachePin=>{
+      console.log(cachePin);
       call.unsubscribe();
       if(!cachePin)
         this.goToFirstLoginPage();
