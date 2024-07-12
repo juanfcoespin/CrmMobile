@@ -10,7 +10,6 @@ import { StringUtils } from 'src/app/utils/stringUtils';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { UserServices } from 'src/app/services/userServices';
 import { Router } from '@angular/router';
-import { SearchClientPageRoutingModule } from 'src/app/components/search-client/search-client-routing.module';
 
 @Component({
   selector: 'app-reacciones',

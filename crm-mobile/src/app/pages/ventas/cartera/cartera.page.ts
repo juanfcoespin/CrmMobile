@@ -39,16 +39,12 @@ export class CarteraPage extends BasePage implements OnInit {
             ) {
     super(ac);
     this.headerService.onPageChanged().subscribe(pageUrl=>{
-      if(pageUrl=='tabs/cartera'){
+      if(pageUrl=='/tabs/cartera'){
         this.encerar();
+        this.setCarteraByClient();
       }
     });
     this.setCarteraCatalog();
-    this.setCarteraByClient();
-    this.clientService.onSelectedClient().subscribe(client=>{
-      this.encerar();
-      this.setCarteraByClient();
-    });
     carteraService.onCarteraClicked().subscribe(()=>{
       this.setPago();
     });
@@ -114,13 +110,12 @@ export class CarteraPage extends BasePage implements OnInit {
   setCarteraByClient(){
     console.log('Entro a cartera de cliente!!');
     this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
-    this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
     this.mapCartera();
-    //console.log(this.cartera);
   }
   mapCartera(){
     //ordena cartera por tipo de documento y rango
     this.cartera=this.carteraService.mapCartera(this.cartera);
+    this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
   }
   showDocs(range){
     range.showDocs=!range.showDocs

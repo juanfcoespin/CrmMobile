@@ -1,5 +1,10 @@
 <ion-content>
-  <app-search-client (onClick)="onClientSelected($event)"></app-search-client>
+  <app-search-combo [data]="this.clients"
+    (selectedItemChange)="onClientSelected($event)"
+    label="Cliente"></app-search-combo>
+  <div style="height: 30px;"></div>
+  <app-client-info *ngIf="this.clientService.selectedClient" [client]="this.clientService.selectedClient" [showDetailInfo]="showClientInfo"></app-client-info>
+  <!--app-search-client (onClick)="onClientSelected($event)"></app-search-client-->
   <div class="menuMobile">
     <ion-slides *ngIf="showMenu" pager="true"  [options]="slideOpts">
       <ion-slide>

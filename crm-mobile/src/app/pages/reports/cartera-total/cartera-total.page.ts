@@ -83,7 +83,8 @@ export class CarteraTotalPage implements OnInit {
         let item:any={};
         item.clientName=client.name;
         item.clientRuc=client.id;
-        item.amount=this.carteraService.getTotalSaldoVencido(carteraByClient);
+
+        item.amount=this.carteraService.getTotalSaldoVencido(this.carteraService.mapCartera(carteraByClient));
         if(item.amount>0)
           this.carteraByAmount.push(item);
       });

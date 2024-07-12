@@ -32,7 +32,6 @@ import { LoginServices } from './services/loginServices';
 import { ClientInfoModule } from './components/client-info/client-info.module';
 import { LoadingModule } from './components/loading/loading.module';
 import { PagoItemModule } from './components/pago-item/pago-item.module';
-import { SearchClientPageModule } from './components/search-client/search-client.module';
 import { ConfigVendorPageModule } from './pages/configPages/config-vendor/config-vendor.module';
 import { SyncCatalogsPageModule } from './pages/configPages/sync-catalogs/sync-catalogs.module';
 import { BodegaServices } from './services/bodegaServices';
@@ -80,7 +79,6 @@ import { FicheroComponent } from './pages/vmf/componentes/fichero/fichero.compon
     ClientInfoModule,
     LoadingModule,
     PagoItemModule,
-    SearchClientPageModule,
     ConfigVendorPageModule,
     SyncCatalogsPageModule,
     FormsModule,

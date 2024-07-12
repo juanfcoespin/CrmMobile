@@ -7,7 +7,7 @@ import { ClientPage } from './client.page';
 import { MenuItemComponent } from 'src/app/components/menu-item/menu-item.component';
 import { ClientInfoModule } from 'src/app/components/client-info/client-info.module';
 import { LoadingModule } from 'src/app/components/loading/loading.module';
-import { SearchClientPageModule } from 'src/app/components/search-client/search-client.module';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 
 @NgModule({
   imports: [
@@ -17,8 +17,7 @@ import { SearchClientPageModule } from 'src/app/components/search-client/search-
     ClientPageRoutingModule,
     ClientInfoModule,
     LoadingModule,
-    SearchClientPageModule
   ],
-  declarations: [ClientPage, MenuItemComponent]
+  declarations: [ClientPage, MenuItemComponent, SearchComboComponent]
 })
 export class ClientPageModule {}

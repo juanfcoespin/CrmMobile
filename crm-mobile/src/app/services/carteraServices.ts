@@ -28,11 +28,15 @@ export class CarteraServices {
   getTotalSaldoVencido(cartera){
     let totalSaldoVencido=0;
     if(cartera){
-      //las notas de credito llegan con signo negativo
-      cartera.forEach(doc=>{
-        //La cartera solo aplica a factura
-        if(doc.TipoDocumento=='Factura' || doc.TipoDocumento=='Cheque Protestado')
-          totalSaldoVencido+=doc.SaldoVencido;
+      cartera.forEach(tipoDocumento=>{
+        if(tipoDocumento.docType=='Factura' || tipoDocumento.docType=='Cheque Protestado')
+        if(tipoDocumento.ranges){
+          tipoDocumento.ranges.forEach(r=>{
+            if(r.docs){
+              r.docs.forEach(doc=> totalSaldoVencido+=doc.toPay);
+            }
+          });
+        }
       });
     }
     return totalSaldoVencido;
@@ -101,8 +105,13 @@ export class CarteraServices {
         }
       });
     });
-    //se habilita el primer registro de cada tipo documento
-    ms.forEach(tipoDocumento=>{
+    ms.forEach(tipoDoc=>{
+      //se quitan todos los rangos que no tengan documentos
+      tipoDoc.ranges=tipoDoc.ranges.filter(r=> r.docs && r.docs.length>0);
+    });
+    
+     //se habilita el primer registro de cada tipo documento
+     ms.forEach(tipoDocumento=>{
       if( (tipoDocumento.docType=='Factura' || tipoDocumento.docType=='Cheque Protestado') && tipoDocumento.ranges){
         let firstDoc=tipoDocumento.ranges[0].docs[0];
         if(firstDoc && !firstDoc.isOnCache)

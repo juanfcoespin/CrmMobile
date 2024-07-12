@@ -5,7 +5,6 @@ import { IonicModule } from '@ionic/angular';
 import { OrderReportPageRoutingModule } from './order-report-routing.module';
 import { OrderReportPage } from './order-report.page';
 import { ClientInfoModule } from 'src/app/components/client-info/client-info.module';
-import { SearchClientPageModule } from 'src/app/components/search-client/search-client.module';
 
 
 @NgModule({
@@ -15,7 +14,6 @@ import { SearchClientPageModule } from 'src/app/components/search-client/search-
     IonicModule,
     OrderReportPageRoutingModule,
     ClientInfoModule,
-    SearchClientPageModule
   ],
   declarations: [OrderReportPage]
 })

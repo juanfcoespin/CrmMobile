@@ -23,7 +23,6 @@ export class ClientPage extends BasePage implements OnInit {
   lat: any;
   lon: any;
   clients: any[]=[];
-  clientsResp: any[]=[];
   showMenu: boolean;
   viewVisit: boolean=false;
   urlPlanPuntos:string ;
@@ -31,12 +30,12 @@ export class ClientPage extends BasePage implements OnInit {
     initialSlide: 0,
     speed: 400
   };
-  showClientInfo: boolean=true;
+  showClientInfo: boolean;
   constructor(public ac: AlertController, 
               public cs: ClientServices,
               private orderService: OrderServices,
               private carteraService: CarteraServices,
-              catalogServices: CatalogServices, 
+              private catalogServices: CatalogServices, 
               private route: Router,
               public storageService: StorageServices,
               public userService: UserServices,
@@ -44,22 +43,37 @@ export class ClientPage extends BasePage implements OnInit {
               private locationAcc: LocationAccuracy,
               ) { 
     super(ac);
-    var catalogClients=catalogServices.getCatalogByName('clients');
-    this.clients=catalogClients;
-    this.clientsResp=catalogClients;
+    this.loadClients();
     
     this.setUrlPlanPuntos();
     
     catalogServices.onCacheCatalogUpdated().subscribe(catalogName=>{
       if(catalogName=='clients'){
-        var catalogClients=catalogServices.getCatalogByName('clients');
-        this.clients=catalogClients;
-        this.clientsResp=catalogClients;
+        this.loadClients();
       }
     });
   }
 
   ngOnInit() {}
+  loadClients(){
+    this.clients=this.catalogServices.getCatalogByName('clients');
+    // se incluye la metadata en el nombre
+    this.clients.forEach(c=>{
+      if(c.comercialName)
+        c.name+=' ('+c.comercialName+')'
+      if(c.directions){
+        c.name += ' ['
+        var i=0;
+        c.directions.forEach(d=>{
+          if(i>0)
+            c.name+=', ';
+          c.name += d.city
+          i++;
+        });
+        c.name += ']'
+      }
+    });
+  }
   setUrlPlanPuntos(){
     this.clientService.onSelectedClient().subscribe(c=>{
       //se asigna la url para el plan puntos
@@ -71,7 +85,8 @@ export class ClientPage extends BasePage implements OnInit {
   }
   
   onClientSelected(client){
-    console.log(client);
+    this.clientService.selectedClient=client;
+    this.showClientInfo=true;
     this.clearClientValues();
     this.showMenu=false;
     this.viewVisit=true;
