@@ -75,7 +75,7 @@ export class CarteraPage extends BasePage implements OnInit {
      los otros en el combo para escogerse como otro valor
     */
     const maxAllowedPercentage=10;
-    const porcentajesComunes=[0,5,10];
+    const porcentajesComunes=[5,10];
     for(let i=0; i<=maxAllowedPercentage; i++){
       this.porcentajesProntoPago.push({
         label: i + '%',

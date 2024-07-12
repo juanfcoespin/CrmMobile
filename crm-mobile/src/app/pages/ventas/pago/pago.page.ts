@@ -377,8 +377,8 @@ export class PagoPage extends BasePage implements OnInit {
 
   getTiposPagoToSave(){
     let ms=[];
-    let cheques=this.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='N');
-    let chequesPosfechados=this.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='S');
+    let cheques=this.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='No');
+    let chequesPosfechados=this.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='Si');
     //registro de pagos en efectivo y transferencias
     this.pago.tiposPago.forEach(tp=>{
       if(tp.tipoPago!='Cheque'){
@@ -401,6 +401,7 @@ export class PagoPage extends BasePage implements OnInit {
         cheques: this.getCheques(chequesPosfechados)
       });
     }
+    console.log(ms);    
     return ms;
   }
   getCheques(me){
