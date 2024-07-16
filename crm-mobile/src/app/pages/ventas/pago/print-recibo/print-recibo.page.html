@@ -46,7 +46,7 @@
               <tr *ngFor="let fact of pago.facturasAPagar">
                 <td width="140px">{{fact.numDoc}}</td>
                 <td width="80px">{{fact.date}}</td>
-                <td>{{fact.toPay}}</td>
+                <td *ngIf="fact.toPay">USD {{fact.toPay.toFixed(2)}}</td>
               </tr>
             </tbody>
           </table>

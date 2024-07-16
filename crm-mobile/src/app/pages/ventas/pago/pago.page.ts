@@ -287,6 +287,30 @@ export class PagoPage extends BasePage implements OnInit {
   deseaBorrar(tipoPago){
     this.presentActionSheet(tipoPago);
   }
+  async deseaBorrarFoto(i){
+    if(i<0)
+      return;
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Esta Seguro de borrar?',
+      cssClass: 'my-custom-class',
+      buttons: [{
+        text: 'Borrar',
+        role: 'destructive',
+        icon: 'trash',
+        handler: () => {
+          
+          console.log('delete foto');
+          this.pago.fotosComprobantes.splice(i,1);
+        }
+      }, {
+        text: 'Cancelar',
+        icon: 'close',
+        role: 'cancel',
+        handler: () => {}
+      }]
+    });
+    await actionSheet.present();
+  }
   async presentActionSheet(tipoPago) {
     if(!tipoPago)
       return;
@@ -377,8 +401,8 @@ export class PagoPage extends BasePage implements OnInit {
 
   getTiposPagoToSave(){
     let ms=[];
-    let cheques=this.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='No');
-    let chequesPosfechados=this.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='Si');
+    let cheques=this.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='N');
+    let chequesPosfechados=this.pago.tiposPago.filter(tp=>tp.tipoPago=='Cheque' && tp.Posfechado=='S');
     //registro de pagos en efectivo y transferencias
     this.pago.tiposPago.forEach(tp=>{
       if(tp.tipoPago!='Cheque'){

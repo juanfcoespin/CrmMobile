@@ -102,6 +102,11 @@ export class CarteraPage extends BasePage implements OnInit {
       });
     }
   }
+  habilitar(doc){
+    console.log(doc);
+    doc.habilitado=true;
+    doc.requiereComentarioHabilitacion=true;
+  }
   setCarteraCatalog(){
     let carteraObj= this.carteraService.getCarteraCatalog();
     this.carteraTotal=carteraObj.data;
