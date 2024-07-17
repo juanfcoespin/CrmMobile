@@ -104,8 +104,15 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   habilitar(doc){
     console.log(doc);
+    if(!doc.comentarioCobroPorExcepcion){
+      if(doc.verComentarioCobroPorExcepcion){
+        this.show("Debe registrar un comentario de cobro por excepción para habilitar la factura!!");
+        return;
+      }
+      doc.verComentarioCobroPorExcepcion=true;
+      return;
+    }
     doc.habilitado=true;
-    doc.requiereComentarioHabilitacion=true;
   }
   setCarteraCatalog(){
     let carteraObj= this.carteraService.getCarteraCatalog();
