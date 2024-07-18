@@ -31,73 +31,79 @@
 <div *ngIf="cargandoVistaPrevia">
   <ion-spinner name="crescent" ></ion-spinner> Cargando Vista Previa...
 </div>
-<table *ngIf="!this.base64Img" cellpadding="0" cellspacing="0" >
-  <tr>
-    <td>
-      <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" [width]="altoEtiqueta" errorCorrectionLevel="M"></qrcode>
-    </td>
-    <td id="image-section{{idComponent}}" class="contornoData" [height]="altoEtiqueta">
-      <table cellpadding="0" cellspacing="0" >
-        <tr>
-          <td colspan="2" align="center">
-            <table cellpadding="0" cellspacing="0">
-              <tr>
-                <td style="padding-right: 10px; padding-top: 10px;"><img src="../../../../assets/img/logo.svg" width="25px"></td>
-                <td style="font-size: 8px;"><b>{{data.EsPT?data.CodPoePT:data.CodPoe}}</b></td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-        <tr>
-          <td colspan="2" align="center" style="font-size: 8px;"><b>{{data.Articulo}}</b></td>
-        </tr>
-        <tr *ngIf="data.EsPT">
-          <td colspan="2"><b>Titular del Producto</b></td>
-        </tr>
-        <tr  *ngIf="data.EsPT">
-          <td colspan="2">{{data.Cliente}}</td>
-        </tr>
-        <tr *ngIf="data.EsPT">
-          <td colspan="2"><b>Cond. Almac.: </b>{{data.CondicionAlmacenamientoPT}}</td>
-        </tr>
-        <tr *ngIf="!data.EsPT">
-          <td colspan="2"><b>Fabricante</b></td>
-        </tr>
-        <tr  *ngIf="!data.EsPT">
-          <td colspan="2">{{data.Fabricante}}</td>
-        </tr>
-        <tr *ngIf="!data.EsPT">
-          <td colspan="2"><b>Lote Fabricante</b></td>
-        </tr>
-        <tr *ngIf="!data.EsPT">
-          <td colspan="2">{{data.LoteFabricante}}</td>
-        </tr>
-        <tr>
-          <td>
-            <table>
-              <tr><td><b>CodArticulo</b>:</td></tr>
-              <tr><td>{{data.CodArticulo}}</td></tr>
-            </table>
-          </td>
-          <td>
-            <table>
-              <tr><td><b>Lote</b>:</td></tr>
-              <tr><td>{{data.Lote}}</td></tr>
-            </table>
-          </td>
-        </tr>
-        <tr>
-          <td><b>FFab</b>: {{data.FechaFabricacion}}</td>
-          <td><b>FVen</b>: {{data.FechaVencimiento}}</td>
-        </tr>
-        <tr>
-          <td *ngIf="!data.EsPT"><b>FRetest</b>: {{data.FechaRetest}}</td>
-          <td *ngIf="data.EsPT"><b>Emp. Por</b>: {{data.ResponsableEmpaque}}</td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>
+<div *ngIf="!this.base64Img">
+  <div id="image-section{{idComponent}}">
+    <table  cellpadding="0" cellspacing="0" >
+      <tr>
+        <td>
+          <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" errorCorrectionLevel="M"></qrcode>
+        </td>
+        <td class="contornoData">
+          <table cellpadding="0" cellspacing="0" >
+            <tr>
+              <td colspan="2" align="center">
+                <table cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="padding-right: 10px; padding-top: 10px;"><img src="../../../../assets/img/logo.svg" width="25px"></td>
+                    <td style="font-size: 8px;"><b>{{data.EsPT?data.CodPoePT:data.CodPoe}}</b></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2" align="center" style="font-size: 8px;"><b>{{data.Articulo}}</b></td>
+            </tr>
+            <tr *ngIf="data.EsPT">
+              <td colspan="2"><b>Titular del Producto</b></td>
+            </tr>
+            <tr  *ngIf="data.EsPT">
+              <td colspan="2">{{data.Cliente}}</td>
+            </tr>
+            <tr *ngIf="data.EsPT">
+              <td colspan="2"><b>Cond. Almac.: </b>{{data.CondicionAlmacenamientoPT}}</td>
+            </tr>
+            <tr *ngIf="!data.EsPT">
+              <td colspan="2"><b>Fabricante</b></td>
+            </tr>
+            <tr  *ngIf="!data.EsPT">
+              <td colspan="2">{{data.Fabricante}}</td>
+            </tr>
+            <tr *ngIf="!data.EsPT">
+              <td colspan="2"><b>Lote Fabricante</b></td>
+            </tr>
+            <tr *ngIf="!data.EsPT">
+              <td colspan="2">{{data.LoteFabricante}}</td>
+            </tr>
+            <tr>
+              <td>
+                <table>
+                  <tr><td><b>CodArticulo</b>:</td></tr>
+                  <tr><td>{{data.CodArticulo}}</td></tr>
+                </table>
+              </td>
+              <td>
+                <table>
+                  <tr><td><b>Lote</b>:</td></tr>
+                  <tr><td>{{data.Lote}}</td></tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td><b>FFab</b>: {{data.FechaFabricacion}}</td>
+              <td><b>FVen</b>: {{data.FechaVencimiento}}</td>
+            </tr>
+            <tr>
+              <td *ngIf="!data.EsPT"><b>FRetest</b>: {{data.FechaRetest}}</td>
+              <td *ngIf="data.EsPT"><b>Emp. Por</b>: {{data.ResponsableEmpaque}}</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+
 <br>
 <!-- Se utiliza para generar la imagen de los bultos -->
 <table>
@@ -108,25 +114,16 @@
 <div id="{{idComponent}}" *ngIf="this.base64Img">
   <ion-item-sliding #slidingItem *ngFor="let b of this.bultos | slice:pageStart:pageStart+records">
     <ion-item>
-      <div style="padding-top: 30px; padding-left: 10px">
-        <table cellpadding="0" cellspacing="0">
+      <div [ngStyle]="{'padding-top': paddingTop, 'padding-left': paddingLeft}">
+        <table>
           <tr>
             <td>
-              <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" [width]="altoEtiqueta" errorCorrectionLevel="M"></qrcode><br>
+              <img [src]="this.base64Img" [height]="altoEtiqueta" [width]="anchoEtiqueta">
             </td>
-            <td>
-              <table>
-                <tr>
-                  <td>
-                    <img [src]="this.base64Img" [height]="altoEtiqueta">
-                  </td>
-                </tr>
-                <tr>
-                  <td align="right">
-                    <img [src]="this.imgBultos[b-1]" height="10">
-                  </td>
-                </tr>
-              </table>
+          </tr>
+          <tr>
+            <td align="right">
+              <img [src]="this.imgBultos[b-1]" height="10">
             </td>
           </tr>
         </table>

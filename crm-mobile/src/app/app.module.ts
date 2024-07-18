@@ -57,6 +57,7 @@ import { RepresentanteServices } from './services/representanteServices';
 import { PedidoServices } from './services/pedidoServices';
 import { ProgressKpiComponent } from './components/progress-kpi/progress-kpi.component';
 import { FicheroComponent } from './pages/vmf/componentes/fichero/fichero.component';
+import { ConfigServices } from './services/configServices';
 
 @NgModule({
   declarations: [
@@ -122,6 +123,7 @@ import { FicheroComponent } from './pages/vmf/componentes/fichero/fichero.compon
     VisitaServices,
     RepresentanteServices,
     PedidoServices,
+    ConfigServices,
   ],
   bootstrap: [AppComponent]
 })

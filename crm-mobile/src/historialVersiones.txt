@@ -1,3 +1,6 @@
+Versión: 3.4.6.10 (18 Jul 2024)
+ Bodega:
+  - Centrar etiqueta por configuración en el dispositivo
 3.4.6.09 (17 Jul 2024)
  ventas:
   - correccion bug pagos posfechados

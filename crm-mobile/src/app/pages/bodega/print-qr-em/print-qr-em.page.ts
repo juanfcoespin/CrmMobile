@@ -5,6 +5,9 @@ import { ConfigUtils } from 'src/app/utils/configUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 import { BasePage } from '../../basePage';
 import * as htmlToImage from 'html-to-image';
+import { HeaderServices } from 'src/app/services/headerServices';
+import { ConfigServices } from 'src/app/services/configServices';
+import { BodegaServices } from 'src/app/services/bodegaServices';
 
 @Component({
   selector: 'app-print-qr-em',
@@ -23,17 +26,23 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   cargandoVistaPrevia: boolean=false;
   textoBtn:string='Imprimir QR(s)';
   altoEtiqueta:number;
+  anchoEtiqueta:number;
+  paddingTop:number;
+  paddingLeft:number;
   //numEtiquetasPorPagina:number=200;
   
   pageStart = 0;
   records=200;
   saldoEnCaja=0;
   
-  constructor(ac: AlertController, private printer: Printer) {
+  constructor(ac: AlertController, private printer: Printer, private configService:ConfigServices) {
     super(ac);
     this.idComponent=StringUtils.getUnicKey();
+    this.configService.onBodegaConfigSetted().subscribe(localConfig=>{
+      this.cuadrarEtiqueta(localConfig);
+    })
+    this.cuadrarEtiqueta(ConfigServices.localConfig);
     this.setPrinterOption();   
-    this.altoEtiqueta=ConfigUtils.altoEtiqueta;
   }
   next() {
     this.pageStart += this.records; 
@@ -42,7 +51,16 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   prev() {
     this.pageStart -= this.records;
   }
-
+  cuadrarEtiqueta(localConfig){
+    console.log('cuadrando etiqueta');
+    console.log(localConfig);
+    if(localConfig && localConfig.bodega){
+      this.anchoEtiqueta=localConfig.bodega.ancho;
+      this.altoEtiqueta=localConfig.bodega.alto;
+      this.paddingTop=localConfig.bodega.top;
+      this.paddingLeft=localConfig.bodega.left;
+    }
+  }
   setPrinterOption(){
     this.printerOption.monochrome=true;
     this.printerOption.orientation='landscape'; //horizontal
@@ -84,6 +102,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   generateImageDataQr(){
     this.cargandoVistaPrevia=true;
     var node=document.getElementById('image-section'+this.idComponent);
+    console.log(node);
     if(!this.base64Img){
       htmlToImage.toPng(node).then(dataUrl=> {
         this.base64Img=dataUrl;
@@ -109,7 +128,6 @@ export class PrintQrEMPage extends BasePage implements OnInit {
             cantidad= (i == cantBultos)?this.saldoEnCaja:this.data.CantidadPT;
           }
           var strHtml="<b>Cant.: </b>"+cantidad+" "+this.data.UnidadMedida+", <b>Bulto</b>: "+i+" de "+cantBultos;
-          console.log(strHtml);
           node.innerHTML = strHtml;
           var base64Img = await htmlToImage.toPng(node);
           this.imgBultos.push(base64Img);

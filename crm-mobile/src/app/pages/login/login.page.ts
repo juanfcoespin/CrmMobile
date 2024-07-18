@@ -12,6 +12,8 @@ import { Subscriber, Subscription } from 'rxjs';
 import { config, rawListeners } from 'process';
 import { ConfigUtils } from 'src/app/utils/configUtils';
 import { LoginServices } from 'src/app/services/loginServices';
+import { BodegaServices } from 'src/app/services/bodegaServices';
+import { ConfigServices } from 'src/app/services/configServices';
 
 @Component({
   selector: 'app-login',
@@ -34,10 +36,11 @@ export class LoginPage extends BasePage implements OnInit {
   constructor(ac:AlertController, private storageService: StorageServices,
               private route: Router, public userService: UserServices,
               private catalogService: CatalogServices,
-              private router: Router,
+              private router: Router, private configService:ConfigServices
               ) { 
     super(ac);
-    this.login(true);// para que cargue el pin del cache
+    this.setLocalConfigs();
+    
     this.userService.onChangeUser().subscribe(user=>{
       // se dispara cuando se cambia el usuario
       this.userName=user.Nombre;
@@ -68,6 +71,19 @@ export class LoginPage extends BasePage implements OnInit {
     this.storageService.prepareGetObject('user');//traigo al usuario logeado porque se necesita para establecer niveles de acceso        
   }
   //valida si es la primera vez que se ingresa al sistema
+  setLocalConfigs(){
+    let call=this.storageService.onValueArrived().subscribe(localConfig=>{
+      call.unsubscribe();
+      console.log(localConfig);
+      if(localConfig && localConfig.bodega){
+        ConfigServices.localConfig.bodega=localConfig.bodega;
+      }else{
+        this.configService.setBodegaConf(localConfig, 300, 120, 10, 10); //valores por defecto
+      }
+      this.login(true);// para que cargue el pin del cache
+    });
+    this.storageService.prepareGetObject('localConfig');//when pin is setted its means vendor too  
+  }
   checkPin(iniciadoDesdeConstructor){
     let call=this.storageService.onValueArrived().subscribe(cachePin=>{
       console.log(cachePin);
@@ -111,6 +127,7 @@ export class LoginPage extends BasePage implements OnInit {
   // se valida con el pin guardado en caché
   async login(iniciadoDesdeConstructor){
     this.setCatalogServiceSubscriptions(); 
+    
     this.checkPin(iniciadoDesdeConstructor);
     this.userService.onModuloAutorizado().subscribe(modulo=>{
       UserServices.moduloAutorizado = modulo;

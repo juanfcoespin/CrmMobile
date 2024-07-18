@@ -1,5 +1,29 @@
 <ion-content>
     <ion-item-group>
+        <div *ngIf="esPerfilBodega">
+            <ion-item-divider >
+                <ion-label>Configuraciones Bodega</ion-label>
+            </ion-item-divider>
+            <ion-item>
+                <ion-label position="floating">Ancho Etiqueta:</ion-label>
+                <ion-input [(ngModel)]="configBodega.ancho"></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label position="floating">Alto Etiqueta:</ion-label>
+                <ion-input [(ngModel)]="configBodega.alto"></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label position="floating">Espaciado Superior:</ion-label>
+                <ion-input [(ngModel)]="configBodega.top"></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label position="floating">Espaciado Izquierdo:</ion-label>
+                <ion-input [(ngModel)]="configBodega.left"></ion-input>
+            </ion-item>
+            <div style="text-align: center;">
+                <ion-button fill="outline" (click)="guardarConfigBodega()">Guardar Configuración</ion-button>
+            </div>
+        </div>
         <ion-item-divider>
             <ion-label>Sincronizar Catalogos</ion-label>
         </ion-item-divider>
@@ -16,7 +40,7 @@
         <table align="center">
             <tr>
                 <td class="title" style="padding-top: 15px;" align="center">
-                    <h6>Versión: 3.4.6.09 (17 Jul 2024)</h6>
+                    <h6>Versión: 3.4.6.10 (18 Jul 2024)</h6>
                 </td>
             </tr>
             <tr>
