@@ -1,4 +1,7 @@
-Versión: 3.4.6.10 (18 Jul 2024)
+3.4.6.11 (23 Jul 2024)
+ Bodega:
+  - corregir cantidad de bultos en PT
+3.4.6.10 (18 Jul 2024)
  Bodega:
   - Centrar etiqueta por configuración en el dispositivo
 3.4.6.09 (17 Jul 2024)

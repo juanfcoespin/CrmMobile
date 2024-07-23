@@ -80,15 +80,14 @@ export class PrintQrEMPage extends BasePage implements OnInit {
       if(this.data.EsPT && this.data.CantidadPT){
         let cantBultosCalculada=this.data.Cantidad/this.data.CantidadPT; //la cantidad existente para la cantidad que biene en cada caja
         const valorEnteroCantBultosCalculada = parseInt(cantBultosCalculada.toString());
+        
         let factorSaldoEnCaja=cantBultosCalculada - valorEnteroCantBultosCalculada;
         if(factorSaldoEnCaja>0)
           this.saldoEnCaja=Math.round(this.data.CantidadPT*factorSaldoEnCaja); //el saldo en cantidad de artículos del último bulto
-        
-        cantBultos = Math.round(cantBultosCalculada);
+        if(cantBultosCalculada>valorEnteroCantBultosCalculada)
+          cantBultos=valorEnteroCantBultosCalculada+1;
         this.data.Bultos=cantBultos;
       }
-      
-      
       if(cantBultos==0){
         cantBultos=1;
         this.data.Bultos=1;
