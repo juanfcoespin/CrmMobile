@@ -1,3 +1,6 @@
+3.4.6.12 (31 Jul 2024):
+ ventas:
+  - que aparezca el reporte de pedidos sincronizados
 3.4.6.11 (23 Jul 2024)
  Bodega:
   - corregir cantidad de bultos en PT
