@@ -1,5 +1,8 @@
 <ion-content>
-  <app-search-client (onClick)="onClientSelected($event)"></app-search-client>
+  <!--app-search-client (onClick)="onClientSelected($event)"></app-search-client-->
+  <app-search-combo [data]="this.clients"
+    (selectedItemChange)="onClientSelected($event)"
+    label="Cliente"></app-search-combo>
   <ion-list>
       <ion-item-group>
         <ion-item-divider>

@@ -16,6 +16,7 @@ export class OrderReportPage implements OnInit {
   clientOrders: any[]=[];
   orders: any[]=[];
   selectedClient:any;
+  clients: any[]=[];
   constructor(private clientService: ClientServices, 
               private orderService: OrderServices,
               public catalogServices: CatalogServices,
@@ -25,7 +26,7 @@ export class OrderReportPage implements OnInit {
         this.viewOrders();
       }
     });
-    
+    this.clients=this.catalogServices.getCatalogByName('clients');
   }
   ngOnInit() {
     this.viewOrders();
@@ -39,6 +40,7 @@ export class OrderReportPage implements OnInit {
     this.orderService.showSelectedOrderOnOrderPage(slidingItem,order,'orderToView', eCacheOrderType.View);
   }
   onClientSelected(client){
+    console.log(client);
     this.selectedClient=client;
     this.loadOrdersByClient(client);
   }

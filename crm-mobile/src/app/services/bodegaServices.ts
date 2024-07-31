@@ -46,6 +46,7 @@ export class BodegaServices{
   getLotesConStockByCodArticulo(codArticulo){
     let url = ConfigUtils.getUrlFromEndPointName('bodega');
     url+='/getLotesConStockByCodArticulo/'+codArticulo;
+    console.log(url);
     return this.http.get<any>(url);
   }
   guardarEntradaMercanciaPorCompra(documento){
