@@ -76,6 +76,7 @@
         <ion-select-option value="Cheque">Cheque</ion-select-option>
       </ion-select>
     </ion-item>
+    <app-date *ngIf="currentTipoPago.tipoPago=='Transferencia'" label="Fecha Transferencia" [(dateValue)]="currentTipoPago.fechaTransferencia"></app-date>
     <ion-item>
       <ion-label>Monto Pago:</ion-label>
       <ion-input type="number" min="0" [(ngModel)]="currentTipoPago.monto"></ion-input>
@@ -90,6 +91,7 @@
       <ion-label>Num Transferencia:</ion-label>
       <ion-input type="number" min="0" [(ngModel)]="currentTipoPago.NumTransferencia"></ion-input>
     </ion-item>
+    
     <app-search-combo *ngIf="currentTipoPago.tipoPago=='Cheque'" [data]="bancos"
         (selectedItemChange)="onBancoSelected($event)"
           label="Banco Cheque"></app-search-combo>

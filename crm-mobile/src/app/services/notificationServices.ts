@@ -358,7 +358,7 @@ export class NotificationServices{
         );
         
     }
-    updateCartera(pagos){
+    updateCartera(pagos, quitarDelCache=true){
         if(!pagos)
             return;
         let carteraObj=this.catalogService.getCatalogObjByName('cartera');
@@ -390,7 +390,8 @@ export class NotificationServices{
                 
             });
             //actualizo el catalog de cartera
-            this.catalogService.setLocalCatalog('cartera', cartera);
+            if(quitarDelCache)
+                this.catalogService.setLocalCatalog('cartera', cartera);
         }
     }
     removeSyncronizedItemFromCache(sycronizedItems, cacheName){

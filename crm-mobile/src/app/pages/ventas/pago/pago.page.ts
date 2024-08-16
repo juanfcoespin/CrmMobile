@@ -195,6 +195,10 @@ export class PagoPage extends BasePage implements OnInit {
     }
     switch(this.currentTipoPago.tipoPago){
       case 'Transferencia':
+        if(!this.currentTipoPago.fechaTransferencia){
+          this.show("Debe registrar la fecha de la transferencia!!");
+          return false;
+        }
         if(!this.currentTipoPago.CodigoCuentaJB){
           this.show("Debe registrar la cuenta de la transferencia!!");
           return false;
@@ -265,6 +269,7 @@ export class PagoPage extends BasePage implements OnInit {
       //para que al limpiar currentTipoPago no se pierda la referencia del objeto
       //y se guarde una copia del objeto
       let tipoPago=ObjectUtils.getObjectCopy(this.currentTipoPago);
+      console.log(tipoPago);
       if(tipoPago.key){//edicion
         let index=this.pago.tiposPago.findIndex(tp=>tp.key==tipoPago.key);
         this.pago.tiposPago[index]=tipoPago;
@@ -357,8 +362,11 @@ export class PagoPage extends BasePage implements OnInit {
       this.pago.key=StringUtils.getUnicKey();
       this.pago.CodCliente=this.cs.selectedClient.id;
       this.pago.client=this.cs.selectedClient.name;
+      console.log(this.cs.selectedClient);
+      this.pago.rucClient=this.cs.selectedClient.ruc;
     }  
     this.pago.tiposPagoToSave = this.getTiposPagoToSave();
+    this.pago.Vendedor=this.userService.currentUser.Nombre;
     console.log(this.pago);
     this.setNumRecibo();
     this.notificatioService.saveItemOnCache(this.pago, 'pagos');
@@ -444,6 +452,7 @@ export class PagoPage extends BasePage implements OnInit {
   }
   imprimirRecibo(){
     this.route.navigateByUrl('tabs/printPago').then(()=>{
+      console.log(this.pago);
       this.pagoServices.printRecibo(this.pago);
     });
     

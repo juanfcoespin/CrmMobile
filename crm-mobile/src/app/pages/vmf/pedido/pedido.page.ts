@@ -274,6 +274,7 @@ export class PedidoPage extends BasePage implements OnInit {
     this.currentFactura={};
   }
   valid(){
+    
     if(!this.current.idRepresentante){
       this.show("No se ha registrado en representante responsable de este pedido, sincronice el catálogo (Información del Visitador) y vuelva a intentar")
       return false;
@@ -288,6 +289,10 @@ export class PedidoPage extends BasePage implements OnInit {
     }
     if(!this.current.fechaPedido){
       this.show("Debe registrar la fecha del pedido!!")
+      return false;
+    }
+    if(!this.current.lineas || this.current.lineas.lenght==0){
+      this.show("Debe registrar los productos del pedido!!")
       return false;
     }
     return true;

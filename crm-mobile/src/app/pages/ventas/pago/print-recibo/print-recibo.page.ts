@@ -4,6 +4,7 @@ import { StringUtils } from 'src/app/utils/stringUtils';
 import * as htmlToImage from 'html-to-image';
 import { Printer, PrintOptions } from '@awesome-cordova-plugins/printer/ngx';
 import { UserServices } from 'src/app/services/userServices';
+import { HeaderServices } from 'src/app/services/headerServices';
 
 @Component({
   selector: 'app-print-recibo',
@@ -17,7 +18,9 @@ export class PrintReciboPage implements OnInit {
   numRecibo: string;
   printerOption: PrintOptions={};
   pago: any={};
-  constructor(public pagoService: PagoServices, private printer: Printer, private userService: UserServices) { 
+  constructor(public pagoService: PagoServices,
+     private printer: Printer,
+     private userService: UserServices) { 
     if(this.userService.currentUser && this.userService.currentUser.Nombre)
       this.vendedor= this.userService.currentUser.Nombre;
   }
@@ -36,18 +39,11 @@ export class PrintReciboPage implements OnInit {
   }
  
   generateImageData(){
-    if(this.base64Img){
-      this.print();
-      return;
-    }
     this.cargandoVistaPrevia=true;
     console.log('cargandoVistaPrevia',this.cargandoVistaPrevia);
     var node=document.getElementById('printHtmlArea');
-    console.log(node);
     htmlToImage.toPng(node).then(dataUrl=> {
-      //console.log(dataUrl)
       this.base64Img=dataUrl;
-      node.style.display='none';
       this.delay(500).then(()=>{ //por tiempos de procesamiento la ultima etiqueta no se carga sin esto
         this.print();
         this.cargandoVistaPrevia=false;
@@ -57,11 +53,11 @@ export class PrintReciboPage implements OnInit {
       console.error('error en la generacion de la imagen base64', error);
     });
   }
-  print(){
+  async print(){
     console.log('print');
     const printArea=document.getElementById("printImgArea").innerHTML;
-    //console.log(printArea);
-    this.printer.print(printArea,this.printerOption);
+    await this.printer.print(printArea,this.printerOption);
+    this.base64Img=null;
   }
 
   delay(ms: number) {

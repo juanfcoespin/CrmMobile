@@ -4,6 +4,7 @@ import { ActionSheetController, AlertController } from '@ionic/angular';
 import { CacheItemEdited } from 'src/app/msg/NotificationMsg';
 import { BasePage } from 'src/app/pages/basePage';
 import { NotificationServices } from 'src/app/services/notificationServices';
+import { PagoServices } from 'src/app/services/pagoServices';
 import { StorageServices } from 'src/app/services/storageService';
 import { StringUtils } from 'src/app/utils/stringUtils';
 
@@ -23,7 +24,7 @@ export class CacheItemsComponent extends BasePage implements OnInit {
   cacheName: string;
   deleteItemPressed:boolean=false;
   constructor(public ac: AlertController, 
-
+    public pagoServices: PagoServices,
     public actionSheetController: ActionSheetController,
     private storageService: StorageServices,
     private notificationService: NotificationServices,
@@ -41,6 +42,14 @@ export class CacheItemsComponent extends BasePage implements OnInit {
 
   ngOnInit() {}
   
+  imprimir(slidingItem, item){
+    slidingItem.close();
+    console.log(item);   
+    this.route.navigateByUrl('tabs/printPago').then(()=>{
+      console.log(item);
+      this.pagoServices.printRecibo(item);
+    }); 
+  }
   editItem(slidingItem, item){
     slidingItem.close();
     if(!this.cacheName)

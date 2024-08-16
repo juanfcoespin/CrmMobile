@@ -5,7 +5,7 @@
   <div *ngIf="cargandoVistaPrevia">
     <ion-spinner name="crescent"></ion-spinner> Cargando Vista Previa...
   </div>
-  <div id="printHtmlArea" style="width: 210px;">
+  <div id="printHtmlArea" style="width: 210px;" *ngIf="!this.base64Img">
     <table class="recibo" width="100%" align="center">
       <tr>
         <td align="center" style="padding-top: 15px;">
@@ -21,7 +21,7 @@
             <b>Fecha Impresión:</b> {{this.pago.fechaImpresion}}
           </p>
           <p>
-            <b>Cliente:</b> {{pago.client}}
+            <b>Cliente:</b> {{pago.client}} ({{pago.rucClient}})
           </p>
           <p>
             <b>Vendedor:</b> {{vendedor}}
@@ -61,6 +61,7 @@
             <p><b>Tipo:</b> {{tp.tipoPago}}</p>
             <p class="tp"><b>Monto:</b> {{tp.monto}} USD</p>
             <p class="tp" *ngIf="tp.bancoTxt"><b>Banco:</b> {{tp.bancoTxt}}</p>
+            <p class="tp" *ngIf="tp.fechaTransferencia"><b>Fecha Transf.:</b> {{tp.fechaTransferencia.substring(0,10)}}</p>
             <p class="tp" *ngIf="tp.NumTransferencia"><b>Num Transf:</b> {{tp.NumTransferencia}}</p>
             <p class="tp" *ngIf="tp.NumCheque"><b>Num Cheque:</b>{{tp.NumCheque}}</p>
             <p class="tp" *ngIf="tp.Posfechado"><b>Post Fechado:</b>{{tp.Posfechado}}</p>
@@ -74,6 +75,12 @@
       <tr>
         <td style="padding-bottom: 10px;">{{pago.comment}}</td>
       </tr>
+      <tr>
+        <td style="text-align: justify;">
+          <i><b>Nota:</b> Los pagos detallados en este correo están sujetos a revisión del departamento de cobranzas de James Brown Pharma</i>
+        </td>
+      </tr>
+      
     </table>
   </div>
   <div id="printImgArea">

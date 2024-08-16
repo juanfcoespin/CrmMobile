@@ -121,13 +121,20 @@ export class CarteraPage extends BasePage implements OnInit {
   }
   setCarteraByClient(){
     console.log('Entro a cartera de cliente!!');
-    this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
+    
     this.mapCartera();
   }
   mapCartera(){
+    this.quitarPagosPorSincronizar();
     //ordena cartera por tipo de documento y rango
+    this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
     this.cartera=this.carteraService.mapCartera(this.cartera);
+    console.log(this.cartera);
     this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
+  }
+  quitarPagosPorSincronizar(){
+    this.notificationService.updateCartera(this.notificationService.pagos, false);
+    console.log(this.notificationService.pagos);
   }
   showDocs(range){
     range.showDocs=!range.showDocs
@@ -140,7 +147,6 @@ export class CarteraPage extends BasePage implements OnInit {
     this.docChecked=true;
   }
   setTotalAPagar(){
-    console.log(this.facturasAPagar);
     this.totalAPagar=PagoServices.getTotalAPagar(this.facturasAPagar);
   }
   facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex){
