@@ -137,7 +137,11 @@ const routes: Routes = [
   {
     path: 'ficheros',
     loadChildren: () => import('./pages/vmf/ficheros/ficheros.module').then( m => m.FicherosPageModule)
+  },  {
+    path: 'rpt-pagos-efectivo',
+    loadChildren: () => import('./pages/ventas/reportes/rpt-pagos-efectivo/rpt-pagos-efectivo.module').then( m => m.RptPagosEfectivoPageModule)
   }
+
 ];
 @NgModule({
   imports: [

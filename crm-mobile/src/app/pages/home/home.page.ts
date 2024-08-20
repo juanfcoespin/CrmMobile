@@ -126,6 +126,7 @@ export class HomePage extends BasePage implements OnInit {
       {name: 'Pedidos', description: 'Solicitud de pedidos', src:'../../../assets/img/vmf/pedidos.svg', visible: verVisitadores},
       {name: 'Ficheros', description: 'Información de médicos y farmacias', src:'../../../assets/img/vmf/fichero.svg', visible: verVisitadores},
       {name: 'Reporteria', description: 'Kpis y reporteria VMF', src:'../../../assets/img/vmf/reporteria.svg', visible: verVisitadores},
+      {name: 'Reportes VET', description: 'Reporteria Veterinaria', icon: 'podium', visible: verVentas},
     ]
     this.menuToShow=this.menu.filter(p=>p.visible);
     const menuRows = parseInt((this.menuToShow.length/2).toFixed(0));
@@ -191,10 +192,15 @@ export class HomePage extends BasePage implements OnInit {
       case 'Reporteria':
         path='tabs/vmfReportes';
         break;
-      case 'Ficheros':
+      case 'Reportes VET':
+        await this.showMenuReportesVet();
+        break;
+        
+        case 'Ficheros':
         path='tabs/ficheros';
         break;
           
+
         
     }
     if(path!='')
@@ -214,6 +220,22 @@ export class HomePage extends BasePage implements OnInit {
         this.route.navigateByUrl('tabs/registroFactura');
       }
     }];
+    
+    let actionSheet = await this.actionSheetController.create({
+      header: 'Menu  Visita',
+      cssClass: 'my-custom-class',
+      buttons: menus,
+    });
+    await actionSheet.present();
+  }
+  async showMenuReportesVet(){
+    let menus=[{
+      text: 'Reporte pagos en efectivo del último mes',
+      handler: () => {
+        this.route.navigateByUrl('tabs/rptPagosEfectivo');
+      }
+    },
+    ];
     
     let actionSheet = await this.actionSheetController.create({
       header: 'Menu  Visita',

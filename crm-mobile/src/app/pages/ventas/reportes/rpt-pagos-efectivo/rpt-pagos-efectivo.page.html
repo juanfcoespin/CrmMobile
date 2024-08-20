@@ -1,0 +1,14 @@
+<ion-content>
+  
+  <ion-item *ngFor="let pago of pagosEfectivo">
+    <ion-label>
+      <p><b>Fecha:</b>&nbsp;&nbsp;{{pago.Fecha}}</p>
+      <p><b>Cliente:</b>&nbsp;&nbsp;{{pago.Cliente}}</p>
+      <p><b>NumFactura:</b>&nbsp;&nbsp;{{pago.NumFactura}}</p>
+      <p><b>Efectivo:</b>&nbsp;&nbsp;{{pago.Efectivo}}&nbsp;USD</p>
+      <p ><b>Estado Pago:</b>&nbsp;&nbsp;
+        <span [ngStyle]="{'color': pago.EstadoPago=='Procesado' ? 'green' : 'red'}">{{pago.EstadoPago}}</span>
+      </p>
+    </ion-label>
+  </ion-item>
+</ion-content>

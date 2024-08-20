@@ -23,6 +23,10 @@ const conf=[
                 "url": "http://"+url+"/api/vendor/getCarteraByCodVendedor"
             },
             {
+                "endPointName": "vendedor",
+                "url": "http://"+url+"/api/vendor/"
+            },
+            {
                 "endPointName": "clients",
                 "url": "http://"+url+"/api/socioNegocio/getBycodVendedor"
             },

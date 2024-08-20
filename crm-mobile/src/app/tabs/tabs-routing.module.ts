@@ -161,7 +161,12 @@ const routes: Routes = [
         import('../pages/vmf/ficheros/ficheros-routing.module')
         .then(m => m.FicherosPageRoutingModule)
       },
-      
+      {
+        path: 'rptPagosEfectivo',
+        loadChildren: () => 
+        import('../pages/ventas/reportes/rpt-pagos-efectivo/rpt-pagos-efectivo-routing.module')
+        .then(m => m.RptPagosEfectivoPageRoutingModule)
+      },
       {
         path: '',
         redirectTo: '/tabs/home',
