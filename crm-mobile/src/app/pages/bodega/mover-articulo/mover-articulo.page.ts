@@ -11,6 +11,7 @@ import { StringUtils } from 'src/app/utils/stringUtils';
 import { threadId } from 'worker_threads';
 import { BasePage } from '../../basePage';
 import { renderHiddenInput } from '@ionic/core/dist/types/utils/helpers';
+import { ar } from 'date-fns/locale';
 
 @Component({
   selector: 'app-mover-articulo',
@@ -199,13 +200,35 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     this.ubicacionesYDetArticulo={};
     this.desde={};
   }
-  transferir(){
+  async transferir(){
     if(!this.valid()){
       return;
     }
     this.ms.Responsable=this.userService.currentUser.Nombre;
+    var me = await this.getContenidoUbicacionDestino();
+    console.log(me);
+    if(me){
+      this.preguntarTransferir(me.cantidad, me.articulo, me.ubicacion)
+    }   
+  }
+  async getContenidoUbicacionDestino(){
+    if(!this.ms.movimientos || this.ms.movimientos.length==0)
+      return null;
+    for(let mov of this.ms.movimientos){
+      var me = await this.bodegaService.getContenidoUbicacion(mov.UbicacionHasta);
+      if(me && me.Items && me.Items.length>0){
+        var item = me.Items[0];
+        return {
+          articulo: item.Articulo,
+          cantidad: item.Cantidad +' '+ item.UnidadMedida,
+          ubicacion: mov.UbicacionHasta
+        };
+      }
+    }
+    return null;
+  }
+  confirmarTransferencia(){
     this.transfiriendo=true;
-    console.log(this.ms);
     this.bodegaService.transferirEntreUbicaciones(this.ms).subscribe(me=>{
       this.transfiriendo=false;
       if(me){ 
@@ -230,5 +253,27 @@ export class MoverArticuloPage extends BasePage implements OnInit {
         this.show("Error relacionado con la red o el servicio de TS");
       }
     });
+  }
+  async preguntarTransferir(cantidad, articulo, ubicacion) {
+    if(!articulo || !ubicacion)
+      return;
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Ya existe '+ cantidad+' de '+ articulo+' en la ubicación '+ubicacion+'. Está seguro de transferir a este destino?',
+      cssClass: 'my-custom-class',
+      buttons: [{
+        text: 'Transferir',
+        role: 'destructive',
+        icon: 'trash',
+        handler: () => {
+          this.confirmarTransferencia();
+        }
+      }, {
+        text: 'Cancel',
+        icon: 'close',
+        role: 'cancel',
+        handler: () => {}
+      }]
+    });
+    await actionSheet.present();
   }
 }

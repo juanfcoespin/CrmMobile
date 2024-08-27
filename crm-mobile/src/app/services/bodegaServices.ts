@@ -18,6 +18,11 @@ export class BodegaServices{
   onEntradaMercanciaCompraSaved():Observable<boolean>{
     return this.entradaMercanciaCompraSave.asObservable();
   }
+  getContenidoUbicacion(ubicacion){
+    let url = ConfigUtils.getUrlFromEndPointName('bodega');
+    url+='/consultaubicacion/'+ubicacion;
+    return this.http.get<any>(url).toPromise();
+  }
   getPedidosByProveedor(codProveedor){
     let url = ConfigUtils.getUrlFromEndPointName('bodega');
     url+='/getPedidosPorProveedor/'+codProveedor;

@@ -12,7 +12,7 @@
       Valor Retencion: {{ret.Valor}} USD ({{ret.PorcentajeRet}}%)
     </div>
   </span>
-  <span class="docEnfasis4" *ngIf="doc.porcentajePP>0">Desc. Pronto Pago: {{doc.porcentajePP}} %</span><br>
-  <span class="saldo">Saldo: USD {{transform(doc.toPayMasProntoPago.toFixed(2))}}</span><br>
+  <br><span class="docEnfasis4" *ngIf="doc.porcentajePP>0">Desc. Pronto Pago: {{doc.porcentajePP}} %</span>
+  <br><span class="saldo">Saldo: USD {{transform(doc.toPayMasProntoPago.toFixed(2))}}</span><br>
   <span class="doc"><b>Comentario:</b> {{doc.comentarios}}</span>
 </div>

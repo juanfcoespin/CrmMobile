@@ -142,7 +142,8 @@ export class CarteraPage extends BasePage implements OnInit {
   transform(value){
     return NumberUtils.transform(value);
   }
-  docChek(){
+  docChek(doc){
+    console.log(doc);
     //para que facturaChecked solo se dispare con el checkbox no al dar click en range
     this.docChecked=true;
   }
