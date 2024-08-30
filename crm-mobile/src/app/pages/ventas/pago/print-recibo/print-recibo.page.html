@@ -41,12 +41,14 @@
               <th>Numero</th>
               <th>Fecha</th>
               <th>Saldo</th>
+              <th>Desc. PP</th>
             </thead>
             <tbody>
               <tr *ngFor="let fact of pago.facturasAPagar">
                 <td width="140px">{{fact.numDoc}}</td>
                 <td width="80px">{{fact.date}}</td>
-                <td *ngIf="fact.toPay">USD {{fact.toPay.toFixed(2)}}</td>
+                <td *ngIf="fact.toPayMasProntoPago">USD {{fact.toPayMasProntoPago.toFixed(2)}}</td>
+                <td *ngIf="fact.porcentajePP">{{fact.porcentajePP}}%</td>
               </tr>
             </tbody>
           </table>

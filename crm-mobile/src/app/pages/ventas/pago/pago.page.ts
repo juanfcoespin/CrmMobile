@@ -73,6 +73,7 @@ export class PagoPage extends BasePage implements OnInit {
   ngOnInit() {}
   cancelEditTipoPago(){
     this.isEditingTipoPago=false;
+    PagoServices.setTotalPagado(this.pago);
   }
   setCatalogos(){
     //bancos JB
@@ -268,6 +269,8 @@ export class PagoPage extends BasePage implements OnInit {
     if(this.tipoPagoValid()){
       //para que al limpiar currentTipoPago no se pierda la referencia del objeto
       //y se guarde una copia del objeto
+      this.truncarNumTransferencia();
+      
       let tipoPago=ObjectUtils.getObjectCopy(this.currentTipoPago);
       console.log(tipoPago);
       if(tipoPago.key){//edicion
@@ -371,6 +374,14 @@ export class PagoPage extends BasePage implements OnInit {
     this.setNumRecibo();
     this.notificatioService.saveItemOnCache(this.pago, 'pagos');
     this.confirmarImprimir();
+  }
+  truncarNumTransferencia(){
+    // en sap el NumTransferencia máximo es de 8 caracteres... se trunca a esta longitud
+    console.log(this.currentTipoPago.NumTransferencia);
+    if(this.currentTipoPago.NumTransferencia && this.currentTipoPago.NumTransferencia>0 && this.currentTipoPago.NumTransferencia.toString().length>8)
+        this.currentTipoPago.NumTransferencia=this.currentTipoPago.NumTransferencia.toString().substring(0,8);
+    console.log(this.currentTipoPago);
+    
   }
   setNumRecibo(){
     this.pago.fechaImpresion=StringUtils.getCurrentDate();

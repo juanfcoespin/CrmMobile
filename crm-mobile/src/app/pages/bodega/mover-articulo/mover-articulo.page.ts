@@ -209,6 +209,8 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     console.log(me);
     if(me){
       this.preguntarTransferir(me.cantidad, me.articulo, me.ubicacion)
+    }else{
+      this.confirmarTransferencia();
     }   
   }
   async getContenidoUbicacionDestino(){
