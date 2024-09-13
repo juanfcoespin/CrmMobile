@@ -31,6 +31,7 @@ export class AnalisisPreVisitaPage implements OnInit {
   verVisita(visita){
     const cacheVisita = this.mapVisita(visita);
     VisitaServices.cacheVisita=cacheVisita;
+    console.log(visita);
     this.ruter.navigateByUrl('/tabs/registrarVisitaDetalle');
   }
   mapVisita(visita){
@@ -49,7 +50,8 @@ export class AnalisisPreVisitaPage implements OnInit {
       idUnidad: visita.idUnidadVisita,
       tipoUnidad: visita.tipo,
       lineas: lineas,
-      unidadVisita: visita.unidadVisita
+      unidadVisita: visita.unidadVisita,
+      personasVisita: visita.personasVisita
     };
   }
 }

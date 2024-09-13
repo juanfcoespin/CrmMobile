@@ -96,8 +96,10 @@ export class RegistroVMPage extends BasePage implements OnInit {
     }
   }
   setCurrentVisita(me){
+    console.log(me);
     this.currentArticulo={};
     this.currentVisita=me;
+    console.log(this.currentVisita);
     switch(me.tipoUnidad){
       case 'medico':
         this.tituloUnidad="Médico";
