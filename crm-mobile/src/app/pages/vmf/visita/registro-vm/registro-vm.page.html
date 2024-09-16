@@ -200,16 +200,16 @@
       <ion-label>Precio:</ion-label>
       <ion-input type="number" [(ngModel)]="currentControlExhibicion.precio"></ion-input>
      </ion-item>
-     <ion-item>
+     <!--ion-item>
       <ion-label >
         Estado: 
       </ion-label>
       <ion-select [(ngModel)]="currentControlExhibicion.estadoArticuloCE">
         <ion-select-option *ngFor="let estado of estadoArticuloCE" [value]="estado">{{estado}}</ion-select-option>
       </ion-select>
-     </ion-item>
+     </ion-item-->
      <ion-item>
-      <ion-label position="floating">Comentario:</ion-label>
+      <ion-label position="floating">Comentario (Material Promocional Competencia):</ion-label>
       <ion-textarea [(ngModel)]="currentControlExhibicion.comentario" placeholder="Ingrese aquí su comentario..."></ion-textarea>
      </ion-item>
      <ion-img *ngIf="currentControlExhibicion.foto" [src]="photoService.getPhoto(currentControlExhibicion.foto)"></ion-img>
