@@ -197,6 +197,10 @@ export class PedidoPage extends BasePage implements OnInit {
       this.show("Debe registrar la fecha!!");
       return false;
     }
+    if(this.currentFactura.fecha<this.current.fechaPedido){
+      this.show("La fecha de la factura no puede ser menor que la del pedido!!");
+      return false;
+    }
     if(!this.currentFactura.numFactura && !this.currentFactura.numPedido){
       this.show("Debe registrar el número de Factura ó pedido!!");
       return false;

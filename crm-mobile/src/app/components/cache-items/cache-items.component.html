@@ -30,10 +30,11 @@
         <ion-item-option *ngIf="cacheName=='pagos'" (click)="imprimir(slidingItem, item)">
           Imprimir
         </ion-item-option>
-        <ion-item-option *ngIf="cacheName!='pagos'" (click)="editItem(slidingItem, item)">
+        <!-- <ion-item-option *ngIf="cacheName!='pagos'" (click)="editItem(slidingItem, item)"> -->
+        <ion-item-option (click)="editItem(slidingItem, item)">
           Editar
         </ion-item-option>
-        <ion-item-option *ngIf="cacheName!='pagos'" style="background-color: red;" (click)="deleteItem(slidingItem, item)">
+        <ion-item-option style="background-color: red;" (click)="deleteItem(slidingItem, item)">
           Borrar
         </ion-item-option>
       </ion-item-options>

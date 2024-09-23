@@ -263,10 +263,10 @@ export class RegistroVMPage extends BasePage implements OnInit {
       this.show('Debe registrar el precio!!');
       return false;
     }
-    if(this.currentControlExhibicion.tipoCE!='Competencia' && !this.currentControlExhibicion.estadoArticuloCE){
+    /*if(this.currentControlExhibicion.tipoCE!='Competencia' && !this.currentControlExhibicion.estadoArticuloCE){
       this.show('Debe seleccionar el estado del artículo!!');
       return false;
-    } 
+    } */
     if(!this.currentControlExhibicion.comentario){
       this.show('Debe registrar un comentario !!');
       return false;

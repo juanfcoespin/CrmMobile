@@ -1,3 +1,6 @@
+3.4.6.16 (23 Sep 2024)
+ - vmf:
+    - Validacion de pedido
 3.4.6.15 (30 Ago 2024)
  - bodega:
   corrección bug transferencia cuando no hay nada en la ubicacion destino

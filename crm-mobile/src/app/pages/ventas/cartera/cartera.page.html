@@ -65,9 +65,9 @@
                   <span><b>% Descuento Pronto Pago:</b></span>
                   <ion-radio-group [(ngModel)] ="doc.porcentajeProntoPago" (ionChange)="setTotalAPagar()">
                     <ion-list lines="none" id="contenedor">
-                      <ion-item *ngFor="let porcentage of comunPorcentajesProntoPago" style="--inner-padding-end: 0 !important;"  >
-                        <ion-radio value="{{porcentage.value}}"></ion-radio>
-                        <ion-label>{{porcentage.label}}</ion-label>
+                      <ion-item *ngFor="let porcentaje of comunPorcentajesProntoPago" style="--inner-padding-end: 0 !important;"  >
+                        <ion-radio value="{{porcentaje.value}}"></ion-radio>
+                        <ion-label>{{porcentaje.label}}</ion-label>
                       </ion-item>
                     </ion-list>
                   </ion-radio-group>
