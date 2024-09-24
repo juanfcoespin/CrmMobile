@@ -33,22 +33,15 @@ export class VmfReportesPage extends BasePage implements OnInit {
       return;
     if(this.reporteEscogido=='productos')
       this.router.navigateByUrl('tabs/rptProductos');
+    this.filtro.email=this.us.currentUser.correo;
+    
+    console.log(this.filtro);
     if(this.reporteEscogido=='visitas'){
-      VisitaServices.filtroReporte={
-        email: this.us.currentUser.correo,
-        ciclo: this.filtro.cicloSeleccionado.name,
-        idCiclo: this.filtro.cicloSeleccionado.id,
-        fechaDesde: this.filtro.fechaDesde,
-        fechaHasta: this.filtro.fechaHasta
-      };
+      VisitaServices.filtroReporte=this.filtro;
       this.router.navigateByUrl('tabs/rptVisitas');
     }
     if(this.reporteEscogido=='pedidos'){
-      PedidoServices.filtroReporte={
-        email: this.us.currentUser.correo,
-        fechaDesde: this.filtro.fechaDesde,
-        fechaHasta: this.filtro.fechaHasta
-      };
+      PedidoServices.filtroReporte=this.filtro;
       this.router.navigateByUrl('tabs/rptPedidos');
     }  
   }

@@ -34,6 +34,15 @@
     <app-search-combo *ngIf="reporteEscogido=='visitas'" [data]="ciclos" [(selectedItem)]="filtro.cicloSeleccionado" label="Ciclo"></app-search-combo>
     <app-date *ngIf="reporteEscogido!='productos'" label="Fecha Desde" [(dateValue)]="filtro.fechaDesde"></app-date>
     <app-date *ngIf="reporteEscogido!='productos'" label="Fecha Hasta" [(dateValue)]="filtro.fechaHasta"></app-date>
+    <ion-item *ngIf="reporteEscogido=='pedidos'">
+      <ion-label class="wrap">
+        Tipo Pedido
+      </ion-label>
+      <ion-select placeholder="Tipo Pedido" [(ngModel)]="filtro.tipoPedido">
+        <ion-select-option value="validados">Validados</ion-select-option>
+        <ion-select-option value="porValidar">Por Validar</ion-select-option>
+      </ion-select>
+    </ion-item>
     <div style="text-align: center;">
       <ion-button (click)="generarReporte()">Generar Reporte</ion-button>
     </div>

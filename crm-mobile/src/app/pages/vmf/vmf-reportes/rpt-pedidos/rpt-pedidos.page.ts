@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
+import { error } from 'console';
 import { BasePage } from 'src/app/pages/basePage';
 import { HeaderServices } from 'src/app/services/headerServices';
 import { PedidoServices } from 'src/app/services/pedidoServices';
@@ -32,6 +33,12 @@ export class RptPedidosPage extends BasePage implements OnInit {
               this.pedidos=me;
               console.log(me);
             }
+          }, error=>{
+            this.procesando=false;
+            if(error && error.message)
+              this.show(error.message);
+            else
+              this.show('No hay como conectarse con el servidor!!')
           });
         }
       }
