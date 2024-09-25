@@ -7,6 +7,11 @@
       Pago: {{pago.Valor}} USD ({{pago.Fecha}})
     </div>
   </span>
+  <span *ngIf="doc.pagosBorrador">
+    <div *ngFor="let pago of doc.pagosBorrador" class="docEnfasis3">
+      Pago <span style="color: red;">Borrador</span>: {{pago.Valor}} USD ({{pago.Fecha}}) NumPago: {{pago.DocNum}}
+    </div>
+  </span>
   <span *ngIf="doc.retenciones">
     <div *ngFor="let ret of doc.retenciones" class="docEnfasis2">
       Valor Retencion: {{ret.Valor}} USD ({{ret.PorcentajeRet}}%)

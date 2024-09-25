@@ -15,6 +15,7 @@ export class DocCarteraMsg{
     pagado: number=0;
     retenciones: any[]=[];
     pagos: any={};
+    pagosBorrador: any[]=[];
     porcentajeProntoPago: number=0;
     otroPorcentajeProntoPago: number=0;
     toPayMasProntoPago: number=0;
@@ -28,7 +29,8 @@ export class DocCarteraMsg{
     }
     static getToPayMasProntoPago(me):number{
         //El pronto pago se aplica al total de la factura
-        me.toPayMasProntoPago= me.toPay - me.total*(DocCarteraMsg.getPorcentajePP(me)/100);;
+        var descProntoPago=me.total*(DocCarteraMsg.getPorcentajePP(me)/100);
+        me.toPayMasProntoPago= me.toPay - descProntoPago;
         return me.toPayMasProntoPago;
     }
     static getMontoRetenciones(me){

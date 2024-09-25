@@ -147,8 +147,15 @@ export class CarteraPage extends BasePage implements OnInit {
     //para que facturaChecked solo se dispare con el checkbox no al dar click en range
     this.docChecked=true;
   }
-  setTotalAPagar(){
-    this.totalAPagar=PagoServices.getTotalAPagar(this.facturasAPagar);
+  setTotalAPagar(docActual=null){
+    var tmpTotalAPagar=PagoServices.getTotalAPagar(this.facturasAPagar);
+    console.log(docActual);
+    if(docActual && docActual.toPayMasProntoPago<=0){
+      this.show("Debe seleccionar otro porcentaje!!, el resultado final a pagar es un valor negativo: "+docActual.toPayMasProntoPago);
+      return;
+    }
+    this.totalAPagar=tmpTotalAPagar;
+    
   }
   facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex){
     if(!this.docChecked){ //cuando se da click en el rango por alguna rara razón entra a esta función
@@ -215,7 +222,17 @@ export class CarteraPage extends BasePage implements OnInit {
     this.setTotalAPagar();
   }
   registrarPago(){
-    this.route.navigateByUrl('tabs/pago');
+    if(this.valid())
+      this.route.navigateByUrl('tabs/pago');
+  }
+  valid(){
+    for(let fact of this.facturasAPagar)
+      if(fact.toPayMasProntoPago<=0){
+        this.show("Debe seleccionar otro porcentaje de descuento pronto pago en la factura:"+fact.numDoc+"!!, el resultado final a pagar es un valor negativo: "+fact.toPayMasProntoPago);
+        return false;
+      }
+        
+    return true;
   }
 }
 

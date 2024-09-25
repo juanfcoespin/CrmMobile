@@ -90,6 +90,7 @@ export class CarteraServices {
               doc = this.getCacheDocState(doc); //para habilitar el siguiente documento para edición
               doc.retenciones=c.Retenciones;
               doc.pagos=c.Pagos;
+              doc.pagosBorrador=c.PagosBorrador;
               doc.toPayMasProntoPago=DocCarteraMsg.getToPayMasProntoPago(doc);
               const sumRetenciones=DocCarteraMsg.getMontoRetenciones(doc);
               if(NumberUtils.round(doc.toPayMasProntoPago,2) > 

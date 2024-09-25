@@ -63,7 +63,7 @@
               <div style=" padding:10px;">
                 <div *ngIf="doc.selected && (!doc.pagos || doc.pagos.length==0)" class="descPP">
                   <span><b>% Descuento Pronto Pago:</b></span>
-                  <ion-radio-group [(ngModel)] ="doc.porcentajeProntoPago" (ionChange)="setTotalAPagar()">
+                  <ion-radio-group [(ngModel)] ="doc.porcentajeProntoPago" (ionChange)="setTotalAPagar(doc)">
                     <ion-list lines="none" id="contenedor">
                       <ion-item *ngFor="let porcentaje of comunPorcentajesProntoPago" style="--inner-padding-end: 0 !important;"  >
                         <ion-radio value="{{porcentaje.value}}"></ion-radio>
@@ -71,6 +71,7 @@
                       </ion-item>
                     </ion-list>
                   </ion-radio-group>
+                  <!-- Cuando se selecciona Otro %aje-->
                   <ion-item *ngIf="doc.porcentajeProntoPago == -1">
                     <ion-label>Valor:</ion-label>
                     <ion-select placeholder="Seleccione" [(ngModel)]="doc.otroPorcentajeProntoPago" (ionChange)="setTotalAPagar()">
@@ -98,7 +99,4 @@
     </div>
     
   </ion-item-group>
-  <ion-button *ngIf="totalAPagar>0"
-     expand="block"
-      (click)="registrarPago();">Registrar Pago</ion-button>
 </ion-content>
