@@ -5,6 +5,15 @@
     </ion-item-divider>
     <app-search-combo [data]="distribuidores" [(selectedItem)]="current.distribuidor"  label="Distribuidor" ></app-search-combo>
     <app-search-combo [data]="farmacias" [(selectedItem)]="current.farmacia" label="Farmacia"></app-search-combo>
+    <ion-item>
+      <ion-label class="wrap">
+        Tipo Pedido
+      </ion-label>
+      <ion-select placeholder="Tipo Pedido" [(ngModel)]="current.tipoPedido">
+        <ion-select-option value="validados">Validados</ion-select-option>
+        <ion-select-option value="porValidar">Por Validar</ion-select-option>
+      </ion-select>
+    </ion-item>
     <div *ngIf="!cargandoPedidos" style="text-align: center;">
       <ion-button fill="outline" (click)="buscar()">Buscar Pedidos</ion-button>
     </div>
@@ -17,7 +26,7 @@
         <h3><b>Distribuidor:</b> {{p.distribuidorName}}</h3>
         <h3><b>Farmacia:</b> {{p.farmaciaName}}</h3>
         <p style="text-wrap: wrap;"><b>Fecha:</b> {{p.fechaStr}}</p>
-        <p style="text-wrap: wrap;"><b>Total:</b> {{p.total}}</p>
+        <p style="text-wrap: wrap;"><b>Total:</b> {{p.total.toFixed(2)}}</p>
       </ion-label>
       <ion-button  (click)="editarPedido(p)" fill="outline" color="success" slot="end">
         <ion-icon slot="start" name="create-outline"></ion-icon>

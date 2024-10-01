@@ -29,10 +29,10 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
         this.setCatalogos();
       }
     });
-    this.headerService.onPageChanged().subscribe(urlPage=>{
+    /*this.headerService.onPageChanged().subscribe(urlPage=>{
       if(urlPage=='/tabs/registroFactura')
         this.clear();
-    });
+    });*/
   }
   ngOnInit() {
     this.setCatalogos();  
@@ -50,11 +50,14 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
     this.cargandoPedidos=true;
     let porDistribuidor=false;
     let porFarmacia = false;
+    let validados = false;
     console.log(this.current);
     if(this.current.distribuidor)
       porDistribuidor=true;
     if(this.current.farmacia)
       porFarmacia=true;
+    if(this.current.tipoPedido=='validados')
+      validados=true;
     if(!porDistribuidor && !porFarmacia){
       this.show('Debe seleccionar el distribuidor o la farmacia para encontrar el pedido!!');
       this.cargandoPedidos=false;
@@ -64,19 +67,21 @@ export class RegistroFacturaPage extends BasePage implements OnInit {
     if(porDistribuidor && porFarmacia){
       this.pedidosEncontrados=this.pedidos.filter(p=>p.distribuidor_id==this.current.distribuidor.id && p.farmacia_id==this.current.farmacia.id);
       this.cargandoPedidos=false;
-      return;  
-    }
-    if(porDistribuidor){
+      
+    }else if(porDistribuidor){
       this.pedidosEncontrados=this.pedidos.filter(p=>p.distribuidor_id==this.current.distribuidor.id);
-      console.log(this.pedidosEncontrados);
       this.cargandoPedidos=false;
-      return;  
-    }
-    if(porFarmacia){
+      
+    }else if(porFarmacia){
       this.pedidosEncontrados=this.pedidos.filter(p=>p.farmacia_id==this.current.farmacia.id);
       this.cargandoPedidos=false;
-      return;  
     }
+    if(validados)
+      this.pedidosEncontrados=this.pedidosEncontrados.filter(p=>p.facturas.length>0);
+    else
+      this.pedidosEncontrados=this.pedidosEncontrados.filter(p=>p.facturas.length==0);
+    //console.log(this.pedidosEncontrados);
+    //this.pedidosEncontrados.forEach(p=>console.log(p.facturas.length));
   }
   clear(){
     console.log("clear")
