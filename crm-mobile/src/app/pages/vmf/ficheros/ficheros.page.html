@@ -6,8 +6,15 @@
       <ion-select-option value="farmacia">Farmacia</ion-select-option>
     </ion-select>
   </ion-item>
+  <!--Fitros de medicos-->
   <app-search-combo *ngIf="tipoFichero=='medico'" [data]="medicos" [(selectedItem)]="filtro.medico" label="Medico"></app-search-combo>
   <app-search-combo *ngIf="tipoFichero=='medico'" [data]="especialidades" [(selectedItem)]="filtro.especialidad" label="Especialidad"></app-search-combo>
+  <!--Fitros de farmacias-->
+  <app-search-combo *ngIf="tipoFichero=='farmacia'" [data]="farmacias" [(selectedItem)]="filtro.farmacia" label="Farmacia"></app-search-combo>
+  <app-search-combo *ngIf="tipoFichero=='farmacia'" [data]="cadenaFarmacias" [(selectedItem)]="filtro.cadena" label="Cadena"></app-search-combo>
+  
+  <!--Fitros comunes-->
+  <app-search-combo *ngIf="tipoFichero" [data]="ciudades" [(selectedItem)]="filtro.ciudad" label="Ciudad"></app-search-combo>
   <div style="text-align: center;">
     <ion-button (click)="buscar()">Buscar</ion-button>
   </div>
