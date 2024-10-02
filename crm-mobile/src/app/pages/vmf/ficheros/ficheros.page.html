@@ -6,9 +6,14 @@
       <ion-select-option value="farmacia">Farmacia</ion-select-option>
     </ion-select>
   </ion-item>
-  <app-search-combo *ngIf="dataFichero && dataFichero.length>0" [data]="dataFichero" [(selectedItem)]="unidadSeleccionada" label="Buscar"></app-search-combo>
+  <app-search-combo *ngIf="tipoFichero=='medico'" [data]="medicos" [(selectedItem)]="filtro.medico" label="Medico"></app-search-combo>
+  <app-search-combo *ngIf="tipoFichero=='medico'" [data]="especialidades" [(selectedItem)]="filtro.especialidad" label="Especialidad"></app-search-combo>
+  <div style="text-align: center;">
+    <ion-button (click)="buscar()">Buscar</ion-button>
+  </div>
+  
   <!-- Farmacias -->
-  <app-contenedor-ficheros *ngIf="tipoFichero=='farmacia'" [data]="farmacias" tipoUnidad="farmacia"></app-contenedor-ficheros>
+  <app-contenedor-ficheros *ngIf="tipoFichero=='farmacia'" [data]="result" tipoUnidad="farmacia"></app-contenedor-ficheros>
   <!-- Médicos -->
-  <app-contenedor-ficheros *ngIf="tipoFichero=='medico'" [data]="medicos" tipoUnidad="medico"></app-contenedor-ficheros>
+  <app-contenedor-ficheros *ngIf="tipoFichero=='medico'" [data]="result" tipoUnidad="medico"></app-contenedor-ficheros>
 </ion-content>
