@@ -1,6 +1,7 @@
 3.4.6.16 (23 Sep 2024)
  - vmf:
     - Validacion de pedido
+    - filtros en ficheros
 3.4.6.15 (30 Ago 2024)
  - bodega:
   corrección bug transferencia cuando no hay nada en la ubicacion destino
