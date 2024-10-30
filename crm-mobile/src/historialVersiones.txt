@@ -1,3 +1,6 @@
+3.4.6.17 (30 Oct 2024)
+ - cobranzas:
+  - que se actualize automáticamente la cartera después de sincronizar los pagos
 3.4.6.16 (23 Sep 2024)
  - vmf:
     - Validacion de pedido

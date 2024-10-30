@@ -327,9 +327,6 @@ export class NotificationServices{
                 UserServices.logMe.Obs='Sincronizada Notificación de Fármaco vigilancia';
                 this.userService.log();
             }
-            if(cacheName=='pagos'){
-                this.updateCartera(sycronizedItems);
-            }
             //TO DO: guardar pagos sincronizados en la app
             //this.saveSyncronizedOrdersOnCache(sycronizedOrders)
             this.removeSyncronizedItemFromCache(sycronizedItems, cacheName);
@@ -358,9 +355,16 @@ export class NotificationServices{
         );
         
     }
-    updateCartera(pagos, quitarDelCache=true){
+    /*updateCartera(pagos){
         if(!pagos)
             return;
+       
+      this.catalogService.syncCatalog('cartera', 'cartera');
+    }*/
+    updateCarterabk(pagos, quitarDelCache=true){
+        if(!pagos)
+            return;
+        console.log(pagos);
         let carteraObj=this.catalogService.getCatalogObjByName('cartera');
         if(carteraObj && carteraObj.data){
             let cartera=carteraObj.data;
@@ -370,8 +374,14 @@ export class NotificationServices{
                 pago.facturasAPagar.forEach(factura=>{
                     //se busca el registro correspondiente de cartera
                     let idCartera=cartera.findIndex(c=> c.NumFolio==factura.numDoc);
-                    if(idCartera>0){
+                    console.log(idCartera);
+                    console.log(cartera[idCartera]);
+                    let saldoCartera=cartera[idCartera].SaldoVencido;
+                    if(saldoCartera<=0)
+                        cartera.splice(idCartera,1);
+                    /*if(idCartera>0){
                         let saldoCartera=cartera[idCartera].SaldoVencido;
+                        console.log(saldoCartera);
                         if(saldo>=factura.toPay){
                             factura.pagado=factura.toPay;
                             saldo-=factura.toPay
@@ -379,13 +389,14 @@ export class NotificationServices{
                             factura.pagado=saldo;
                         }
                         let newSaldoCartera=saldoCartera-factura.pagado;
+                        console.log(newSaldoCartera);
                         if(newSaldoCartera>0.5) //todavia queda saldo 
                             cartera[idCartera].SaldoVencido=newSaldoCartera; //se actualiza el nuevo saldo
                         else{ // se ha pagado el saldo en su totalidad (un saldo < 0.5 se considera pagado)
                             // elimino de cartera
                             cartera.splice(idCartera,1);
                         }
-                    }
+                    }*/
                 });
                 
             });

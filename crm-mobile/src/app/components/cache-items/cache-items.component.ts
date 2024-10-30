@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { ActionSheetController, AlertController } from '@ionic/angular';
 import { CacheItemEdited } from 'src/app/msg/NotificationMsg';
 import { BasePage } from 'src/app/pages/basePage';
+import { CatalogServices } from 'src/app/services/catalogServices';
 import { NotificationServices } from 'src/app/services/notificationServices';
 import { PagoServices } from 'src/app/services/pagoServices';
 import { StorageServices } from 'src/app/services/storageService';
@@ -26,6 +27,7 @@ export class CacheItemsComponent extends BasePage implements OnInit {
   constructor(public ac: AlertController, 
     public pagoServices: PagoServices,
     public actionSheetController: ActionSheetController,
+    private catalogService: CatalogServices,
     private storageService: StorageServices,
     private notificationService: NotificationServices,
     private route: Router) { 
@@ -107,6 +109,16 @@ export class CacheItemsComponent extends BasePage implements OnInit {
             return;
         }
     console.log(itemsToSync);
+    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
+      if(catalogName=='cartera')
+        this.show('Se actulaizó la cartera desde la bdd!!');
+    });
+    this.notificationService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
+      if(this.cacheName=='pagos'){ //se actualiza la cartera
+        this.catalogService.syncCatalog('cartera', ['cartera']);
+      }
+    });
     this.notificationService.syncItems(itemsToSync, this.cacheName, this.idControl);
+    
   }
 }

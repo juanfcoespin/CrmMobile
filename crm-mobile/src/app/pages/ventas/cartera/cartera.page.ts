@@ -125,17 +125,17 @@ export class CarteraPage extends BasePage implements OnInit {
     this.mapCartera();
   }
   mapCartera(){
-    this.quitarPagosPorSincronizar();
+    //this.quitarPagosPorSincronizar();
     //ordena cartera por tipo de documento y rango
     this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
     this.cartera=this.carteraService.mapCartera(this.cartera);
     console.log(this.cartera);
     this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
   }
-  quitarPagosPorSincronizar(){
+  /*quitarPagosPorSincronizar(){
     this.notificationService.updateCartera(this.notificationService.pagos, false);
     console.log(this.notificationService.pagos);
-  }
+  }*/
   showDocs(range){
     range.showDocs=!range.showDocs
   }
