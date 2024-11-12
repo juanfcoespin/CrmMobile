@@ -28,14 +28,24 @@ export class StringUtils {
         }
         return me;
     }
-    static getCurrentDate(onlyDate=false){
+    static getCurrentDate(onlyDate=false, formato24horas=false){
         const year=new Date().getFullYear();
         const month= StringUtils.getTwoDigitNumber(new Date().getMonth()+1);
         const day=StringUtils.getTwoDigitNumber(new Date().getDate());
-        const time=new Date().toLocaleTimeString();
+        
+        var time=new Date().toLocaleTimeString();
+        if(formato24horas)
+            time=new Date().toLocaleTimeString('es-EC', { hour12: false });
         let ms= year+'-'+month+'-'+day;
         if(!onlyDate)
             ms+=' '+time;
+        return ms;
+    }
+    static getCurrent24hDate(onlyDate=false){
+        const fecha = new Date();
+        console.log(fecha);
+          // Convertir a formato 'YYYY-MM-DD HH:MM:SS'
+        const ms = fecha.toISOString().slice(0, 19).replace("T", " ");
         return ms;
     }
     static setThousandSeparator(value: any) {

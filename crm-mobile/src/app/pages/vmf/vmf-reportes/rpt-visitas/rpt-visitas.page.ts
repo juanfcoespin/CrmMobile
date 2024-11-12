@@ -25,8 +25,11 @@ export class RptVisitasPage extends BasePage implements OnInit {
           visitaService.getVisitas(VisitaServices.filtroReporte).subscribe(me=>{
             this.procesando=false;
             this.mostrarFiltro=true;
-            if(me.error)
+            if(me.error){
+              console.log(me.error);
               this.show(me.error);
+            }
+              
             else{
               VisitaServices.filtroReporte=null;
               this.visitas=me;

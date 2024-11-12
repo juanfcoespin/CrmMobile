@@ -353,7 +353,8 @@ export class RegistroVMPage extends BasePage implements OnInit {
       return;
     if(!this.currentVisita.key)
       this.currentVisita.key = StringUtils.getUnicKey();
-    this.currentVisita.fecha=StringUtils.getCurrentDate();
+    this.currentVisita.fecha = StringUtils.getCurrentDate(false,true);
+    console.log(this.currentVisita.fecha);
     let call=this.notificationService.onItemCacheSaved().subscribe(me=>{
       call.unsubscribe();
       console.log(me);

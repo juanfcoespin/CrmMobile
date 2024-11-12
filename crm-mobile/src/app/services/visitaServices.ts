@@ -14,6 +14,8 @@ export class VisitaServices{
   getVisitas(filtro){
     let url = ConfigUtils.getUrlFromEndPointName('visitador');
     url+='/getVisitasByIdCicloYEmail';
+    console.log(url);
+    console.log(filtro);
     return this.http.post<any>(url,filtro);
   }
 }
