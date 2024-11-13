@@ -116,19 +116,14 @@ export class NotificationServices{
     // puede ser pagos, pedidos o cualquier objeto suceptible de estar
     // en el area de notificaciones
     async saveItemOnCache(item, cacheName, deleteRequest=false){//update or insert order
-        console.log(item);
-        console.log(cacheName);
-        console.log(deleteRequest);
         if(!item)
             return;
         let items= await this.storageService.prepareGetObject2(cacheName);
-        console.log(items);
+        console.log(items, 'cache visitas:');
         if(!items)
             items=[];
         if(!this.exiteItem(item, items)){
             items.push(item); //insert
-            console.log('push item');
-            console.log(items);
         }else{
             let idItem=items.findIndex(p=> p.key==item.key);
             if(idItem>=0){
@@ -148,6 +143,8 @@ export class NotificationServices{
         if(item.length==0)
             return false;
         for(let obj of items){
+            console.log(obj, 'cache');
+            console.log(item, 'obj actualizado');
             if(obj.key==item.key)
                 return true;
         }

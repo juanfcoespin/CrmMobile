@@ -1,6 +1,9 @@
 3.4.6.17 (30 Oct 2024)
  - cobranzas:
   - que se actualize automáticamente la cartera después de sincronizar los pagos
+ - vmf:
+  - correccion en reporte de visitas
+  - que se registre la fecha de la visita del dispositivo no del servidor 
 3.4.6.16 (23 Sep 2024)
  - vmf:
     - Validacion de pedido
