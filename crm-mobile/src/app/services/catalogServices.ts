@@ -125,7 +125,7 @@ export class CatalogServices{
     catalogoHabilitadoParaUsuarioLogeado(catalogName){
         if(this.userService.esUsuarioPublicoFarmacoVigilancia() && catalogName=='catalogReacciones')
              return true;
-            
+        console.log(this.userService.currentUser);   
         if(this.userService.currentUser.ModulosAcceso.Ventas){
             if(catalogName=="cartera" || catalogName=="clients" || catalogName=="products" 
             || catalogName=="banks" || catalogName=="syncOrders")

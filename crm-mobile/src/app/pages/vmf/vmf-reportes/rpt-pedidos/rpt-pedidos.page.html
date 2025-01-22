@@ -19,7 +19,7 @@
     <ion-accordion-group >
       <ion-accordion *ngFor="let item of pedidos">
         <ion-item  slot="header" color="light">
-          <span><b>{{item.distribuidorName}} ({{item.fechaStr}})</b></span>
+          <span><b>{{item.farmaciaName}} ({{item.fechaStr}})</b></span>
         </ion-item>
         <ion-list slot="content">
           <ion-item-group>
@@ -27,7 +27,7 @@
               <ion-label>
                 <b>Fecha Pedido:&nbsp;</b> {{item.fechaStr}}
                 <p style="text-wrap: wrap;">
-                  <b>Farmacia:&nbsp;</b>{{item.farmaciaName}}
+                  <b>Farmacia:&nbsp;</b>{{item.distribuidorName}}
                 </p>
                 <p style="text-wrap: wrap;">
                   <b>Total:&nbsp;</b>{{item.total}} USD

@@ -18,6 +18,15 @@ export class VisitaServices{
     console.log(filtro);
     return this.http.post<any>(url,filtro);
   }
+  getLineasVisita(visita){
+    if(!visita || !visita.tipo || !visita.idVisita)
+      return null
+    let url = ConfigUtils.getUrlFromEndPointName('visitador');
+    url+='/getLineasVisitaById/'+visita.idVisita+'/'+visita.tipo;
+    console.log(url);
+    return this.http.get<any>(url);
+  }
 }
+
 
 

@@ -60,6 +60,8 @@ export class TabsPage{
       case 'Configuraciones':
         url='tabs/config';
         break;
+      case 'Ayuda':
+        break;
     }
     this.markAsSelected(tabTitle);
     if(url){

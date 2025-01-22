@@ -1,3 +1,6 @@
+3.4.6.19 (02 Dic 2024)
+ - vmf:
+  analisis bajo demanda de las lineas del reporte de visistas de ciclo anterior
 3.4.6.17 (30 Oct 2024)
  - cobranzas:
   - que se actualize automáticamente la cartera después de sincronizar los pagos
