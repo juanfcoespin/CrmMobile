@@ -108,17 +108,6 @@ export class CacheItemsComponent extends BasePage implements OnInit {
             this.show('Debe seleccionar al menos un item para sincronizar!!');
             return;
         }
-    console.log(itemsToSync);
-    this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
-      if(catalogName=='cartera')
-        this.show('Se actulaizó la cartera desde la bdd!!');
-    });
-    this.notificationService.onItemCacheSavedOnBdd().subscribe(cacheName=>{
-      if(this.cacheName=='pagos'){ //se actualiza la cartera
-        this.catalogService.syncCatalog('cartera', ['cartera']);
-      }
-    });
     this.notificationService.syncItems(itemsToSync, this.cacheName, this.idControl);
-    
   }
 }
