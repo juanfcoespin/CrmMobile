@@ -83,6 +83,7 @@ export class CarteraServices {
               doc.total=c.TotalDocumento;
               doc.toPay=c.SaldoVencido;
               doc.numDoc=c.NumFolio;
+              doc.IdFactura=c.IdFactura;
               doc.date=c.FechaDocumento;
               doc.dueDate=c.FechaVencimiento;
               doc.comentarios=c.Comentarios;              ;

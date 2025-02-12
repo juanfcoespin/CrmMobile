@@ -4,6 +4,7 @@ export class DocCarteraMsg{
     total:number=0;
     toPay:number=0;
     numDoc:string;
+    IdFactura:number=0;
     date:string;
     dueDate:string;
     selected:boolean;

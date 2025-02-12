@@ -1,18 +1,19 @@
 <ion-tabs>
   <ion-tab-bar slot="bottom">
-    <ion-tab-button [class]="homeCss" (click)="selectTab('Inicio')">
-      <ion-icon *ngIf="mostrarLogoVmf" style="width: 40px; height: 40px;" src="../../assets/img/vmf/home.svg"></ion-icon>
-      <ion-icon *ngIf="!mostrarLogoVmf" style="width: 40px; height: 40px;" src="../../assets/img/home.svg"></ion-icon>
-    </ion-tab-button>
+    
     <ion-tab-button [class]="notificationCss" (click)="selectTab('Notificaciones')">
       <ion-icon src="../../assets/img/vmf/notificaciones.svg"></ion-icon>
       <ion-badge *ngIf="numNotifications>0" id="notifications-badge" color="danger">{{numNotifications}}</ion-badge>     
     </ion-tab-button>
+    <ion-tab-button [class]="homeCss" (click)="selectTab('Inicio')">
+      <ion-icon *ngIf="mostrarLogoVmf" style="width: 40px; height: 40px;" src="../../assets/img/vmf/home.svg"></ion-icon>
+      <ion-icon *ngIf="!mostrarLogoVmf" style="width: 40px; height: 40px;" src="../../assets/img/home.svg"></ion-icon>
+    </ion-tab-button>
     <ion-tab-button [class]="configCss" (click)="selectTab('Configuraciones')">
       <ion-icon src="../../assets/img/vmf/ajustes.svg"></ion-icon>
     </ion-tab-button>
-    <ion-tab-button [class]="configCss" (click)="selectTab('Ayuda')">
+    <!--ion-tab-button [class]="configCss" (click)="selectTab('Ayuda')">
       <ion-icon name="help-circle"></ion-icon>
-    </ion-tab-button>
+    </ion-tab-button-->
   </ion-tab-bar>
 </ion-tabs>

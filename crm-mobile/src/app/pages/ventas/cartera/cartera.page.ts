@@ -128,6 +128,7 @@ export class CarteraPage extends BasePage implements OnInit {
     //this.quitarPagosPorSincronizar();
     //ordena cartera por tipo de documento y rango
     this.cartera=this.carteraService.getCarteraByClient(this.carteraTotal,this.clientService.selectedClient.id);
+    //console.log(this.cartera);
     this.cartera=this.carteraService.mapCartera(this.cartera);
     console.log(this.cartera);
     this.totalSaldoVencido=this.carteraService.getTotalSaldoVencido(this.cartera);
