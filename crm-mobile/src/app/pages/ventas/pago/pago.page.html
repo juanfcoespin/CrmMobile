@@ -69,7 +69,7 @@
   <!-- agregar / editar tipo pago-->
   <div *ngIf="isEditingTipoPago">
     <ion-item>
-      <ion-label>Tipo Pago:</ion-label>
+      <ion-label position="stacked">Tipo Pago:</ion-label>
       <ion-select [(ngModel)]="currentTipoPago.tipoPago" okText="Aceptar" cancelText="Cancelar">
         <ion-select-option value="Transferencia">Transferencia</ion-select-option>
         <ion-select-option value="Efectivo">Efectivo</ion-select-option>
@@ -78,17 +78,19 @@
     </ion-item>
     <app-date *ngIf="currentTipoPago.tipoPago=='Transferencia'" label="Fecha Transferencia" [(dateValue)]="currentTipoPago.fechaTransferencia"></app-date>
     <ion-item>
-      <ion-label>Monto Pago:</ion-label>
+      <ion-label position="stacked">Monto Pago:</ion-label>
       <ion-input type="number" min="0" [(ngModel)]="currentTipoPago.monto"></ion-input>
     </ion-item>
+    <div *ngIf="currentTipoPago.tipoPago=='Transferencia'">
+      <ion-item >
+        <ion-label position="stacked">CuentaBanco JB:</ion-label>
+        <ion-select [(ngModel)]="currentTipoPago.CodigoCuentaJB" okText="Aceptar" cancelText="Cancelar">
+          <ion-select-option *ngFor="let b of bancosJB" value="{{b.code}}">{{b.name}}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
     <ion-item *ngIf="currentTipoPago.tipoPago=='Transferencia'">
-      <ion-label>Cuenta Banco JB:</ion-label>
-      <ion-select [(ngModel)]="currentTipoPago.CodigoCuentaJB" okText="Aceptar" cancelText="Cancelar">
-        <ion-select-option *ngFor="let b of bancosJB" value="{{b.code}}">{{b.name}}</ion-select-option>
-      </ion-select>
-    </ion-item>
-    <ion-item *ngIf="currentTipoPago.tipoPago=='Transferencia'">
-      <ion-label>Num Transferencia:</ion-label>
+      <ion-label position="stacked">Num Transferencia:</ion-label>
       <ion-input type="number" min="0" [(ngModel)]="currentTipoPago.NumTransferencia"></ion-input>
     </ion-item>
     
