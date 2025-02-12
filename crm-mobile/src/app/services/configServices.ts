@@ -7,22 +7,22 @@ import { BodegaServices } from './bodegaServices';
 @Injectable()
 export class ConfigServices{
   public static localConfig:any={};
-  private setBodegaConfig: Subject<any>=new Subject<any>();
-  onBodegaConfigSetted():Observable<any>{
-    return this.setBodegaConfig.asObservable();
+  private setEtiquetaConfig: Subject<any>=new Subject<any>();
+  onEtiquetaConfigSetted():Observable<any>{
+    return this.setEtiquetaConfig.asObservable();
   }
   constructor(private storageService:StorageServices){}
-  public setBodegaConf(localConfig, ancho:number, alto:number, left:number, top:number){
+  public setEtiquetaConf(localConfig, ancho:number, alto:number, left:number, top:number){
     if(!localConfig)
       localConfig={};
-    localConfig.bodega={};
-    localConfig.bodega.ancho=ancho;
-    localConfig.bodega.alto=alto;
-    localConfig.bodega.left=left;
-    localConfig.bodega.top=top;
+    localConfig.etiqueta={};
+    localConfig.etiqueta.ancho=ancho;
+    localConfig.etiqueta.alto=alto;
+    localConfig.etiqueta.left=left;
+    localConfig.etiqueta.top=top;
     let call=this.storageService.onObjSetted().subscribe(()=>{
       call.unsubscribe();
-      this.setBodegaConfig.next(localConfig);
+      this.setEtiquetaConfig.next(localConfig);
       ConfigServices.localConfig=localConfig;
     });
     this.storageService.setObject('localConfig',localConfig);

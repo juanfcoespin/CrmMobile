@@ -38,7 +38,7 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   constructor(ac: AlertController, private printer: Printer, private configService:ConfigServices) {
     super(ac);
     this.idComponent=StringUtils.getUnicKey();
-    this.configService.onBodegaConfigSetted().subscribe(localConfig=>{
+    this.configService.onEtiquetaConfigSetted().subscribe(localConfig=>{
       this.cuadrarEtiqueta(localConfig);
     })
     this.cuadrarEtiqueta(ConfigServices.localConfig);

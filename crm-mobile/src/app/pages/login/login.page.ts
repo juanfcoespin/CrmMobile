@@ -39,18 +39,19 @@ export class LoginPage extends BasePage implements OnInit {
               private router: Router, private configService:ConfigServices
               ) { 
     super(ac);
-    this.setLocalConfigs();
+    
     
     this.userService.onChangeUser().subscribe(user=>{
       // se dispara cuando se cambia el usuario
       this.userName=user.Nombre;
+      this.setLocalConfigs();
     });
     this.masterPwd =ConfigUtils.getStrConfValue("masterPwd");
   }
 
   setUserOnCacheAndSetCatalogs(cachePin, iniciadoDesdeConstructor){
     let call=this.storageService.onValueArrived().subscribe(currentUser=>{
-      //console.log(currentUser);
+      console.log(currentUser);
       call.unsubscribe();
       if(currentUser){
         LoginServices.mostrarDashboardsVmf= currentUser.ModulosAcceso.VisitadoresMedicosFarmacias;
@@ -72,13 +73,21 @@ export class LoginPage extends BasePage implements OnInit {
   }
   //valida si es la primera vez que se ingresa al sistema
   setLocalConfigs(){
+    console.log("entro");
+    console.log(this.userService.currentUser);
     let call=this.storageService.onValueArrived().subscribe(localConfig=>{
       call.unsubscribe();
       console.log(localConfig);
-      if(localConfig && localConfig.bodega){
-        ConfigServices.localConfig.bodega=localConfig.bodega;
+      if(localConfig && localConfig.etiqueta){
+        ConfigServices.localConfig.etiqueta=localConfig.etiqueta;
       }else{
-        this.configService.setBodegaConf(localConfig, 300, 120, 10, 10); //valores por defecto
+        if(this.userService.currentUser && this.userService.currentUser.ModulosAcceso){
+          if(this.userService.currentUser.ModulosAcceso.Bodega)
+            this.configService.setEtiquetaConf(localConfig, 300, 120, 10, 10); //valores por defecto
+          if(this.userService.currentUser.ModulosAcceso.Ventas)
+            this.configService.setEtiquetaConf(localConfig, 220, 0, 0, 0); //valores por defecto
+        }
+        
       }
       this.login(true);// para que cargue el pin del cache
     });
@@ -116,6 +125,7 @@ export class LoginPage extends BasePage implements OnInit {
     });
     let call4 = this.catalogService.onCatalogLoaded().subscribe(()=>{
       this.busy=false;
+      this.setLocalConfigs();
       this.goToHome();
       call4.unsubscribe();
     });

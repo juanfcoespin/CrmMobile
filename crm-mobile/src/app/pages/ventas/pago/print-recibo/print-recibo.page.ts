@@ -5,6 +5,7 @@ import * as htmlToImage from 'html-to-image';
 import { Printer, PrintOptions } from '@awesome-cordova-plugins/printer/ngx';
 import { UserServices } from 'src/app/services/userServices';
 import { HeaderServices } from 'src/app/services/headerServices';
+import { ConfigServices } from 'src/app/services/configServices';
 
 @Component({
   selector: 'app-print-recibo',
@@ -18,11 +19,21 @@ export class PrintReciboPage implements OnInit {
   numRecibo: string;
   printerOption: PrintOptions={};
   pago: any={};
+  
+  anchoEtiqueta:number;
+  /*altoEtiqueta:number;
+  paddingTop:number;
+  paddingLeft:number;*/
   constructor(public pagoService: PagoServices,
      private printer: Printer,
-     private userService: UserServices) { 
+     private userService: UserServices,
+     private configService:ConfigServices) { 
     if(this.userService.currentUser && this.userService.currentUser.Nombre)
       this.vendedor= this.userService.currentUser.Nombre;
+    this.configService.onEtiquetaConfigSetted().subscribe(localConfig=>{
+      this.cuadrarEtiqueta(localConfig);
+    })
+    this.cuadrarEtiqueta(ConfigServices.localConfig);
   }
 
   ngOnInit() {
@@ -31,6 +42,17 @@ export class PrintReciboPage implements OnInit {
       this.base64Img=null;
       this.iniciar();  
     });
+  }
+  cuadrarEtiqueta(localConfig){
+    console.log('cuadrando etiqueta');
+    console.log(localConfig);
+    if(localConfig && localConfig.etiqueta){
+      this.anchoEtiqueta=localConfig.etiqueta.ancho;
+      console.log(this.anchoEtiqueta);
+      /*this.altoEtiqueta=localConfig.bodega.alto;
+      this.paddingTop=localConfig.bodega.top;
+      this.paddingLeft=localConfig.bodega.left;*/
+    }
   }
   iniciar(){
     this.base64Img=null;

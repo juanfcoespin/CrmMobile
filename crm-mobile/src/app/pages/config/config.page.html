@@ -1,29 +1,6 @@
 <ion-content>
     <ion-item-group>
-        <div *ngIf="esPerfilBodega">
-            <ion-item-divider >
-                <ion-label>Configuraciones Bodega</ion-label>
-            </ion-item-divider>
-            <ion-item>
-                <ion-label position="floating">Ancho Etiqueta:</ion-label>
-                <ion-input [(ngModel)]="configBodega.ancho"></ion-input>
-            </ion-item>
-            <ion-item>
-                <ion-label position="floating">Alto Etiqueta:</ion-label>
-                <ion-input [(ngModel)]="configBodega.alto"></ion-input>
-            </ion-item>
-            <ion-item>
-                <ion-label position="floating">Espaciado Superior:</ion-label>
-                <ion-input [(ngModel)]="configBodega.top"></ion-input>
-            </ion-item>
-            <ion-item>
-                <ion-label position="floating">Espaciado Izquierdo:</ion-label>
-                <ion-input [(ngModel)]="configBodega.left"></ion-input>
-            </ion-item>
-            <div style="text-align: center;">
-                <ion-button fill="outline" (click)="guardarConfigBodega()">Guardar Configuración</ion-button>
-            </div>
-        </div>
+        
         <ion-item-divider>
             <ion-label>Sincronizar Catalogos</ion-label>
         </ion-item-divider>
@@ -33,6 +10,30 @@
         </div>
         <div *ngFor="let cItem of catalogService.catalogs">
             <app-sync-catalogs  *ngIf="cItem.ver" [catalog]="cItem"></app-sync-catalogs>
+        </div>
+        <div *ngIf="esPerfilBodega || esPerfilVentas">
+            <ion-item-divider >
+                <ion-label>Configuraciones Etiquetas</ion-label>
+            </ion-item-divider>
+            <ion-item>
+                <ion-label position="floating">Ancho Etiqueta:</ion-label>
+                <ion-input [(ngModel)]="configEtiqueta.ancho"></ion-input>
+            </ion-item>
+            <ion-item *ngIf="esPerfilBodega">
+                <ion-label position="floating">Alto Etiqueta:</ion-label>
+                <ion-input [(ngModel)]="configEtiqueta.alto"></ion-input>
+            </ion-item>
+            <ion-item *ngIf="esPerfilBodega">
+                <ion-label position="floating">Espaciado Superior:</ion-label>
+                <ion-input [(ngModel)]="configEtiqueta.top"></ion-input>
+            </ion-item>
+            <ion-item *ngIf="esPerfilBodega">
+                <ion-label position="floating">Espaciado Izquierdo:</ion-label>
+                <ion-input [(ngModel)]="configEtiqueta.left"></ion-input>
+            </ion-item>
+            <div style="text-align: center;">
+                <ion-button fill="outline" (click)="guardarConfigBodega()">Guardar Configuración</ion-button>
+            </div>
         </div>
         <ion-item-divider>
           <ion-label>Acerca de </ion-label>

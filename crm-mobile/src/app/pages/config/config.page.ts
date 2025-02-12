@@ -13,7 +13,8 @@ import { ConfigServices } from 'src/app/services/configServices';
 })
 export class ConfigPage extends BasePage implements OnInit {
   esPerfilBodega:boolean;
-  configBodega:any={};
+  esPerfilVentas:boolean;
+  configEtiqueta:any={};
   catalogMessage: string='Preparando Sincronización de catálogos';
   busy:boolean=false;
   constructor(public ac:AlertController, public catalogService: CatalogServices, 
@@ -22,16 +23,18 @@ export class ConfigPage extends BasePage implements OnInit {
     this.setCatalogServiceSubscriptions();
     if(this.userService.currentUser &&  this.userService.currentUser.ModulosAcceso){
       this.esPerfilBodega=this.userService.currentUser.ModulosAcceso.Bodega;
+      this.esPerfilVentas=this.userService.currentUser.ModulosAcceso.Ventas;
     }
-    if(ConfigServices.localConfig && ConfigServices.localConfig.bodega){
-      this.configBodega=ConfigServices.localConfig.bodega;
+    if(ConfigServices.localConfig && ConfigServices.localConfig.etiqueta){
+      this.configEtiqueta=ConfigServices.localConfig.etiqueta;
+      console.log(this.configEtiqueta);
     }
   }
 
   ngOnInit() {
   }
   guardarConfigBodega(){
-    this.configService.setBodegaConf(ConfigServices.localConfig, this.configBodega.ancho, this.configBodega.alto, this.configBodega.left, this.configBodega.top);
+    this.configService.setEtiquetaConf(ConfigServices.localConfig, this.configEtiqueta.ancho, this.configEtiqueta.alto, this.configEtiqueta.left, this.configEtiqueta.top);
     this.show("Se ha guardado la configuración Correctamente!!");
   }
   sincronizarTodos(){
