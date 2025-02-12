@@ -1,12 +1,12 @@
 //local
-const url="localhost:53628";
+/*const url="localhost:53628";
 const urlVmf="localhost:3000";
-const urlAppWeb="app.jbp.com.ec";
+const urlAppWeb="app.jbp.com.ec";*/
 
 //pruebas
-/*const url="test.jbp.com.ec";
+const url="test.jbp.com.ec";
 const urlVmf="servicesvmftest.jbp.com.ec";
-const urlAppWeb="apptest.jbp.com.ec";*/
+const urlAppWeb="apptest.jbp.com.ec";
 
 
 //produccion
