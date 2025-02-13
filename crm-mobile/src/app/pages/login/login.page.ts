@@ -56,13 +56,13 @@ export class LoginPage extends BasePage implements OnInit {
   }
   async setBasicCatalogs(){
     var currentUser = await this.getObjCatalog('user');//traigo al usuario logeado porque se necesita para establecer niveles de acceso   
-    this.userService.currentUser=currentUser;
-    this.userName=currentUser.Nombre;     
-    console.log(currentUser);
     if(!currentUser){
       this.goToFirstLoginPage();
       return;
     }
+    this.userService.currentUser=currentUser;
+    this.userName=currentUser.Nombre;     
+    console.log(currentUser);
     this.setLocalConfigs();
     LoginServices.mostrarDashboardsVmf=currentUser.ModulosAcceso.VisitadoresMedicosFarmacias;
     this.mostrarLogoVmf=LoginServices.mostrarDashboardsVmf;
@@ -127,7 +127,6 @@ export class LoginPage extends BasePage implements OnInit {
     });
     let call4 = this.catalogService.onCatalogLoaded().subscribe(()=>{
       this.busy=false;
-      this.setLocalConfigs();
       this.goToHome();
       call4.unsubscribe();
     });
