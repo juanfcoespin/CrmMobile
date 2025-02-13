@@ -2,12 +2,12 @@
   <ion-button expand="block" (click)="generateImageData()" *ngIf="!cargandoVistaPrevia">
     Imprimir
   </ion-button>
-  <div>ancho: {{anchoEtiqueta}}</div>
   <div *ngIf="cargandoVistaPrevia">
     <ion-spinner name="crescent"></ion-spinner> Cargando Vista Previa...
   </div>
+  <!--div id="printHtmlArea" *ngIf="!this.base64Img" -->
   <div id="printHtmlArea" *ngIf="!this.base64Img">
-    <table class="recibo" width="{{anchoEtiqueta}}">
+    <table class="recibo" width="250">
       <tr>
         <td align="center" style="padding-top: 15px;">
           <img src="../../../../../assets/img/logoLetraNegra.svg" width="80px">
@@ -87,7 +87,7 @@
     </table>
   </div>
   <div id="printImgArea">
-    <img width="{{anchoEtiqueta}}px" [src]="base64Img"/>
+    <img id="imgRecibo" [src]="base64Img"/>
   </div>
 </ion-content>
 

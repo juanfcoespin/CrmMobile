@@ -80,7 +80,7 @@ export class LoginPage extends BasePage implements OnInit {
         if(this.userService.currentUser.ModulosAcceso.Bodega)
           this.configService.setEtiquetaConf(localConfig, 300, 120, 10, 10); //valores por defecto para bodega
         if(this.userService.currentUser.ModulosAcceso.Ventas)
-          this.configService.setEtiquetaConf(localConfig, 220, 0, 0, 0); //valores por defecto para el recibo de cobro de ventas
+          this.configService.setEtiquetaConf(localConfig, 550, 0, 0, 0); //valores por defecto para el recibo de cobro de ventas
       }
     }
   }

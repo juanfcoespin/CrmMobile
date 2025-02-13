@@ -19,11 +19,8 @@ export class PrintReciboPage implements OnInit {
   numRecibo: string;
   printerOption: PrintOptions={};
   pago: any={};
+  imgWidth:string;
   
-  anchoEtiqueta:number;
-  /*altoEtiqueta:number;
-  paddingTop:number;
-  paddingLeft:number;*/
   constructor(public pagoService: PagoServices,
      private printer: Printer,
      private userService: UserServices,
@@ -45,8 +42,8 @@ export class PrintReciboPage implements OnInit {
   }
   cuadrarEtiqueta(localConfig){
     if(localConfig && localConfig.etiqueta){
-      this.anchoEtiqueta=localConfig.etiqueta.ancho;
-      console.log(this.anchoEtiqueta);
+      const anchoEtiqueta=localConfig.etiqueta.ancho;
+      this.imgWidth=anchoEtiqueta+'px';
     }
   }
   iniciar(){
@@ -58,6 +55,8 @@ export class PrintReciboPage implements OnInit {
     var node=document.getElementById('printHtmlArea');
     htmlToImage.toPng(node).then(dataUrl=> {
       this.base64Img=dataUrl;
+      const imgRecibo=document.getElementById("imgRecibo") as HTMLImageElement;
+      imgRecibo.style.width=this.imgWidth;
       this.delay(500).then(()=>{ //por tiempos de procesamiento la ultima etiqueta no se carga sin esto
         this.print();
         this.cargandoVistaPrevia=false;
@@ -68,7 +67,6 @@ export class PrintReciboPage implements OnInit {
     });
   }
   async print(){
-    console.log('print');
     const printArea=document.getElementById("printImgArea").innerHTML;
     await this.printer.print(printArea,this.printerOption);
     this.base64Img=null;
