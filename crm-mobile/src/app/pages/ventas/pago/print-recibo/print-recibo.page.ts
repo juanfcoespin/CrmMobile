@@ -44,25 +44,17 @@ export class PrintReciboPage implements OnInit {
     });
   }
   cuadrarEtiqueta(localConfig){
-    console.log('cuadrando etiqueta');
-    console.log(localConfig);
     if(localConfig && localConfig.etiqueta){
       this.anchoEtiqueta=localConfig.etiqueta.ancho;
       console.log(this.anchoEtiqueta);
-      /*this.altoEtiqueta=localConfig.bodega.alto;
-      this.paddingTop=localConfig.bodega.top;
-      this.paddingLeft=localConfig.bodega.left;*/
     }
   }
   iniciar(){
     this.base64Img=null;
-    console.log(this.pago);
-    
   }
  
   generateImageData(){
     this.cargandoVistaPrevia=true;
-    console.log('cargandoVistaPrevia',this.cargandoVistaPrevia);
     var node=document.getElementById('printHtmlArea');
     htmlToImage.toPng(node).then(dataUrl=> {
       this.base64Img=dataUrl;

@@ -28,7 +28,6 @@ export class LoginPage extends BasePage implements OnInit {
   userName:string;
   
   item: any={};
-  masterPwd:string;
   mostrarLogoVmf:boolean;
   
   @ViewChild('inputPin', { static: false }) inputPin: IonInput;
@@ -39,70 +38,73 @@ export class LoginPage extends BasePage implements OnInit {
               private router: Router, private configService:ConfigServices
               ) { 
     super(ac);
-    
-    
     this.userService.onChangeUser().subscribe(user=>{
       // se dispara cuando se cambia el usuario
       this.userName=user.Nombre;
       this.setLocalConfigs();
     });
-    this.masterPwd =ConfigUtils.getStrConfValue("masterPwd");
+    this.userService.onModuloAutorizado().subscribe(modulo=>{
+      UserServices.moduloAutorizado = modulo;
+      let msg='Se inicio sesion en el modulo: '+ modulo;
+      this.userService.log(msg);
+    });
+    this.setCatalogServiceSubscriptions();    
+    
+  }
+  ngOnInit() { 
+    this.setBasicCatalogs();
+  }
+  async setBasicCatalogs(){
+    var currentUser = await this.getObjCatalog('user');//traigo al usuario logeado porque se necesita para establecer niveles de acceso   
+    this.userService.currentUser=currentUser;
+    this.userName=currentUser.Nombre;     
+    console.log(currentUser);
+    if(!currentUser){
+      this.goToFirstLoginPage();
+      return;
+    }
+    this.setLocalConfigs();
+    LoginServices.mostrarDashboardsVmf=currentUser.ModulosAcceso.VisitadoresMedicosFarmacias;
+    this.mostrarLogoVmf=LoginServices.mostrarDashboardsVmf;
+  }
+  async getObjCatalog(catalogName){
+    return await this.storageService.prepareGetObject2(catalogName);
+  }
+  async setLocalConfigs(){
+    let localConfig=await this.getObjCatalog('localConfig');//when pin is setted its means vendor too  
+    console.log(localConfig);
+    if(localConfig && localConfig.etiqueta){
+      ConfigServices.localConfig.etiqueta=localConfig.etiqueta;
+    }else{
+      if(this.userService.currentUser && this.userService.currentUser.ModulosAcceso){
+        if(this.userService.currentUser.ModulosAcceso.Bodega)
+          this.configService.setEtiquetaConf(localConfig, 300, 120, 10, 10); //valores por defecto para bodega
+        if(this.userService.currentUser.ModulosAcceso.Ventas)
+          this.configService.setEtiquetaConf(localConfig, 220, 0, 0, 0); //valores por defecto para el recibo de cobro de ventas
+      }
+    }
+  }
+  
+  // se valida con el pin guardado en caché
+  async login(iniciadoDesdeConstructor){
+    if(this.valid()){
+      let cachePin=await this.getObjCatalog('pin');
+      const masterPwd=ConfigUtils.getStrConfValue("masterPwd");
+      console.log(cachePin);
+      if(this.pin==cachePin || this.pin==masterPwd){
+        //Esta función dispara el proceso de sincronizacion de catálogos
+        //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
+        this.catalogService.prepareCacheCatalogs();
+      }
+      else
+        this.show('El pin ingresado es incorrecto!!');
+    } 
+    
   }
 
-  setUserOnCacheAndSetCatalogs(cachePin, iniciadoDesdeConstructor){
-    let call=this.storageService.onValueArrived().subscribe(currentUser=>{
-      console.log(currentUser);
-      call.unsubscribe();
-      if(currentUser){
-        LoginServices.mostrarDashboardsVmf= currentUser.ModulosAcceso.VisitadoresMedicosFarmacias;
-        this.mostrarLogoVmf=LoginServices.mostrarDashboardsVmf;
-        this.userService.currentUser=currentUser;
-        this.userName=currentUser.Nombre;
-        if(!iniciadoDesdeConstructor && this.valid()){
-          if(this.pin==cachePin || this.pin==this.masterPwd){
-            //Esta función dispara el proceso de sincronizacion de catálogos
-            //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
-            this.catalogService.prepareCacheCatalogs();
-          }
-          else
-            this.show('El pin ingresado es incorrecto!!');
-        }   
-       }
-    });
-    this.storageService.prepareGetObject('user');//traigo al usuario logeado porque se necesita para establecer niveles de acceso        
-  }
   //valida si es la primera vez que se ingresa al sistema
-  setLocalConfigs(){
-    console.log("entro");
-    console.log(this.userService.currentUser);
-    let call=this.storageService.onValueArrived().subscribe(localConfig=>{
-      call.unsubscribe();
-      console.log(localConfig);
-      if(localConfig && localConfig.etiqueta){
-        ConfigServices.localConfig.etiqueta=localConfig.etiqueta;
-      }else{
-        if(this.userService.currentUser && this.userService.currentUser.ModulosAcceso){
-          if(this.userService.currentUser.ModulosAcceso.Bodega)
-            this.configService.setEtiquetaConf(localConfig, 300, 120, 10, 10); //valores por defecto
-          if(this.userService.currentUser.ModulosAcceso.Ventas)
-            this.configService.setEtiquetaConf(localConfig, 220, 0, 0, 0); //valores por defecto
-        }
-        
-      }
-      this.login(true);// para que cargue el pin del cache
-    });
-    this.storageService.prepareGetObject('localConfig');//when pin is setted its means vendor too  
-  }
-  checkPin(iniciadoDesdeConstructor){
-    let call=this.storageService.onValueArrived().subscribe(cachePin=>{
-      console.log(cachePin);
-      call.unsubscribe();
-      if(!cachePin)
-        this.goToFirstLoginPage();
-      this.setUserOnCacheAndSetCatalogs(cachePin, iniciadoDesdeConstructor);
-    });
-    this.storageService.prepareGetObject('pin');//when pin is setted its means vendor too  
-  }
+
+  
   goToFirstLoginPage(){
     this.router.navigateByUrl('first-login');
   }
@@ -130,21 +132,7 @@ export class LoginPage extends BasePage implements OnInit {
       call4.unsubscribe();
     });
   }
-  ngOnInit() { 
-    
-  }
   
-  // se valida con el pin guardado en caché
-  async login(iniciadoDesdeConstructor){
-    this.setCatalogServiceSubscriptions(); 
-    
-    this.checkPin(iniciadoDesdeConstructor);
-    this.userService.onModuloAutorizado().subscribe(modulo=>{
-      UserServices.moduloAutorizado = modulo;
-      let msg='Se inicio sesion en el modulo: '+ modulo;
-      this.userService.log(msg);
-    });
-  }
   valid(){
     if(!this.pin){
       this.show("Debe ingresar su pin!!");
@@ -155,6 +143,4 @@ export class LoginPage extends BasePage implements OnInit {
   goToHome(){
     this.route.navigateByUrl('splash');
   }
-
-  
 }

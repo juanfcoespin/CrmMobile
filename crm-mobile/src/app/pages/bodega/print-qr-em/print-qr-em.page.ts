@@ -54,11 +54,11 @@ export class PrintQrEMPage extends BasePage implements OnInit {
   cuadrarEtiqueta(localConfig){
     console.log('cuadrando etiqueta');
     console.log(localConfig);
-    if(localConfig && localConfig.bodega){
-      this.anchoEtiqueta=localConfig.bodega.ancho;
-      this.altoEtiqueta=localConfig.bodega.alto;
-      this.paddingTop=localConfig.bodega.top;
-      this.paddingLeft=localConfig.bodega.left;
+    if(localConfig && localConfig.etiqueta){
+      this.anchoEtiqueta=localConfig.etiqueta.ancho;
+      this.altoEtiqueta=localConfig.etiqueta.alto;
+      this.paddingTop=localConfig.etiqueta.top;
+      this.paddingLeft=localConfig.etiqueta.left;
     }
   }
   setPrinterOption(){
