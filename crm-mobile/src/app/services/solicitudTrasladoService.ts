@@ -14,9 +14,10 @@ export class SolicitudTrasladoServices {
     setTransferirComponentesCompleated(){
         this.subTransferirComponentesCompleated.next();
     }
-    getSts_OfLiberadas(){
+    getSts_OfLiberadas(filtro){
+        console.log(filtro);
         const url = ConfigUtils.getUrlFromEndPointName('solicitudTransferencia')+'/getST_OF_Liberadas';
-        return this.http.get<any>(url);
+        return this.http.post<any>(url,filtro);
     }
     getComponetesConLotesById(id){
         const url = ConfigUtils.getUrlFromEndPointName('solicitudTransferencia')+'/GetComponetesConLotesById/'+id;

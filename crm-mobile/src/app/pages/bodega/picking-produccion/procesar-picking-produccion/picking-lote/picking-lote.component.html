@@ -22,6 +22,7 @@
           <h4>{{current.Articulo}}</h4>  
           <p *ngIf="current.Lote" style="color: green;">Lote: {{current.Lote}}</p>
           <p class="resaltado">Cant. Solicitada: {{current.Cantidad}} {{current.UnidadMedida}}</p>
+          <p class="resaltado">Cant. Lote Reservada: {{current.CantidadReservada}} {{current.UnidadMedida}}</p>
           <p class="resaltado">Bodega Origen: {{current.BodegaOrigen}}</p>
           <p class="resaltado">Bodega Destino: {{current.BodegaDestino}}</p>
           <p *ngIf="current.Ubicaciones" style="color: rgb(0, 81, 128);">
@@ -37,6 +38,7 @@
           Enviar de:
         </ion-label>
       </ion-item-divider>
+      <app-read-qr label="Lote Seleccionado" [(valor)]="current.loteSeleccionado" tipo="lote"></app-read-qr>
       <app-read-qr 
         #rqr
         label="Ubicación Seleccionada" 
@@ -44,10 +46,8 @@
         [(valor)]="current.ubicacionSeleccionada" 
         [(codBodegaSeleccionada)]="bodegaOrigen">
     </app-read-qr>
-      <!--app-read-qr label="Ubicación Seleccionada"
-       [(bodegaSeleccionada)]="bodegaOrigen" 
-       [(valor)]="current.ubicacionSeleccionada" tipo="ubicacion"></app-read-qr-->
-      <app-read-qr label="Lote Seleccionado" [(valor)]="current.loteSeleccionado" tipo="lote"></app-read-qr>
+      
+      
       <ion-item>
         <ion-label position="floating">Cantidad Enviada</ion-label>
         <ion-input type="number" [(ngModel)]="current.cantidadEnviada" placeholder="Cantidad Enviada"></ion-input>

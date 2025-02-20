@@ -35,6 +35,7 @@
           <h4>{{c.Articulo}}</h4>
           <h4>({{c.CodArticulo}})</h4>
           <p>Cant. Requerida: {{c.Cantidad}} {{c.UnidadMedida}}</p>
+          <p>Cant. Lote Reservada: {{c.CantidadReservada}} {{c.UnidadMedida}}</p>
           <p>Bodega Destino: {{c.BodegaDestino}}</p>
           <p *ngIf="c.Lote" style="color: green;">Lote: {{c.Lote}}</p>
           <p *ngIf="c.Ubicaciones" style="color: rgb(0, 81, 128);">

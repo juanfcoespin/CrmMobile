@@ -1,14 +1,23 @@
 <ion-content>
+    <table align="right">
+        <tr>
+            <td class="leyenda"><b>ST:</b> Solicitudes de Transferencia</td>
+        </tr>
+        <tr>
+            <td class="leyenda"><b>OF:</b> Orden de Fabricación</td>
+        </tr>
+    </table>
+    <br>
+    <div class="titulo">
+        Filtrar Por:
+    </div>
     <ion-item>
-        <table>
-            <tr>
-                <td class="leyenda"><b>ST:</b> Solicitudes de Transferencia</td>
-            </tr>
-            <tr>
-                <td class="leyenda"><b>OF:</b> Orden de Fabricación</td>
-            </tr>
-        </table>
-        <br>
+        <ion-label position="stacked">Num Orden Fabricación</ion-label>
+        <ion-input type="number" [(ngModel)]="filtro.docNumOF" placeholder="Ej. 30018566"></ion-input>
+    </ion-item>
+    <ion-item>
+        <ion-label position="stacked">Artículo a Fabricar</ion-label>
+        <ion-input [(ngModel)]="filtro.articulo" placeholder="Ej. Neuroyecta"></ion-input>
     </ion-item>
     <ion-button expand="block" *ngIf="!procesando" (click)="getSt_OfLiberadas()">
         Traer ST de OF liberadas

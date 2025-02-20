@@ -11,7 +11,7 @@ import { ObjectUtils } from 'src/app/utils/objectUtils';
   styleUrls: ['./picking-produccion.page.scss'],
 })
 export class PickingProduccionPage extends BasePage implements OnInit {
-
+  filtro={};
   procesando: boolean=false;
   sts: any[];
   numSts: number=0;
@@ -31,7 +31,7 @@ export class PickingProduccionPage extends BasePage implements OnInit {
   getSt_OfLiberadas(){
     this.numSts=0;
     this.procesando=true;
-    this.stService.getSts_OfLiberadas().subscribe(sts=>{
+    this.stService.getSts_OfLiberadas(this.filtro).subscribe(sts=>{
       this.sts=sts;
       //console.log(this.sts);
       this.numSts=this.sts.length;
