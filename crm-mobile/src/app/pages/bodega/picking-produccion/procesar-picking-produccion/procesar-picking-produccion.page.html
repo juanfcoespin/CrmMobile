@@ -17,7 +17,8 @@
   </ion-item>
   <div style="text-align: center;">
     <div *ngIf="!transfiriendo">
-      <ion-button [disabled]="!readyToTransfer" (click)="transferirTodo()">Efectuar Transferencia</ion-button>
+      <!--ion-button [disabled]="!readyToTransfer" (click)="transferirTodo()">Efectuar Transferencia</ion-button-->
+      <ion-button (click)="transferirTodo()">Efectuar Transferencia</ion-button>
     </div>
     <ion-button disabled *ngIf="transfiriendo">
       <ion-spinner name="crescent"></ion-spinner> Transfiriendo...
@@ -47,7 +48,7 @@
           <p style="color: black; font-weight: bold;" *ngIf="c.cantidadEnviada">Cant. Enviada: {{c.cantidadEnviada}} {{c.UnidadMedida}}</p>
           <ion-button *ngIf="!c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="success" slot="end">
             <ion-icon slot="start" name="cart-outline"></ion-icon>
-            Transferir
+            Procesar
           </ion-button>
           <ion-button *ngIf="c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="warning" slot="end">
             <ion-icon slot="start" name="cart-outline"></ion-icon>

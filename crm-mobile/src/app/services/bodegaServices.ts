@@ -8,13 +8,28 @@ import { StorageServices } from './storageService';
 import { ConfigUtils } from '../utils/configUtils';
 import { ReaccionesMsg } from '../msg/regReaccionesMsg';
 import { UserServices } from './userServices';
+import { CatalogServices } from './catalogServices';
 
 @Injectable()
 export class BodegaServices{
   static currentSolicitudEM: any;
   public entradaMercanciaCompraSave: Subject<boolean>=new Subject<boolean>();
   
-  constructor(public http: HttpClient, private userService: UserServices){}
+  constructor(public http: HttpClient, private userService: UserServices, private catalogService: CatalogServices){}
+  getListadoBodegas(){
+    let ms=[];
+    let me=this.catalogService.getCatalogByName('bodegasConUbicaciones');
+    if(me && me.Error){
+      console.log('Error: catalogo bodegas '+me.Error);
+    }else{
+      me.Bodegas.forEach(bodega=>{
+        ms.push({
+          "name": bodega
+        });
+      });
+    }
+    return ms;
+  }
   onEntradaMercanciaCompraSaved():Observable<boolean>{
     return this.entradaMercanciaCompraSave.asObservable();
   }

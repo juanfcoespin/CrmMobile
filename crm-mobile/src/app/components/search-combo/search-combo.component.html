@@ -13,8 +13,6 @@
     </td>
   </tr>
 </table>
-
-
 <ion-list *ngIf="this.data && this.data.length>0 && dataResp && dataResp.length>0">
   <ion-item *ngFor="let item of dataResp" (click)="selectItem(item);">
     <ion-label class="ion-text-wrap">

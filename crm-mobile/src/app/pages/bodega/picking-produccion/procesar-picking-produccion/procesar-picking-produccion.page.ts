@@ -65,6 +65,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
 
     if (role === 'confirm') {
       componente=data;
+      console.log(componente);
       this.isReadyToTransfer();
     }
   }

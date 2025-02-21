@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { ConfigUtils } from 'src/app/utils/configUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
@@ -15,6 +16,9 @@ export class ReadQRComponent implements OnInit {
   @Input()
   label:string;
 
+  @Input()
+  labelBodega:string='Bodega';
+
   
   _bodegaSeleccionada:any;
   @Input()
@@ -22,8 +26,6 @@ export class ReadQRComponent implements OnInit {
     return this._bodegaSeleccionada;
   }
   set bodegaSeleccionada(value){
-    /*if(!value)
-      return;*/
     if(this._bodegaSeleccionada && value && this._bodegaSeleccionada.name==value.name)
       return;
     this._bodegaSeleccionada=value;
@@ -48,7 +50,7 @@ export class ReadQRComponent implements OnInit {
   bodegaSeleccionadaTieneUbicaciones: boolean;
   mostrarQr: boolean=true;
 
-  constructor(private catalogService:CatalogServices) { 
+  constructor(private catalogService:CatalogServices, private bodegaService:BodegaServices) { 
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
       if(catalogName=='bodegasConUbicaciones'){
         this.setCatalogoBodega();
@@ -61,23 +63,13 @@ export class ReadQRComponent implements OnInit {
 
   ngOnInit() {
     if(this.tipo=='ubicacion'){
-      this.mostrarQr=false;
+      //this.mostrarQr=false;
       this.setCatalogoBodega();
       this.setCatalogoUbicaciones();
     }
-      
   }
   setCatalogoBodega(){
-    let me=this.catalogService.getCatalogByName('bodegasConUbicaciones');
-    if(me && me.Error){
-      console.log('Error: catalogo bodegas '+me.Error);
-    }else{
-      me.Bodegas.forEach(bodega=>{
-        this.bodegas.push({
-          "name": bodega
-        });
-      });
-    }
+    this.bodegas=this.bodegaService.getListadoBodegas();
   }
   setCatalogoUbicaciones(){
     this.catalogUbicaciones=[];
@@ -98,6 +90,8 @@ export class ReadQRComponent implements OnInit {
     return true;
   }
   bodegaTieneUbicaciones(codBodega){
+    if(!this.catalogUbicaciones || this.catalogUbicaciones.length==0)
+      this.setCatalogoUbicaciones()
     if(this.catalogUbicaciones){
       let ubicaciones=this.catalogUbicaciones.find(u=>u.includes(codBodega));
       if(ubicaciones)
