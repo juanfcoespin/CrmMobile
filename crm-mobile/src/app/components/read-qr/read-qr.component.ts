@@ -29,6 +29,7 @@ export class ReadQRComponent implements OnInit {
     if(this._bodegaSeleccionada && value && this._bodegaSeleccionada.name==value.name)
       return;
     this._bodegaSeleccionada=value;
+    this.codBodegaSeleccionada=this._bodegaSeleccionada.name;
     this.bodegaSeleccionadaChange.emit(value);
     this.onBodegaChange(this._bodegaSeleccionada);
   }

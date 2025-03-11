@@ -104,7 +104,7 @@ export class OrderServices{
             resps.forEach(resp=>{//always num resps are equal to orders to Sync
                 console.log('resp SAP:')
                 console.log(resp);
-                if(resp=='ok' || resp=='Anteriormente ya se procesó esta orden!')
+                if(resp=='ok')
                     ordersToSync[i].synchronized=true;
                 else{
                     ordersToSync[i].synchronized=false;

@@ -76,8 +76,22 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
         this.readyToTransfer=false;
     });
   }
+  valid(){
+    var seleccionadoAlMenosUnLoteYUbicacion=false;
+    this.st.Componentes.forEach(c=>{
+      if(c.loteSeleccionado && c.ubicacionSeleccionada)
+        seleccionadoAlMenosUnLoteYUbicacion=true;
+    });
+    if(!seleccionadoAlMenosUnLoteYUbicacion){
+      this.show("Debe hacer el picking de al menos un componente!!");
+      return false;
+    }
+    return true;
+  }
   transferirTodo(){
     console.log(this.st);
+    if(!this.valid())
+      return;
     this.st.Responsable=this.userService.currentUser.Nombre;
     
     this.transfiriendo=true;
@@ -95,6 +109,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
           msg="Transferencia Exitosa ver en SAP registro TS Num: "+me.DocNum;
           this.show(msg);
           this.userService.log(msg);
+          this.cargarLotes();
         }
       }else{
         this.show("ups... algo salió mal");

@@ -11,6 +11,7 @@ import { PickingServices } from 'src/app/services/pickingServices';
 })
 export class PickingLoteComponent extends BasePage{
   cantidad: number;
+  seleccionandoBulto: boolean=false;
   current:any;
   bodegas: any[]=[];
   //bodegaDestino:any={name:'PROD2'}
@@ -20,41 +21,61 @@ export class PickingLoteComponent extends BasePage{
     super(ac);
     this.current=PickingServices.currentComponent;
     this.current.cantidadEnviada=0.0;
-    this.setCantidadEnviada();
+    //this.setCantidadEnviada();
     console.log(this.current);
     if(this.current){
-      if(this.current.BodegaOrigen)
+      if(this.current.BodegaOrigen){
         this.bodegaOrigen={name: this.current.BodegaOrigen};
-      if(this.current.BodegaDestino)
-        this.bodegaDestino={name: this.current.BodegaDestino};
-      console.log(this.bodegaOrigen);
+        
+      }
+      if(this.current.BodegaOrigen=='MAT1' && this.esFranccionable())
+        this.bodegaDestino={name: 'PSJ1'};
+      else{
+        if(this.current.BodegaDestino)
+          this.bodegaDestino={name: this.current.BodegaDestino};
+      }
     }
     this.bodegas=bodegaService.getListadoBodegas();
   }
+  esFranccionable(){
+    return (this.current.UnidadMedida && this.current.UnidadMedida.toLowerCase().includes('kg'));
+  }
   onBodegaSelected(me){
-    console.log(me);
     if(me && me.name)
       this.current.BodegaDestino=me.name;
   }
+  onUbicacionSeleccionadaChange(e){
+    console.log(e);
+    console.log(this.current);
+    this.setCantidadEnviada();
+  }
   setCantidadEnviada(){
     if(this.current.Ubicaciones){
-      console.log(this.current.Ubicaciones);
       for(let ubicacion of this.current.Ubicaciones){
-        console.log(ubicacion.Cantidad);
-        if(this.current.cantidadEnviada==0 || ubicacion.Cantidad<this.current.cantidadEnviada)
+        if(this.current.ubicacionSeleccionada==ubicacion.Ubicacion)
           this.current.cantidadEnviada=ubicacion.Cantidad;
       };
     }
   }
   cancel() {
+    console.log('cancel');
+    console.log(this.current);
+    this.encerar();
     return this.modalCtrl.dismiss(null, 'cancel');
+  }
+  encerar(){
+    this.bodegaOrigen=null; 
+    this.bodegaDestino=null;
+    this.current.ubicacionSeleccionada=null;
+    this.current.cantidadEnviada=0;
+    this.current.loteSeleccionado=null;
+    
   }
   confirm() {
     if(this.valid())
       return this.modalCtrl.dismiss(this.current, 'confirm');
   }
   valid(){
-    console.log(this.current.ubicacionSeleccionada);
     if(!this.ubicacionCorrecta(this.current.ubicacionSeleccionada)){
       this.show("Debe pistolear la ubicación de origen ó el producto no se encuentra en la ubicación seleccionada!!")
       return false;
@@ -90,8 +111,6 @@ export class PickingLoteComponent extends BasePage{
     return false;
   }
   ubicacionCorrecta(ubicacion){
-    console.log(ubicacion);
-    console.log(this.current.Ubicaciones);
     for(let u of this.current.Ubicaciones){
       if(u.Ubicacion==ubicacion)
         return true;

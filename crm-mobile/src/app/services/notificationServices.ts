@@ -313,7 +313,7 @@ export class NotificationServices{
             resps.forEach(resp=>{//always num resps are equal to items to Sync
                 console.log(resp);
 
-                if(resp=='ok' || resp=='Anteriormente ya se procesó este item!'){
+                if(resp=='ok'){
                     if(resp=='ok')
                         sincronizadosOk++;
                     items[i].synchronized=true;

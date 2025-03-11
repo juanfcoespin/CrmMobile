@@ -51,7 +51,7 @@
                       *ngIf="item.docType=='Factura' || item.docType=='Cheque Protestado'"
                       [(ngModel)] ="doc.selected" 
                       (click)="docChek(doc)" 
-                      (ionChange)="facturaChecked($event,item.ranges, rangeIndex, docIndex, typeDocIndex)">
+                      (ionChange)="facturaChecked($event,item.ranges, rangeIndex, docIndex, typeDocIndex, r)">
                     </ion-checkbox>
                   </td>
                   <td>
@@ -61,7 +61,7 @@
               </table>
               <!-- Descuento Pronto Pago -->
               <div style=" padding:10px;">
-                <div *ngIf="doc.selected && (!doc.pagos || doc.pagos.length==0)" class="descPP">
+                <div *ngIf="doc.verProntoPago" class="descPP">
                   <span><b>% Descuento Pronto Pago:</b></span>
                   <ion-radio-group [(ngModel)] ="doc.porcentajeProntoPago" (ionChange)="setTotalAPagar(doc)">
                     <ion-list lines="none" id="contenedor">

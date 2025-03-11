@@ -124,6 +124,11 @@ export class CarteraPage extends BasePage implements OnInit {
     
     this.mapCartera();
   }
+  verProntoPago(doc){
+    console.log(doc);
+    return true;
+
+  }
   mapCartera(){
     //this.quitarPagosPorSincronizar();
     //ordena cartera por tipo de documento y rango
@@ -158,13 +163,18 @@ export class CarteraPage extends BasePage implements OnInit {
     this.totalAPagar=tmpTotalAPagar;
     
   }
-  facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex){
+  facturaChecked(event, ranges, rangeIndex, docIndex, typeDocIndex, rango){
+    
     if(!this.docChecked){ //cuando se da click en el rango por alguna rara razón entra a esta función
       console.log("entro check factura");
       return;
     } 
     this.docChecked=false;
     let document=ranges[rangeIndex].docs[docIndex];
+    //solo se puede registrar el pronto pago si la fecha de cobro es hasta 60 días
+    document.verProntoPago=(rango && rango.range && (rango.range.includes('30')||rango.range.includes('31')||rango.range.includes('60')));
+    console.log(rango);
+    console.log(document);
     if(ranges.length==1 && ranges[0].docs.length==1){ //si solo hay un documento y un solo rango
       console.log("si solo hay un documento y un solo rango");
       this.processPayDocument(document,null, null, document.selected);
