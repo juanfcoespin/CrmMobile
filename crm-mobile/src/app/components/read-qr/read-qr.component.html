@@ -5,7 +5,7 @@
  selectedProperty="name"
  [label]="labelBodega"></app-search-combo>
 <ion-item *ngIf="mostrarQr">
-    <ion-label position="floating">{{label}}:</ion-label>
+    <ion-label position="stacked">{{label}}:</ion-label>
     <ion-input [(ngModel)]="valor" (ionChange)="qrValChange($event)"></ion-input>
     <ion-button slot="end" *ngIf="valor" (click)="clearQr()">
         <ion-icon name="trash-outline"></ion-icon>

@@ -37,6 +37,58 @@ export class PickingLoteComponent extends BasePage{
     }
     this.bodegas=bodegaService.getListadoBodegas();
   }
+  seleccionarBulto(){
+    this.seleccionandoBulto=true;
+  }
+  agregarBulto(){
+    if(this.current.Lote!==this.current.loteSeleccionado){
+      this.show("El lote seleccionado no corresponde con el solicitado")
+      return;
+    }
+    if(!this.ubicacionCorrecta(this.current.ubicacionSeleccionada)){
+      this.show("Debe pistolear la ubicación de origen ó el producto no se encuentra en la ubicación seleccionada!!")
+      return false;
+    }
+    if(!this.current.cantidadUbicacion){
+      this.show("Debe registrar la Cantidad de la ubicación seleccionada!!");
+      return false;
+    }
+    if(!this.cantEnUbicacionCorrecta(this.current.ubicacionSeleccionada)){
+      this.show('La cantidad registrada en el ubicacición ('+this.current.ubicacionSeleccionada+') es superior a la existente!!');
+      return false;
+    }
+    if(!this.current.ubicacionesSeleccionadas)
+      this.current.ubicacionesSeleccionadas=[];
+    let ubicacionYaRegistrada=false;
+    this.current.ubicacionesSeleccionadas.forEach(u=>{
+      this.current.cantidadEnviada+=u.cantidad
+      if(u.ubicacion==this.current.ubicacionSeleccionada)
+        ubicacionYaRegistrada=true
+    });
+    if(ubicacionYaRegistrada){
+      this.show("El bulto de la ubicación "+this.current.ubicacionSeleccionada+" ya ha sido registrado");
+      return;
+    }
+      
+    if(this.current.cantidadEnviada>=this.current.Cantidad){
+      this.show("No hace falta seleccionar mas bultos, actualmente ya tiene: "+this.current.cantidadEnviada)
+      return;
+    }
+    this.current.ubicacionesSeleccionadas.push({
+      ubicacion: this.current.ubicacionSeleccionada,
+      cantidad: this.current.cantidadUbicacion
+    });
+    this.encerarSeleccionBulto();
+  }
+  encerarSeleccionBulto(){
+    this.seleccionandoBulto=false;
+    this.current.ubicacionSeleccionada=null;
+    this.current.loteSeleccionado=null;
+    this.current.cantidadUbicacion=0;
+  }
+  cancelar(){
+    this.encerarSeleccionBulto();
+  }
   esFranccionable(){
     return (this.current.UnidadMedida && this.current.UnidadMedida.toLowerCase().includes('kg'));
   }
@@ -47,13 +99,13 @@ export class PickingLoteComponent extends BasePage{
   onUbicacionSeleccionadaChange(e){
     console.log(e);
     console.log(this.current);
-    this.setCantidadEnviada();
+    this.setCantidadUbicacion();
   }
-  setCantidadEnviada(){
+  setCantidadUbicacion(){
     if(this.current.Ubicaciones){
       for(let ubicacion of this.current.Ubicaciones){
         if(this.current.ubicacionSeleccionada==ubicacion.Ubicacion)
-          this.current.cantidadEnviada=ubicacion.Cantidad;
+          this.current.cantidadUbicacion=ubicacion.Cantidad;
       };
     }
   }
@@ -69,41 +121,36 @@ export class PickingLoteComponent extends BasePage{
     this.current.ubicacionSeleccionada=null;
     this.current.cantidadEnviada=0;
     this.current.loteSeleccionado=null;
+    this.current.ubicacionesSeleccionadas=[];
     
   }
   confirm() {
+    console.log(this.current);
     if(this.valid())
       return this.modalCtrl.dismiss(this.current, 'confirm');
   }
   valid(){
-    if(!this.ubicacionCorrecta(this.current.ubicacionSeleccionada)){
-      this.show("Debe pistolear la ubicación de origen ó el producto no se encuentra en la ubicación seleccionada!!")
-      return false;
-    }
+    
     if(!this.current.BodegaDestino){
       this.show("Debe indicar la bodega destino!!")
       return false;
     }
-    if(this.current.Lote!==this.current.loteSeleccionado){
-      this.show("El lote seleccionado no corresponde con lo solicitado")
+    console.log("*** valid ***");
+    console.log(this.current);
+    if(this.current.cantidadEnviada<this.current.Cantidad){
+      this.show("La suma de las cantidades de los bultos ("+this.current.cantidadEnviada+") es menor a la requerida ("+this.current.cantidad+")");
       return false;
     }
-    
-    if(!this.current.cantidadEnviada || this.current.cantidadEnviada<this.current.CantidadReservada){
-      this.show("La cantidad enviada no puede ser menor a la reservada!!");
-      return false;
-    }
-    if(!this.cantEnUbicacionCorrecta(this.current.ubicacionSeleccionada)){
-      this.show('La cantidad a enviar es superior a la que existe en la ubicación!!');
-      return false;
-    }
-    
     return true;
   }
   cantEnUbicacionCorrecta(ubicacion){
+    if(!this.current.cantidadEnviada){
+      this.current.cantidadEnviada=0;
+      return false;
+    }
     for(let u of this.current.Ubicaciones){
       if(u.Ubicacion==ubicacion){
-        if(this.current.cantidadEnviada<=u.Cantidad){
+        if(this.current.cantidadUbicacion<=u.Cantidad){
           return true;
         }
       }

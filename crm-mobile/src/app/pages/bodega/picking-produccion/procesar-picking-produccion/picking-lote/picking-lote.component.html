@@ -32,19 +32,41 @@
           </p>
         </ion-label>
       </ion-item>
-      <app-search-combo 
-          [data]="bodegas"
-          [(selectedItem)]="bodegaDestino"
-          (selectedItemChange)="onBodegaSelected($event)" 
-          selectedProperty="name"
-          label="Bodega Destino Asignada"></app-search-combo>
+      
+      <ion-item-divider color="success">
+        <ion-label>
+          Información registrada
+        </ion-label>
+      </ion-item-divider>
+      <div style="padding-bottom: 10px;">
+        <app-search-combo
+        [data]="bodegas"
+        [(selectedItem)]="bodegaDestino"
+        (selectedItemChange)="onBodegaSelected($event)" 
+        selectedProperty="name"
+        label="Bodega Destino Asignada"></app-search-combo>
+      </div>
+      <table *ngIf="this.current.ubicacionesSeleccionadas" align="center">
+        <thead>
+          <th>Ubicación</th>
+          <th>Cantidad</th>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of this.current.ubicacionesSeleccionadas">
+            <td>{{u.ubicacion}}</td>
+            <td>{{u.cantidad}}</td>
+          </tr>
+        </tbody>
+      </table>
       <ion-item-divider color="success">
         <ion-label>
           Registro de picking:
         </ion-label>
       </ion-item-divider>
+      
+      
       <ion-item *ngIf="!seleccionandoBulto">
-        <ion-button>Seleccionar Bulto</ion-button>
+        <ion-button (click)="seleccionarBulto()">Seleccionar Bulto</ion-button>
       </ion-item>
       <!-- Aquí se selecciona el bulto -->
       <div *ngIf="seleccionandoBulto">
@@ -60,8 +82,12 @@
           [(bodegaSeleccionada)]="bodegaOrigen"
           (valorChange)="onUbicacionSeleccionadaChange($event)"></app-read-qr>
           <ion-item>
-            <ion-label position="floating">Cantidad a enviarse</ion-label>
-            <ion-input type="number" [(ngModel)]="current.cantidadEnviada"></ion-input>
+            <ion-label position="stacked">Cantidad a enviarse</ion-label>
+            <ion-input type="number" [(ngModel)]="current.cantidadUbicacion"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-button (click)="agregarBulto()">Aceptar</ion-button>
+            <ion-button (click)="cancelar()">Cancelar</ion-button>
           </ion-item>
       </div>
     </ion-item-group>
