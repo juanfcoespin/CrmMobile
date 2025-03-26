@@ -25,6 +25,9 @@ export class SearchComboComponent implements OnInit {
   
   @Input()
   showLabel:boolean=true;
+
+  @Input()
+  showSearchBar:boolean=false;
   
   @Input()
   label: string;

@@ -14,6 +14,7 @@ import { ConfigUtils } from 'src/app/utils/configUtils';
 import { LoginServices } from 'src/app/services/loginServices';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { ConfigServices } from 'src/app/services/configServices';
+import { SignalRService } from 'src/app/services/signalrServices';
 
 @Component({
   selector: 'app-login',
@@ -35,7 +36,7 @@ export class LoginPage extends BasePage implements OnInit {
   constructor(ac:AlertController, private storageService: StorageServices,
               private route: Router, public userService: UserServices,
               private catalogService: CatalogServices,
-              private router: Router, private configService:ConfigServices
+              private router: Router, private configService:ConfigServices,
               ) { 
     super(ac);
     this.userService.onChangeUser().subscribe(user=>{

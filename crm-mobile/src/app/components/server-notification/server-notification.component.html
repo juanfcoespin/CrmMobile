@@ -1,0 +1,12 @@
+<div *ngIf="this.serverMessages && this.serverMessages.length>0" style="padding-bottom: 20px;">
+  <table id="contenedor">
+    <thead>
+      <th>Detalle del procesamiento en el servidor</th>
+    </thead>
+    <tbody #tbodyElement>
+      <tr *ngFor="let msg of this.serverMessages">
+        <td>{{msg}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

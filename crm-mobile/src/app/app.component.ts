@@ -42,6 +42,14 @@ export class AppComponent {
       public orderService: OrderServices,
       private headerServices: HeaderServices
   ) {
+    var tmp:any=performance.getEntriesByType("navigation")[0];
+    console.log(tmp.type);
+    //cuando se está desarrollando cada que se hace un cambio se actualiza la página y toca manualmente ir al login
+    // con esto, se automatiza este proceso
+    if(tmp.type=='reload'){
+      this.router.navigateByUrl('login');
+    }
+      
     this.headerServices.onPageChanged().subscribe(pageUrl=>{
       if(pageUrl=='/splash' || pageUrl=='/login')
         this.mostrarHeader=false;

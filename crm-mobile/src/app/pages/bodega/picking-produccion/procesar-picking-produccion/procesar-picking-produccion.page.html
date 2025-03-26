@@ -15,6 +15,10 @@
       <p>Bodega Destino: {{st.BodegaDestino}}</p>
     </ion-label>
   </ion-item>
+  <div>
+    <ion-button (click)="test(true)">SI</ion-button>
+    <ion-button (click)="test(false)">No</ion-button>
+  </div>
   <div style="text-align: center;">
     <div *ngIf="!transfiriendo">
       <!--ion-button [disabled]="!readyToTransfer" (click)="transferirTodo()">Efectuar Transferencia</ion-button-->
@@ -23,6 +27,7 @@
     <ion-button disabled *ngIf="transfiriendo">
       <ion-spinner name="crescent"></ion-spinner> Transfiriendo...
     </ion-button>
+    <app-server-notification [(clear)]="transfiriendo"></app-server-notification>
   </div>
   <ion-list>
     <ion-item-group>
@@ -32,7 +37,7 @@
         </ion-label>
       </ion-item-divider>
       <ion-item *ngFor="let c of st.Componentes" > 
-        <ion-label [ngClass]="{'component-bg-compleated' : c.cantidadEnviada}">
+        <ion-label [ngClass]="{'component-bg-compleated' : c.cantidadEnviada>=c.CantidadReservada}">
           <h4>{{c.Articulo}}</h4>
           <h4>({{c.CodArticulo}})</h4>
           <p>Cant. Requerida: {{c.Cantidad}} {{c.UnidadMedida}}</p>

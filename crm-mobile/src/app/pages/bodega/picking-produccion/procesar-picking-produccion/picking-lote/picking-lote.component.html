@@ -32,47 +32,21 @@
           </p>
         </ion-label>
       </ion-item>
-      
-      <ion-item-divider color="success">
-        <ion-label>
-          Información registrada
-        </ion-label>
-      </ion-item-divider>
-      <div style="padding-bottom: 10px;">
-        <app-search-combo
-        [data]="bodegas"
-        [(selectedItem)]="bodegaDestino"
-        (selectedItemChange)="onBodegaSelected($event)" 
-        selectedProperty="name"
-        label="Bodega Destino Asignada"></app-search-combo>
-      </div>
-      <table *ngIf="this.current.ubicacionesSeleccionadas" align="center">
-        <thead>
-          <th>Ubicación</th>
-          <th>Cantidad</th>
-        </thead>
-        <tbody>
-          <tr *ngFor="let u of this.current.ubicacionesSeleccionadas">
-            <td>{{u.ubicacion}}</td>
-            <td>{{u.cantidad}}</td>
-          </tr>
-        </tbody>
-      </table>
+      <br>
       <ion-item-divider color="success">
         <ion-label>
           Registro de picking:
         </ion-label>
       </ion-item-divider>
-      
-      
-      <ion-item *ngIf="!seleccionandoBulto">
+      <div style="text-align: center;" *ngIf="!seleccionandoBulto">
         <ion-button (click)="seleccionarBulto()">Seleccionar Bulto</ion-button>
-      </ion-item>
+      </div>
       <!-- Aquí se selecciona el bulto -->
       <div *ngIf="seleccionandoBulto">
         <!-- El Lote -->
-        <app-read-qr label="Lote Seleccionado" [(valor)]="current.loteSeleccionado" tipo="lote"></app-read-qr>
+        <app-read-qr label="Lote Seleccionado" placeholder="Ej. JB-241114154036" [(valor)]="current.loteSeleccionado" tipo="lote"></app-read-qr>
         <!-- La ubicación y la cantidad del bulto -->
+        <div style="padding-top: 15px;"></div>
         <app-read-qr 
           #rqr
           labelBodega="Bodega Origen"
@@ -80,16 +54,54 @@
           tipo="ubicacion" 
           [(valor)]="current.ubicacionSeleccionada" 
           [(bodegaSeleccionada)]="bodegaOrigen"
+          placeholder="Ej. MAT1-P3-A-S7"
           (valorChange)="onUbicacionSeleccionadaChange($event)"></app-read-qr>
           <ion-item>
             <ion-label position="stacked">Cantidad a enviarse</ion-label>
-            <ion-input type="number" [(ngModel)]="current.cantidadUbicacion"></ion-input>
+            <ion-input type="number" placeholder="Ej. 75.6" [(ngModel)]="current.cantidadUbicacion"></ion-input>
           </ion-item>
-          <ion-item>
+          <div style="text-align: center;">
             <ion-button (click)="agregarBulto()">Aceptar</ion-button>
-            <ion-button (click)="cancelar()">Cancelar</ion-button>
-          </ion-item>
+            <ion-button (click)="cancelarSeleccionBulto()">Cancelar</ion-button>
+          </div>
       </div>
+      <br>
+      <ion-item-divider color="success">
+        <ion-label>
+          Información registrada
+        </ion-label>
+      </ion-item-divider>
+      <div style="padding-top: 10px;padding-bottom: 10px;">
+        <app-search-combo
+        [data]="bodegas"
+        [(selectedItem)]="bodegaDestino"
+        (selectedItemChange)="onBodegaSelected($event)" 
+        selectedProperty="name"
+        label="Bodega Destino Asignada"></app-search-combo>
+      </div>
+      <table *ngIf="this.current.ubicacionesSeleccionadas && this.current.ubicacionesSeleccionadas.length>0" align="center">
+        <caption>Ubicaciones Seleccionadas</caption>
+        <thead>
+          <th>Lote</th>
+          <th>Ubicación</th>
+          <th colspan="2">Cantidad</th>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of this.current.ubicacionesSeleccionadas">
+            <td>{{u.lote}}</td>
+            <td>{{u.ubicacion}}</td>
+            <td>{{u.cantidad}} {{this.current.UnidadMedida}}</td>
+            <td>
+              <div>
+                <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deseaBorrar(u)"></ion-icon>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="4" style="text-align: right;"><b>Total a Enviarse: {{this.current.cantidadEnviada}} {{this.current.UnidadMedida}}</b></td>
+          </tr>
+        </tbody>
+      </table>
     </ion-item-group>
   </ion-list>
 </ion-content>

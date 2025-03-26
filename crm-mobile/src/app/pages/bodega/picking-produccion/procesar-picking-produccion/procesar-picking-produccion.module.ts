@@ -10,6 +10,7 @@ import { ProcesarPickingProduccionPage } from './procesar-picking-produccion.pag
 import { LoadingModule } from 'src/app/components/loading/loading.module';
 import { BuscaBodegaComponent } from 'src/app/components/busca-bodega/busca-bodega.component';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
+import { ServerNotificationComponent } from 'src/app/components/server-notification/server-notification.component';
 
 @NgModule({
   imports: [
@@ -19,6 +20,6 @@ import { SearchComboComponent } from 'src/app/components/search-combo/search-com
     ProcesarPickingProduccionPageRoutingModule,
     LoadingModule
   ],
-  declarations: [ProcesarPickingProduccionPage, BuscaBodegaComponent, SearchComboComponent]
+  declarations: [ProcesarPickingProduccionPage, BuscaBodegaComponent, SearchComboComponent, ServerNotificationComponent]
 })
 export class ProcesarPickingProduccionPageModule {}

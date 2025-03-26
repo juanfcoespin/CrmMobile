@@ -1,6 +1,6 @@
 
 <table cellpadding="0" cellspacing="0" width="100%">
-  <tr *ngIf="showLabel && !selectedItemString">
+  <tr *ngIf="showSearchBar || (showLabel && !selectedItemString)">
     <td width="100%">
       <ion-searchbar #searchbar *ngIf="this.data.length>0" [placeholder]="label" animated="false"
         (ionChange)="search($event);" (click)="mostrarTodos()" (ionClear)="cancel($event)" show-clear-button="never"></ion-searchbar>   

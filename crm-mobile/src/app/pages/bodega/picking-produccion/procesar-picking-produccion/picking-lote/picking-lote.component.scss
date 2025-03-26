@@ -1,57 +1,44 @@
-/* Contenedor responsivo */
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-    display: flex;
-    justify-content: center;
-}
-
+/* Estilos generales para la tabla */
 table {
+    width: 100%;
     border-collapse: collapse;
     font-family: Arial, sans-serif;
-    font-size: 16px;
-    color: #333;
-    background-color: #fff;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: auto; /* Ajustar al contenido */
-    min-width: unset;
-    border: 1px solid #ddd; /* Borde exterior */
+    font-size: 12px;
 }
-
-th, td {
-    padding: 12px 15px;
-    text-align: left;
-    white-space: nowrap; /* Evita que el texto se divida en múltiples líneas */
-    border: 1px solid #ddd; /* Bordes de las celdas */
-}
-
-th {
-    background-color: #007BFF;
-    color: #ffffff;
+caption{
+    font-size: 14px;
     font-weight: bold;
-    text-transform: uppercase;
+    background-color: #ddd;
 }
 
+/* Estilos para las celdas de encabezado */
+th {
+    background-color: #5c5c5e;
+    color: white;
+    text-align: left;
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+/* Estilos para las celdas de datos */
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+/* Alternar colores de filas */
 tr:nth-child(even) {
     background-color: #f2f2f2;
 }
 
+/* Resaltar fila al pasar el cursor */
 tr:hover {
     background-color: #ddd;
 }
 
-/* Hacer la tabla responsiva */
-@media (max-width: 768px) {
-    th, td {
-        padding: 10px;
-        font-size: 14px;
-    }
-    
-    table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
+/* Bordes redondeados para la tabla */
+table {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }

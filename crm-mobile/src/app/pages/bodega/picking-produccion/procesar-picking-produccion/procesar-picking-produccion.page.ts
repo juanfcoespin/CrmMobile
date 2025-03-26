@@ -10,6 +10,7 @@ import { SolicitudTrasladoServices } from 'src/app/services/solicitudTrasladoSer
 import { UserServices } from 'src/app/services/userServices';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
 import { PickingLoteComponent } from './picking-lote/picking-lote.component';
+import { SignalRService } from 'src/app/services/signalrServices';
 
 @Component({
   selector: 'app-procesar-picking-produccion',
@@ -21,29 +22,33 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
   cargandoLotes: boolean=false;
   transfiriendo: boolean=false;
   readyToTransfer: boolean=false;
+  
   constructor(ac:AlertController, headerService: HeaderServices,
     private modalCtrl: ModalController,
     private userService: UserServices,
     private bodegaService: BodegaServices,
-    private stService:SolicitudTrasladoServices) {
+    private stService:SolicitudTrasladoServices,
+    
+  ) {
     super(ac);
     headerService.onPageChanged().subscribe(title=>{
       if(title=='/tabs/procesarPickingProduccion'){
         this.st= ObjectUtils.getObjectCopy(SolicitudTrasladoServices.currentST);
-        //console.log(this.st);
         this.cargarLotes();
       }
-    })
+    });
+    
   }
   ngOnInit() {}
   cargarLotes(){
     if(this.st.Id){
       this.cargandoLotes=true;
       this.stService.getComponetesConLotesById(this.st.Id).subscribe(componentes=>{
+        console.log(componentes);
         this.cargandoLotes=false;
-        if(componentes && componentes.length>0){ //solo si hay lotes se los carga
-          this.st.Componentes=componentes;
-        }
+         //haya o no lotes se los carga (despues de ejecutar la transferencia total o parcial para ve lo que falta)
+         this.st.Componentes=componentes;
+        
       }, error=>{
           if(error){
             console.log(error);
@@ -62,11 +67,14 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     modal.present();
 
     const { data, role } = await modal.onWillDismiss();
-
     if (role === 'confirm') {
       componente=data;
-      console.log(componente);
       this.isReadyToTransfer();
+    }
+    if (role === 'cancel') {
+      //se encera la data del modal
+      componente.ubicacionesSeleccionadas=[];
+      componente.cantidadEnviada=0.0;
     }
   }
   isReadyToTransfer(){
@@ -77,25 +85,94 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     });
   }
   valid(){
-    var seleccionadoAlMenosUnLoteYUbicacion=false;
+    //valido que al menos un lote de componente tenga una cantiad enviada
+    var componentesConCantEnviadas=[];
     this.st.Componentes.forEach(c=>{
-      if(c.loteSeleccionado && c.ubicacionSeleccionada)
-        seleccionadoAlMenosUnLoteYUbicacion=true;
+      if(c.cantidadEnviada>0){
+        if(!componentesConCantEnviadas.includes(c.CodArticulo))
+          componentesConCantEnviadas.push(c.CodArticulo);
+      }
     });
-    if(!seleccionadoAlMenosUnLoteYUbicacion){
+    
+    if(componentesConCantEnviadas.length==0){
       this.show("Debe hacer el picking de al menos un componente!!");
       return false;
     }
+    //valido que al menos se cierre una linea del pedido
+    //que del componente se envíen al menos las cantidades reservadas de todos sus lotes
+    console.log(componentesConCantEnviadas);
+    
+    for(let codComponente of componentesConCantEnviadas){
+      let componentes=this.st.Componentes.filter(p=>p.CodArticulo==codComponente);
+      for(let c of componentes){
+        if(!c.cantidadEnviada || c.cantidadEnviada<c.CantidadReservada){
+          this.show("Está incompleto el picking del componente ("+c.Articulo+"). falta hacer el picking del lote: "+c.Lote)
+          return false
+        }
+      }
+    }
     return true;
   }
+  
+  traducirParaBackend(me) {
+    var ms:any={};
+    ms.Id=me.Id;
+    ms.NumOF=me.NumOF;
+    ms.NumST=me.NumST;
+    ms.Responsable=me.Responsable;
+    ms.BodegaOrigen=me.BodegaOrigen; //Mat 
+    ms.BodegaDestino=me.Componentes[0].BodegaDestino;//psj
+    ms.BodegaProd=me.BodegaDestino; //prod
+    ms.Componentes=[];
+    me.Componentes.forEach(c=>{
+      if(c.ubicacionesSeleccionadas && c.ubicacionesSeleccionadas.length>0){// Solo los componentes con picking realizado
+        var componente=ms.Componentes.find(p=>p.CodArticulo==c.CodArticulo);
+        if(!componente){ //se genera un componente y n lotes en el mensaje original se repite el componente por cada lote
+          ms.Componentes.push({
+            BodegaOrigen: c.BodegaOrigen,
+            BodegaDestino: c.BodegaDestino,
+            CodArticulo: c.CodArticulo,
+            LineNum: c.LineNum,
+            CantidadRequerida: c.Cantidad,
+            CantidadEnviada: 0, //se va sumando cada que se añade un lote
+            Lotes: []
+          });
+        }
+        ms.Componentes.forEach(msc=>{
+          if(msc.CodArticulo==c.CodArticulo){
+            var lote={
+              Lote: c.Lote,
+              CantidadReservada: c.CantidadReservada,
+              CantidadEnviada: c.cantidadEnviada,
+              Ubicaciones:[]
+            }
+            c.ubicacionesSeleccionadas.forEach(u=>{
+              lote.Ubicaciones.push({
+                Ubicacion: u.ubicacion,
+                Cantidad: u.cantidad
+              });
+            });
+            msc.CantidadEnviada+=lote.CantidadEnviada;
+            msc.Lotes.push(lote);  
+          }
+        });
+      }
+    });
+    return ms;
+  }
+  test(me){
+    this.transfiriendo=me;
+  }
   transferirTodo(){
+    this.st.Responsable=this.userService.currentUser.Nombre;
     console.log(this.st);
     if(!this.valid())
       return;
-    this.st.Responsable=this.userService.currentUser.Nombre;
-    
+    var newST=this.traducirParaBackend(this.st);
+    newST.ClientId=SignalRService.clientId;
+    console.log(newST);
     this.transfiriendo=true;
-    this.bodegaService.transferirFromST(this.st).subscribe(me=>{
+    this.bodegaService.transferirFromST(newST).subscribe(me=>{
       this.transfiriendo=false;
       if(me){ 
         let msg='';
@@ -120,3 +197,5 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     });
   }
 }
+
+

@@ -1,7 +1,7 @@
 <ion-content>
   <app-search-combo [data]="this.clients"
     (selectedItemChange)="onClientSelected($event)"
-    label="Cliente"></app-search-combo>
+    label="Cliente" showSearchBar="true"></app-search-combo>
   <div style="height: 30px;"></div>
   <app-client-info *ngIf="this.clientService.selectedClient" [client]="this.clientService.selectedClient" [showDetailInfo]="showClientInfo"></app-client-info>
   <!--app-search-client (onClick)="onClientSelected($event)"></app-search-client-->

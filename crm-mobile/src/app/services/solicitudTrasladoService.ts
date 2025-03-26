@@ -21,6 +21,7 @@ export class SolicitudTrasladoServices {
     }
     getComponetesConLotesById(id){
         const url = ConfigUtils.getUrlFromEndPointName('solicitudTransferencia')+'/GetComponetesConLotesById/'+id;
+        console.log(url);
         return this.http.get<any>(url);
     }
 }

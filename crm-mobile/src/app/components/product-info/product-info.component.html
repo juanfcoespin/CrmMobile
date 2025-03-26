@@ -1,7 +1,7 @@
 <app-search-combo [data]="this.products"
 [(selectedItem)]="product" 
 (selectedItemChange)="selectProduct($event)"
-label="Producto"></app-search-combo>
+label="Producto" showSearchBar="true"></app-search-combo>
 <div style="padding-left: 20px;">
   <table  *ngIf="product && !clearSelectedProduct">
     <tr>

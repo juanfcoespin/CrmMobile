@@ -172,7 +172,10 @@ export class CarteraPage extends BasePage implements OnInit {
     this.docChecked=false;
     let document=ranges[rangeIndex].docs[docIndex];
     //solo se puede registrar el pronto pago si la fecha de cobro es hasta 60 días
-    document.verProntoPago=(rango && rango.range && (rango.range.includes('30')||rango.range.includes('31')||rango.range.includes('60')));
+    document.verProntoPago=(rango && rango.range && (
+      rango.range.includes('30')||rango.range.includes('31')
+      ||rango.range.includes('60')||rango.range.toLowerCase().includes('corriente'))
+    );
     console.log(rango);
     console.log(document);
     if(ranges.length==1 && ranges[0].docs.length==1){ //si solo hay un documento y un solo rango

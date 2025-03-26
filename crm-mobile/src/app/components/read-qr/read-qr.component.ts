@@ -17,6 +17,9 @@ export class ReadQRComponent implements OnInit {
   label:string;
 
   @Input()
+  placeholder:string;
+
+  @Input()
   labelBodega:string='Bodega';
 
   
