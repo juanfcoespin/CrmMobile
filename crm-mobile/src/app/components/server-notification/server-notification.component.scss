@@ -1,38 +1,29 @@
-.table-container {
-    max-height: 150px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    border: 1px solid #ccc;
-    display: block;
-}
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    display: block;
-}
-
-thead {
-    position: sticky;
-    top: 0;
-    background-color: rgb(34, 34, 37);
+.titulo {
+    background-color: rgb(91, 91, 97);
     color: #fff;
     z-index: 10;
-    display: table;
     width: 100%;
+    padding: 8px;
+    font-weight: bold;
 }
 
-tbody {
+.contenido {
+    border: black;
     display: block;
-    max-height: 100px;
+    max-height: 80px;
     overflow-y: auto;
     width: 100%;
 }
 
-th, td {
-    border: 1px solid #ccc;
-    padding: 8px;
-    text-align: left;
-    width: 100%;
-    display: table-cell;
+.green-row {
+    background-color: rgb(183, 216, 183) !important;
+}
+
+.red-row {
+    background-color: rgb(226, 188, 188) !important;
+}
+
+.yellow-row {
+    background-color: rgb(238, 238, 142) !important;
 }

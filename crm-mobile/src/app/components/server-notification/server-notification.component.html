@@ -1,12 +1,8 @@
-<div *ngIf="this.serverMessages && this.serverMessages.length>0" style="padding-bottom: 20px;">
-  <table id="contenedor">
-    <thead>
-      <th>Detalle del procesamiento en el servidor</th>
-    </thead>
-    <tbody #tbodyElement>
-      <tr *ngFor="let msg of this.serverMessages">
-        <td>{{msg}}</td>
-      </tr>
-    </tbody>
-  </table>
+<div *ngIf="this.serverMessages && this.serverMessages.length>0" style="padding-bottom: 20px; width: 100%;">
+  <div class="titulo">Detalle del procesamiento en el servidor</div>
+  <div #tbodyElement class="contenido">
+    <div *ngFor="let o of this.serverMessages" [ngClass]="getRowClass(o.tipo)" style="color: black;padding-right: 8px;padding-left: 8px;text-align: left; border-bottom: solid 1px rgb(214, 211, 211)">
+        {{o.message}}
+    </div>
+  </div>
 </div>

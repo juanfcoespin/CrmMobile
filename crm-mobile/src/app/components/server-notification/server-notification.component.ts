@@ -1,6 +1,12 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { SignalRService } from 'src/app/services/signalrServices';
 
+export enum eMessageType{
+  Info,
+  Success,
+  Warning,
+  Error
+}
 @Component({
   selector: 'app-server-notification',
   templateUrl: './server-notification.component.html',
@@ -17,10 +23,10 @@ export class ServerNotificationComponent implements OnInit {
       this.encerar();
     }
   }
-
   constructor(private signalRService: SignalRService) { 
     signalRService.startConnection();
     signalRService.listenForMessages(me=>{
+      console.log(me);
       this.serverMessages.push(me);
       this.moverScrollAlFinal();
     });
@@ -38,5 +44,18 @@ export class ServerNotificationComponent implements OnInit {
     }
   }
   ngOnInit() {}
-
+  
+  getRowClass(tipo) {
+    var eTipo = tipo as eMessageType;
+    switch (eTipo) {
+      case eMessageType.Success:
+        return 'green-row';
+      case eMessageType.Error:
+        return 'red-row';
+      case eMessageType.Warning:
+        return 'yellow-row';
+      default:
+        return '';
+    }
+  }
 }

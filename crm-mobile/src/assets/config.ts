@@ -12,7 +12,8 @@ const urlSignalR="http://signalr.jbp.com.ec";
 const url="test.jbp.com.ec";
 const urlVmf="servicesvmftest.jbp.com.ec";
 const urlAppWeb="apptest.jbp.com.ec";
-const urlSignalR="http://signalr.jbp.com.ec";
+//const urlSignalR="http://signalr.jbp.com.ec";
+const urlSignalR="http://localhost:5002";
 
 
 //produccion
