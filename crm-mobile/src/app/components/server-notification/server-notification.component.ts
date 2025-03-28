@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
 import { SignalRService } from 'src/app/services/signalrServices';
 
 export enum eMessageType{
@@ -13,6 +13,7 @@ export enum eMessageType{
   styleUrls: ['./server-notification.component.scss'],
 })
 export class ServerNotificationComponent implements OnInit {
+  mostrarDetalle:boolean=false;
   
   @ViewChild('tbodyElement') tbodyElement!: ElementRef<HTMLTableSectionElement>;
   serverMessages: any[]=[];
@@ -26,14 +27,21 @@ export class ServerNotificationComponent implements OnInit {
   constructor(private signalRService: SignalRService) { 
     signalRService.startConnection();
     signalRService.listenForMessages(me=>{
-      console.log(me);
       this.serverMessages.push(me);
       this.moverScrollAlFinal();
     });
 
   }
+  @Output() onClear = new EventEmitter<any>();
+  closeModal(){
+    this.mostrarDetalle=false;
+  }
+  verDetalle(){
+    this.mostrarDetalle=true;
+  }
   encerar(){
     this.serverMessages=[];
+    this.onClear.emit();
   }
   moverScrollAlFinal(){
     if (this.tbodyElement) {

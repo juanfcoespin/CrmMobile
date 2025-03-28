@@ -15,10 +15,6 @@
       <p>Bodega Destino: {{st.BodegaDestino}}</p>
     </ion-label>
   </ion-item>
-  <div>
-    <ion-button (click)="test(true)">SI</ion-button>
-    <ion-button (click)="test(false)">No</ion-button>
-  </div>
   <div style="text-align: center;">
     <div *ngIf="!transfiriendo">
       <!--ion-button [disabled]="!readyToTransfer" (click)="transferirTodo()">Efectuar Transferencia</ion-button-->
@@ -27,7 +23,7 @@
     <ion-button disabled *ngIf="transfiriendo">
       <ion-spinner name="crescent"></ion-spinner> Transfiriendo...
     </ion-button>
-    <app-server-notification [(clear)]="transfiriendo"></app-server-notification>
+    <app-server-notification [(clear)]="borrarLogServer" (onClear)="onLogClear($event)"></app-server-notification>
   </div>
   <ion-list>
     <ion-item-group>

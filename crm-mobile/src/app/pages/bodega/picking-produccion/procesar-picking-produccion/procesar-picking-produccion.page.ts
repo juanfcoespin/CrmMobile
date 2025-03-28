@@ -20,6 +20,7 @@ import { SignalRService } from 'src/app/services/signalrServices';
 export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
   st:any={};
   cargandoLotes: boolean=false;
+  borrarLogServer: boolean=false;
   transfiriendo: boolean=false;
   readyToTransfer: boolean=false;
   
@@ -35,9 +36,9 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
       if(title=='/tabs/procesarPickingProduccion'){
         this.st= ObjectUtils.getObjectCopy(SolicitudTrasladoServices.currentST);
         this.cargarLotes();
+        this.borrarLogServer=true;
       }
     });
-    
   }
   ngOnInit() {}
   cargarLotes(){
@@ -160,8 +161,8 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     });
     return ms;
   }
-  test(me){
-    this.transfiriendo=me;
+  onLogClear(){
+    this.borrarLogServer=false;
   }
   transferirTodo(){
     this.st.Responsable=this.userService.currentUser.Nombre;

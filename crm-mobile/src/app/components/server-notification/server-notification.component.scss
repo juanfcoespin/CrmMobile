@@ -1,11 +1,13 @@
 
+ion-icon{
+    font-size: 25px;
+    padding-right: 10px;
+}
 .titulo {
     background-color: rgb(91, 91, 97);
     color: #fff;
-    z-index: 10;
-    width: 100%;
-    padding: 8px;
-    font-weight: bold;
+    padding-top: 8px;
+    padding-bottom: 8px;
 }
 
 .contenido {
@@ -27,3 +29,18 @@
 .yellow-row {
     background-color: rgb(238, 238, 142) !important;
 }
+ion-modal {
+    --height: 90%;
+    --border-radius: 16px;
+    --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+   }
+   
+   ion-modal::part(backdrop) {
+    background: rgba(209, 213, 219);
+    opacity: 1;
+   }
+   
+   ion-modal ion-toolbar {
+    --background: rgb(14 116 144);
+    --color: white;
+   }
