@@ -165,6 +165,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     this.borrarLogServer=false;
   }
   transferirTodo(){
+    this.borrarLogServer=true;
     this.st.Responsable=this.userService.currentUser.Nombre;
     console.log(this.st);
     if(!this.valid())
