@@ -26,12 +26,12 @@
         </ion-buttons>
       </ion-toolbar>
       <div class="titulo" style="padding-left: 10px">Info del Servidor:</div>
-        <div style="overflow-y: auto">
-          <div *ngFor="let o of this.serverMessages">
-            <div style="padding-left: 10px;"><b>{{o.fecha}}:</b></div>
-            <div [ngClass]="getRowClass(o.tipo)" style="padding-left: 10px; border-bottom: solid 1px rgb(214, 211, 211)">{{o.message}}</div>
-          </div>
-        </div>  
+      <div class="contenidoPopUp">
+        <div *ngFor="let o of this.serverMessages">
+          <div style="padding-left: 10px; font-size: 12px;"><b>{{o.fecha}}:</b></div>
+          <div [ngClass]="getRowClass(o.tipo)" style="padding-left: 10px; border-bottom: solid 1px rgb(214, 211, 211)">{{o.message}}</div>
+        </div>
+      </div>  
     </ion-content>
   </ng-template>
 </ion-modal>

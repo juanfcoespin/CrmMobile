@@ -101,8 +101,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     }
     //valido que al menos se cierre una linea del pedido
     //que del componente se envíen al menos las cantidades reservadas de todos sus lotes
-    console.log(componentesConCantEnviadas);
-    
+        
     for(let codComponente of componentesConCantEnviadas){
       let componentes=this.st.Componentes.filter(p=>p.CodArticulo==codComponente);
       for(let c of componentes){
