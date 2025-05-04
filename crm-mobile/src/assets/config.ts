@@ -1,11 +1,10 @@
 //local
-/*
+
 const url="localhost:53628";
 const urlVmf="localhost:3000";
 const urlAppWeb="apptest.jbp.com.ec";
 //const urlSignalR="http://localhost:5002";
 const urlSignalR="http://signalr.jbp.com.ec";
-*/
 
 
 //pruebas
@@ -14,14 +13,11 @@ const urlVmf="servicesvmftest.jbp.com.ec";
 const urlAppWeb="apptest.jbp.com.ec";
 const urlSignalR="http://signalr.jbp.com.ec";*/
 
-
-
-
 //produccion
-const url="services.jbp.com.ec";
+/*const url="services.jbp.com.ec";
 const urlVmf="servicesvmf.jbp.com.ec";
 const urlAppWeb="app.jbp.com.ec";
-const urlSignalR="http://signalr.jbp.com.ec";
+const urlSignalR="http://signalr.jbp.com.ec";*/
 
 
 const conf=[
