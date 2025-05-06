@@ -1,0 +1,27 @@
+<ion-content>
+  <app-read-qr label="QR Articulo"  [(valor)]="ms.Lote" tipo="lote" 
+    (valorChange)="loteArticuloChange($event)" (valorClear)="clearLote()"></app-read-qr>
+  <ion-list *ngIf="detalleLote.CodArticulo">
+    <ion-item-divider color="primary">Info del Lote:</ion-item-divider>
+    <ion-item>
+      <ion-label>Cod. Articulo</ion-label>
+      <ion-note slot="end">{{detalleLote.CodArticulo}}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-label>Articulo</ion-label>
+      <ion-note slot="end">{{detalleLote.Articulo}}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-label>Lote</ion-label>
+      <ion-note slot="end">{{detalleLote.Lote}}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-label>Bodega</ion-label>
+      <ion-note slot="end">{{detalleLote.CodBodega}}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-label>Cantidad en Pesaje</ion-label>
+      <ion-note slot="end">{{detalleLote.Cantidad}}</ion-note>
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -69,6 +69,12 @@ export class BodegaServices{
     console.log(url);
     return this.http.get<any>(url);
   }
+  getDetalleLotePesaje(lote){
+    let url = ConfigUtils.getUrlFromEndPointName('bodega');
+    url+='/getDetalleLoteEnPesaje/'+lote;
+    console.log(url);
+    return this.http.get<any>(url);
+  }
   guardarEntradaMercanciaPorCompra(documento){
     if(this.userService.currentUser && this.userService.currentUser.UserName)
       documento.responsable=this.userService.currentUser.UserName;

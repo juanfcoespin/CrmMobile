@@ -140,6 +140,10 @@ const routes: Routes = [
   },  {
     path: 'rpt-pagos-efectivo',
     loadChildren: () => import('./pages/ventas/reportes/rpt-pagos-efectivo/rpt-pagos-efectivo.module').then( m => m.RptPagosEfectivoPageModule)
+  },
+  {
+    path: 'mover-articulo-de-pesaje',
+    loadChildren: () => import('./pages/bodega/mover-articulo-de-pesaje/mover-articulo-de-pesaje.module').then( m => m.MoverArticuloDePesajePageModule)
   }
 
 ];

@@ -47,6 +47,7 @@ export class MoverArticuloPage extends BasePage implements OnInit {
   getUbicacionesYDetArticuloPorLote(loteYcodArticulo){
     this.cargando=true;
     this.bodegaService.getUbicacionesYDetArticuloPorLote(loteYcodArticulo).subscribe(me=>{
+      console.log(me);
       if(me.Error){
         this.show(me.Error);
       }else{

@@ -96,6 +96,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/bodega/picking-produccion/picking-produccion-routing.module').then(m => m.PickingProduccionPageRoutingModule)
       },
       {
+        path: 'sacarDePesaje',
+        loadChildren: () => import('../pages/bodega/mover-articulo-de-pesaje/mover-articulo-de-pesaje-routing.module').then(m => m.MoverArticuloDePesajePageRoutingModule)
+      },
+      {
         path: 'procesarPickingProduccion',
         loadChildren: () => 
         import('../pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion-routing.module')
