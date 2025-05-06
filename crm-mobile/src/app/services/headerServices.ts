@@ -84,6 +84,10 @@ export class HeaderServices{
           title="Picking Producción";
           subTitle="Materia Prima - Material de Empaque";
           break;
+        case '/tabs/sacarDePesaje':
+          title="Sacar MP de Pesaje";
+          subTitle="Materia Prima Fraccionable";
+          break;
         case '/tabs/procesarPickingProduccion':
           title="Procesar Picking";
           subTitle="Producción";
