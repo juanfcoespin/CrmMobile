@@ -23,6 +23,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
   borrarLogServer: boolean=false;
   transfiriendo: boolean=false;
   readyToTransfer: boolean=false;
+  clientId:string;
   
   constructor(ac:AlertController, headerService: HeaderServices,
     private modalCtrl: ModalController,
@@ -41,6 +42,9 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     });
   }
   ngOnInit() {}
+  setClientId(clientId){
+    this.clientId=clientId;
+  }
   cargarLotes(){
     if(this.st.Id){
       this.cargandoLotes=true;
@@ -170,7 +174,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     if(!this.valid())
       return;
     var newST=this.traducirParaBackend(this.st);
-    newST.ClientId=SignalRService.clientId;
+    newST.ClientId=this.clientId;
     console.log(newST);
     this.transfiriendo=true;
     this.bodegaService.transferirFromST(newST).subscribe(me=>{

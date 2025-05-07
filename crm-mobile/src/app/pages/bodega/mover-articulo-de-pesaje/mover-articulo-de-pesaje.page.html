@@ -1,27 +1,45 @@
 <ion-content>
-  <app-read-qr label="QR Articulo"  [(valor)]="ms.Lote" tipo="lote" 
+  <app-read-qr label="QR Articulo"  tipo="lote" 
     (valorChange)="loteArticuloChange($event)" (valorClear)="clearLote()"></app-read-qr>
-  <ion-list *ngIf="detalleLote.CodArticulo">
+  <ion-list *ngIf="ms.detalleLote && ms.detalleLote.CodArticulo">
     <ion-item-divider color="primary">Info del Lote:</ion-item-divider>
     <ion-item>
       <ion-label>Cod. Articulo</ion-label>
-      <ion-note slot="end">{{detalleLote.CodArticulo}}</ion-note>
+      <ion-note slot="end">{{ms.detalleLote.CodArticulo}}</ion-note>
     </ion-item>
     <ion-item>
       <ion-label>Articulo</ion-label>
-      <ion-note slot="end">{{detalleLote.Articulo}}</ion-note>
+      <ion-note slot="end">{{ms.detalleLote.Articulo}}</ion-note>
     </ion-item>
     <ion-item>
       <ion-label>Lote</ion-label>
-      <ion-note slot="end">{{detalleLote.Lote}}</ion-note>
+      <ion-note slot="end">{{ms.detalleLote.Lote}}</ion-note>
     </ion-item>
     <ion-item>
       <ion-label>Bodega</ion-label>
-      <ion-note slot="end">{{detalleLote.CodBodega}}</ion-note>
+      <ion-note slot="end">{{ms.detalleLote.CodBodega}}</ion-note>
     </ion-item>
     <ion-item>
       <ion-label>Cantidad en Pesaje</ion-label>
-      <ion-note slot="end">{{detalleLote.Cantidad}}</ion-note>
+      <ion-note slot="end">{{ms.detalleLote.Cantidad}}</ion-note>
     </ion-item>
+    <!-- Bodega Destino -->
+    <ion-radio-group [(ngModel)]="ms.codBodegaDestino">
+      <ion-list-header>
+        <ion-label>Bodega Destino</ion-label>
+      </ion-list-header>
+      <ion-list lines="none">
+        <ion-item *ngFor="let b of bodegas">
+          <ion-label>{{b}}</ion-label>
+          <ion-radio value="{{b}}"></ion-radio>
+        </ion-item>
+      </ion-list>
+    </ion-radio-group>
+    <!--transferir-->
+    <ion-button expand="block" *ngIf="!transfiriendo" (click)="transferir()">Transferir</ion-button>
+    <ion-button expand="block"  disabled *ngIf="transfiriendo">
+      <ion-spinner  name="crescent"></ion-spinner> Transfiriendo...
+    </ion-button>
+    <app-server-notification [(clear)]="borrarLogServer" (onClear)="onLogClear($event)" (onClientIdSetted)="setClientId($event)"></app-server-notification>
   </ion-list>
 </ion-content>

@@ -101,6 +101,10 @@ const conf=[
                 "url": "http://"+url+"/api/tsUbicaciones"
             },
             {
+                "endPointName": "tsFromPesajeToMat",
+                "url": "http://"+url+"/api/tsFromPesajeToMat"
+            },
+            {
                 "endPointName": "tsFromST",
                 "url": "http://"+url+"/api/tsFromST"
             },

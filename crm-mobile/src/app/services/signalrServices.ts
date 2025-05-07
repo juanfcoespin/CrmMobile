@@ -9,12 +9,12 @@ import { ConfigUtils } from '../utils/configUtils';
 })
 export class SignalRService {
   private hubConnection: signalR.HubConnection;
-  public static clientId:string;
+  public clientId:string;
   constructor() {
-    SignalRService.clientId=StringUtils.getUnicKey(); 
+    this.clientId=StringUtils.getUnicKey(); 
     let url=ConfigUtils.getStrConfValue("urlSignalR");
-    url+='/notificationHub?userId='+SignalRService.clientId;
-    console.log(SignalRService.clientId);
+    url+='/notificationHub?userId='+this.clientId;
+    console.log(this.clientId);
 
     this.hubConnection = new signalR.HubConnectionBuilder()
       .withUrl(url)
@@ -27,7 +27,7 @@ export class SignalRService {
       .then(() => console.log('Conexión SignalR iniciada'))
       .catch(err => {
         if(err && err.message && err.message.includes("is not in the 'Disconnected' state"))
-          console.log('Previamente ya se ha establecido la conexión a signalR con el clienID:'+SignalRService.clientId);
+          console.log('Previamente ya se ha establecido la conexión a signalR con el clienID:'+this.clientId);
         else
           console.error('Error en conexión SignalR:', err)
       });

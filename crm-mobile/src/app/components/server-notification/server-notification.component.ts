@@ -24,13 +24,15 @@ export class ServerNotificationComponent implements OnInit {
       this.encerar();
     }
   }
-  constructor(private signalRService: SignalRService) { 
+  @Output() onClientIdSetted = new EventEmitter<any>();
+  
+  
+  constructor(private signalRService: SignalRService) {
     signalRService.startConnection();
     signalRService.listenForMessages(me=>{
       this.serverMessages.push(me);
       this.moverScrollAlFinal();
     });
-
   }
   @Output() onClear = new EventEmitter<any>();
   closeModal(){
@@ -51,7 +53,9 @@ export class ServerNotificationComponent implements OnInit {
       },100);
     }
   }
-  ngOnInit() {}
+  ngOnInit() {
+    this.onClientIdSetted.emit(this.signalRService.clientId); 
+  }
   
   getRowClass(tipo) {
     var eTipo = tipo as eMessageType;

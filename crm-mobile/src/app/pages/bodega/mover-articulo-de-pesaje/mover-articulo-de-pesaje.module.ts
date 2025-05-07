@@ -8,6 +8,7 @@ import { MoverArticuloDePesajePageRoutingModule } from './mover-articulo-de-pesa
 
 import { MoverArticuloDePesajePage } from './mover-articulo-de-pesaje.page';
 import { ReadQRComponent } from 'src/app/components/read-qr/read-qr.component';
+import { ServerNotificationComponent } from 'src/app/components/server-notification/server-notification.component';
 
 @NgModule({
   imports: [
@@ -16,6 +17,6 @@ import { ReadQRComponent } from 'src/app/components/read-qr/read-qr.component';
     IonicModule,
     MoverArticuloDePesajePageRoutingModule
   ],
-  declarations: [MoverArticuloDePesajePage, ReadQRComponent]
+  declarations: [MoverArticuloDePesajePage, ReadQRComponent, ServerNotificationComponent]
 })
 export class MoverArticuloDePesajePageModule {}

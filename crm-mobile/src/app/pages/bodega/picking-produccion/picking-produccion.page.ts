@@ -36,6 +36,8 @@ export class PickingProduccionPage extends BasePage implements OnInit {
       //console.log(this.sts);
       this.numSts=this.sts.length;
       this.procesando=false;
+      if(this.numSts==0)
+        this.show("No se ha encontrado ninguna solicitud de traslado asociada a OF Liberadas con los criterios seleccionados!!");
     }, error=>{
       if(error){
         console.log(error);
