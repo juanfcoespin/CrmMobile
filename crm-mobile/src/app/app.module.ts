@@ -58,9 +58,8 @@ import { FicheroComponent } from './pages/vmf/componentes/fichero/fichero.compon
 import { ConfigServices } from './services/configServices';
 import { VendedorServices } from './services/vendedorNegocioServices';
 import { SignalRService } from './services/signalrServices';
-import { ReadQrModule } from './components/read-qr.module';
 import { SearchComboComponent } from './components/search-combo/search-combo.component';
-import { ReadQRComponent } from './components/read-qr/read-qr.component';
+import { ReadQrPage } from './pages/bodega/read-qr/read-qr.page';
 
 @NgModule({
   declarations: [
@@ -74,7 +73,7 @@ import { ReadQRComponent } from './components/read-qr/read-qr.component';
     EscogerDocOrigenComponent,
     ProgressKpiComponent,
     SearchComboComponent,
-    ReadQRComponent,
+    ReadQrPage
   ],
   entryComponents: [],
   imports: [

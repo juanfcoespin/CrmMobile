@@ -1,0 +1,16 @@
+<app-search-combo 
+ *ngIf="tipo=='ubicacion'"
+ [data]="bodegas"
+ [(selectedItem)]="bodegaSeleccionada"
+ selectedProperty="name"
+ [label]="labelBodega"></app-search-combo>
+<ion-item *ngIf="mostrarQr">
+    <ion-label position="stacked">{{label}}:</ion-label>
+    <ion-input [(ngModel)]="valor" (ionChange)="qrValChange($event)" [placeholder]="placeholder"></ion-input>
+    <ion-button slot="end" *ngIf="valor" (click)="clearQr()">
+        <ion-icon name="trash-outline"></ion-icon>
+    </ion-button>
+    <span style="padding-left: 15px;" class="error" *ngIf="errorUbicacion">
+        * {{errorUbicacion}}
+    </span>
+ </ion-item>

@@ -11,7 +11,8 @@ import { DateComponent } from 'src/app/components/date/date.component';
 import { PrintQrEMPage } from '../../print-qr-em/print-qr-em.page';
 import { QRCodeModule } from 'angularx-qrcode';
 import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
-import { ReadQRComponent } from 'src/app/components/read-qr/read-qr.component';
+import { ReadQrPage } from '../../read-qr/read-qr.page';
+
 
 @NgModule({
   imports: [
@@ -21,6 +22,6 @@ import { ReadQRComponent } from 'src/app/components/read-qr/read-qr.component';
     RegistroEMPageRoutingModule,
     QRCodeModule,
   ],
-  declarations: [RegistroEMPage, DateComponent, PrintQrEMPage,SearchComboComponent, ReadQRComponent]
+  declarations: [RegistroEMPage, DateComponent, PrintQrEMPage,SearchComboComponent, ReadQrPage]
 })
 export class RegistroEMPageModule {}

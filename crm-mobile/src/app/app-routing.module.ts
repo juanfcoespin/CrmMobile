@@ -144,6 +144,10 @@ const routes: Routes = [
   {
     path: 'mover-articulo-de-pesaje',
     loadChildren: () => import('./pages/bodega/mover-articulo-de-pesaje/mover-articulo-de-pesaje.module').then( m => m.MoverArticuloDePesajePageModule)
+  },
+  {
+    path: 'read-qr',
+    loadChildren: () => import('./pages/bodega/read-qr/read-qr.module').then( m => m.ReadQrPageModule)
   }
 
 ];

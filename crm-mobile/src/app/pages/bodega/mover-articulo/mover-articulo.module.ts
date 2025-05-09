@@ -4,7 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { MoverArticuloPageRoutingModule } from './mover-articulo-routing.module';
 import { MoverArticuloPage } from './mover-articulo.page';
-import { ReadQrModule } from 'src/app/components/read-qr.module';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
+import { ReadQrPage } from '../read-qr/read-qr.page';
 
 
 @NgModule({
@@ -13,8 +14,7 @@ import { ReadQrModule } from 'src/app/components/read-qr.module';
     FormsModule,
     IonicModule,
     MoverArticuloPageRoutingModule,
-    ReadQrModule,
   ],
-  declarations: [MoverArticuloPage]
+  declarations: [MoverArticuloPage, ReadQrPage, SearchComboComponent]
 })
 export class MoverArticuloPageModule {}
