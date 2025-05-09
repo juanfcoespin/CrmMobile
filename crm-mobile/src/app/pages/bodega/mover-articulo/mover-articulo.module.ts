@@ -1,22 +1,20 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
 import { IonicModule } from '@ionic/angular';
-
 import { MoverArticuloPageRoutingModule } from './mover-articulo-routing.module';
-
 import { MoverArticuloPage } from './mover-articulo.page';
-import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
-import { ReadQRComponent } from 'src/app/components/read-qr/read-qr.component';
+import { ReadQrModule } from 'src/app/components/read-qr.module';
+
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    MoverArticuloPageRoutingModule
+    MoverArticuloPageRoutingModule,
+    ReadQrModule,
   ],
-  declarations: [MoverArticuloPage, SearchComboComponent, ReadQRComponent]
+  declarations: [MoverArticuloPage]
 })
 export class MoverArticuloPageModule {}

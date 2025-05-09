@@ -19,6 +19,7 @@ export class SearchComboComponent implements OnInit {
     return this._data;
   }
   set data(value){
+    console.log(value);
     this.dataResp=[];
     this._data=value;
   } 

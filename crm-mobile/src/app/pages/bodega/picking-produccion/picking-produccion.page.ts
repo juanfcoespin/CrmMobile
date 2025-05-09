@@ -21,14 +21,14 @@ export class PickingProduccionPage extends BasePage implements OnInit {
     //cuando se finaliza el picking
     this.stService.onTransferirComponentesCompleated().subscribe(p=>{
       console.log('actualizar lista de OFs!!');
-      this.getSt_OfLiberadas();
+      this.getSt_OfLiberadas(true);
     });
    }
 
   ngOnInit() {
   }
 
-  getSt_OfLiberadas(){
+  getSt_OfLiberadas(despuesDeTrasnsferir=false){
     this.numSts=0;
     this.procesando=true;
     this.stService.getSts_OfLiberadas(this.filtro).subscribe(sts=>{
@@ -36,7 +36,7 @@ export class PickingProduccionPage extends BasePage implements OnInit {
       //console.log(this.sts);
       this.numSts=this.sts.length;
       this.procesando=false;
-      if(this.numSts==0)
+      if(!despuesDeTrasnsferir && this.numSts==0)
         this.show("No se ha encontrado ninguna solicitud de traslado asociada a OF Liberadas con los criterios seleccionados!!");
     }, error=>{
       if(error){

@@ -45,9 +45,7 @@ import { SolicitudTrasladoServices } from './services/solicitudTrasladoService';
 import { PickingLoteComponent } from './pages/bodega/picking-produccion/procesar-picking-produccion/picking-lote/picking-lote.component';
 import { ProcesarPickingProduccionPageModule } from './pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion.module';
 import { PickingServices } from './services/pickingServices';
-import { ReadQRComponent } from './components/read-qr/read-qr.component';
 import { BuscaBodegaComponent } from './components/busca-bodega/busca-bodega.component';
-import { SearchComboComponent } from './components/search-combo/search-combo.component';
 import { SocioNegocioServices } from './services/socioNegocioServices';
 import { EscogerDocOrigenComponent } from './pages/bodega/EntradaMercancia/escoger-doc-origen/escoger-doc-origen.component';
 import { ProductInfoComponent } from './components/product-info/product-info.component';
@@ -60,6 +58,9 @@ import { FicheroComponent } from './pages/vmf/componentes/fichero/fichero.compon
 import { ConfigServices } from './services/configServices';
 import { VendedorServices } from './services/vendedorNegocioServices';
 import { SignalRService } from './services/signalrServices';
+import { ReadQrModule } from './components/read-qr.module';
+import { SearchComboComponent } from './components/search-combo/search-combo.component';
+import { ReadQRComponent } from './components/read-qr/read-qr.component';
 
 @NgModule({
   declarations: [
@@ -68,12 +69,12 @@ import { SignalRService } from './services/signalrServices';
     SafePipe, 
     PickingLoteComponent, 
     ProductInfoComponent,
-    ReadQRComponent, 
     BuscaBodegaComponent, 
-    SearchComboComponent, 
     FicheroComponent,
     EscogerDocOrigenComponent,
     ProgressKpiComponent,
+    SearchComboComponent,
+    ReadQRComponent,
   ],
   entryComponents: [],
   imports: [

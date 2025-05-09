@@ -29,7 +29,9 @@ export class ReadQRComponent implements OnInit {
     return this._bodegaSeleccionada;
   }
   set bodegaSeleccionada(value){
-    if(this._bodegaSeleccionada && value && this._bodegaSeleccionada.name==value.name)
+    if(!value || !value.name)
+      return;
+    if(this._bodegaSeleccionada && value && value.name && this._bodegaSeleccionada.name==value.name)
       return;
     this._bodegaSeleccionada=value;
     this.codBodegaSeleccionada=this._bodegaSeleccionada.name;
@@ -74,6 +76,7 @@ export class ReadQRComponent implements OnInit {
   }
   setCatalogoBodega(){
     this.bodegas=this.bodegaService.getListadoBodegas();
+    console.log(this.bodegas);
   }
   setCatalogoUbicaciones(){
     this.catalogUbicaciones=[];
@@ -142,8 +145,8 @@ export class ReadQRComponent implements OnInit {
   onBodegaChange(bodega){
     if(bodega){
       this.bodegaSeleccionadaTieneUbicaciones=this.bodegaTieneUbicaciones(bodega.name);
-      if(this.tipo=='ubicacion')
-        this.mostrarQr=this.bodegaSeleccionadaTieneUbicaciones;
+      //if(this.tipo=='ubicacion')
+      //  this.mostrarQr=this.bodegaSeleccionadaTieneUbicaciones;
       this.codBodegaSeleccionadaChange.emit(bodega.name);
     }
   }

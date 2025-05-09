@@ -47,7 +47,9 @@
         <app-read-qr label="Lote Seleccionado" placeholder="Ej. JB-241114154036" [(valor)]="current.loteSeleccionado" tipo="lote"></app-read-qr>
         <!-- La ubicación y la cantidad del bulto -->
         <div style="padding-top: 15px;"></div>
-        <app-read-qr 
+        <!--  -->
+        <app-search-combo></app-search-combo>
+        <app-read-qr
           #rqr
           labelBodega="Bodega Origen"
           label="Ubicación Origen" 

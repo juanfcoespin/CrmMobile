@@ -4,6 +4,7 @@ import { BasePage } from '../../basePage';
 import { AlertController } from '@ionic/angular';
 import { CatalogServices } from 'src/app/services/catalogServices';
 import { StringUtils } from 'src/app/utils/stringUtils';
+import { UserServices } from 'src/app/services/userServices';
 
 @Component({
   selector: 'app-mover-articulo-de-pesaje',
@@ -20,7 +21,7 @@ export class MoverArticuloDePesajePage extends BasePage implements OnInit {
   loteSeleccionado:string;
   
   constructor(
-    private bodegaService: BodegaServices, public ac: AlertController) { 
+    private bodegaService: BodegaServices, public ac: AlertController, public userService: UserServices) { 
     super(ac);
     this.cargarBodegas();
   }
@@ -51,6 +52,9 @@ export class MoverArticuloDePesajePage extends BasePage implements OnInit {
         this.show("El lote "+lote+" no se encuentra en ninguna bodega de pesaje!!");
       else
           this.ms.detalleLote=me;
+    }, error=>{
+      if(error && error.message)
+        this.show(error.message)
     });
   }
   clearLote(){
@@ -62,6 +66,7 @@ export class MoverArticuloDePesajePage extends BasePage implements OnInit {
       return;
     this.borrarLogServer=true;
     this.ms.ClientId=this.clientId;
+    this.ms.Responsable = this.userService.currentUser.Nombre;
     this.transfiriendo=true;
     this.bodegaService.transferFromPesajeToMat(this.ms).subscribe(me=>{
       console.log(me);
@@ -69,8 +74,8 @@ export class MoverArticuloDePesajePage extends BasePage implements OnInit {
       if(me.Error)
         this.show(me.Error);
       else{
-        if(me.DocNum>0){
-          var msg="Transferencia Exitosa Nro SAP: "+me.DocNum;
+        if(me.Id>0){
+          var msg="Transferencia Exitosa Id SAP: "+me.Id;
           this.show(msg);
         }
       }

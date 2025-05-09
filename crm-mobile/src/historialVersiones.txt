@@ -1,3 +1,6 @@
+Versión: 3.4.9.0 (08 May 2025)
+ - Bodega
+  - se incorpora el módulo de devolución de Materia prima de pesaje a bodegas MP
 Versión: 3.4.8.0 (12 Mar 2025)
  - Bodega
   - Se refactoriza por completo el módulo de picking para producción

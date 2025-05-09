@@ -26,7 +26,6 @@ export class PickingLoteComponent extends BasePage{
     if(this.current){
       if(this.current.BodegaOrigen){
         this.bodegaOrigen={name: this.current.BodegaOrigen};
-        
       }
       if(this.current.BodegaOrigen=='MAT1' && this.esFranccionable())
         this.bodegaDestino={name: 'PSJ1'};
