@@ -56,7 +56,6 @@ export class CarteraPage extends BasePage implements OnInit {
       }
     });
     notificationService.onItemCacheSaved().subscribe(()=>{
-      console.log('entro a map cartera por ns');
       this.setCarteraByClient();
     })
    }
@@ -172,7 +171,7 @@ export class CarteraPage extends BasePage implements OnInit {
     this.docChecked=false;
     let document=ranges[rangeIndex].docs[docIndex];
     //solo se puede registrar el pronto pago si la fecha de cobro es hasta 60 días
-    document.verProntoPago=(rango && rango.range && (
+    document.verProntoPago=(rango && rango.range && rango.range.length>0 && (
       rango.range.includes('30')||rango.range.includes('31')
       ||rango.range.includes('60')||rango.range.toLowerCase().includes('corriente'))
     );

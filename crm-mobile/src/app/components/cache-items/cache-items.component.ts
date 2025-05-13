@@ -24,6 +24,7 @@ export class CacheItemsComponent extends BasePage implements OnInit {
   @Input()
   cacheName: string;
   deleteItemPressed:boolean=false;
+  
   constructor(public ac: AlertController, 
     public pagoServices: PagoServices,
     public actionSheetController: ActionSheetController,
@@ -110,4 +111,5 @@ export class CacheItemsComponent extends BasePage implements OnInit {
         }
     this.notificationService.syncItems(itemsToSync, this.cacheName, this.idControl);
   }
+  
 }

@@ -5,6 +5,7 @@ import { DocCarteraMsg } from '../msg/carteraMsg';
 import { NotificationServices } from './notificationServices';
 import { CatalogServices } from './catalogServices';
 import { NumberUtils } from '../utils/numberUtils';
+import { callInstance } from '@ionic-native/core/decorators/common';
 
 enum eDocType{
     factura="Factura",
@@ -114,7 +115,8 @@ export class CarteraServices {
     
      //se habilita el primer registro de cada tipo documento
      ms.forEach(tipoDocumento=>{
-      if( (tipoDocumento.docType=='Factura' || tipoDocumento.docType=='Cheque Protestado') && tipoDocumento.ranges){
+      if( (tipoDocumento.docType=='Factura' || tipoDocumento.docType=='Cheque Protestado') && tipoDocumento.ranges && tipoDocumento.ranges.length>0){
+        console.log(tipoDocumento);
         let firstDoc=tipoDocumento.ranges[0].docs[0];
         if(firstDoc && !firstDoc.isOnCache)
           firstDoc.habilitado=true;

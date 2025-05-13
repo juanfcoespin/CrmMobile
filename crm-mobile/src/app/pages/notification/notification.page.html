@@ -16,4 +16,5 @@
         [items]="this.notificationService.pedidos"
         cacheName="pedidos"
         cacheTitle="Seleccione los pedidos a sincronizar"></app-cache-items>
+    <app-server-notification [(clear)]="borrarLogServer" (onClear)="onLogClear($event)" (onClientIdSetted)="setClientId($event)"></app-server-notification>
 </ion-content>

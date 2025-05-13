@@ -76,10 +76,13 @@ export class CarteraTotalPage implements OnInit {
     this.carteraByPeriods.push(ms);
   }
   setCarteraByAmount(){
+    console.log(this.cartera);
     this.carteraByAmount=[];
     if(this.clients){
       this.clients.data.forEach(client => {
+        console.log(client);
         let carteraByClient=this.carteraService.getCarteraByClient(this.cartera,client.id);
+        console.log(carteraByClient);
         let item:any={};
         item.clientName=client.name;
         item.clientRuc=client.id;
@@ -88,6 +91,7 @@ export class CarteraTotalPage implements OnInit {
         if(item.amount>0)
           this.carteraByAmount.push(item);
       });
+      console.log(this.carteraByAmount);
     }
     //sort by amount
     this.carteraByAmount=this.carteraByAmount.sort((a,b) => (a.amount<b.amount)?1:-1);

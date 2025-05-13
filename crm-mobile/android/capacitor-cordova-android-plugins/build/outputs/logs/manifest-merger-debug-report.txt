@@ -1,0 +1,33 @@
+-- Merging decision tree log ---
+manifest
+ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml:2:1-9:12
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml:2:1-9:12
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml:2:1-9:12
+	xmlns:amazon
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml:4:1-57
+	package
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml:2:11-46
+		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml:3:1-59
+application
+ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml:5:1-7:15
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml:8:1-74
+	android:name
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml:8:18-72
+uses-sdk
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml
+		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\src\main\AndroidManifest.xml

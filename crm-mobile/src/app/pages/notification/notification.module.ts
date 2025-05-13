@@ -6,6 +6,7 @@ import { NotificationPageRoutingModule } from './notification-routing.module';
 import { NotificationPage } from './notification.page';
 import { CacheOrdersComponent } from 'src/app/components/cache-orders/cache-orders.component';
 import { CacheItemsComponent } from 'src/app/components/cache-items/cache-items.component';
+import { ServerNotificationComponent } from 'src/app/components/server-notification/server-notification.component';
 
 @NgModule({
   imports: [
@@ -14,6 +15,6 @@ import { CacheItemsComponent } from 'src/app/components/cache-items/cache-items.
     IonicModule,
     NotificationPageRoutingModule
   ],
-  declarations: [NotificationPage, CacheOrdersComponent, CacheItemsComponent]
+  declarations: [NotificationPage, CacheOrdersComponent, ServerNotificationComponent, CacheItemsComponent]
 })
 export class NotificationPageModule {}

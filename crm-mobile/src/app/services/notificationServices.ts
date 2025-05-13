@@ -281,7 +281,6 @@ export class NotificationServices{
         this.showMessage.next(ms);
     }
     syncItems(items, cacheName, idControl){
-        console.log(items);
         let titulo=this.getTitulo(cacheName);
         if(!this.online){
             this.showMessageFromControl(
@@ -311,8 +310,6 @@ export class NotificationServices{
             let msgNotSync='';
             let sincronizadosOk=0;
             resps.forEach(resp=>{//always num resps are equal to items to Sync
-                console.log(resp);
-
                 if(resp=='ok'){
                     if(resp=='ok')
                         sincronizadosOk++;
@@ -329,8 +326,7 @@ export class NotificationServices{
             }
             let sycronizedItems=items.filter(o=>o.synchronized);
             this.itemCacheSavedOnBdd.next(cacheName);
-            console.log('Items sincronizados:');
-            console.log(sycronizedItems);
+            console.log('Items sincronizados:',sycronizedItems);
             if(cacheName=='reacciones'){
                 UserServices.logMe.Obs='Sincronizada Notificación de Fármaco vigilancia';
                 this.userService.log();
