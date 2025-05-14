@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "D:\\DesarrolloSw\\appMobile\\CrmMobile\\crm-mobile\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-watch-v21\\values-watch-v21.xml",
+            "outputFile": "mobile.jbp.com.ec.app-mergeDebugResources-27:/values-watch-v21/values-watch-v21.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\jespin.JB\\.gradle\\caches\\transforms-3\\03b1ba5720441cc21750f6227aec0d57\\transformed\\appcompat-1.1.0\\res\\values-watch-v21\\values-watch-v21.xml",
+                    "source": "C:\\Users\\Juan Espin\\.gradle\\caches\\transforms-3\\a8e52a507448d4b845688b4ff42bab35\\transformed\\appcompat-1.4.2\\res\\values-watch-v21\\values-watch-v21.xml",
                     "from": {
                         "startLines": "2,6,10",
                         "startColumns": "4,4,4",

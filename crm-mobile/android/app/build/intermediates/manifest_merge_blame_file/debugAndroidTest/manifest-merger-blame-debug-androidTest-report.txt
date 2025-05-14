@@ -3,74 +3,93 @@
 3    package="mobile.jbp.com.ec.test" >
 4
 5    <uses-sdk
-5-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:5:5-74
-6        android:minSdkVersion="21"
-6-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:5:15-41
-7        android:targetSdkVersion="30" />
-7-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:5:42-71
+5-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:5:5-74
+6        android:minSdkVersion="22"
+6-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:5:15-41
+7        android:targetSdkVersion="32" />
+7-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:5:42-71
 8
 9    <instrumentation
-9-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:11:5-15:67
+9-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:11:5-15:67
 10        android:name="androidx.test.runner.AndroidJUnitRunner"
-10-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:11:22-76
+10-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:11:22-76
 11        android:functionalTest="false"
-11-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:14:22-52
+11-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:14:22-52
 12        android:handleProfiling="false"
-12-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:13:22-53
+12-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:13:22-53
 13        android:label="Tests for mobile.jbp.com.ec"
-13-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:15:22-65
+13-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:15:22-65
 14        android:targetPackage="mobile.jbp.com.ec" />
-14-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:12:22-63
+14-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:12:22-63
 15
 16    <uses-permission android:name="android.permission.REORDER_TASKS" />
-16-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:24:5-72
-16-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:24:22-69
+16-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:24:5-72
+16-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:24:22-69
 17
-18    <application android:debuggable="true" >
-18-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:7:5-9:19
-19        <uses-library android:name="android.test.runner" />
-19-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:8:9-60
-19-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest3373496497803288515.xml:8:23-57
-20
-21        <activity
-21-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:27:9-33:20
-22            android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity"
-22-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:28:13-99
-23            android:theme="@android:style/Theme" >
-23-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:29:13-49
-24            <intent-filter>
-24-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:30:13-32:29
-25                <action android:name="android.intent.action.MAIN" />
-25-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:31:17-69
-25-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:31:25-66
-26            </intent-filter>
-27        </activity>
-28        <activity
-28-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:34:9-40:20
-29            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity"
-29-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:35:13-95
+18    <queries>
+18-->[androidx.test:runner:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4b537a54657666532b43a0eba40031da\transformed\runner-1.4.0\AndroidManifest.xml:24:5-28:15
+19        <package android:name="androidx.test.orchestrator" />
+19-->[androidx.test:runner:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4b537a54657666532b43a0eba40031da\transformed\runner-1.4.0\AndroidManifest.xml:25:9-62
+19-->[androidx.test:runner:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4b537a54657666532b43a0eba40031da\transformed\runner-1.4.0\AndroidManifest.xml:25:18-59
+20        <package android:name="androidx.test.services" />
+20-->[androidx.test:runner:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4b537a54657666532b43a0eba40031da\transformed\runner-1.4.0\AndroidManifest.xml:26:9-58
+20-->[androidx.test:runner:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4b537a54657666532b43a0eba40031da\transformed\runner-1.4.0\AndroidManifest.xml:26:18-55
+21        <package android:name="com.google.android.apps.common.testing.services" />
+21-->[androidx.test:runner:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4b537a54657666532b43a0eba40031da\transformed\runner-1.4.0\AndroidManifest.xml:27:9-83
+21-->[androidx.test:runner:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4b537a54657666532b43a0eba40031da\transformed\runner-1.4.0\AndroidManifest.xml:27:18-80
+22    </queries>
+23
+24    <application android:debuggable="true" >
+24-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:7:5-9:19
+25        <uses-library android:name="android.test.runner" />
+25-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:8:9-60
+25-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest14252729086250925082.xml:8:23-57
+26
+27        <activity
+27-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:27:9-34:20
+28            android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity"
+28-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:28:13-99
+29            android:exported="true"
+29-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:29:13-36
 30            android:theme="@android:style/Theme" >
-30-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:36:13-49
+30-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:30:13-49
 31            <intent-filter>
-31-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:30:13-32:29
+31-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:31:13-33:29
 32                <action android:name="android.intent.action.MAIN" />
-32-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:31:17-69
-32-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:31:25-66
+32-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:32:17-69
+32-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:32:25-66
 33            </intent-filter>
 34        </activity>
 35        <activity
-35-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:41:9-47:20
-36            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity"
-36-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:42:13-103
-37            android:theme="@android:style/Theme.Dialog" >
-37-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:43:13-56
-38            <intent-filter>
-38-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:30:13-32:29
-39                <action android:name="android.intent.action.MAIN" />
-39-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:31:17-69
-39-->[androidx.test:core:1.2.0] C:\Users\jespin.JB\.gradle\caches\transforms-3\d981c288cbe2e6178c76512620219cf0\transformed\jetified-core-1.2.0\AndroidManifest.xml:31:25-66
-40            </intent-filter>
-41        </activity>
-42    </application>
-43
-44</manifest>
+35-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:35:9-42:20
+36            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity"
+36-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:36:13-95
+37            android:exported="true"
+37-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:37:13-36
+38            android:theme="@android:style/Theme" >
+38-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:38:13-49
+39            <intent-filter>
+39-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:31:13-33:29
+40                <action android:name="android.intent.action.MAIN" />
+40-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:32:17-69
+40-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:32:25-66
+41            </intent-filter>
+42        </activity>
+43        <activity
+43-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:43:9-50:20
+44            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity"
+44-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:44:13-103
+45            android:exported="true"
+45-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:45:13-36
+46            android:theme="@android:style/Theme.Dialog" >
+46-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:46:13-56
+47            <intent-filter>
+47-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:31:13-33:29
+48                <action android:name="android.intent.action.MAIN" />
+48-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:32:17-69
+48-->[androidx.test:core:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\602fdfd061610285b7f45dcd1ba59a4b\transformed\jetified-core-1.4.0\AndroidManifest.xml:32:25-66
+49            </intent-filter>
+50        </activity>
+51    </application>
+52
+53</manifest>

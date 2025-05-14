@@ -346,15 +346,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "NotificationPageModule": () => (/* binding */ NotificationPageModule)
 /* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! tslib */ 34929);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/common */ 36362);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/forms */ 90587);
-/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ionic/angular */ 93819);
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/common */ 36362);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/forms */ 90587);
+/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ionic/angular */ 93819);
 /* harmony import */ var _notification_routing_module__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./notification-routing.module */ 54863);
 /* harmony import */ var _notification_page__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./notification.page */ 95259);
 /* harmony import */ var src_app_components_cache_orders_cache_orders_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! src/app/components/cache-orders/cache-orders.component */ 61350);
 /* harmony import */ var src_app_components_cache_items_cache_items_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! src/app/components/cache-items/cache-items.component */ 29193);
+/* harmony import */ var src_app_components_server_notification_server_notification_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! src/app/components/server-notification/server-notification.component */ 55966);
+
 
 
 
@@ -366,15 +368,15 @@ __webpack_require__.r(__webpack_exports__);
 
 let NotificationPageModule = class NotificationPageModule {
 };
-NotificationPageModule = (0,tslib__WEBPACK_IMPORTED_MODULE_4__.__decorate)([
-    (0,_angular_core__WEBPACK_IMPORTED_MODULE_5__.NgModule)({
+NotificationPageModule = (0,tslib__WEBPACK_IMPORTED_MODULE_5__.__decorate)([
+    (0,_angular_core__WEBPACK_IMPORTED_MODULE_6__.NgModule)({
         imports: [
-            _angular_common__WEBPACK_IMPORTED_MODULE_6__.CommonModule,
-            _angular_forms__WEBPACK_IMPORTED_MODULE_7__.FormsModule,
-            _ionic_angular__WEBPACK_IMPORTED_MODULE_8__.IonicModule,
+            _angular_common__WEBPACK_IMPORTED_MODULE_7__.CommonModule,
+            _angular_forms__WEBPACK_IMPORTED_MODULE_8__.FormsModule,
+            _ionic_angular__WEBPACK_IMPORTED_MODULE_9__.IonicModule,
             _notification_routing_module__WEBPACK_IMPORTED_MODULE_0__.NotificationPageRoutingModule
         ],
-        declarations: [_notification_page__WEBPACK_IMPORTED_MODULE_1__.NotificationPage, src_app_components_cache_orders_cache_orders_component__WEBPACK_IMPORTED_MODULE_2__.CacheOrdersComponent, src_app_components_cache_items_cache_items_component__WEBPACK_IMPORTED_MODULE_3__.CacheItemsComponent]
+        declarations: [_notification_page__WEBPACK_IMPORTED_MODULE_1__.NotificationPage, src_app_components_cache_orders_cache_orders_component__WEBPACK_IMPORTED_MODULE_2__.CacheOrdersComponent, src_app_components_server_notification_server_notification_component__WEBPACK_IMPORTED_MODULE_4__.ServerNotificationComponent, src_app_components_cache_items_cache_items_component__WEBPACK_IMPORTED_MODULE_3__.CacheItemsComponent]
     })
 ], NotificationPageModule);
 
@@ -392,29 +394,46 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "NotificationPage": () => (/* binding */ NotificationPage)
 /* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! tslib */ 34929);
 /* harmony import */ var _notification_page_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./notification.page.html?ngResource */ 45816);
 /* harmony import */ var _notification_page_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./notification.page.scss?ngResource */ 15116);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var src_app_services_notificationServices__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! src/app/services/notificationServices */ 58600);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var src_app_services_headerServices__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! src/app/services/headerServices */ 55493);
+/* harmony import */ var src_app_services_notificationServices__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! src/app/services/notificationServices */ 58600);
+
 
 
 
 
 
 let NotificationPage = class NotificationPage {
-    constructor(notificationService) {
+    constructor(notificationService, headerService) {
         this.notificationService = notificationService;
+        this.borrarLogServer = false;
+        headerService.onPageChanged().subscribe(page => {
+            //cada que cambia de página encera los logs del servidor
+            this.borrarLogServer = true;
+        });
     }
     ngOnInit() {
         //console.log(this.notificationService.pagos);
     }
+    setClientId(clientId) {
+        this.borrarLogServer = false;
+        console.log(clientId);
+        if (this.notificationService.pagos && this.notificationService.pagos.length > 0)
+            this.notificationService.pagos[0].ClientId = clientId;
+    }
+    onLogClear(e) {
+        this.borrarLogServer = false;
+    }
 };
 NotificationPage.ctorParameters = () => [
-    { type: src_app_services_notificationServices__WEBPACK_IMPORTED_MODULE_2__.NotificationServices }
+    { type: src_app_services_notificationServices__WEBPACK_IMPORTED_MODULE_3__.NotificationServices },
+    { type: src_app_services_headerServices__WEBPACK_IMPORTED_MODULE_2__.HeaderServices }
 ];
-NotificationPage = (0,tslib__WEBPACK_IMPORTED_MODULE_3__.__decorate)([
-    (0,_angular_core__WEBPACK_IMPORTED_MODULE_4__.Component)({
+NotificationPage = (0,tslib__WEBPACK_IMPORTED_MODULE_4__.__decorate)([
+    (0,_angular_core__WEBPACK_IMPORTED_MODULE_5__.Component)({
         selector: 'app-notification',
         template: _notification_page_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
         styles: [_notification_page_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__]
@@ -461,7 +480,7 @@ module.exports = "\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW
   \******************************************************************************/
 /***/ ((module) => {
 
-module.exports = "<ion-list *ngIf=\"items && items.length>0\">\r\n  <ion-item-group>\r\n    <ion-item-divider>\r\n      <ion-label>\r\n        {{cacheTitle}}\r\n      </ion-label>\r\n    </ion-item-divider>\r\n    <ion-item>\r\n      <ion-checkbox (ionChange)=\"selectAll($event)\"></ion-checkbox>\r\n      <b>Seleccionar todos</b>\r\n    </ion-item>\r\n    <ion-item-sliding #slidingItem *ngFor=\"let item of items\">\r\n      <ion-item >\r\n        <table>\r\n          <tbody>\r\n            <tr>\r\n              <td>\r\n                <!--checked-->\r\n                <ion-checkbox [(ngModel)] =\"item.toSync\"></ion-checkbox>\r\n              </td>\r\n              <td *ngIf=\"item.CodCliente\">{{item.CodCliente}}<br>{{item.client}}</td>\r\n              <td *ngIf=\"item.col1\">{{item.col1}}</td>\r\n              <td *ngIf=\"item.col2\">{{item.col2}}</td>\r\n              <td *ngIf=\"item.col3\">{{item.col3}}</td>\r\n            </tr>\r\n          </tbody>\r\n        </table>\r\n      </ion-item>\r\n      <ion-item-options>\r\n        <ion-item-option *ngIf=\"cacheName=='pagos'\" (click)=\"imprimir(slidingItem, item)\">\r\n          Imprimir\r\n        </ion-item-option>\r\n        <!--ion-item-option *ngIf=\"cacheName!='pagos'\" (click)=\"editItem(slidingItem, item)\">\r\n          Editar\r\n        </ion-item-option-->\r\n        <ion-item-option (click)=\"editItem(slidingItem, item)\">\r\n          Editar\r\n        </ion-item-option>\r\n        <ion-item-option style=\"background-color: red;\" (click)=\"deleteItem(slidingItem, item)\">\r\n          Borrar\r\n        </ion-item-option>\r\n      </ion-item-options>\r\n    </ion-item-sliding>\r\n  </ion-item-group>\r\n  <ion-button expand=\"block\" fill=\"clear\" (click)=\"syncItems();\" [attr.disabled]=\"busy\">\r\n    <ion-spinner *ngIf=\"busy\" name=\"crescent\"></ion-spinner>\r\n    {{busy ? 'Sincronizado...' : 'Sincronizar'}}\r\n  </ion-button>\r\n</ion-list>\r\n\r\n";
+module.exports = "<ion-list *ngIf=\"items && items.length>0\">\r\n  <ion-item-group>\r\n    <ion-item-divider>\r\n      <ion-label>\r\n        {{cacheTitle}}\r\n      </ion-label>\r\n    </ion-item-divider>\r\n    <ion-item>\r\n      <ion-checkbox (ionChange)=\"selectAll($event)\"></ion-checkbox>\r\n      <b>Seleccionar todos</b>\r\n    </ion-item>\r\n    <ion-item-sliding #slidingItem *ngFor=\"let item of items\">\r\n      <ion-item >\r\n        <table>\r\n          <tbody>\r\n            <tr>\r\n              <td>\r\n                <!--checked-->\r\n                <ion-checkbox [(ngModel)] =\"item.toSync\"></ion-checkbox>\r\n              </td>\r\n              <td *ngIf=\"item.CodCliente\">{{item.CodCliente}}<br>{{item.client}}</td>\r\n              <td *ngIf=\"item.col1\">{{item.col1}}</td>\r\n              <td *ngIf=\"item.col2\">{{item.col2}}</td>\r\n              <td *ngIf=\"item.col3\">{{item.col3}}</td>\r\n            </tr>\r\n          </tbody>\r\n        </table>\r\n      </ion-item>\r\n      <ion-item-options>\r\n        <ion-item-option *ngIf=\"cacheName=='pagos'\" (click)=\"imprimir(slidingItem, item)\">\r\n          Imprimir\r\n        </ion-item-option>\r\n        <!--ion-item-option *ngIf=\"cacheName!='pagos'\" (click)=\"editItem(slidingItem, item)\">\r\n          Editar\r\n        </ion-item-option-->\r\n        <ion-item-option (click)=\"editItem(slidingItem, item)\">\r\n          Editar\r\n        </ion-item-option>\r\n        <ion-item-option style=\"background-color: red;\" (click)=\"deleteItem(slidingItem, item)\">\r\n          Borrar\r\n        </ion-item-option>\r\n      </ion-item-options>\r\n    </ion-item-sliding>\r\n  </ion-item-group>\r\n  <ion-button expand=\"block\" fill=\"clear\" (click)=\"syncItems();\" [attr.disabled]=\"busy\">\r\n    <ion-spinner *ngIf=\"busy\" name=\"crescent\"></ion-spinner>\r\n    {{busy ? 'Sincronizado...' : 'Sincronizar'}}\r\n  </ion-button>\r\n</ion-list>";
 
 /***/ }),
 
@@ -481,7 +500,7 @@ module.exports = "<ion-list *ngIf=\"orders && orders.length>0\">\r\n  <ion-item-
   \**********************************************************************/
 /***/ ((module) => {
 
-module.exports = "<ion-content>\r\n    <app-cache-orders [orders]=\"this.notificationService.orders\"></app-cache-orders>\r\n    <app-cache-items \r\n        [items]=\"this.notificationService.pagos\"\r\n        cacheName=\"pagos\"\r\n        cacheTitle=\"Seleccione los pagos a sincronizar\"></app-cache-items>\r\n    <app-cache-items \r\n        [items]=\"this.notificationService.reacciones\"\r\n        cacheName=\"reacciones\"\r\n        cacheTitle=\"Seleccione las reacciones de medicamentos a sincronizar\"></app-cache-items>\r\n    <app-cache-items \r\n        [items]=\"this.notificationService.visitas\"\r\n        cacheName=\"visitas\"\r\n        cacheTitle=\"Seleccione las visitas a sincronizar\"></app-cache-items>\r\n    <app-cache-items \r\n        [items]=\"this.notificationService.pedidos\"\r\n        cacheName=\"pedidos\"\r\n        cacheTitle=\"Seleccione los pedidos a sincronizar\"></app-cache-items>\r\n</ion-content>\r\n";
+module.exports = "<ion-content>\r\n    <app-cache-orders [orders]=\"this.notificationService.orders\"></app-cache-orders>\r\n    <app-cache-items \r\n        [items]=\"this.notificationService.pagos\"\r\n        cacheName=\"pagos\"\r\n        cacheTitle=\"Seleccione los pagos a sincronizar\"></app-cache-items>\r\n    <app-cache-items \r\n        [items]=\"this.notificationService.reacciones\"\r\n        cacheName=\"reacciones\"\r\n        cacheTitle=\"Seleccione las reacciones de medicamentos a sincronizar\"></app-cache-items>\r\n    <app-cache-items \r\n        [items]=\"this.notificationService.visitas\"\r\n        cacheName=\"visitas\"\r\n        cacheTitle=\"Seleccione las visitas a sincronizar\"></app-cache-items>\r\n    <app-cache-items \r\n        [items]=\"this.notificationService.pedidos\"\r\n        cacheName=\"pedidos\"\r\n        cacheTitle=\"Seleccione los pedidos a sincronizar\"></app-cache-items>\r\n    <app-server-notification [(clear)]=\"borrarLogServer\" (onClear)=\"onLogClear($event)\" (onClientIdSetted)=\"setClientId($event)\"></app-server-notification>\r\n</ion-content>\r\n";
 
 /***/ })
 

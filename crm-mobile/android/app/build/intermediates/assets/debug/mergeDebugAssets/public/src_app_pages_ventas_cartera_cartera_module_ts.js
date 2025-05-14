@@ -165,7 +165,6 @@ let CarteraPage = class CarteraPage extends _basePage__WEBPACK_IMPORTED_MODULE_3
             }
         });
         notificationService.onItemCacheSaved().subscribe(() => {
-            console.log('entro a map cartera por ns');
             this.setCarteraByClient();
         });
     }
@@ -278,7 +277,7 @@ let CarteraPage = class CarteraPage extends _basePage__WEBPACK_IMPORTED_MODULE_3
         this.docChecked = false;
         let document = ranges[rangeIndex].docs[docIndex];
         //solo se puede registrar el pronto pago si la fecha de cobro es hasta 60 días
-        document.verProntoPago = (rango && rango.range && (rango.range.includes('30') || rango.range.includes('31')
+        document.verProntoPago = (rango && rango.range && rango.range.length > 0 && (rango.range.includes('30') || rango.range.includes('31')
             || rango.range.includes('60') || rango.range.toLowerCase().includes('corriente')));
         console.log(rango);
         console.log(document);

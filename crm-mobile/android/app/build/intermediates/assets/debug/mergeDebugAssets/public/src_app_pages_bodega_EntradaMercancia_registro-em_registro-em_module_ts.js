@@ -21,8 +21,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var src_app_components_date_date_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! src/app/components/date/date.component */ 37986);
 /* harmony import */ var _print_qr_em_print_qr_em_page__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../print-qr-em/print-qr-em.page */ 45627);
 /* harmony import */ var angularx_qrcode__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! angularx-qrcode */ 49876);
-/* harmony import */ var src_app_components_read_qr_read_qr_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! src/app/components/read-qr/read-qr.component */ 36687);
-/* harmony import */ var src_app_components_search_combo_search_combo_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! src/app/components/search-combo/search-combo.component */ 48386);
+/* harmony import */ var src_app_components_search_combo_search_combo_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! src/app/components/search-combo/search-combo.component */ 48386);
+/* harmony import */ var _read_qr_read_qr_page__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../read-qr/read-qr.page */ 87442);
 
 
 
@@ -46,7 +46,7 @@ RegistroEMPageModule = (0,tslib__WEBPACK_IMPORTED_MODULE_6__.__decorate)([
             _registro_em_routing_module__WEBPACK_IMPORTED_MODULE_0__.RegistroEMPageRoutingModule,
             angularx_qrcode__WEBPACK_IMPORTED_MODULE_11__.QRCodeModule,
         ],
-        declarations: [_registro_em_page__WEBPACK_IMPORTED_MODULE_1__.RegistroEMPage, src_app_components_date_date_component__WEBPACK_IMPORTED_MODULE_2__.DateComponent, _print_qr_em_print_qr_em_page__WEBPACK_IMPORTED_MODULE_3__.PrintQrEMPage, src_app_components_search_combo_search_combo_component__WEBPACK_IMPORTED_MODULE_5__.SearchComboComponent, src_app_components_read_qr_read_qr_component__WEBPACK_IMPORTED_MODULE_4__.ReadQRComponent]
+        declarations: [_registro_em_page__WEBPACK_IMPORTED_MODULE_1__.RegistroEMPage, src_app_components_date_date_component__WEBPACK_IMPORTED_MODULE_2__.DateComponent, _print_qr_em_print_qr_em_page__WEBPACK_IMPORTED_MODULE_3__.PrintQrEMPage, src_app_components_search_combo_search_combo_component__WEBPACK_IMPORTED_MODULE_4__.SearchComboComponent, _read_qr_read_qr_page__WEBPACK_IMPORTED_MODULE_5__.ReadQrPage]
     })
 ], RegistroEMPageModule);
 

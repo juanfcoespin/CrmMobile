@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">JB Mobile</string>
+    <string name="title_activity_main">JB Mobile</string>
+    <string name="package_name">mobile.jbp.com.ec</string>
+    <string name="custom_url_scheme">mobile.jbp.com.ec</string>
+</resources>

@@ -113,8 +113,12 @@ const routes = [
                 loadChildren: () => __webpack_require__.e(/*! import() */ "common").then(__webpack_require__.bind(__webpack_require__, /*! ../pages/bodega/picking-produccion/picking-produccion-routing.module */ 19702)).then(m => m.PickingProduccionPageRoutingModule)
             },
             {
+                path: 'sacarDePesaje',
+                loadChildren: () => __webpack_require__.e(/*! import() */ "common").then(__webpack_require__.bind(__webpack_require__, /*! ../pages/bodega/mover-articulo-de-pesaje/mover-articulo-de-pesaje-routing.module */ 38120)).then(m => m.MoverArticuloDePesajePageRoutingModule)
+            },
+            {
                 path: 'procesarPickingProduccion',
-                loadChildren: () => __webpack_require__.e(/*! import() */ "common").then(__webpack_require__.bind(__webpack_require__, /*! ../pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion-routing.module */ 58891))
+                loadChildren: () => __webpack_require__.e(/*! import() */ "default-src_app_pages_bodega_picking-produccion_procesar-picking-produccion_procesar-picking--8250f1").then(__webpack_require__.bind(__webpack_require__, /*! ../pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion-routing.module */ 58891))
                     .then(m => m.ProcesarPickingProduccionPageRoutingModule)
             },
             {

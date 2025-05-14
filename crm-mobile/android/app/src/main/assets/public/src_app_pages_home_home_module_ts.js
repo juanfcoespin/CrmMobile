@@ -171,7 +171,6 @@ let HomePage = class HomePage extends _basePage__WEBPACK_IMPORTED_MODULE_2__.Bas
     }
     actualizarCatalogosDespuesSincronizarCache() {
         this.notificationService.onItemCacheSavedOnBdd().subscribe(cacheName => {
-            console.log(cacheName);
             if (cacheName == 'visitas') {
                 this.catalogService.sincronizarTodos(['infoVisitador', 'visitasPendientes', 'inventario']);
             }
@@ -222,6 +221,7 @@ let HomePage = class HomePage extends _basePage__WEBPACK_IMPORTED_MODULE_2__.Bas
             { name: 'Imprimir QR Artículo', description: 'Impresión de QR asociados a articulos ', icon: 'qr-code-outline', visible: verBodega },
             { name: 'Mover Articulos', description: 'Mover Artículos dentro de la bodega o hacer muestreos de control de calidad', icon: 'move-outline', visible: verBodega || verControlCalidad },
             { name: 'Picking Producción', description: 'Picking de Materia Prima y material de empaque para producción', icon: 'cart', visible: verBodega },
+            { name: 'Sacar Lotes de Pesaje', description: 'Se retornan las materias primas de pesaje a bodega de MP', icon: 'log-out', visible: verBodega },
             { name: 'Visitas', description: 'Registro de visita a médicos o farmacias', src: '../../../assets/img/vmf/visitas.svg', visible: verVisitadores },
             { name: 'Pedidos', description: 'Solicitud de pedidos', src: '../../../assets/img/vmf/pedidos.svg', visible: verVisitadores },
             { name: 'Ficheros', description: 'Información de médicos y farmacias', src: '../../../assets/img/vmf/fichero.svg', visible: verVisitadores },
@@ -282,6 +282,9 @@ let HomePage = class HomePage extends _basePage__WEBPACK_IMPORTED_MODULE_2__.Bas
                     break;
                 case 'Picking Producción':
                     path = 'tabs/pickingProduccion';
+                    break;
+                case 'Sacar Lotes de Pesaje':
+                    path = 'tabs/sacarDePesaje';
                     break;
                 case 'Visitas':
                     path = 'tabs/registrarVisita';

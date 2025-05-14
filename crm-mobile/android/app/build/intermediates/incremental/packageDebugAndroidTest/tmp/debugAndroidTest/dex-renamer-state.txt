@@ -1,4 +1,4 @@
-#Thu Feb 13 00:46:32 ECT 2025
+#Wed May 14 16:15:02 ECT 2025
 base.0=D\:\\DesarrolloSw\\appMobile\\CrmMobile\\crm-mobile\\android\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeExtDexDebugAndroidTest\\classes.dex
 base.1=D\:\\DesarrolloSw\\appMobile\\CrmMobile\\crm-mobile\\android\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\0\\classes.dex
 base.2=D\:\\DesarrolloSw\\appMobile\\CrmMobile\\crm-mobile\\android\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\10\\classes.dex

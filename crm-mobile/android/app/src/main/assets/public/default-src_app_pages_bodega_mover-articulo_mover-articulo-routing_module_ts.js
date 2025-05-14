@@ -94,6 +94,7 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
     getUbicacionesYDetArticuloPorLote(loteYcodArticulo) {
         this.cargando = true;
         this.bodegaService.getUbicacionesYDetArticuloPorLote(loteYcodArticulo).subscribe(me => {
+            console.log(me);
             if (me.Error) {
                 this.show(me.Error);
             }
