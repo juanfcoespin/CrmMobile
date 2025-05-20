@@ -1,5 +1,9 @@
 [
     {
+        "merged": "mobile.jbp.com.ec.app-merged_res-29:/xml_network_security_config.xml.flat",
+        "source": "mobile.jbp.com.ec.app-main-31:/xml/network_security_config.xml"
+    },
+    {
         "merged": "C:\\Users\\Juan Espin\\.gradle\\daemon\\7.4.2\\mobile.jbp.com.ec.app-merged_res-29:\\drawable-port-ldpi_splash.png.flat",
         "source": "C:\\Users\\Juan Espin\\.gradle\\daemon\\7.4.2\\mobile.jbp.com.ec.app-main-31:\\drawable-port-ldpi\\splash.png"
     },
@@ -46,6 +50,10 @@
     {
         "merged": "C:\\Users\\Juan Espin\\.gradle\\daemon\\7.4.2\\mobile.jbp.com.ec.app-merged_res-29:\\mipmap-mdpi_ic_launcher_foreground.png.flat",
         "source": "C:\\Users\\Juan Espin\\.gradle\\daemon\\7.4.2\\mobile.jbp.com.ec.app-main-31:\\mipmap-mdpi\\ic_launcher_foreground.png"
+    },
+    {
+        "merged": "C:\\Users\\Juan Espin\\.gradle\\daemon\\7.4.2\\mobile.jbp.com.ec.app-merged_res-29:\\xml_network_security_config.xml.flat",
+        "source": "C:\\Users\\Juan Espin\\.gradle\\daemon\\7.4.2\\mobile.jbp.com.ec.app-main-31:\\xml\\network_security_config.xml"
     },
     {
         "merged": "C:\\Users\\Juan Espin\\.gradle\\daemon\\7.4.2\\mobile.jbp.com.ec.app-merged_res-29:\\mipmap-hdpi_ic_launcher_round.png.flat",
@@ -114,10 +122,6 @@
     {
         "merged": "C:\\Users\\Juan Espin\\.gradle\\daemon\\7.4.2\\mobile.jbp.com.ec.app-merged_res-29:\\drawable-port-xhdpi_splash.png.flat",
         "source": "C:\\Users\\Juan Espin\\.gradle\\daemon\\7.4.2\\mobile.jbp.com.ec.app-main-31:\\drawable-port-xhdpi\\splash.png"
-    },
-    {
-        "merged": "mobile.jbp.com.ec.app-merged_res-29:/xml_config.xml.flat",
-        "source": "mobile.jbp.com.ec.app-main-31:/xml/config.xml"
     },
     {
         "merged": "C:\\Users\\Juan Espin\\.gradle\\daemon\\7.4.2\\mobile.jbp.com.ec.app-merged_res-29:\\drawable-land-hdpi_splash.png.flat",

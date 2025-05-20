@@ -8,6 +8,8 @@ import { StringUtils } from '../utils/stringUtils';
 import { ConfigUtils } from '../utils/configUtils';
 import { UserServices } from './userServices';
 import { timer } from 'rxjs';
+import { ObjectUtils } from '../utils/objectUtils';
+import { GlobalUtils } from '../utils/globalUtils';
 
 @Injectable()
 export class CatalogServices{
@@ -83,14 +85,19 @@ export class CatalogServices{
     }
     //se cargan todos los catálogos al iniciarse el sistema
     prepareCacheCatalogs(catalogName=null){
+        console.log(catalogName);
         let catalogsToProcess=[];
         /*
             solo carga el catalogo mandado como parámetro
             caso contrario todos
         */
         if(catalogName){
-            if(this.catalogoHabilitadoParaUsuarioLogeado(catalogName))
+            //catalogReacciones
+            if(this.catalogoHabilitadoParaUsuarioLogeado(catalogName)){
+                console.log('Iniciando proceso: '+catalogName);
                 catalogsToProcess.push(catalogName);
+            }
+                
         }else{
             this.catalogs.forEach(c=>{
                 if(!c.data){//solo se carga los catalogos que no tienen data y que están permitidos por el usuario
@@ -108,6 +115,7 @@ export class CatalogServices{
          si no esta en cache lo trae del servidor
         */
         this.setCacheCatalog(catalogsToProcess[0], catalogsToProcess);
+        
     }
     async sincronizarTodos(toProcess=null){
         //this.prepareCacheCatalogs();
@@ -178,7 +186,7 @@ export class CatalogServices{
         let call=this.storageService.onValueArrived().subscribe(catalog=>{
             call.unsubscribe();
             if(catalog){
-                //console.log(catalog);
+                console.log('trae del local');
                 //se carga el catalogo
                 this.catalogs.forEach(c=>{
                     if(c.catalogName==catalogName){
@@ -189,6 +197,7 @@ export class CatalogServices{
                 this.removeCatalogToProcess(catalogName, catalogsToProcess);
                 this.procesarSiguienteCatalogo(catalogsToProcess);
             }else{// trae desde el servidor
+                console.log('trae del servidor');
                 this.syncCatalog(catalogName, catalogsToProcess);
             }
             
@@ -216,7 +225,7 @@ export class CatalogServices{
     syncOneCatalog(catalogName){
         this.syncCatalog(catalogName, [catalogName]);
     }
-    syncCatalog(catalogName,catalogsToProcess){
+    async syncCatalog(catalogName,catalogsToProcess){
         /**
          * Se incorpora esta bandera porque se intenta sincronizar
          * hasta que encuentre conexión a internet o mientras
@@ -227,8 +236,15 @@ export class CatalogServices{
             return;
         if(this.sincronizandoCatalogo)
             return;
+        //espero hasta 1 minuto para ver si tengo conexión
+        let numSeg=0;
+        while(!this.online && numSeg<=60){
+            numSeg++;
+            console.log(numSeg);
+            await GlobalUtils.sleep(1000);
+        }
         if(!this.online){
-          const msg="Se intentará sincronizar el catálogo "+catalogName+" cuando tenga conexión a internet :)";
+          const msg="Se ha tratado tener conexión con el servidor por 1 min para traer el catálogo: "+catalogName+".Verifique su conexión a internet y vuelva a intentar";
           console.log(msg);
           this.syncMessage.next(msg);
           return;

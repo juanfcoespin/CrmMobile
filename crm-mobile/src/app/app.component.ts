@@ -46,9 +46,9 @@ export class AppComponent {
     console.log(tmp.type);
     //cuando se está desarrollando cada que se hace un cambio se actualiza la página y toca manualmente ir al login
     // con esto, se automatiza este proceso
-    if(tmp.type=='reload'){
+    /*if(tmp.type=='reload'){
       this.router.navigateByUrl('login');
-    }
+    }*/
       
     this.headerServices.onPageChanged().subscribe(pageUrl=>{
       if(pageUrl=='/splash' || pageUrl=='/login')
@@ -58,7 +58,6 @@ export class AppComponent {
     });
     this.headerServices.onViewBackButtonChange().subscribe(ver=>{
       this.viewBackButton=ver
-      console.log(ver);
     });
 
     this.initializeApp();

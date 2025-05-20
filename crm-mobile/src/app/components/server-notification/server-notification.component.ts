@@ -1,5 +1,6 @@
 import { Component, ElementRef, Input, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
 import { SignalRService } from 'src/app/services/signalrServices';
+import { StringUtils } from 'src/app/utils/stringUtils';
 
 export enum eMessageType{
   Info,
@@ -11,6 +12,7 @@ export enum eMessageType{
   selector: 'app-server-notification',
   templateUrl: './server-notification.component.html',
   styleUrls: ['./server-notification.component.scss'],
+  providers: [SignalRService] //porque quiero que se instancie una vez por cada instancia del componente
 })
 export class ServerNotificationComponent implements OnInit {
   mostrarDetalle:boolean=false;
@@ -28,9 +30,10 @@ export class ServerNotificationComponent implements OnInit {
   
   
   constructor(private signalRService: SignalRService) {
-    signalRService.startConnection();
-    signalRService.listenForMessages(me=>{
+    this.signalRService.listenForMessages(me=>{
       this.serverMessages.push(me);
+      if(me.tipo && me.tipo && (me.tipo as eMessageType)==eMessageType.Error)
+        console.log(me);
       this.moverScrollAlFinal();
     });
   }
@@ -54,7 +57,9 @@ export class ServerNotificationComponent implements OnInit {
     }
   }
   ngOnInit() {
-    this.onClientIdSetted.emit(this.signalRService.clientId); 
+    //let clientId=StringUtils.getUnicKey();
+    this.signalRService.startConnection();
+    this.onClientIdSetted.emit(this.signalRService.clientId);
   }
   
   getRowClass(tipo) {

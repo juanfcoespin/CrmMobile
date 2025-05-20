@@ -10,6 +10,7 @@ import { ReaccionesPage } from './reacciones.page';
 import { BrowserModule } from '@angular/platform-browser';
 import { DateComponent } from 'src/app/components/date/date.component';
 import { LoadingModule } from 'src/app/components/loading/loading.module';
+import { SearchComboComponent } from 'src/app/components/search-combo/search-combo.component';
 
 @NgModule({
   imports: [
@@ -20,6 +21,6 @@ import { LoadingModule } from 'src/app/components/loading/loading.module';
     ReaccionesPageRoutingModule,
     LoadingModule,
   ],
-  declarations: [ReaccionesPage, DateComponent]
+  declarations: [ReaccionesPage, DateComponent, SearchComboComponent]
 })
 export class ReaccionesPageModule {}

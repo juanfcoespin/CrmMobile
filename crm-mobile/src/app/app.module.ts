@@ -72,7 +72,7 @@ import { ReadQrPage } from './pages/bodega/read-qr/read-qr.page';
     FicheroComponent,
     EscogerDocOrigenComponent,
     ProgressKpiComponent,
-    SearchComboComponent,
+    //SearchComboComponent,
     ReadQrPage
   ],
   entryComponents: [],

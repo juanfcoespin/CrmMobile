@@ -55,7 +55,9 @@ export class ReaccionesPage extends BasePage implements OnInit {
     return this.frm.controls;
   }
   get seRegistroMedicamento(){
-    return this.medicamentosResumen.length>0;
+    if(this.medicamentosResumen) 
+      return this.medicamentosResumen.length>0;
+    return false;
   }
   get seRegistroInfoReaccion(){
     return this.infoReaccionesResumen.length>0;
@@ -118,9 +120,14 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.catalogService.onCatalogLoaded().subscribe(()=>{
       this.catalog=this.catalogService.getCatalogByName('catalogReacciones');
       if(this.catalog){
+        if(this.catalog.medicamentosConLotes && this.catalog.medicamentosConLotes.length>0){//para que soporte searchComboComponent
+          this.catalog.medicamentosConLotes.forEach(m => m.name=m.articulo);
+        }
+        console.log(this.catalog);
         this.busy=false;
         this.initFrmReacciones();
       }
+      
     })
   }
   cargarCatalogo(){
@@ -236,12 +243,12 @@ export class ReaccionesPage extends BasePage implements OnInit {
   getMedicamentoForm(){
     return this.fb.group({
       id: null,
-      codMedicamento: [null, Validators.required],
+      codArticulo: [null], //esto se setea desde el searchCombo
       paraQueUtilizo: [null, Validators.required],
       posologia: [null, Validators.required],
       codViaAdministracion: [null, Validators.required],
-      lote: [null, Validators.required],
-      fechaVencimiento: [null, Validators.required],
+      lote: [null],
+      fechaVencimiento: [null],
       fechaUtilizacion:null,
       idQuePasoConMedicamento:[null, Validators.required],
       cuandoDejoUsar:null,
@@ -256,11 +263,22 @@ export class ReaccionesPage extends BasePage implements OnInit {
       selected: false
     })
   }
+  public currentMedicamento:any={};
+  medicamentoValid(){
+    if(!this.currentMedicamento.medicamento){
+      this.show('Debe seleccionar el medicamento');
+      return false;
+    }
+    return true;
+  }
   guardarMedicamento(){
+    if(!this.medicamentoValid())
+      return;
+    
     this.isSubmittedMedicamento=true;
     if(this.frmCurrentMedicamento.invalid || !this.fechaUsoCorrecta){
       this.show('Por Favor registre los campos requeridos de medicamento!!');
-      return
+      return;
     }
     const medicamentoObj=this.frmCurrentMedicamento.value;
 
@@ -271,16 +289,21 @@ export class ReaccionesPage extends BasePage implements OnInit {
     }
     this.setMedicamentoResumen();
     this.cancelar(); //se limpia el formulario
+    console.log(this.frmCurrentMedicamento.value);
   }
   newMedicamentoObj(medicamentoObj: any) {
+    console.log(medicamentoObj);
     medicamentoObj.id = StringUtils.getUnicKey();
+    medicamentoObj.codArticulo = this.currentMedicamento.medicamento.codArticulo;
     let tmp=this.getMedicamentoForm();
     tmp.patchValue(medicamentoObj);
     this.medicamentos.push(tmp);
   }
   editMedicamentoObj(medicamentoObj) {
+    console.log(medicamentoObj);
     let medArr = ObjectUtils.getObjectCopy(this.medicamentos.value);
     const id = medArr.findIndex(med => med.id == medicamentoObj.id);
+    medicamentoObj.codArticulo = this.currentMedicamento.medicamento.codArticulo;
     medArr[id] = medicamentoObj;
     this.frm.controls["medicamentos"].patchValue(medArr);
   }
@@ -294,27 +317,34 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.medicamentos.value.forEach(med=>{
       this.medicamentosResumen.push({
         id: med.id,
-        medicamento: this.getMedimentoById(med.codMedicamento),
+        medicamento: this.currentMedicamento.medicamento.name,
         paraQueUtilizo: med.paraQueUtilizo,
         viaAdmnistracion: this.getViaAdministracionById(med.codViaAdministracion)
       });
+      console.log(this.currentMedicamento);
+      console.log(this.medicamentosResumen);
     });
     this.isSubmittedMedicamento=false;
   }
-  getMedimentoById(id){
-    const ms=this.catalog.medicamentosConLotes.find(m=>m.codArticulo==id);
-    return ms.articulo;
-  }
+  
   getViaAdministracionById(id){
     const ms=this.catalog.viaAdministracion.find(m=>m.id==id);
     return ms.name;
   }
-  editMedicamento(idMedicamento){
+  editMedicamento(idMedicamento){//pone valores en el formulario previo edición
     const medObj=this.medicamentos.value.find(m=>m.id==idMedicamento);
+    console.log(medObj);
+    console.log(this.catalog.medicamentosConLotes);
+    
+    var tmp=this.catalog.medicamentosConLotes.find(m=>m.codArticulo==medObj.codArticulo);
+    console.log(tmp);
+    this.currentMedicamento.medicamento=tmp;
     this.frmCurrentMedicamento.patchValue(medObj);
     this.editingMedicamento=true;
   }
   cancelar(){
+    if(this.currentMedicamento)
+      this.currentMedicamento.medicamento={};
     this.editingMedicamento=false;
     this.frmCurrentMedicamento.reset();
     this.lotes=[];
@@ -374,12 +404,10 @@ export class ReaccionesPage extends BasePage implements OnInit {
     }
     return true;
   }
-  onMedicamentoSelected(e){
-    if(!e.detail.value)
-      return;
-    this.lotes=[];
-    const codArticulo=e.detail.value;
-    this.lotes=this.catalog.medicamentosConLotes.find(m=>m.codArticulo==codArticulo).lotes;
+  onMedicamentoSelected(medicamento){
+    console.log(medicamento);
+    if(medicamento && medicamento.lotes)//cuando se encera
+      this.lotes=medicamento.lotes;
   }
   onLoteSelected(e){
     if(!e.detail.value)

@@ -114,15 +114,8 @@
             </table>
           </div>
           <form [formGroup]="frmCurrentMedicamento">
-            <ion-item>
-              <ion-label position="floating">Medicamento (*)</ion-label>
-              <ion-select (ionChange)="onMedicamentoSelected($event);" formControlName="codMedicamento" >
-                <ion-select-option class="ion-option" *ngFor="let med of this.catalog.medicamentosConLotes" value="{{med.codArticulo}}">{{med.articulo}}</ion-select-option>
-              </ion-select>
-              <span class="error" *ngIf="isSubmittedMedicamento && frmCurrentMedicamento.controls.codMedicamento.errors?.required">
-                *El Medicamento es requerido
-              </span>
-            </ion-item>
+            <app-search-combo [data]="this.catalog.medicamentosConLotes" (selectedItemChange)="onMedicamentoSelected($event)"
+              [(selectedItem)]="currentMedicamento.medicamento" label="Medicamento"></app-search-combo>
             <ion-item *ngIf="this.lotes.length>0">
               <ion-label position="floating">Lote (*)</ion-label>
               <ion-select (ionChange)="onLoteSelected($event)" formControlName="lote" >
@@ -134,7 +127,7 @@
             </ion-item>
             <ion-item *ngIf="this.lotes.length>0">
               <ion-label position="floating">Fecha Vencimiento</ion-label>
-              <ion-input formControlName="fechaVencimiento" readonly="true"></ion-input>
+              <ion-input formControlName="fechaVencimiento"></ion-input>
             </ion-item>
             <ion-item>
               <ion-label position="floating">Para que utilizó el medicamento? (*)</ion-label>

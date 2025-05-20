@@ -23,7 +23,6 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
   borrarLogServer: boolean=false;
   transfiriendo: boolean=false;
   readyToTransfer: boolean=false;
-  clientId:string;
   
   constructor(ac:AlertController, headerService: HeaderServices,
     private modalCtrl: ModalController,
@@ -42,14 +41,14 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     });
   }
   ngOnInit() {}
-  setClientId(clientId){
-    this.clientId=clientId;
+  setClientId(clientId, c){
+    c.clientId=clientId;
+    //console.log(c);
   }
   cargarLotes(){
     if(this.st.Id){
       this.cargandoLotes=true;
       this.stService.getComponetesConLotesById(this.st.Id).subscribe(componentes=>{
-        console.log(componentes);
         this.cargandoLotes=false;
          //haya o no lotes se los carga (despues de ejecutar la transferencia total o parcial para ve lo que falta)
          this.st.Componentes=componentes;
@@ -139,7 +138,8 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
             LineNum: c.LineNum,
             CantidadRequerida: c.Cantidad,
             CantidadEnviada: 0, //se va sumando cada que se añade un lote
-            Lotes: []
+            Lotes: [],
+            ClientId: c.clientId
           });
         }
         ms.Componentes.forEach(msc=>{
@@ -164,17 +164,16 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     });
     return ms;
   }
-  onLogClear(){
+  /*onLogClear(){
     this.borrarLogServer=false;
-  }
+  }*/
   transferirTodo(){
     this.borrarLogServer=true;
     this.st.Responsable=this.userService.currentUser.Nombre;
-    console.log(this.st);
     if(!this.valid())
       return;
+    console.log(this.st);
     var newST=this.traducirParaBackend(this.st);
-    newST.ClientId=this.clientId;
     console.log(newST);
     this.transfiriendo=true;
     this.bodegaService.transferirFromST(newST).subscribe(me=>{
