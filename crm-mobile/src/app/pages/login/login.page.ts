@@ -62,6 +62,7 @@ export class LoginPage extends BasePage implements OnInit {
       return;
     }
     this.userService.currentUser=currentUser;
+    UserServices.codBodegaPorDefecto=this.userService.getCodBodegaPorDefecto();
     this.userName=currentUser.Nombre;     
     console.log(currentUser);
     this.setLocalConfigs();

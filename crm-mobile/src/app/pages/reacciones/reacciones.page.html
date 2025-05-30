@@ -193,14 +193,14 @@
         </ion-item>
         <ion-list slot="content" formArrayName="reacciones">
           <ion-item [formGroupName]="i" *ngFor="let item of reacciones.controls; let i=index">
-            <ion-label>{{item.value.name}}</ion-label>
+            <ion-label class="ion-text-wrap">{{item.value.name}}</ion-label>
             <ion-checkbox color="primary" formControlName="selected" slot="start"></ion-checkbox>
           </ion-item>
         </ion-list>
       </ion-accordion>
       <ion-accordion value="informacionReaccion">
         <ion-item slot="header">
-          <ion-label>Información sobre reacción adversa <span>(+)</span></ion-label>
+          <ion-label class="ion-text-wrap">Información sobre reacción adversa <span>(+)</span></ion-label>
         </ion-item>
         <ion-list slot="content">
           <div style="padding-left: 10px; padding-right: 10px;">
@@ -246,7 +246,7 @@
               </ion-select>
             </ion-item>
             <ion-item>
-              <ion-label position="floating">Ha seguido algún tratamiento para que mejoren los síntomas? (*)</ion-label>
+              <ion-label position="floating" class="ion-text-wrap">Ha seguido algún tratamiento para que mejoren los síntomas? (*)</ion-label>
               <ion-select 
                 formControlName="siguioTratamiento"
                 (ionChange)="siguioTrat = $event.detail.value"

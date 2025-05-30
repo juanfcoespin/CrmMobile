@@ -85,7 +85,7 @@ export class MoverArticuloPage extends BasePage implements OnInit {
   }
   movimientoValido(){
     if(!this.currentMovimiento.CodBodegaHasta){
-      this.show("Debe registrar lo bodega destino!!");
+      this.show("Debe registrar la bodega destino!!");
       return false;
     }
     if(!this.ms.movimientos){
@@ -192,20 +192,27 @@ export class MoverArticuloPage extends BasePage implements OnInit {
   }
   ubicacionCantDesdeChange(e){
     const uc=e.detail.value;
-    const matriz=uc.Ubicacion.split('-');
-    if(matriz)
-      this.desde.CodBodegaDesde=matriz[0];
+    console.log(uc);
+    if(uc && uc.CantUbicacion)
+      this.currentMovimiento.Cantidad=uc.CantUbicacion
+    if(uc && uc.Ubicacion){
+      const matriz=uc.Ubicacion.split('-');
+      if(matriz)
+        this.desde.CodBodegaDesde=matriz[0];
     }
+  }
   clearLote(){
     console.log('clear');
     this.ubicacionesYDetArticulo={};
     this.desde={};
   }
   async transferir(){
+    console.log(this.ms);
     if(!this.valid()){
       return;
     }
     this.ms.Responsable=this.userService.currentUser.Nombre;
+    console.log(this.ms);
     var me = await this.getContenidoUbicacionDestino();
     console.log(me);
     if(me){

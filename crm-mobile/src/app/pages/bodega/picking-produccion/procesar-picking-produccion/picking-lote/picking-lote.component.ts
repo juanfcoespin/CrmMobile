@@ -15,7 +15,6 @@ export class PickingLoteComponent extends BasePage{
   current:any;
   bodegas: any[]=[];
   //bodegaDestino:any={name:'PROD2'}
-  bodegaOrigen:any={};
   bodegaDestino:any={};
   constructor(ac:AlertController,private modalCtrl: ModalController, 
     private bodegaService:BodegaServices,public actionSheetController: ActionSheetController) { 
@@ -24,9 +23,6 @@ export class PickingLoteComponent extends BasePage{
     this.current.cantidadEnviada=0.0;
     
     if(this.current){
-      if(this.current.BodegaOrigen){
-        this.bodegaOrigen={name: this.current.BodegaOrigen};
-      }
       if(this.current.BodegaOrigen=='MAT1' && this.esFranccionable())
         this.bodegaDestino={name: 'PSJ1'};
       else{
@@ -162,7 +158,6 @@ export class PickingLoteComponent extends BasePage{
     return this.modalCtrl.dismiss(null, 'cancel');
   }
   encerar(){
-    this.bodegaOrigen=null; 
     this.bodegaDestino=null;
     this.current={};
   }

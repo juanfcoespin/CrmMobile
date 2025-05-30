@@ -1,11 +1,20 @@
 <app-search-combo 
- *ngIf="tipo=='ubicacion'"
- [data]="bodegas"
- [(selectedItem)]="bodegaSeleccionada"
- selectedProperty="name"
- [label]="labelBodega"></app-search-combo>
-<ion-item *ngIf="mostrarQr">
-    <ion-label position="stacked">{{label}}:</ion-label>
+    *ngIf="tipo=='ubicacion' && requiereCambioBodega"
+    [data]="bodegas"
+    [(selectedItem)]="bodegaSeleccionada"
+    (selectedItemChange)="onBodegaChange($event)"
+    (onCancel)="onBodegaBorrada()"
+    selectedProperty="name"
+    label="Bodega"></app-search-combo>
+<!--
+    Si la bodega no tiene ubicaciones no se muestra 
+    ocultarUbicion solo se setea al seleccionar una bodega    
+-->
+<ion-item *ngIf="!ocultarUbicacion">
+    <ion-label position="stacked">
+        <ion-icon name="qr-code-outline"></ion-icon>
+        {{label}}:
+    </ion-label>
     <ion-input [(ngModel)]="valor" (ionChange)="qrValChange($event)" [placeholder]="placeholder"></ion-input>
     <ion-button slot="end" *ngIf="valor" (click)="clearQr()">
         <ion-icon name="trash-outline"></ion-icon>

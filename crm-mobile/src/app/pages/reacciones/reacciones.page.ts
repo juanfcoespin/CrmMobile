@@ -113,9 +113,11 @@ export class ReaccionesPage extends BasePage implements OnInit {
     this.catalogService.onSyncMessage().subscribe(msg=>{
       this.catalogMessage=msg;
     });
-    this.catalogService.onErrorToSyncCatalog().subscribe(()=>{
+    this.catalogService.onErrorToSyncCatalog().subscribe(err=>{
       this.errorAlCargarCatalogos=true;
       this.busy=false;
+      console.log(err);
+      this.show(err);
     });
     this.catalogService.onCatalogLoaded().subscribe(()=>{
       this.catalog=this.catalogService.getCatalogByName('catalogReacciones');
@@ -243,7 +245,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   getMedicamentoForm(){
     return this.fb.group({
       id: null,
-      codArticulo: [null], //esto se setea desde el searchCombo
+      codMedicamento: [null], //esto se setea desde el searchCombo
       paraQueUtilizo: [null, Validators.required],
       posologia: [null, Validators.required],
       codViaAdministracion: [null, Validators.required],
@@ -294,7 +296,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
   newMedicamentoObj(medicamentoObj: any) {
     console.log(medicamentoObj);
     medicamentoObj.id = StringUtils.getUnicKey();
-    medicamentoObj.codArticulo = this.currentMedicamento.medicamento.codArticulo;
+    medicamentoObj.codMedicamento = this.currentMedicamento.medicamento.codArticulo;
     let tmp=this.getMedicamentoForm();
     tmp.patchValue(medicamentoObj);
     this.medicamentos.push(tmp);
@@ -303,7 +305,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
     console.log(medicamentoObj);
     let medArr = ObjectUtils.getObjectCopy(this.medicamentos.value);
     const id = medArr.findIndex(med => med.id == medicamentoObj.id);
-    medicamentoObj.codArticulo = this.currentMedicamento.medicamento.codArticulo;
+    medicamentoObj.codMedicamento = this.currentMedicamento.medicamento.codArticulo;
     medArr[id] = medicamentoObj;
     this.frm.controls["medicamentos"].patchValue(medArr);
   }
@@ -336,7 +338,7 @@ export class ReaccionesPage extends BasePage implements OnInit {
     console.log(medObj);
     console.log(this.catalog.medicamentosConLotes);
     
-    var tmp=this.catalog.medicamentosConLotes.find(m=>m.codArticulo==medObj.codArticulo);
+    var tmp=this.catalog.medicamentosConLotes.find(m=>m.codArticulo==medObj.codMedicamento);
     console.log(tmp);
     this.currentMedicamento.medicamento=tmp;
     this.frmCurrentMedicamento.patchValue(medObj);
@@ -360,22 +362,24 @@ export class ReaccionesPage extends BasePage implements OnInit {
       this.reaccionServices.reaccion.key=
         (this.key)? this.key :StringUtils.getUnicKey(); //si se edita o es nuevo
       this.reaccionServices.reaccion.fechaRegistro=StringUtils.getCurrentDate();
-      if(this.requiereSincronizar)
+      if(this.requiereSincronizar){
         this.notificatioService.saveItemOnCache(this.reaccionServices.reaccion, 'reacciones');
-      else{//se guarda directamente en el servidor
+        this.clearForm();
+      }else{//se guarda directamente en el servidor
+        console.log(this.reaccionServices.reaccion);
         this.reaccionServices.saveReaccion().subscribe(resp=>{
           console.log(resp);
           if(resp && resp.length>0){
             const me=resp[0];
-            if(me=="ok")
+            if(me=="ok"){
               this.show("Se ha guardado correctamente su reporte");
-            else
+              this.clearForm();
+            }else
               this.show("Error: "+me);
           }
         })
       }
       this.isSubmitted=false;
-      this.clearForm();
       if(this.requiereSincronizar)
         this.route.navigateByUrl('tabs/notification');
     }

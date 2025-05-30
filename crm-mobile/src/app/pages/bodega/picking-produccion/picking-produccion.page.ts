@@ -4,6 +4,7 @@ import { AlertController } from '@ionic/angular';
 import { SolicitudTrasladoServices } from 'src/app/services/solicitudTrasladoService';
 import { BasePage } from '../../basePage';
 import { ObjectUtils } from 'src/app/utils/objectUtils';
+import { UserServices } from 'src/app/services/userServices';
 
 @Component({
   selector: 'app-picking-produccion',
@@ -11,7 +12,7 @@ import { ObjectUtils } from 'src/app/utils/objectUtils';
   styleUrls: ['./picking-produccion.page.scss'],
 })
 export class PickingProduccionPage extends BasePage implements OnInit {
-  filtro={};
+  filtro:any={};
   procesando: boolean=false;
   sts: any[];
   numSts: number=0;
@@ -31,11 +32,20 @@ export class PickingProduccionPage extends BasePage implements OnInit {
   getSt_OfLiberadas(despuesDeTrasnsferir=false){
     this.numSts=0;
     this.procesando=true;
-    this.stService.getSts_OfLiberadas(this.filtro).subscribe(sts=>{
-      this.sts=sts;
-      //console.log(this.sts);
-      this.numSts=this.sts.length;
+    if(UserServices.bodegaPorDefectoMAT()!='ok'){
+      this.show(UserServices.bodegaPorDefectoMAT());
+      return;
+    }
+    this.filtro.CodBodegaMat=UserServices.codBodegaPorDefecto;
+    this.stService.getSts_OfLiberadas(this.filtro).subscribe(me=>{
       this.procesando=false;
+      if(me.error){
+        this.show(me.error)
+        return;
+      }
+      this.sts=me.sts;
+      console.log(this.sts);
+      this.numSts=this.sts.length;
       if(!despuesDeTrasnsferir && this.numSts==0)
         this.show("No se ha encontrado ninguna solicitud de traslado asociada a OF Liberadas con los criterios seleccionados!!");
     }, error=>{

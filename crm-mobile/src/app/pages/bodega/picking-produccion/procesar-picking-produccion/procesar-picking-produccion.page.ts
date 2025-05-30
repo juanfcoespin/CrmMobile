@@ -49,6 +49,7 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
     if(this.st.Id){
       this.cargandoLotes=true;
       this.stService.getComponetesConLotesById(this.st.Id).subscribe(componentes=>{
+        console.log(componentes);
         this.cargandoLotes=false;
          //haya o no lotes se los carga (despues de ejecutar la transferencia total o parcial para ve lo que falta)
          this.st.Componentes=componentes;
@@ -174,6 +175,11 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
       return;
     console.log(this.st);
     var newST=this.traducirParaBackend(this.st);
+    if(UserServices.bodegaPorDefectoMAT()!='ok'){
+      this.show(UserServices.bodegaPorDefectoMAT());
+      return;
+    }
+    newST.CodBodegaMat=UserServices.codBodegaPorDefecto;
     console.log(newST);
     this.transfiriendo=true;
     this.bodegaService.transferirFromST(newST).subscribe(me=>{

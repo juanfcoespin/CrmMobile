@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { CatalogServices } from 'src/app/services/catalogServices';
+import { UserServices } from 'src/app/services/userServices';
 import { ConfigUtils } from 'src/app/utils/configUtils';
 import { StringUtils } from 'src/app/utils/stringUtils';
 
@@ -10,57 +11,36 @@ import { StringUtils } from 'src/app/utils/stringUtils';
   styleUrls: ['./read-qr.page.scss'],
 })
 export class ReadQrPage implements OnInit {
-@Input()
+  bodegas:any[]=[];
+  ocultarUbicacion:boolean=false;
+  bodegaSeleccionada:any;
+  
+  @Input()
   valor:string;
-
+  
   @Input()
   label:string;
+  
+  @Input()
+  requiereCambioBodega:string;
 
   @Input()
   placeholder:string;
 
   @Input()
-  labelBodega:string='Bodega';
-
-  
-  _bodegaSeleccionada:any;
-  @Input()
-  get bodegaSeleccionada():any{
-    return this._bodegaSeleccionada;
-  }
-  set bodegaSeleccionada(value){
-    if(!value || !value.name)
-      return;
-    if(this._bodegaSeleccionada && value && value.name && this._bodegaSeleccionada.name==value.name)
-      return;
-    this._bodegaSeleccionada=value;
-    this.codBodegaSeleccionada=this._bodegaSeleccionada.name;
-    this.bodegaSeleccionadaChange.emit(value);
-    this.onBodegaChange(this._bodegaSeleccionada);
-  }
-  @Input()
-  codBodegaSeleccionada:string;
-  @Output() bodegaSeleccionadaChange = new EventEmitter<string>();
-  @Output() codBodegaSeleccionadaChange = new EventEmitter<string>();
-
-
-  @Input()
   tipo:string; //lote o ubicacion
-
+  
   @Output() valorChange = new EventEmitter();
   @Output() valorClear = new EventEmitter();
-
-  bodegas: any[]=[];
+  @Output() onError = new EventEmitter();
+  @Output() codBodegaSeleccionadaChange = new EventEmitter<string>();
+  
   catalogUbicaciones: any[]=[];
   errorUbicacion: string=null;
-  bodegaSeleccionadaTieneUbicaciones: boolean;
   mostrarQr: boolean=true;
 
   constructor(private catalogService:CatalogServices, private bodegaService:BodegaServices) { 
     this.catalogService.onCacheCatalogUpdated().subscribe(catalogName=>{
-      if(catalogName=='bodegasConUbicaciones'){
-        this.setCatalogoBodega();
-      }
       if(catalogName=='ubicaciones'){
         this.setCatalogoUbicaciones();
       }
@@ -69,14 +49,28 @@ export class ReadQrPage implements OnInit {
 
   ngOnInit() {
     if(this.tipo=='ubicacion'){
-      //this.mostrarQr=false;
-      this.setCatalogoBodega();
       this.setCatalogoUbicaciones();
+      if(this.requiereCambioBodega)
+        this.setCatalogoBodega();
     }
+    if(UserServices.codBodegaPorDefecto && this.requiereCambioBodega)
+      this.bodegaSeleccionada={name:UserServices.codBodegaPorDefecto};
+  }
+  onBodegaChange(bodegaItem){
+    console.log(bodegaItem);
+    if(bodegaItem && bodegaItem.name){
+      const codBodega=bodegaItem.name;
+      console.log(codBodega);
+      this.ocultarUbicacion=!this.bodegaTieneUbicaciones(codBodega);
+      console.log(this.ocultarUbicacion);
+      this.codBodegaSeleccionadaChange.emit(codBodega);
+    }
+  }
+  onBodegaBorrada(){
+    this.clearQr();
   }
   setCatalogoBodega(){
     this.bodegas=this.bodegaService.getListadoBodegas();
-    console.log(this.bodegas);
   }
   setCatalogoUbicaciones(){
     this.catalogUbicaciones=[];
@@ -129,26 +123,26 @@ export class ReadQrPage implements OnInit {
       }
       if(tokenBusqueda && StringUtils.contains(me, tokenBusqueda)){
         this.valor = me.replace(tokenBusqueda,'');
-        if(this.tipo=='ubicacion' && this.codBodegaSeleccionada){
-          this.valor=this.codBodegaSeleccionada+'-'+this.valor;
-          this.validarUbicacion();
+        if(this.tipo=='ubicacion'){
+          var codBodega=null;
+          if(this.bodegaSeleccionada)
+            codBodega=this.bodegaSeleccionada.name;
+          else
+            codBodega=UserServices.codBodegaPorDefecto;
+          if(codBodega){
+            this.valor=codBodega+'-'+this.valor;
+            this.validarUbicacion();
+          }else{
+            this.onError.emit('No se ha definido la planta de producción al que pertence el usuario de bodega. Diríjase al final del apartado de configuración y de click en "Cambiar Usuario"!!');
+            return;
+          }
         }
         this.valorChange.emit(this.valor);
       }
     }
   }
   clearQr(){
-    this.bodegaSeleccionada={}; //para que se encere el searchBar de bodega
     this.valor=null;
     this.valorClear.emit();
   }
-  onBodegaChange(bodega){
-    if(bodega){
-      this.bodegaSeleccionadaTieneUbicaciones=this.bodegaTieneUbicaciones(bodega.name);
-      //if(this.tipo=='ubicacion')
-      //  this.mostrarQr=this.bodegaSeleccionadaTieneUbicaciones;
-      this.codBodegaSeleccionadaChange.emit(bodega.name);
-    }
-  }
-
 }

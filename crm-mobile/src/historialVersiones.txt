@@ -1,3 +1,7 @@
+Versión: 3.5.0.0 (29 May 2025)
+ - Bodega
+  - se cambia por completo la lógica de pesaje (se lo maneja como ubicación de MAT)
+  - se hacen mejoras en el componente de lectura QR
 Versión: 3.4.9.0 (08 May 2025)
  - Bodega
   - se incorpora el módulo de devolución de Materia prima de pesaje a bodegas MP

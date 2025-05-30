@@ -1,5 +1,5 @@
 <ion-content>
-  <app-read-qr label="QR Articulo"  [(valor)]="ms.Lote" tipo="lote" 
+  <app-read-qr label="QR Lote de Articulo"  [(valor)]="ms.Lote" tipo="lote" 
     (valorChange)="loteArticuloChange($event)" (valorClear)="clearLote()"></app-read-qr>
   <div *ngIf="cargando">Cargando...</div>
   <ion-list *ngIf="ubicacionesYDetArticulo.CodArticulo">
@@ -20,7 +20,7 @@
       <ion-label>Unidad</ion-label>
       <ion-note slot="end">{{ubicacionesYDetArticulo.UnidadMedida}}</ion-note>
     </ion-item>
-    <ion-item-divider color="success">Mover de:</ion-item-divider>
+    <ion-item-divider color="secondary">Mover de:</ion-item-divider>
     <ion-list *ngIf="ubicacionesYDetArticulo.UbicacionesCantidad">
       <ion-radio-group [(ngModel)]="desde" (ionChange)="ubicacionCantDesdeChange($event)">
         <ion-list-header>
@@ -36,20 +36,19 @@
     </ion-list>
   </ion-list>
   <ion-list *ngIf="desde && desde.Ubicacion">
-    <ion-item-divider color="success">Mover a:</ion-item-divider>
-    <app-read-qr 
-        #rqr
-        label="Ubicación Destino" 
-        tipo="ubicacion" 
-        [(valor)]="currentMovimiento.UbicacionHasta" 
-        [(bodegaSeleccionada)]="currentMovimiento.BodegaHasta"
-        [(codBodegaSeleccionada)]="currentMovimiento.CodBodegaHasta">
-    </app-read-qr>
-    
+    <ion-item-divider color="secondary">Mover a:</ion-item-divider>
     <ion-item>
       <ion-label position="floating">Cant. a mover ({{ubicacionesYDetArticulo.UnidadMedida}})</ion-label>
       <ion-input type="number" [(ngModel)]="currentMovimiento.Cantidad"></ion-input>
     </ion-item>
+    <app-read-qr 
+        #rqr
+        label="Ubicación Destino" 
+        tipo="ubicacion" 
+        requiereCambioBodega="true"
+        [(valor)]="currentMovimiento.UbicacionHasta"
+        [(codBodegaSeleccionada)]="currentMovimiento.CodBodegaHasta">
+    </app-read-qr>
     <!-- agregar ubicacion cantidad -->
     <ion-list style="text-align: center;" *ngIf="currentMovimiento">
       <ion-button fill="clear" *ngIf="!this.editingMovimiento" (click)="guardarUbicacionCantidadHasta(rqr);" >Agregar</ion-button>

@@ -1,6 +1,157 @@
 "use strict";
 (self["webpackChunkapp"] = self["webpackChunkapp"] || []).push([["src_app_pages_home_home_module_ts"],{
 
+/***/ 48386:
+/*!*******************************************************************!*\
+  !*** ./src/app/components/search-combo/search-combo.component.ts ***!
+  \*******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "SearchComboComponent": () => (/* binding */ SearchComboComponent)
+/* harmony export */ });
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _search_combo_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./search-combo.component.html?ngResource */ 26981);
+/* harmony import */ var _search_combo_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./search-combo.component.scss?ngResource */ 77246);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var src_app_utils_arrayUtils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! src/app/utils/arrayUtils */ 98596);
+
+
+
+
+
+let SearchComboComponent = class SearchComboComponent {
+    constructor() {
+        //el arreglo debe tener un miembro name sino da error
+        this._data = [];
+        this.showLabel = true;
+        this.showSearchBar = false;
+        this._selectedItem = {};
+        this.selectedItemChange = new _angular_core__WEBPACK_IMPORTED_MODULE_3__.EventEmitter();
+        this.onCancel = new _angular_core__WEBPACK_IMPORTED_MODULE_3__.EventEmitter();
+        this.dataResp = [];
+    }
+    get data() {
+        return this._data;
+    }
+    set data(value) {
+        this.dataResp = [];
+        this._data = value;
+    }
+    get selectedItem() {
+        return this._selectedItem;
+    }
+    set selectedItem(value) {
+        if (!value) {
+            this.encerarComponente();
+            return;
+        }
+        if (value && value.name) {
+            if (this._selectedItem && this._selectedItem.name == value.name)
+                return;
+            this.selectedItemString = value.name;
+            //console.log(this.selectedItemString);
+        }
+        this.selectItem(value);
+    }
+    selectItem(item) {
+        //console.log(item);
+        this._selectedItem = item;
+        if (item)
+            this.selectedItemString = item.name;
+        this.dataResp = [];
+        this.selectedItemChange.emit(item);
+    }
+    borrarSeleccionado() {
+        this.encerarComponente();
+        this.selectItem(null);
+        this.cancel(null);
+    }
+    encerarComponente() {
+        this.selectedItemString = null;
+        if (this.searchbar)
+            this.searchbar.value = null;
+    }
+    ngOnInit() { }
+    mostrarTodos() {
+        if (this.clickMostrarTodos && this.dataResp && this.dataResp.length > 0) { //para que se quite la data al dar otra vez click en el searchbar
+            this.dataResp = [];
+            this.clickMostrarTodos = false;
+            return;
+        }
+        this.clickMostrarTodos = true;
+        if (!this.token) {
+            //cuando hay muchos registros, toma los primeros 200 para que la app no se cuelgue
+            this.dataResp = this.data.slice(0, 200);
+        }
+        else {
+            this.searchByToken(this.token, this.data);
+        }
+    }
+    search(e) {
+        this.token = e.detail.value;
+        if (!this.data)
+            return;
+        if (this.token && this.token != '')
+            this.searchByToken(this.token, this.data);
+        else
+            this.dataResp = [];
+    }
+    searchByToken(token, data) {
+        if (token && token != '') {
+            this.dataResp = this.filter(token, data);
+            this.dataResp = this.dataResp.sort((a, b) => {
+                if (a.name > b.name)
+                    return 1;
+                return -1;
+            });
+        }
+    }
+    cancel(e) {
+        //this.encerarComponente();
+        this._selectedItem = {};
+        this.dataResp = [];
+        this.onCancel.emit();
+    }
+    filter(token, data) {
+        let ms = [];
+        token = token.toLocaleLowerCase();
+        const matrixToken = token.split(' ');
+        for (let item of data) {
+            let strInToSearch = item.name;
+            strInToSearch = strInToSearch.toLocaleLowerCase();
+            if (src_app_utils_arrayUtils__WEBPACK_IMPORTED_MODULE_2__.ArrayUtils.contieneTokens(strInToSearch, matrixToken)) {
+                ms.push(item);
+            }
+        }
+        return ms;
+    }
+};
+SearchComboComponent.ctorParameters = () => [];
+SearchComboComponent.propDecorators = {
+    data: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.Input }],
+    showLabel: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.Input }],
+    showSearchBar: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.Input }],
+    label: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.Input }],
+    formControlName: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.Input }],
+    selectedItem: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.Input }],
+    selectedItemChange: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.Output }],
+    onCancel: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.Output }],
+    searchbar: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.ViewChild, args: ['searchbar', { static: false },] }]
+};
+SearchComboComponent = (0,tslib__WEBPACK_IMPORTED_MODULE_4__.__decorate)([
+    (0,_angular_core__WEBPACK_IMPORTED_MODULE_3__.Component)({
+        selector: 'app-search-combo',
+        template: _search_combo_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
+        styles: [_search_combo_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__]
+    })
+], SearchComboComponent);
+
+
+
+/***/ }),
+
 /***/ 96610:
 /*!***************************************************!*\
   !*** ./src/app/pages/home/home-routing.module.ts ***!
@@ -371,6 +522,61 @@ HomePage = (0,tslib__WEBPACK_IMPORTED_MODULE_11__.__decorate)([
 
 /***/ }),
 
+/***/ 98596:
+/*!*************************************!*\
+  !*** ./src/app/utils/arrayUtils.ts ***!
+  \*************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "ArrayUtils": () => (/* binding */ ArrayUtils)
+/* harmony export */ });
+/* harmony import */ var _stringUtils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./stringUtils */ 93277);
+
+class ArrayUtils {
+    static contieneTokens(texto, matrixToken) {
+        if (texto) {
+            texto = texto.toLocaleLowerCase();
+            texto = _stringUtils__WEBPACK_IMPORTED_MODULE_0__.StringUtils.quitarTildes(texto);
+        }
+        for (let token of matrixToken) {
+            if (token) {
+                token = token.toLowerCase();
+                token = _stringUtils__WEBPACK_IMPORTED_MODULE_0__.StringUtils.quitarTildes(token);
+            }
+            if (!texto.includes(token)) {
+                return false;
+            }
+        }
+        return true;
+    }
+    static OrderByLastFirst(me) {
+        if (me != null && me.length > 1) {
+            const tmpMe = Array.from(me); // se copia para no vaciar el objeto me
+            const tmp = [];
+            while (tmpMe.length > 0) {
+                tmp.push(tmpMe.pop());
+            }
+            return tmp;
+        }
+        return me;
+    }
+}
+
+
+/***/ }),
+
+/***/ 77246:
+/*!********************************************************************************!*\
+  !*** ./src/app/components/search-combo/search-combo.component.scss?ngResource ***!
+  \********************************************************************************/
+/***/ ((module) => {
+
+module.exports = "ion-icon {\n  color: #0073ff;\n}\n\n.seleccionado {\n  padding-left: 15px;\n  font-size: 13px;\n  font-weight: lighter;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNlYXJjaC1jb21iby5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNJLGNBQUE7QUFDSjs7QUFDQTtFQUNJLGtCQUFBO0VBQ0EsZUFBQTtFQUNBLG9CQUFBO0FBRUoiLCJmaWxlIjoic2VhcmNoLWNvbWJvLmNvbXBvbmVudC5zY3NzIiwic291cmNlc0NvbnRlbnQiOlsiaW9uLWljb257XHJcbiAgICBjb2xvcjogIzAwNzNmZjtcclxufVxyXG4uc2VsZWNjaW9uYWRve1xyXG4gICAgcGFkZGluZy1sZWZ0OiAxNXB4O1xyXG4gICAgZm9udC1zaXplOiAxM3B4O1xyXG4gICAgZm9udC13ZWlnaHQ6IGxpZ2h0ZXI7XHJcbn0iXX0= */";
+
+/***/ }),
+
 /***/ 12260:
 /*!******************************************************!*\
   !*** ./src/app/pages/home/home.page.scss?ngResource ***!
@@ -378,6 +584,16 @@ HomePage = (0,tslib__WEBPACK_IMPORTED_MODULE_11__.__decorate)([
 /***/ ((module) => {
 
 module.exports = "h1 {\n  text-align: center;\n  padding-bottom: 30px;\n}\n\n.bienvenido {\n  font-size: 18px;\n  color: #02093c;\n  padding-left: 30px;\n  padding-bottom: 10px;\n  padding-top: 5px;\n}\n\n.ciclo {\n  font-size: 14px;\n}\n\n.kpiContainer {\n  background-color: #131c41;\n  padding-top: 5px;\n  padding-bottom: 10px;\n  border-top-left-radius: 0;\n  /* Sin redondeo en la esquina superior izquierda */\n  border-top-right-radius: 0;\n  /* Sin redondeo en la esquina superior derecha */\n  border-bottom-left-radius: 30px;\n  /* Radio de esquina inferior izquierda */\n  border-bottom-right-radius: 30px;\n  /* Radio de esquina inferior derecha */\n}\n\n.center-horizontal {\n  display: flex;\n  justify-content: center;\n}\n\nion-grid {\n  padding: 0px;\n}\n\nion-col {\n  padding: 10px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\nion-col > div {\n  background-color: #e5eefa;\n  border-radius: 15px;\n  padding: 10px;\n  width: 150px;\n  height: 130px;\n}\n\nion-col > div > ion-icon {\n  height: 50px;\n  width: 50px;\n  color: #1b7ffcff;\n  text-align: center;\n}\n\n.titulo {\n  color: #1b7ffcff;\n  font-weight: bold;\n}\n\n.descripcion {\n  color: #000;\n  font-size: 11px;\n  text-wrap: wrap;\n}\n\n.container {\n  display: flex;\n  align-items: center;\n  /* Centrar verticalmente */\n  justify-content: center;\n  /* Centrar horizontalmente */\n  height: 90%;\n  /* Altura total de la ventana */\n}\n\n.content {\n  text-align: center;\n  padding-right: 20px;\n  border-radius: 5px;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImhvbWUucGFnZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0ksa0JBQUE7RUFDQSxvQkFBQTtBQUNKOztBQUNBO0VBQ0ksZUFBQTtFQUNBLGNBQUE7RUFDQSxrQkFBQTtFQUNBLG9CQUFBO0VBQ0EsZ0JBQUE7QUFFSjs7QUFBQTtFQUNFLGVBQUE7QUFHRjs7QUFEQTtFQUNFLHlCQUFBO0VBQ0EsZ0JBQUE7RUFDQSxvQkFBQTtFQUNBLHlCQUFBO0VBQTJCLGtEQUFBO0VBQzNCLDBCQUFBO0VBQTRCLGdEQUFBO0VBQzVCLCtCQUFBO0VBQWlDLHdDQUFBO0VBQ2pDLGdDQUFBO0VBQWtDLHNDQUFBO0FBUXBDOztBQU5BO0VBQ0UsYUFBQTtFQUNBLHVCQUFBO0FBU0Y7O0FBUEE7RUFDRSxZQUFBO0FBVUY7O0FBUkE7RUFDRSxhQUFBO0VBQ0EsYUFBQTtFQUNBLHVCQUFBO0VBQ0EsbUJBQUE7QUFXRjs7QUFUQTtFQUNFLHlCQUFBO0VBQ0EsbUJBQUE7RUFDQSxhQUFBO0VBQ0EsWUFBQTtFQUNBLGFBQUE7QUFZRjs7QUFWQTtFQUNFLFlBQUE7RUFDQSxXQUFBO0VBQ0EsZ0JBQUE7RUFDQSxrQkFBQTtBQWFGOztBQVhBO0VBQ0UsZ0JBQUE7RUFDQSxpQkFBQTtBQWNGOztBQVpBO0VBQ0UsV0FBQTtFQUNBLGVBQUE7RUFDQSxlQUFBO0FBZUY7O0FBYkE7RUFDRSxhQUFBO0VBQ0EsbUJBQUE7RUFBcUIsMEJBQUE7RUFDckIsdUJBQUE7RUFBeUIsNEJBQUE7RUFDekIsV0FBQTtFQUFhLCtCQUFBO0FBbUJmOztBQWpCQTtFQUNFLGtCQUFBO0VBQ0EsbUJBQUE7RUFFQSxrQkFBQTtBQW1CRiIsImZpbGUiOiJob21lLnBhZ2Uuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbImgxe1xyXG4gICAgdGV4dC1hbGlnbjogY2VudGVyO1xyXG4gICAgcGFkZGluZy1ib3R0b206IDMwcHg7XHJcbn1cclxuLmJpZW52ZW5pZG97XHJcbiAgICBmb250LXNpemU6IDE4cHg7XHJcbiAgICBjb2xvcjogIzAyMDkzYztcclxuICAgIHBhZGRpbmctbGVmdDogMzBweDtcclxuICAgIHBhZGRpbmctYm90dG9tOiAxMHB4O1xyXG4gICAgcGFkZGluZy10b3A6IDVweDtcclxufVxyXG4uY2ljbG97XHJcbiAgZm9udC1zaXplOiAxNHB4O1xyXG59XHJcbi5rcGlDb250YWluZXJ7XHJcbiAgYmFja2dyb3VuZC1jb2xvcjogIzEzMWM0MTtcclxuICBwYWRkaW5nLXRvcDogNXB4O1xyXG4gIHBhZGRpbmctYm90dG9tOiAxMHB4O1xyXG4gIGJvcmRlci10b3AtbGVmdC1yYWRpdXM6IDA7IC8qIFNpbiByZWRvbmRlbyBlbiBsYSBlc3F1aW5hIHN1cGVyaW9yIGl6cXVpZXJkYSAqL1xyXG4gIGJvcmRlci10b3AtcmlnaHQtcmFkaXVzOiAwOyAvKiBTaW4gcmVkb25kZW8gZW4gbGEgZXNxdWluYSBzdXBlcmlvciBkZXJlY2hhICovXHJcbiAgYm9yZGVyLWJvdHRvbS1sZWZ0LXJhZGl1czogMzBweDsgLyogUmFkaW8gZGUgZXNxdWluYSBpbmZlcmlvciBpenF1aWVyZGEgKi9cclxuICBib3JkZXItYm90dG9tLXJpZ2h0LXJhZGl1czogMzBweDsgLyogUmFkaW8gZGUgZXNxdWluYSBpbmZlcmlvciBkZXJlY2hhICovXHJcbn1cclxuLmNlbnRlci1ob3Jpem9udGFsIHtcclxuICBkaXNwbGF5OiBmbGV4O1xyXG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xyXG59XHJcbmlvbi1ncmlke1xyXG4gIHBhZGRpbmc6IDBweDtcclxufVxyXG5pb24tY29sIHtcclxuICBwYWRkaW5nOiAxMHB4O1xyXG4gIGRpc3BsYXk6IGZsZXg7XHJcbiAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XHJcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjs7XHJcbn1cclxuaW9uLWNvbCA+IGRpdntcclxuICBiYWNrZ3JvdW5kLWNvbG9yOiAjZTVlZWZhO1xyXG4gIGJvcmRlci1yYWRpdXM6IDE1cHg7XHJcbiAgcGFkZGluZzogMTBweDtcclxuICB3aWR0aDogMTUwcHg7XHJcbiAgaGVpZ2h0OiAxMzBweDtcclxufVxyXG5pb24tY29sID4gZGl2ID4gaW9uLWljb24ge1xyXG4gIGhlaWdodDogNTBweDtcclxuICB3aWR0aDogNTBweDtcclxuICBjb2xvcjogIzFiN2ZmY2ZmO1xyXG4gIHRleHQtYWxpZ246IGNlbnRlcjtcclxufVxyXG4udGl0dWxve1xyXG4gIGNvbG9yOiAjMWI3ZmZjZmY7XHJcbiAgZm9udC13ZWlnaHQ6IGJvbGQ7XHJcbn1cclxuLmRlc2NyaXBjaW9ue1xyXG4gIGNvbG9yOiAjMDAwO1xyXG4gIGZvbnQtc2l6ZTogMTFweDtcclxuICB0ZXh0LXdyYXA6IHdyYXA7XHJcbn1cclxuLmNvbnRhaW5lciB7XHJcbiAgZGlzcGxheTogZmxleDtcclxuICBhbGlnbi1pdGVtczogY2VudGVyOyAvKiBDZW50cmFyIHZlcnRpY2FsbWVudGUgKi9cclxuICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsgLyogQ2VudHJhciBob3Jpem9udGFsbWVudGUgKi9cclxuICBoZWlnaHQ6IDkwJTsgLyogQWx0dXJhIHRvdGFsIGRlIGxhIHZlbnRhbmEgKi9cclxufVxyXG4uY29udGVudCB7XHJcbiAgdGV4dC1hbGlnbjogY2VudGVyO1xyXG4gIHBhZGRpbmctcmlnaHQ6IDIwcHg7XHJcbiAgLy9iYWNrZ3JvdW5kLWNvbG9yOiAjZjBmMGYwO1xyXG4gIGJvcmRlci1yYWRpdXM6IDVweDtcclxufVxyXG5cclxuXHJcbiJdfQ== */";
+
+/***/ }),
+
+/***/ 26981:
+/*!********************************************************************************!*\
+  !*** ./src/app/components/search-combo/search-combo.component.html?ngResource ***!
+  \********************************************************************************/
+/***/ ((module) => {
+
+module.exports = "\r\n<table cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\r\n  <tr *ngIf=\"showSearchBar || (showLabel && !selectedItemString)\">\r\n    <td width=\"100%\">\r\n      <ion-searchbar #searchbar *ngIf=\"this.data.length>0\" [placeholder]=\"label\" animated=\"false\"\r\n        (ionChange)=\"search($event);\" (click)=\"mostrarTodos()\" (ionClear)=\"cancel($event)\" show-clear-button=\"never\"></ion-searchbar>   \r\n    </td>\r\n  </tr>\r\n  <tr *ngIf=\"selectedItemString\">\r\n    <td class=\"seleccionado\">\r\n      <b>{{label}}: </b><span>{{selectedItemString}}</span>\r\n      <ion-icon *ngIf=\"selectedItemString\" name=\"trash-outline\" (click)=\"borrarSeleccionado()\"></ion-icon>\r\n    </td>\r\n  </tr>\r\n</table>\r\n<ion-list *ngIf=\"this.data && this.data.length>0 && dataResp && dataResp.length>0\">\r\n  <ion-item *ngFor=\"let item of dataResp\" (click)=\"selectItem(item);\">\r\n    <ion-label class=\"ion-text-wrap\">\r\n      <ion-text color=\"primary\">\r\n        <h3>{{item.name}}</h3>\r\n      </ion-text>\r\n    </ion-label>\r\n  </ion-item>\r\n</ion-list>";
 
 /***/ }),
 

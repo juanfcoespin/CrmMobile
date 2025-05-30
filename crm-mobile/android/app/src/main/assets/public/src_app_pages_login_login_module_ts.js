@@ -161,6 +161,7 @@ let LoginPage = class LoginPage extends _basePage__WEBPACK_IMPORTED_MODULE_3__.B
                 return;
             }
             this.userService.currentUser = currentUser;
+            src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.codBodegaPorDefecto = this.userService.getCodBodegaPorDefecto();
             this.userName = currentUser.Nombre;
             console.log(currentUser);
             this.setLocalConfigs();

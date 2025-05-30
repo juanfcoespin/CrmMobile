@@ -65,7 +65,7 @@ export class SearchComboComponent implements OnInit {
   constructor() { }
   
   selectItem(item){
-    console.log(item);
+    //console.log(item);
     this._selectedItem=item;
     if(item)
       this.selectedItemString=item.name;

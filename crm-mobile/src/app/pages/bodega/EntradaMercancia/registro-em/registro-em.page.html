@@ -59,7 +59,6 @@
             label="Ubicación Destino" 
             [(valor)]="asignacionLote.Ubicacion" 
             tipo="ubicacion" 
-            [(codBodegaSeleccionada)]="l.CodBodega"
             (valorClear)="clearUbicacionHasta()" >
           </app-read-qr>
           <span style="padding-left: 15px;" class="error" *ngIf="errorUbicacionDestino">
