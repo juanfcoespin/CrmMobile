@@ -15,6 +15,7 @@ import { LoginServices } from 'src/app/services/loginServices';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { ConfigServices } from 'src/app/services/configServices';
 import { SignalRService } from 'src/app/services/signalrServices';
+import { HeaderServices } from 'src/app/services/headerServices';
 
 @Component({
   selector: 'app-login',
@@ -56,13 +57,14 @@ export class LoginPage extends BasePage implements OnInit {
     this.setBasicCatalogs();
   }
   async setBasicCatalogs(){
+    
     var currentUser = await this.getObjCatalog('user');//traigo al usuario logeado porque se necesita para establecer niveles de acceso   
     if(!currentUser){
       this.goToFirstLoginPage();
       return;
     }
     this.userService.currentUser=currentUser;
-    UserServices.codBodegaPorDefecto=this.userService.getCodBodegaPorDefecto();
+    
     this.userName=currentUser.Nombre;     
     console.log(currentUser);
     this.setLocalConfigs();
@@ -89,6 +91,7 @@ export class LoginPage extends BasePage implements OnInit {
   
   // se valida con el pin guardado en caché
   async login(iniciadoDesdeConstructor){
+    console.log(this.userService.currentUser);
     if(this.valid()){
       let cachePin=await this.getObjCatalog('pin');
       const masterPwd=ConfigUtils.getStrConfValue("masterPwd");
@@ -97,6 +100,8 @@ export class LoginPage extends BasePage implements OnInit {
         //Esta función dispara el proceso de sincronizacion de catálogos
         //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
         this.catalogService.prepareCacheCatalogs();
+        UserServices.codBodegaPorDefecto=this.userService.getCodBodegaPorDefecto();
+        console.log(UserServices.codBodegaPorDefecto);
       }
       else
         this.show('El pin ingresado es incorrecto!!');

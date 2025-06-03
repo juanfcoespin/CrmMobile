@@ -32,6 +32,8 @@ export class MoverArticuloDePesajePage extends BasePage implements OnInit {
     });
   }
   ngOnInit() {
+    console.log(this.userService.currentUser);
+    console.log(UserServices.codBodegaPorDefecto);
   }
   setClientId(clientId){
     this.clientId=clientId;
@@ -41,6 +43,7 @@ export class MoverArticuloDePesajePage extends BasePage implements OnInit {
     this.borrarLogServer=false;
   }
   loteArticuloChange(lote){
+    console.log(UserServices.codBodegaPorDefecto);
     if(UserServices.bodegaPorDefectoMAT()!='ok'){
       this.show(UserServices.bodegaPorDefectoMAT());
       return;
@@ -54,6 +57,10 @@ export class MoverArticuloDePesajePage extends BasePage implements OnInit {
     this.bodegaService.getDetalleLotePesaje(param).subscribe(me=>{
       this.cargandoInfoLote=false;
       console.log(me);
+      if(me && me.error){
+        this.show(me.error);
+        return;
+      }
       if(!me)
         this.show("El lote "+lote+" no se encuentra en pesaje!!");
       else

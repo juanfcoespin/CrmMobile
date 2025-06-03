@@ -2178,11 +2178,11 @@ let BodegaServices = class BodegaServices {
         console.log(url);
         return this.http.get(url);
     }
-    getDetalleLotePesaje(lote) {
+    getDetalleLotePesaje(param) {
         let url = _utils_configUtils__WEBPACK_IMPORTED_MODULE_0__.ConfigUtils.getUrlFromEndPointName('bodega');
-        url += '/getDetalleLoteEnPesaje/' + lote;
+        url += '/getDetalleLoteEnPesaje';
         console.log(url);
-        return this.http.get(url);
+        return this.http.post(url, param);
     }
     guardarEntradaMercanciaPorCompra(documento) {
         if (this.userService.currentUser && this.userService.currentUser.UserName)
@@ -4494,6 +4494,11 @@ let UserServices = UserServices_1 = class UserServices {
         this.http = http;
         this.changeUser = new rxjs__WEBPACK_IMPORTED_MODULE_1__.Subject();
         this.moduloAutorizadoSubject = new rxjs__WEBPACK_IMPORTED_MODULE_1__.Subject();
+    }
+    static bodegaPorDefectoMAT() {
+        if (!UserServices_1.codBodegaPorDefecto || !UserServices_1.codBodegaPorDefecto.toLowerCase().includes('mat'))
+            return 'El usuario no tiene asignada bodega de materia prima por defecto!!. No se puede continuar con la transacción';
+        return 'ok';
     }
     onChangeUser() {
         return this.changeUser.asObservable();

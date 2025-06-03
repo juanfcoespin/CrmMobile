@@ -110,17 +110,26 @@ export class ReadQrPage implements OnInit {
   
   qrValChange(e){
     if(e && e.detail){
-      const me=e.detail.value;
+      let me=e.detail.value;
        //si tiene la url se hace la consulta del servicio web para traer el detalle del QR
       let tokenBusqueda=null;
       switch(this.tipo){
         case 'lote':
+          console.log(me);
           tokenBusqueda=ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo');
+          if(me && me.includes('&')){ 
+            //se paso el artículo en el QR
+            //Ej: http://app.jbp.com.ec/consultaLote?lote=JB-250520122914&codArticulo=11000092
+            var matrix=me.split('&')
+            if(matrix.length>0)
+              me=matrix[0]
+          }
           break;
         case 'ubicacion':
           tokenBusqueda=ConfigUtils.getUrlFromEndPointName('urlConsultaUbicacion');
           break;
       }
+      console.log(me);
       if(tokenBusqueda && StringUtils.contains(me, tokenBusqueda)){
         this.valor = me.replace(tokenBusqueda,'');
         if(this.tipo=='ubicacion'){

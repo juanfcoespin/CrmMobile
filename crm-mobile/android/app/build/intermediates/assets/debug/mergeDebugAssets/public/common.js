@@ -850,10 +850,17 @@ let MoverArticuloDePesajePage = class MoverArticuloDePesajePage extends _basePag
         this.borrarLogServer = false;
     }
     loteArticuloChange(lote) {
+        if (src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.bodegaPorDefectoMAT() != 'ok') {
+            this.show(src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.bodegaPorDefectoMAT());
+            return;
+        }
+        var param = {};
+        param.CodBodegaMat = src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.codBodegaPorDefecto;
+        param.Lote = lote;
         this.ms.detalleLote = {};
         this.borrarLogServer = true;
         this.cargandoInfoLote = true;
-        this.bodegaService.getDetalleLotePesaje(lote).subscribe(me => {
+        this.bodegaService.getDetalleLotePesaje(param).subscribe(me => {
             this.cargandoInfoLote = false;
             console.log(me);
             if (!me)
@@ -888,7 +895,7 @@ let MoverArticuloDePesajePage = class MoverArticuloDePesajePage extends _basePag
             console.log(me);
             this.transfiriendo = false;
             if (me.Error)
-                this.show(me.Error);
+                this.show('Error: ' + me.Error);
             else {
                 if (me.Id > 0) {
                     var msg = "Transferencia Exitosa en SAP TS Num: " + me.DocNum;
@@ -992,15 +999,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "PickingProduccionPage": () => (/* binding */ PickingProduccionPage)
 /* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! tslib */ 34929);
 /* harmony import */ var _picking_produccion_page_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./picking-produccion.page.html?ngResource */ 71723);
 /* harmony import */ var _picking_produccion_page_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./picking-produccion.page.scss?ngResource */ 77230);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/router */ 52816);
-/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ionic/angular */ 93819);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/router */ 52816);
+/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ionic/angular */ 93819);
 /* harmony import */ var src_app_services_solicitudTrasladoService__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! src/app/services/solicitudTrasladoService */ 42091);
 /* harmony import */ var _basePage__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../basePage */ 94552);
 /* harmony import */ var src_app_utils_objectUtils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! src/app/utils/objectUtils */ 7564);
+/* harmony import */ var src_app_services_userServices__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! src/app/services/userServices */ 48048);
+
 
 
 
@@ -1029,11 +1038,20 @@ let PickingProduccionPage = class PickingProduccionPage extends _basePage__WEBPA
     getSt_OfLiberadas(despuesDeTrasnsferir = false) {
         this.numSts = 0;
         this.procesando = true;
-        this.stService.getSts_OfLiberadas(this.filtro).subscribe(sts => {
-            this.sts = sts;
+        if (src_app_services_userServices__WEBPACK_IMPORTED_MODULE_5__.UserServices.bodegaPorDefectoMAT() != 'ok') {
+            this.show(src_app_services_userServices__WEBPACK_IMPORTED_MODULE_5__.UserServices.bodegaPorDefectoMAT());
+            return;
+        }
+        this.filtro.CodBodegaMat = src_app_services_userServices__WEBPACK_IMPORTED_MODULE_5__.UserServices.codBodegaPorDefecto;
+        this.stService.getSts_OfLiberadas(this.filtro).subscribe(me => {
+            this.procesando = false;
+            if (me.error) {
+                this.show(me.error);
+                return;
+            }
+            this.sts = me.sts;
             console.log(this.sts);
             this.numSts = this.sts.length;
-            this.procesando = false;
             if (!despuesDeTrasnsferir && this.numSts == 0)
                 this.show("No se ha encontrado ninguna solicitud de traslado asociada a OF Liberadas con los criterios seleccionados!!");
         }, error => {
@@ -1052,12 +1070,12 @@ let PickingProduccionPage = class PickingProduccionPage extends _basePage__WEBPA
     }
 };
 PickingProduccionPage.ctorParameters = () => [
-    { type: _ionic_angular__WEBPACK_IMPORTED_MODULE_5__.AlertController },
+    { type: _ionic_angular__WEBPACK_IMPORTED_MODULE_6__.AlertController },
     { type: src_app_services_solicitudTrasladoService__WEBPACK_IMPORTED_MODULE_2__.SolicitudTrasladoServices },
-    { type: _angular_router__WEBPACK_IMPORTED_MODULE_6__.Router }
+    { type: _angular_router__WEBPACK_IMPORTED_MODULE_7__.Router }
 ];
-PickingProduccionPage = (0,tslib__WEBPACK_IMPORTED_MODULE_7__.__decorate)([
-    (0,_angular_core__WEBPACK_IMPORTED_MODULE_8__.Component)({
+PickingProduccionPage = (0,tslib__WEBPACK_IMPORTED_MODULE_8__.__decorate)([
+    (0,_angular_core__WEBPACK_IMPORTED_MODULE_9__.Component)({
         selector: 'app-picking-produccion',
         template: _picking_produccion_page_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
         styles: [_picking_produccion_page_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__]
@@ -3387,7 +3405,7 @@ module.exports = "<ion-content>\r\n  <ion-radio-group [(ngModel)]=\"tipoEm\">\r\
   \*****************************************************************************************************/
 /***/ ((module) => {
 
-module.exports = "<ion-content>\n  <app-read-qr label=\"Lote de Materia Prima en pesaje\"  tipo=\"lote\" \n    (valorChange)=\"loteArticuloChange($event)\" (valorClear)=\"clearLote()\"></app-read-qr>\n  <app-loading [show]=\"cargandoInfoLote\" text=\"Cargando Info de lote ...\"></app-loading>  \n  <ion-list *ngIf=\"ms.detalleLote && ms.detalleLote.CodArticulo\">\n    <ion-item-divider color=\"primary\">Info del Lote:</ion-item-divider>\n    <ion-item>\n      <ion-label>Cod. Articulo</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.CodArticulo}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Articulo</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.Articulo}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Lote</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.Lote}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Bodega</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.CodBodega}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Cantidad en Pesaje</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.Cantidad}}</ion-note>\n    </ion-item>\n    <div *ngIf=\"ms.detalleLote.Ubicaciones && ms.detalleLote.Ubicaciones.length>0\">\n      <ion-item-divider color=\"secondary\">Ubicaciones en MAT donde hay esta MP:</ion-item-divider>\n      <ion-item *ngFor=\"let u of ms.detalleLote.Ubicaciones\">\n        <ion-label>{{u.Ubicacion}}</ion-label>\n        <ion-note slot=\"end\">{{u.Cantidad}}</ion-note>\n      </ion-item>\n    </div>\n    <!-- Bodega Destino -->\n    <ion-radio-group [(ngModel)]=\"ms.codBodegaDestino\">\n      <ion-list-header>\n        <ion-label>Ubicación Destino</ion-label>\n      </ion-list-header>\n      <app-read-qr \n        #rqr\n        label=\"Ubicación Destino\" \n        tipo=\"ubicacion\" \n        [(valor)]=\"ms.UbicacionMatDestino\" \n        (onError)=\"onReadQrError($event)\">\n      </app-read-qr>\n      <ion-list lines=\"none\">\n        <ion-item *ngFor=\"let b of bodegas\">\n          <ion-label>{{b}}</ion-label>\n          <ion-radio value=\"{{b}}\"></ion-radio>\n        </ion-item>\n      </ion-list>\n    </ion-radio-group>\n    <!--transferir-->\n    <ion-button expand=\"block\" *ngIf=\"!transfiriendo\" (click)=\"transferir()\">Transferir</ion-button>\n    <ion-button expand=\"block\"  disabled *ngIf=\"transfiriendo\">\n      <ion-spinner  name=\"crescent\"></ion-spinner> Transfiriendo...\n    </ion-button>\n  </ion-list>\n  <app-server-notification [(clear)]=\"borrarLogServer\" (onClear)=\"onClearServeNotification()\" (onClientIdSetted)=\"setClientId($event)\"></app-server-notification>\n</ion-content>\n";
+module.exports = "<ion-content>\n  <app-read-qr label=\"Lote de Materia Prima en pesaje\"  tipo=\"lote\" \n    (valorChange)=\"loteArticuloChange($event)\" (valorClear)=\"clearLote()\"></app-read-qr>\n  <app-loading [show]=\"cargandoInfoLote\" text=\"Cargando Info de lote ...\"></app-loading>  \n  <ion-list *ngIf=\"ms.detalleLote && ms.detalleLote.CodArticulo\">\n    <ion-item-divider color=\"primary\">Info del Lote:</ion-item-divider>\n    <ion-item>\n      <ion-label>Cod. Articulo</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.CodArticulo}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Articulo</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.Articulo}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Lote</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.Lote}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Ubicación Pesaje</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.UbicacionPesaje}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Cantidad en Pesaje</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.Cantidad}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label class=\"ion-text-wrap\">Ubicación Original en MAT del Bulto</ion-label>\n      <ion-note slot=\"end\">{{ms.detalleLote.UbicacionMATOriginal}}</ion-note>\n    </ion-item>\n    <!-- Bodega Destino -->\n    <ion-radio-group [(ngModel)]=\"ms.codBodegaDestino\">\n      <ion-list-header>\n        <ion-label>Ubicación Destino</ion-label>\n      </ion-list-header>\n      <app-read-qr \n        #rqr\n        label=\"Ubicación Destino\" \n        tipo=\"ubicacion\" \n        [(valor)]=\"ms.UbicacionMatDestino\" \n        (onError)=\"onReadQrError($event)\">\n      </app-read-qr>\n    </ion-radio-group>\n    <!--transferir-->\n    <ion-button expand=\"block\" *ngIf=\"!transfiriendo\" (click)=\"transferir()\">Transferir</ion-button>\n    <ion-button expand=\"block\"  disabled *ngIf=\"transfiriendo\">\n      <ion-spinner  name=\"crescent\"></ion-spinner> Transfiriendo...\n    </ion-button>\n  </ion-list>\n  <app-server-notification [(clear)]=\"borrarLogServer\" (onClear)=\"onClearServeNotification()\" (onClientIdSetted)=\"setClientId($event)\"></app-server-notification>\n</ion-content>\n";
 
 /***/ }),
 
