@@ -1270,7 +1270,6 @@ let EscogerDocOrigenComponent = class EscogerDocOrigenComponent extends src_app_
                 if (me && me.data && me.data.length == 0)
                     this.show("No existen proveedores con " + this.tipo + " pendientes de ingreso de mercancía!");
                 this.proveedores = me.data;
-                console.log(me.data);
             }
         }, error => this.showComunicationError(error));
     }
@@ -1305,8 +1304,8 @@ let EscogerDocOrigenComponent = class EscogerDocOrigenComponent extends src_app_
         this.bodegaService.getPedidosByProveedor(proveedor.codProveedor).subscribe(me => {
             console.log(me);
             this.cargandoDocumentosOrigen = false;
-            if (me.error) {
-                this.show(me.error);
+            if (me.Error) {
+                this.show(me.Error);
                 return;
             }
             this.documentosOrigen = me.Pedidos;
@@ -1680,17 +1679,26 @@ let ReadQrPage = class ReadQrPage {
     }
     qrValChange(e) {
         if (e && e.detail) {
-            const me = e.detail.value;
+            let me = e.detail.value;
             //si tiene la url se hace la consulta del servicio web para traer el detalle del QR
             let tokenBusqueda = null;
             switch (this.tipo) {
                 case 'lote':
+                    console.log(me);
                     tokenBusqueda = src_app_utils_configUtils__WEBPACK_IMPORTED_MODULE_5__.ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo');
+                    if (me && me.includes('&')) {
+                        //se paso el artículo en el QR
+                        //Ej: http://app.jbp.com.ec/consultaLote?lote=JB-250520122914&codArticulo=11000092
+                        var matrix = me.split('&');
+                        if (matrix.length > 0)
+                            me = matrix[0];
+                    }
                     break;
                 case 'ubicacion':
                     tokenBusqueda = src_app_utils_configUtils__WEBPACK_IMPORTED_MODULE_5__.ConfigUtils.getUrlFromEndPointName('urlConsultaUbicacion');
                     break;
             }
+            console.log(me);
             if (tokenBusqueda && src_app_utils_stringUtils__WEBPACK_IMPORTED_MODULE_6__.StringUtils.contains(me, tokenBusqueda)) {
                 this.valor = me.replace(tokenBusqueda, '');
                 if (this.tipo == 'ubicacion') {
@@ -4257,6 +4265,7 @@ let SocioNegocioServices = class SocioNegocioServices {
     getVentasYPuntos(rucPrincipal) {
         let url = _utils_configUtils__WEBPACK_IMPORTED_MODULE_0__.ConfigUtils.getUrlFromEndPointName('socioNegocio');
         url += '/getVentasYPuntosMes/' + rucPrincipal;
+        console.log(url);
         return this.http.get(url);
     }
 };
@@ -4879,15 +4888,15 @@ const urlAppWeb="apptest.jbp.com.ec";
 //const urlSignalR="http://localhost:5002";
 const urlSignalR="http://signalr.jbp.com.ec";*/
 //pruebas
-const url = "test.jbp.com.ec";
-const urlVmf = "servicesvmftest.jbp.com.ec";
-const urlAppWeb = "apptest.jbp.com.ec";
-const urlSignalR = "http://signalr.jbp.com.ec";
-//produccion
-/*const url="services.jbp.com.ec";
-const urlVmf="servicesvmf.jbp.com.ec";
-const urlAppWeb="app.jbp.com.ec";
+/*const url="test.jbp.com.ec";
+const urlVmf="servicesvmftest.jbp.com.ec";
+const urlAppWeb="apptest.jbp.com.ec";
 const urlSignalR="http://signalr.jbp.com.ec";*/
+//produccion
+const url = "services.jbp.com.ec";
+const urlVmf = "servicesvmf.jbp.com.ec";
+const urlAppWeb = "app.jbp.com.ec";
+const urlSignalR = "http://signalr.jbp.com.ec";
 const conf = [
     {
         "name": "urlWebServices",

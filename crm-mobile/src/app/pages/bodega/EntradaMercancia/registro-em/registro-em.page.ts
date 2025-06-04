@@ -66,6 +66,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   }
   ngOnInit() {}
   guardarAsignacionLote(linea){
+    console.log(linea);
     if(!this.asignacionLoteValida(linea)){
       this.show("Por favor corriga los errores de registro antes de agregar!!");
       return;
@@ -204,6 +205,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
     }
   }
   datosEnCamposRequeridos(lote){
+    console.log(lote);
     this.errorFabricante=null;
     this.errorLoteFabricante=null;
     this.errorCantidad=null;
@@ -239,7 +241,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
 
     if(this.esMateriaPrima(lote)){
       if(!this.asignacionLote.FechaVencimiento && !this.asignacionLote.FechaRetest){
-        this.errorFechaVen="* La Fecha de Vencimiento o Retest es requerida";
+        this.errorFechaVen="* La Fecha de Vencimiento o Retest es requerida para meterias primas!!";
         return false;
       }
       if(!this.asignacionLote.FechaRetest && new Date(this.asignacionLote.FechaFabricacion)>new Date(this.asignacionLote.FechaVencimiento)){
@@ -258,10 +260,9 @@ export class RegistroEMPage extends BasePage implements OnInit {
     return true;
   }
   esMateriaPrima(lote){
-    if(lote && lote.CodArticulo){
-      const prefijo=lote.CodArticulo.substring(0,3);
-      if(prefijo=='105' || prefijo=='110' || prefijo=='106' || prefijo=='111')
-        return true; 
+    console.log(lote,'esMAT');
+    if(lote && lote.CodArticulo && lote.EsMateriaPrima){ //se parametriza desde el servidor
+      return true;
     }
     return false;
   }

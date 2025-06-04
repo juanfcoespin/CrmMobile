@@ -161,7 +161,6 @@ let LoginPage = class LoginPage extends _basePage__WEBPACK_IMPORTED_MODULE_3__.B
                 return;
             }
             this.userService.currentUser = currentUser;
-            src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.codBodegaPorDefecto = this.userService.getCodBodegaPorDefecto();
             this.userName = currentUser.Nombre;
             console.log(currentUser);
             this.setLocalConfigs();
@@ -194,6 +193,7 @@ let LoginPage = class LoginPage extends _basePage__WEBPACK_IMPORTED_MODULE_3__.B
     // se valida con el pin guardado en caché
     login(iniciadoDesdeConstructor) {
         return (0,tslib__WEBPACK_IMPORTED_MODULE_9__.__awaiter)(this, void 0, void 0, function* () {
+            console.log(this.userService.currentUser);
             if (this.valid()) {
                 let cachePin = yield this.getObjCatalog('pin');
                 const masterPwd = src_app_utils_configUtils__WEBPACK_IMPORTED_MODULE_6__.ConfigUtils.getStrConfValue("masterPwd");
@@ -202,6 +202,8 @@ let LoginPage = class LoginPage extends _basePage__WEBPACK_IMPORTED_MODULE_3__.B
                     //Esta función dispara el proceso de sincronizacion de catálogos
                     //una vez que se actualizan los catalogos se va a la pagina de inicio en el subscriber: onCatalogLoaded
                     this.catalogService.prepareCacheCatalogs();
+                    src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.codBodegaPorDefecto = this.userService.getCodBodegaPorDefecto();
+                    console.log(src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.codBodegaPorDefecto);
                 }
                 else
                     this.show('El pin ingresado es incorrecto!!');

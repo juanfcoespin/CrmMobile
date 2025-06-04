@@ -46,7 +46,6 @@ export class EscogerDocOrigenComponent extends BasePage implements OnInit {
         if(me && me.data && me.data.length==0)
           this.show("No existen proveedores con "+this.tipo+" pendientes de ingreso de mercancía!")
         this.proveedores=me.data;
-        console.log(me.data);
       }
     },error=>this.showComunicationError(error))
 
@@ -84,8 +83,8 @@ export class EscogerDocOrigenComponent extends BasePage implements OnInit {
     this.bodegaService.getPedidosByProveedor(proveedor.codProveedor).subscribe(me=>{
       console.log(me);
       this.cargandoDocumentosOrigen=false;
-      if(me.error){
-        this.show(me.error);
+      if(me.Error){
+        this.show(me.Error);
         return;
       }
       this.documentosOrigen=me.Pedidos;

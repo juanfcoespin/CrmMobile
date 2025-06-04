@@ -11,6 +11,7 @@ import { Browser } from 'protractor';
 import { UserServices } from 'src/app/services/userServices';
 import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx';
 import { HeaderServices } from 'src/app/services/headerServices';
+import { SocioNegocioServices } from 'src/app/services/socioNegocioServices';
 
 
 
@@ -41,6 +42,7 @@ export class ClientPage extends BasePage implements OnInit {
               public userService: UserServices,
               public clientService: ClientServices,
               private locationAcc: LocationAccuracy,
+              public socioNegocioService:SocioNegocioServices
               ) { 
     super(ac);
     this.loadClients();
@@ -85,11 +87,30 @@ export class ClientPage extends BasePage implements OnInit {
   }
   
   onClientSelected(client){
+    console.log(client);
     this.clientService.selectedClient=client;
     this.showClientInfo=true;
     this.clearClientValues();
     this.showMenu=false;
     this.viewVisit=true;
+    this.socioNegocioService.getVentasYPuntos(client.rucPrincipal).subscribe(me=>{
+      console.log(me);
+      if(me){
+        this.clientService.selectedClient.ventas=me.ventas;
+        this.clientService.selectedClient.puntos=me.puntos;
+        if(me.ventas && this.clientService.selectedClient.metaCompras && this.clientService.selectedClient.metaCompras>0){
+          this.clientService.selectedClient.paraCumplirMeta=(this.clientService.selectedClient.metaCompras/12)-me.ventas;
+          if(this.clientService.selectedClient.paraCumplirMeta<0)
+            this.clientService.selectedClient.paraCumplirMeta=0;
+        }
+        
+      }
+      
+    }, error=>{
+      console.log(error);
+      if(error && error.message)
+        this.show(error.message);
+    });
   }
   clearClientValues(){
     this.clearCacheOrders('orderToView');

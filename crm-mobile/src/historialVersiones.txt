@@ -1,3 +1,12 @@
+Versión: 3.5.0.2 (04 Jun 2025)
+ - ventas:
+  - que aparezca el detalle de ventas y puntos del cliente
+Versión: 3.5.0.1 (03 Jun 2025)
+ - Bodega
+  correcciones de lectura de QR (que no incluye el cod del artículo en el lote)
+ - Ventas
+  - Que aparezca lo vendido en el mes plan puntos
+
 Versión: 3.5.0.0 (29 May 2025)
  - Bodega
   - se cambia por completo la lógica de pesaje (se lo maneja como ubicación de MAT)

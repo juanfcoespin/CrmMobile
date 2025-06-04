@@ -303,20 +303,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "ClientPage": () => (/* binding */ ClientPage)
 /* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! tslib */ 34929);
 /* harmony import */ var _client_page_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./client.page.html?ngResource */ 33482);
 /* harmony import */ var _client_page_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./client.page.scss?ngResource */ 39977);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ionic/angular */ 93819);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ionic/angular */ 93819);
 /* harmony import */ var _basePage__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../basePage */ 94552);
 /* harmony import */ var src_app_services_catalogServices__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! src/app/services/catalogServices */ 32881);
 /* harmony import */ var src_app_services_clientServices__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! src/app/services/clientServices */ 94117);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/router */ 52816);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/router */ 52816);
 /* harmony import */ var src_app_services_orderServices__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! src/app/services/orderServices */ 30891);
 /* harmony import */ var src_app_services_storageService__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! src/app/services/storageService */ 75532);
 /* harmony import */ var src_app_services_carteraServices__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! src/app/services/carteraServices */ 3857);
 /* harmony import */ var src_app_services_userServices__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! src/app/services/userServices */ 48048);
 /* harmony import */ var _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @awesome-cordova-plugins/location-accuracy/ngx */ 59427);
+/* harmony import */ var src_app_services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! src/app/services/socioNegocioServices */ 14374);
+
 
 
 
@@ -332,7 +334,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 let ClientPage = class ClientPage extends _basePage__WEBPACK_IMPORTED_MODULE_2__.BasePage {
-    constructor(ac, cs, orderService, carteraService, catalogServices, route, storageService, userService, clientService, locationAcc) {
+    constructor(ac, cs, orderService, carteraService, catalogServices, route, storageService, userService, clientService, locationAcc, socioNegocioService) {
         super(ac);
         this.ac = ac;
         this.cs = cs;
@@ -344,6 +346,7 @@ let ClientPage = class ClientPage extends _basePage__WEBPACK_IMPORTED_MODULE_2__
         this.userService = userService;
         this.clientService = clientService;
         this.locationAcc = locationAcc;
+        this.socioNegocioService = socioNegocioService;
         this.clients = [];
         this.viewVisit = false;
         this.slideOpts = {
@@ -388,11 +391,28 @@ let ClientPage = class ClientPage extends _basePage__WEBPACK_IMPORTED_MODULE_2__
         });
     }
     onClientSelected(client) {
+        console.log(client);
         this.clientService.selectedClient = client;
         this.showClientInfo = true;
         this.clearClientValues();
         this.showMenu = false;
         this.viewVisit = true;
+        this.socioNegocioService.getVentasYPuntos(client.rucPrincipal).subscribe(me => {
+            console.log(me);
+            if (me) {
+                this.clientService.selectedClient.ventas = me.ventas;
+                this.clientService.selectedClient.puntos = me.puntos;
+                if (me.ventas && this.clientService.selectedClient.metaCompras && this.clientService.selectedClient.metaCompras > 0) {
+                    this.clientService.selectedClient.paraCumplirMeta = (this.clientService.selectedClient.metaCompras / 12) - me.ventas;
+                    if (this.clientService.selectedClient.paraCumplirMeta < 0)
+                        this.clientService.selectedClient.paraCumplirMeta = 0;
+                }
+            }
+        }, error => {
+            console.log(error);
+            if (error && error.message)
+                this.show(error.message);
+        });
     }
     clearClientValues() {
         this.clearCacheOrders('orderToView');
@@ -441,19 +461,20 @@ let ClientPage = class ClientPage extends _basePage__WEBPACK_IMPORTED_MODULE_2__
     }
 };
 ClientPage.ctorParameters = () => [
-    { type: _ionic_angular__WEBPACK_IMPORTED_MODULE_10__.AlertController },
+    { type: _ionic_angular__WEBPACK_IMPORTED_MODULE_11__.AlertController },
     { type: src_app_services_clientServices__WEBPACK_IMPORTED_MODULE_4__.ClientServices },
     { type: src_app_services_orderServices__WEBPACK_IMPORTED_MODULE_5__.OrderServices },
     { type: src_app_services_carteraServices__WEBPACK_IMPORTED_MODULE_7__.CarteraServices },
     { type: src_app_services_catalogServices__WEBPACK_IMPORTED_MODULE_3__.CatalogServices },
-    { type: _angular_router__WEBPACK_IMPORTED_MODULE_11__.Router },
+    { type: _angular_router__WEBPACK_IMPORTED_MODULE_12__.Router },
     { type: src_app_services_storageService__WEBPACK_IMPORTED_MODULE_6__.StorageServices },
     { type: src_app_services_userServices__WEBPACK_IMPORTED_MODULE_8__.UserServices },
     { type: src_app_services_clientServices__WEBPACK_IMPORTED_MODULE_4__.ClientServices },
-    { type: _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_9__.LocationAccuracy }
+    { type: _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_9__.LocationAccuracy },
+    { type: src_app_services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_10__.SocioNegocioServices }
 ];
-ClientPage = (0,tslib__WEBPACK_IMPORTED_MODULE_12__.__decorate)([
-    (0,_angular_core__WEBPACK_IMPORTED_MODULE_13__.Component)({
+ClientPage = (0,tslib__WEBPACK_IMPORTED_MODULE_13__.__decorate)([
+    (0,_angular_core__WEBPACK_IMPORTED_MODULE_14__.Component)({
         selector: 'app-client',
         template: _client_page_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
         styles: [_client_page_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__]

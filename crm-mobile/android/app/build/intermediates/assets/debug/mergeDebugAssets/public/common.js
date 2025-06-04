@@ -841,6 +841,8 @@ let MoverArticuloDePesajePage = class MoverArticuloDePesajePage extends _basePag
         });
     }
     ngOnInit() {
+        console.log(this.userService.currentUser);
+        console.log(src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.codBodegaPorDefecto);
     }
     setClientId(clientId) {
         this.clientId = clientId;
@@ -850,6 +852,7 @@ let MoverArticuloDePesajePage = class MoverArticuloDePesajePage extends _basePag
         this.borrarLogServer = false;
     }
     loteArticuloChange(lote) {
+        console.log(src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.codBodegaPorDefecto);
         if (src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.bodegaPorDefectoMAT() != 'ok') {
             this.show(src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.bodegaPorDefectoMAT());
             return;
@@ -863,6 +866,10 @@ let MoverArticuloDePesajePage = class MoverArticuloDePesajePage extends _basePag
         this.bodegaService.getDetalleLotePesaje(param).subscribe(me => {
             this.cargandoInfoLote = false;
             console.log(me);
+            if (me && me.error) {
+                this.show(me.error);
+                return;
+            }
             if (!me)
                 this.show("El lote " + lote + " no se encuentra en pesaje!!");
             else
