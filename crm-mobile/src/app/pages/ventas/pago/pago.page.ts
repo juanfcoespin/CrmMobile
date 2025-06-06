@@ -384,19 +384,20 @@ export class PagoPage extends BasePage implements OnInit {
     
   }
   setNumRecibo(){
-    this.pago.fechaImpresion=StringUtils.getCurrentDate();
-    //2024-06-14 11:48:06 a.m
+    this.pago.fechaImpresion=StringUtils.getCurrentDate(false, true);
+    console.log(this.pago.fechaImpresion);
+    //2024-06-14 11:48:06 a.m.
     var numRecibo=this.pago.fechaImpresion;
-    numRecibo=numRecibo.replace('-','');
-    numRecibo=numRecibo.replace('-','');
-    numRecibo=numRecibo.replace(' ','');
-    numRecibo=numRecibo.replace(':','');
-    if(numRecibo.length>=5){
-      numRecibo=numRecibo.substring(2,numRecibo.length-9);
+    // se reemplaza ':' '-' '.' y ' '
+    numRecibo=numRecibo.replace(/[-.: ]/g, "");
+    console.log(numRecibo);
+    if(numRecibo.length>=14){
+      numRecibo=numRecibo.substring(2,14);
     }
     if(this.userService.currentUser && this.userService.currentUser.IdVendor)
       numRecibo='RCJB'+this.userService.currentUser.IdVendor+numRecibo;
     this.pago.numRecibo= numRecibo;
+    console.log(this.pago.numRecibo);
   }
   async confirmarImprimir() {
     const alert = await this.alertController.create({

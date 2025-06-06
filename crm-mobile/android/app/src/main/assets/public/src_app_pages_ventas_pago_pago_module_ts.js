@@ -495,19 +495,20 @@ let PagoPage = class PagoPage extends _basePage__WEBPACK_IMPORTED_MODULE_10__.Ba
         console.log(this.currentTipoPago);
     }
     setNumRecibo() {
-        this.pago.fechaImpresion = src_app_utils_stringUtils__WEBPACK_IMPORTED_MODULE_11__.StringUtils.getCurrentDate();
-        //2024-06-14 11:48:06 a.m
+        this.pago.fechaImpresion = src_app_utils_stringUtils__WEBPACK_IMPORTED_MODULE_11__.StringUtils.getCurrentDate(false, true);
+        console.log(this.pago.fechaImpresion);
+        //2024-06-14 11:48:06 a.m.
         var numRecibo = this.pago.fechaImpresion;
-        numRecibo = numRecibo.replace('-', '');
-        numRecibo = numRecibo.replace('-', '');
-        numRecibo = numRecibo.replace(' ', '');
-        numRecibo = numRecibo.replace(':', '');
-        if (numRecibo.length >= 5) {
-            numRecibo = numRecibo.substring(2, numRecibo.length - 9);
+        // se reemplaza ':' '-' '.' y ' '
+        numRecibo = numRecibo.replace(/[-.: ]/g, "");
+        console.log(numRecibo);
+        if (numRecibo.length >= 14) {
+            numRecibo = numRecibo.substring(2, 14);
         }
         if (this.userService.currentUser && this.userService.currentUser.IdVendor)
             numRecibo = 'RCJB' + this.userService.currentUser.IdVendor + numRecibo;
         this.pago.numRecibo = numRecibo;
+        console.log(this.pago.numRecibo);
     }
     confirmarImprimir() {
         return (0,tslib__WEBPACK_IMPORTED_MODULE_14__.__awaiter)(this, void 0, void 0, function* () {

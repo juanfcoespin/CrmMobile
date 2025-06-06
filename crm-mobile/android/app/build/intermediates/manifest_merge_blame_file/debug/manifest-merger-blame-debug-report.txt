@@ -11,126 +11,132 @@
 9-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
 10
 11    <!-- Permissions -->
-12
-13    <uses-permission android:name="android.permission.INTERNET" />
-13-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:43:5-67
-13-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:43:22-64
-14
-15    <queries>
-15-->[:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-13:15
-16        <intent>
-16-->[:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-12:18
-17            <action android:name="android.media.action.IMAGE_CAPTURE" />
-17-->[:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-73
-17-->[:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:21-70
-18        </intent>
-19    </queries>
-20
-21    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-21-->[:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:5-79
-21-->[:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:22-76
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:42:5-67
+12-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:42:22-64
+13    <!-- para poder acceder a la galería de fotos -->
+14    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+14-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:44:5-80
+14-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:44:22-77
+15    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+15-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:45:5-81
+15-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:45:22-78
+16
+17    <queries>
+17-->[:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-13:15
+18        <intent>
+18-->[:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-12:18
+19            <action android:name="android.media.action.IMAGE_CAPTURE" />
+19-->[:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-73
+19-->[:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:21-70
+20        </intent>
+21    </queries>
 22
-23    <application
-23-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:5:5-39:19
-24        android:allowBackup="true"
-24-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:6:9-35
-25        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-25-->[androidx.core:core:1.8.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fe0dba67bfac75aa58e7b93d33808165\transformed\core-1.8.0\AndroidManifest.xml:24:18-86
-26        android:debuggable="true"
-27        android:icon="@mipmap/ic_launcher"
-27-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:7:9-43
-28        android:label="@string/app_name"
-28-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:8:9-41
-29        android:networkSecurityConfig="@xml/network_security_config"
-29-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:10:9-69
-30        android:roundIcon="@mipmap/ic_launcher_round"
-30-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:9:9-54
-31        android:supportsRtl="true"
-31-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:12:9-35
-32        android:theme="@style/AppTheme"
-32-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:13:9-40
-33        android:usesCleartextTraffic="true" >
-33-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:11:9-44
-34        <activity
-34-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:15:9-28:20
-35            android:name="mobile.jbp.com.ec.MainActivity"
-35-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:17:13-58
-36            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
-36-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:16:13-129
-37            android:exported="true"
-37-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:21:13-36
-38            android:label="@string/title_activity_main"
-38-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:18:13-56
-39            android:launchMode="singleTask"
-39-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:20:13-44
-40            android:theme="@style/AppTheme.NoActionBarLaunch" >
-40-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:19:13-62
-41            <intent-filter>
-41-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:23:13-26:29
-42                <action android:name="android.intent.action.MAIN" />
-42-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:24:17-69
-42-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:24:25-66
-43
-44                <category android:name="android.intent.category.LAUNCHER" />
-44-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:25:17-77
-44-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:25:27-74
-45            </intent-filter>
-46        </activity>
-47
-48        <provider
-49            android:name="androidx.core.content.FileProvider"
-49-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:31:13-62
-50            android:authorities="mobile.jbp.com.ec.fileprovider"
-50-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:32:13-64
-51            android:exported="false"
-51-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:33:13-37
-52            android:grantUriPermissions="true" >
-52-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:34:13-47
-53            <meta-data
-53-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:35:13-37:64
-54                android:name="android.support.FILE_PROVIDER_PATHS"
-54-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:36:17-67
-55                android:resource="@xml/file_paths" />
-55-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:37:17-51
-56        </provider>
-57
-58        <activity
-58-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:23:9-26:75
-59            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-59-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:24:13-79
-60            android:exported="false"
-60-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:25:13-37
-61            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-61-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:26:13-72
-62
-63        <meta-data
-63-->[com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:23:9-25:69
-64            android:name="com.google.android.gms.version"
-64-->[com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:24:13-58
-65            android:value="@integer/google_play_services_version" />
-65-->[com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:25:13-66
-66
-67        <provider
-67-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:26:9-34:20
-68            android:name="androidx.startup.InitializationProvider"
-68-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:27:13-67
-69            android:authorities="mobile.jbp.com.ec.androidx-startup"
-69-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:28:13-68
-70            android:exported="false" >
-70-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:29:13-37
-71            <meta-data
-71-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:31:13-33:52
-72                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-72-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:32:17-75
-73                android:value="androidx.startup" />
-73-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:33:17-49
-74            <meta-data
-74-->[androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:31:13-33:52
-75                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-75-->[androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:32:17-78
-76                android:value="androidx.startup" />
-76-->[androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:33:17-49
-77        </provider>
-78    </application>
-79
-80</manifest>
+23    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+23-->[:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:5-79
+23-->[:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:22-76
+24
+25    <application
+25-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:5:5-39:19
+26        android:allowBackup="true"
+26-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:6:9-35
+27        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+27-->[androidx.core:core:1.8.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fe0dba67bfac75aa58e7b93d33808165\transformed\core-1.8.0\AndroidManifest.xml:24:18-86
+28        android:debuggable="true"
+29        android:icon="@mipmap/ic_launcher"
+29-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:7:9-43
+30        android:label="@string/app_name"
+30-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:8:9-41
+31        android:networkSecurityConfig="@xml/network_security_config"
+31-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:10:9-69
+32        android:roundIcon="@mipmap/ic_launcher_round"
+32-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:9:9-54
+33        android:supportsRtl="true"
+33-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:12:9-35
+34        android:theme="@style/AppTheme"
+34-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:13:9-40
+35        android:usesCleartextTraffic="true" >
+35-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:11:9-44
+36        <activity
+36-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:15:9-28:20
+37            android:name="mobile.jbp.com.ec.MainActivity"
+37-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:17:13-58
+38            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
+38-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:16:13-129
+39            android:exported="true"
+39-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:21:13-36
+40            android:label="@string/title_activity_main"
+40-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:18:13-56
+41            android:launchMode="singleTask"
+41-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:20:13-44
+42            android:theme="@style/AppTheme.NoActionBarLaunch" >
+42-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:19:13-62
+43            <intent-filter>
+43-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:23:13-26:29
+44                <action android:name="android.intent.action.MAIN" />
+44-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:24:17-69
+44-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:24:25-66
+45
+46                <category android:name="android.intent.category.LAUNCHER" />
+46-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:25:17-77
+46-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:25:27-74
+47            </intent-filter>
+48        </activity>
+49
+50        <provider
+51            android:name="androidx.core.content.FileProvider"
+51-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:31:13-62
+52            android:authorities="mobile.jbp.com.ec.fileprovider"
+52-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:32:13-64
+53            android:exported="false"
+53-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:33:13-37
+54            android:grantUriPermissions="true" >
+54-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:34:13-47
+55            <meta-data
+55-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:35:13-37:64
+56                android:name="android.support.FILE_PROVIDER_PATHS"
+56-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:36:17-67
+57                android:resource="@xml/file_paths" />
+57-->D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:37:17-51
+58        </provider>
+59
+60        <activity
+60-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:23:9-26:75
+61            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+61-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:24:13-79
+62            android:exported="false"
+62-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:25:13-37
+63            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+63-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:26:13-72
+64
+65        <meta-data
+65-->[com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:23:9-25:69
+66            android:name="com.google.android.gms.version"
+66-->[com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:24:13-58
+67            android:value="@integer/google_play_services_version" />
+67-->[com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:25:13-66
+68
+69        <provider
+69-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:26:9-34:20
+70            android:name="androidx.startup.InitializationProvider"
+70-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:27:13-67
+71            android:authorities="mobile.jbp.com.ec.androidx-startup"
+71-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:28:13-68
+72            android:exported="false" >
+72-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:29:13-37
+73            <meta-data
+73-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:31:13-33:52
+74                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+74-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:32:17-75
+75                android:value="androidx.startup" />
+75-->[androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:33:17-49
+76            <meta-data
+76-->[androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:31:13-33:52
+77                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+77-->[androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:32:17-78
+78                android:value="androidx.startup" />
+78-->[androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:33:17-49
+79        </provider>
+80    </application>
+81
+82</manifest>

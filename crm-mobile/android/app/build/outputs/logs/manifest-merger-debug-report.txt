@@ -11,10 +11,10 @@ INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\mai
 	android:name
 		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:31:13-62
 manifest
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-44:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-44:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-44:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-44:12
+ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
 MERGED from [:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-15:12
 MERGED from [:capacitor-android] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\android\capacitor\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-15:12
@@ -72,20 +72,20 @@ MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.3.1] C:\Users\Juan Esp
 MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\50164032edb9f678c1f5e79c6c6889d6\transformed\core-runtime-2.1.0\AndroidManifest.xml:17:1-24:12
 MERGED from [org.apache.cordova:framework:10.1.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\b294c7b79e70a99f26ef48fae3bee632\transformed\jetified-framework-10.1.1\AndroidManifest.xml:20:1-27:12
 MERGED from [androidx.annotation:annotation-experimental:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b2ffb75c7ede1f78772b204cf32e7af2\transformed\jetified-annotation-experimental-1.1.0\AndroidManifest.xml:17:1-24:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-44:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-44:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-44:12
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
+INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
 	package
 		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:3:5-32
 		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
 		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
 	android:versionName
 		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-44:12
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
 		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
 	android:versionCode
 		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-44:12
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
 		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
 	xmlns:android
 		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:11-69
@@ -160,9 +160,17 @@ ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\A
 	android:name
 		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:25:27-74
 uses-permission#android.permission.INTERNET
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:43:5-67
+ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:42:5-67
 	android:name
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:43:22-64
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:42:22-64
+uses-permission#android.permission.READ_EXTERNAL_STORAGE
+ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:44:5-80
+	android:name
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:44:22-77
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:45:5-81
+	android:name
+		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:45:22-78
 uses-sdk
 INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml

@@ -94,23 +94,27 @@ export class ClientPage extends BasePage implements OnInit {
     this.showMenu=false;
     this.viewVisit=true;
     this.socioNegocioService.getVentasYPuntos(client.rucPrincipal).subscribe(me=>{
-      console.log(me);
-      if(me){
-        this.clientService.selectedClient.ventas=me.ventas;
-        this.clientService.selectedClient.puntos=me.puntos;
-        if(me.ventas && this.clientService.selectedClient.metaCompras && this.clientService.selectedClient.metaCompras>0){
-          this.clientService.selectedClient.paraCumplirMeta=(this.clientService.selectedClient.metaCompras/12)-me.ventas;
-          if(this.clientService.selectedClient.paraCumplirMeta<0)
-            this.clientService.selectedClient.paraCumplirMeta=0;
-        }
-        
-      }
-      
+      this.ponerInfoPlanPuntos(me); 
     }, error=>{
       console.log(error);
       if(error && error.message)
         this.show(error.message);
     });
+  }
+  ponerInfoPlanPuntos(me){
+    if(me){
+      this.clientService.selectedClient.ventas=me.ventas;
+      this.clientService.selectedClient.puntos=me.puntos;
+      let cupoMes=0
+      if(this.clientService.selectedClient.metaCompras && this.clientService.selectedClient.metaCompras>0)
+        cupoMes=this.clientService.selectedClient.metaCompras/12
+      this.clientService.selectedClient.paraCumplirMeta=cupoMes;
+      if(me.ventas && this.clientService.selectedClient.metaCompras && cupoMes>0){
+        this.clientService.selectedClient.paraCumplirMeta=(cupoMes)-me.ventas;
+        if(this.clientService.selectedClient.paraCumplirMeta<0)
+          this.clientService.selectedClient.paraCumplirMeta=0;
+      }
+    }
   }
   clearClientValues(){
     this.clearCacheOrders('orderToView');
