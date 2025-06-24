@@ -1626,12 +1626,12 @@ let ReadQrPage = class ReadQrPage {
             this.bodegaSeleccionada = { name: src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.codBodegaPorDefecto };
     }
     onBodegaChange(bodegaItem) {
-        console.log(bodegaItem);
+        //console.log(bodegaItem);
         if (bodegaItem && bodegaItem.name) {
             const codBodega = bodegaItem.name;
-            console.log(codBodega);
+            //console.log(codBodega);
             this.ocultarUbicacion = !this.bodegaTieneUbicaciones(codBodega);
-            console.log(this.ocultarUbicacion);
+            //console.log(this.ocultarUbicacion);
             this.codBodegaSeleccionadaChange.emit(codBodega);
         }
     }
@@ -1686,13 +1686,13 @@ let ReadQrPage = class ReadQrPage {
                 case 'lote':
                     console.log(me);
                     tokenBusqueda = src_app_utils_configUtils__WEBPACK_IMPORTED_MODULE_5__.ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo');
-                    if (me && me.includes('&')) {
-                        //se paso el artículo en el QR
-                        //Ej: http://app.jbp.com.ec/consultaLote?lote=JB-250520122914&codArticulo=11000092
-                        var matrix = me.split('&');
-                        if (matrix.length > 0)
-                            me = matrix[0];
-                    }
+                    /*if(me && me.includes('&')){
+                      //se paso el artículo en el QR
+                      //Ej: http://app.jbp.com.ec/consultaLote?lote=JB-250520122914&codArticulo=11000092
+                      var matrix=me.split('&')
+                      if(matrix.length>0)
+                        me=matrix[0]
+                    }*/
                     break;
                 case 'ubicacion':
                     tokenBusqueda = src_app_utils_configUtils__WEBPACK_IMPORTED_MODULE_5__.ConfigUtils.getUrlFromEndPointName('urlConsultaUbicacion');

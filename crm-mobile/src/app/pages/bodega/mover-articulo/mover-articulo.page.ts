@@ -12,6 +12,7 @@ import { threadId } from 'worker_threads';
 import { BasePage } from '../../basePage';
 import { renderHiddenInput } from '@ionic/core/dist/types/utils/helpers';
 import { ar } from 'date-fns/locale';
+import { error } from 'console';
 
 @Component({
   selector: 'app-mover-articulo',
@@ -42,11 +43,13 @@ export class MoverArticuloPage extends BasePage implements OnInit {
   ngOnInit() {}
  
   loteArticuloChange(loteYcodArticulo){
+    console.log(loteYcodArticulo);
     this.getUbicacionesYDetArticuloPorLote(loteYcodArticulo);
   }
   getUbicacionesYDetArticuloPorLote(loteYcodArticulo){
     this.cargando=true;
     this.bodegaService.getUbicacionesYDetArticuloPorLote(loteYcodArticulo).subscribe(me=>{
+      this.cargando=false;
       console.log(me);
       if(me.Error){
         this.show(me.Error);
@@ -54,7 +57,11 @@ export class MoverArticuloPage extends BasePage implements OnInit {
         this.ubicacionesYDetArticulo=me;
         this.ms.CodArticulo=this.ubicacionesYDetArticulo.CodArticulo;
       }
+    }, error=>{
       this.cargando=false;
+      console.log(error);
+      if(error && error.message)
+        this.show(error.message);
     });
   }
   validarUbicacion(){
@@ -84,10 +91,6 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     return true;
   }
   movimientoValido(){
-    if(!this.currentMovimiento.CodBodegaHasta){
-      this.show("Debe registrar la bodega destino!!");
-      return false;
-    }
     if(!this.ms.movimientos){
       this.ms.movimientos=[];
     }

@@ -66,47 +66,48 @@
             * {{errorUbicacionDestino}}
           </span>
         </div>
-        
-        
         <ion-list style="text-align: center;" *ngIf="!guardandoEnSap && !documentoGuardado ">
           <ion-button fill="clear" *ngIf="!this.editingAL" (click)="guardarAsignacionLote(l);" >Agregar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingAL" (click)="guardarAsignacionLote(l);" >Aceptar</ion-button>
           <ion-button fill="clear" *ngIf="this.editingAL" (click)="cancelar(l);" >Cancelar</ion-button>
         </ion-list>
-        <div class="tablaResumen" *ngIf="l.AsignacionesLote.length>0">
-          <table  align="center">
-            <thead>
-              <th *ngIf="documentoGuardado">Lote JB</th>
-              <th>Lote Fab</th>
-              <th>Cant</th>
-              <th>Fec Fab</th>
-              <th>Fec Ven</th>
-              <th>Fec Ret</th>
-              <th>Ubicacion</th>
-            </thead>
-            <tbody>
-              <tr *ngFor="let al of l.AsignacionesLote">
-                <td *ngIf="documentoGuardado" style="color: green;">{{al.Lote}}</td>
-                <td>{{al.LoteFabricante}}</td>
-                <td>{{al.Cantidad}}</td>
-                <td>{{al.FechaFabricacion?al.FechaFabricacion.substring(0,10):''}}</td>
-                <td>{{al.FechaVencimiento?al.FechaVencimiento.substring(0,10):''}}</td>
-                <td>{{al.FechaRetest?al.FechaRetest.substring(0,10):''}}</td>
-                <td>{{al.Ubicacion}}</td>
-                <td>
-                  <div *ngIf="!documentoGuardado">
-                    <ion-icon name="create" style="color: green; zoom:2.0;" (click)="editAsignacionLote(l, al.id)"></ion-icon>
-                  </div>
-                  <div *ngIf="!documentoGuardado">
-                    <ion-icon name="trash" style="color: red; zoom:2.0;" (click)="deseaBorrar(l,al.id)"></ion-icon>
-                  </div>
-                  <div *ngIf="documentoGuardado">
-                    <ion-icon name="print-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="printQr(l, al)"></ion-icon>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div *ngIf="l.AsignacionesLote.length>0">
+          <ion-item *ngFor="let al of l.AsignacionesLote">
+            <div style="width: 100%;">
+              <p *ngIf="documentoGuardado">
+                <b>Lote JB:</b> <span style="color: green;">{{al.Lote}}</span>
+              </p>
+              <p>
+                <b>Fabricante:</b> {{al.Fabricante}}
+              </p>
+              <p>
+                <b>Lote Fabricante:</b> {{al.LoteFabricante}}
+              </p>
+              <p>
+                <b>Cant:</b> {{al.Cantidad}}
+              </p>
+              <p>
+                <b>Fec Fab:</b> {{al.FechaFabricacion?al.FechaFabricacion.substring(0,10):''}}
+              </p>
+              <p>
+                <b>Fec Ven:</b> {{al.FechaVencimiento?al.FechaVencimiento.substring(0,10):''}}
+              </p>
+              <p>
+                <b>Fec Ret:</b> {{al.FechaRetest?al.FechaRetest.substring(0,10):''}}
+              </p>
+              <p>
+                <b>Ubicacion:</b> {{al.Ubicacion}}
+              </p>
+              <div style="text-align: center;">
+                <ion-button *ngIf="!documentoGuardado" fill="outline" color="success" (click)="editAsignacionLote(l, al.id)">Editar</ion-button>  
+                <ion-button *ngIf="!documentoGuardado" fill="outline" color="danger" (click)="deseaBorrar(l, al.id)">Eliminar</ion-button>  
+                <ion-button *ngIf="documentoGuardado" fill="outline">
+                  <ion-icon name="print-outline" style="color: rgb(63, 102, 221); zoom:2.0;" (click)="printQr(l, al)"></ion-icon>
+                  Imprimir Qr
+                </ion-button>
+              </div>
+            </div>
+          </ion-item>
         </div>
       </ion-list>
     </ion-accordion>

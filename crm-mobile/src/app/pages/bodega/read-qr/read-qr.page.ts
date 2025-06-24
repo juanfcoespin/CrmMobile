@@ -57,12 +57,12 @@ export class ReadQrPage implements OnInit {
       this.bodegaSeleccionada={name:UserServices.codBodegaPorDefecto};
   }
   onBodegaChange(bodegaItem){
-    console.log(bodegaItem);
+    //console.log(bodegaItem);
     if(bodegaItem && bodegaItem.name){
       const codBodega=bodegaItem.name;
-      console.log(codBodega);
+      //console.log(codBodega);
       this.ocultarUbicacion=!this.bodegaTieneUbicaciones(codBodega);
-      console.log(this.ocultarUbicacion);
+      //console.log(this.ocultarUbicacion);
       this.codBodegaSeleccionadaChange.emit(codBodega);
     }
   }
@@ -117,13 +117,13 @@ export class ReadQrPage implements OnInit {
         case 'lote':
           console.log(me);
           tokenBusqueda=ConfigUtils.getUrlFromEndPointName('urlConsultaLoteArticulo');
-          if(me && me.includes('&')){ 
+          /*if(me && me.includes('&')){ 
             //se paso el artículo en el QR
             //Ej: http://app.jbp.com.ec/consultaLote?lote=JB-250520122914&codArticulo=11000092
             var matrix=me.split('&')
             if(matrix.length>0)
               me=matrix[0]
-          }
+          }*/
           break;
         case 'ubicacion':
           tokenBusqueda=ConfigUtils.getUrlFromEndPointName('urlConsultaUbicacion');

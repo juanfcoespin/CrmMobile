@@ -1,3 +1,6 @@
+Versión: 3.5.0.5 (16 Jun 2025)
+ - bodega:
+  - corregir visualización entrada de mercancía
 Versión: 3.5.0.4 (06 Jun 2025)
  - bodega:
   - que se pueda escoger la bodega en la entrada de mercancía

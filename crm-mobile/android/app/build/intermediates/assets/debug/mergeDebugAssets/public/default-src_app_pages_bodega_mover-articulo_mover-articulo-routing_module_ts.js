@@ -89,11 +89,13 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
     }
     ngOnInit() { }
     loteArticuloChange(loteYcodArticulo) {
+        console.log(loteYcodArticulo);
         this.getUbicacionesYDetArticuloPorLote(loteYcodArticulo);
     }
     getUbicacionesYDetArticuloPorLote(loteYcodArticulo) {
         this.cargando = true;
         this.bodegaService.getUbicacionesYDetArticuloPorLote(loteYcodArticulo).subscribe(me => {
+            this.cargando = false;
             console.log(me);
             if (me.Error) {
                 this.show(me.Error);
@@ -102,7 +104,11 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
                 this.ubicacionesYDetArticulo = me;
                 this.ms.CodArticulo = this.ubicacionesYDetArticulo.CodArticulo;
             }
+        }, error => {
             this.cargando = false;
+            console.log(error);
+            if (error && error.message)
+                this.show(error.message);
         });
     }
     validarUbicacion() {
@@ -132,10 +138,6 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
         return true;
     }
     movimientoValido() {
-        if (!this.currentMovimiento.CodBodegaHasta) {
-            this.show("Debe registrar la bodega destino!!");
-            return false;
-        }
         if (!this.ms.movimientos) {
             this.ms.movimientos = [];
         }

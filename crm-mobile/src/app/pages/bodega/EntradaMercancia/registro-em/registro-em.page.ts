@@ -260,15 +260,35 @@ export class RegistroEMPage extends BasePage implements OnInit {
     return true;
   }
   esMateriaPrima(lote){
-    console.log(lote,'esMAT');
+    //console.log(lote,'esMAT');
     if(lote && lote.CodArticulo && lote.EsMateriaPrima){ //se parametriza desde el servidor
       return true;
     }
     return false;
   }
-  asignacionLoteValida(lote){
-    if(!this.datosEnCamposRequeridos(lote))
+  registroDuplicado(linea){
+    console.log(linea);
+    console.log(this.asignacionLote);
+    //es el primer registro a insertarse
+    if(!linea.AsignacionesLote || linea.AsignacionesLote.length==0)
       return false;
+    let registros=linea.AsignacionesLote.filter(al=>
+      this.asignacionLote.Fabricante==al.Fabricante 
+      && this.asignacionLote.LoteFabricante==al.LoteFabricante
+      && this.asignacionLote.Ubicacion==al.Ubicacion);
+    console.log(registros);
+    if(registros && registros.length>0){
+      this.show("El lote "+this.asignacionLote.LoteFabricante+" ya se encuentra registrado en al ubicación: "+this.asignacionLote.Ubicacion)
+      return true
+    }
+    return false;
+  }
+  asignacionLoteValida(linea){
+    if(!this.datosEnCamposRequeridos(linea))
+      return false;
+    if(this.registroDuplicado(linea)){
+      return false;
+    }
     if(this.errorCantidad)
       return false;  
     if(this.errorFechaFab)
