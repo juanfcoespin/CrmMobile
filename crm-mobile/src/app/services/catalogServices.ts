@@ -232,6 +232,7 @@ export class CatalogServices{
          * existan catálogos pendientes de procesar en catalogsToProcess
          * invocado desde la función: setCacheCatalog
          */
+        console.log('checkPoint');
         if(!catalogName)
             return;
         if(this.sincronizandoCatalogo)

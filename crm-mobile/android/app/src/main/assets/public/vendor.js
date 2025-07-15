@@ -1,1122 +1,5 @@
 (self["webpackChunkapp"] = self["webpackChunkapp"] || []).push([["vendor"],{
 
-/***/ 96881:
-/*!******************************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/awesome-cordova-plugin.js ***!
-  \******************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "AwesomeCordovaNativePlugin": () => (/* binding */ AwesomeCordovaNativePlugin)
-/* harmony export */ });
-/* harmony import */ var _decorators_common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./decorators/common */ 92580);
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ 33627);
-
-
-var AwesomeCordovaNativePlugin = /** @class */ (function () {
-    function AwesomeCordovaNativePlugin() {
-    }
-    /**
-     * Returns a boolean that indicates whether the plugin is installed
-     *
-     * @returns {boolean}
-     */
-    AwesomeCordovaNativePlugin.installed = function () {
-        var isAvailable = (0,_decorators_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(this.pluginRef) === true;
-        return isAvailable;
-    };
-    /**
-     * Returns the original plugin object
-     */
-    AwesomeCordovaNativePlugin.getPlugin = function () {
-        if (typeof window !== 'undefined') {
-            return (0,_util__WEBPACK_IMPORTED_MODULE_1__.get)(window, this.pluginRef);
-        }
-        return null;
-    };
-    /**
-     * Returns the plugin's name
-     */
-    AwesomeCordovaNativePlugin.getPluginName = function () {
-        var pluginName = this.pluginName;
-        return pluginName;
-    };
-    /**
-     * Returns the plugin's reference
-     */
-    AwesomeCordovaNativePlugin.getPluginRef = function () {
-        var pluginRef = this.pluginRef;
-        return pluginRef;
-    };
-    /**
-     * Returns the plugin's install name
-     */
-    AwesomeCordovaNativePlugin.getPluginInstallName = function () {
-        var plugin = this.plugin;
-        return plugin;
-    };
-    /**
-     * Returns the plugin's supported platforms
-     */
-    AwesomeCordovaNativePlugin.getSupportedPlatforms = function () {
-        var platform = this.platforms;
-        return platform;
-    };
-    AwesomeCordovaNativePlugin.pluginName = '';
-    AwesomeCordovaNativePlugin.pluginRef = '';
-    AwesomeCordovaNativePlugin.plugin = '';
-    AwesomeCordovaNativePlugin.repo = '';
-    AwesomeCordovaNativePlugin.platforms = [];
-    AwesomeCordovaNativePlugin.install = '';
-    return AwesomeCordovaNativePlugin;
-}());
-
-
-
-/***/ }),
-
-/***/ 15712:
-/*!*****************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/bootstrap.js ***!
-  \*****************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "checkReady": () => (/* binding */ checkReady)
-/* harmony export */ });
-/**
- *
- */
-function checkReady() {
-    if (typeof process === 'undefined') {
-        var win_1 = typeof window !== 'undefined' ? window : {};
-        var DEVICE_READY_TIMEOUT_1 = 5000;
-        // To help developers using cordova, we listen for the device ready event and
-        // log an error if it didn't fire in a reasonable amount of time. Generally,
-        // when this happens, developers should remove and reinstall plugins, since
-        // an inconsistent plugin is often the culprit.
-        var before_1 = Date.now();
-        var didFireReady_1 = false;
-        win_1.document.addEventListener('deviceready', function () {
-            console.log("Ionic Native: deviceready event fired after " + (Date.now() - before_1) + " ms");
-            didFireReady_1 = true;
-        });
-        setTimeout(function () {
-            if (!didFireReady_1 && win_1.cordova) {
-                console.warn("Ionic Native: deviceready did not fire within " + DEVICE_READY_TIMEOUT_1 + "ms. This can happen when plugins are in an inconsistent state. Try removing plugins from plugins/ and reinstalling them.");
-            }
-        }, DEVICE_READY_TIMEOUT_1);
-    }
-}
-
-
-/***/ }),
-
-/***/ 92580:
-/*!*************************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/decorators/common.js ***!
-  \*************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "ERR_CORDOVA_NOT_AVAILABLE": () => (/* binding */ ERR_CORDOVA_NOT_AVAILABLE),
-/* harmony export */   "ERR_PLUGIN_NOT_INSTALLED": () => (/* binding */ ERR_PLUGIN_NOT_INSTALLED),
-/* harmony export */   "getPromise": () => (/* binding */ getPromise),
-/* harmony export */   "wrapPromise": () => (/* binding */ wrapPromise),
-/* harmony export */   "checkAvailability": () => (/* binding */ checkAvailability),
-/* harmony export */   "instanceAvailability": () => (/* binding */ instanceAvailability),
-/* harmony export */   "setIndex": () => (/* binding */ setIndex),
-/* harmony export */   "callCordovaPlugin": () => (/* binding */ callCordovaPlugin),
-/* harmony export */   "callInstance": () => (/* binding */ callInstance),
-/* harmony export */   "getPlugin": () => (/* binding */ getPlugin),
-/* harmony export */   "get": () => (/* binding */ get),
-/* harmony export */   "pluginWarn": () => (/* binding */ pluginWarn),
-/* harmony export */   "cordovaWarn": () => (/* binding */ cordovaWarn),
-/* harmony export */   "wrap": () => (/* binding */ wrap),
-/* harmony export */   "wrapInstance": () => (/* binding */ wrapInstance)
-/* harmony export */ });
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! rxjs */ 12378);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 36312);
-
-var ERR_CORDOVA_NOT_AVAILABLE = { error: 'cordova_not_available' };
-var ERR_PLUGIN_NOT_INSTALLED = { error: 'plugin_not_installed' };
-/**
- * @param callback
- */
-function getPromise(callback) {
-    var tryNativePromise = function () {
-        if (Promise) {
-            return new Promise(function (resolve, reject) {
-                callback(resolve, reject);
-            });
-        }
-        else {
-            console.error('No Promise support or polyfill found. To enable Ionic Native support, please add the es6-promise polyfill before this script, or run with a library like Angular or on a recent browser.');
-        }
-    };
-    if (typeof window !== 'undefined' && window.angular) {
-        var doc = window.document;
-        var injector = window.angular.element(doc.querySelector('[ng-app]') || doc.body).injector();
-        if (injector) {
-            var $q = injector.get('$q');
-            return $q(function (resolve, reject) {
-                callback(resolve, reject);
-            });
-        }
-        console.warn("Angular 1 was detected but $q couldn't be retrieved. This is usually when the app is not bootstrapped on the html or body tag. Falling back to native promises which won't trigger an automatic digest when promises resolve.");
-    }
-    return tryNativePromise();
-}
-/**
- * @param pluginObj
- * @param methodName
- * @param args
- * @param opts
- */
-function wrapPromise(pluginObj, methodName, args, opts) {
-    if (opts === void 0) { opts = {}; }
-    var pluginResult, rej;
-    var p = getPromise(function (resolve, reject) {
-        if (opts.destruct) {
-            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, function () {
-                var args = [];
-                for (var _i = 0; _i < arguments.length; _i++) {
-                    args[_i] = arguments[_i];
-                }
-                return resolve(args);
-            }, function () {
-                var args = [];
-                for (var _i = 0; _i < arguments.length; _i++) {
-                    args[_i] = arguments[_i];
-                }
-                return reject(args);
-            });
-        }
-        else {
-            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, resolve, reject);
-        }
-        rej = reject;
-    });
-    // Angular throws an error on unhandled rejection, but in this case we have already printed
-    // a warning that Cordova is undefined or the plugin is uninstalled, so there is no reason
-    // to error
-    if (pluginResult && pluginResult.error) {
-        p.catch(function () { });
-        typeof rej === 'function' && rej(pluginResult.error);
-    }
-    return p;
-}
-/**
- * @param pluginObj
- * @param methodName
- * @param args
- * @param opts
- */
-function wrapOtherPromise(pluginObj, methodName, args, opts) {
-    if (opts === void 0) { opts = {}; }
-    return getPromise(function (resolve, reject) {
-        var pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts);
-        if (pluginResult) {
-            if (pluginResult.error) {
-                reject(pluginResult.error);
-            }
-            else if (pluginResult.then) {
-                pluginResult.then(resolve).catch(reject);
-            }
-        }
-        else {
-            reject({ error: 'unexpected_error' });
-        }
-    });
-}
-/**
- * @param pluginObj
- * @param methodName
- * @param args
- * @param opts
- */
-function wrapObservable(pluginObj, methodName, args, opts) {
-    if (opts === void 0) { opts = {}; }
-    return new rxjs__WEBPACK_IMPORTED_MODULE_0__.Observable(function (observer) {
-        var pluginResult;
-        if (opts.destruct) {
-            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, function () {
-                var args = [];
-                for (var _i = 0; _i < arguments.length; _i++) {
-                    args[_i] = arguments[_i];
-                }
-                return observer.next(args);
-            }, function () {
-                var args = [];
-                for (var _i = 0; _i < arguments.length; _i++) {
-                    args[_i] = arguments[_i];
-                }
-                return observer.error(args);
-            });
-        }
-        else {
-            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, observer.next.bind(observer), observer.error.bind(observer));
-        }
-        if (pluginResult && pluginResult.error) {
-            observer.error(pluginResult.error);
-            observer.complete();
-        }
-        return function () {
-            try {
-                if (opts.clearFunction) {
-                    if (opts.clearWithArgs) {
-                        return callCordovaPlugin(pluginObj, opts.clearFunction, args, opts, observer.next.bind(observer), observer.error.bind(observer));
-                    }
-                    return callCordovaPlugin(pluginObj, opts.clearFunction, []);
-                }
-            }
-            catch (e) {
-                console.warn('Unable to clear the previous observable watch for', pluginObj.constructor.getPluginName(), methodName);
-                console.warn(e);
-            }
-        };
-    });
-}
-/**
- * Wrap the event with an observable
- *
- * @private
- * @param event event name
- * @param element The element to attach the event listener to
- * @returns {Observable}
- */
-function wrapEventObservable(event, element) {
-    element =
-        typeof window !== 'undefined' && element
-            ? get(window, element)
-            : element || (typeof window !== 'undefined' ? window : {});
-    return (0,rxjs__WEBPACK_IMPORTED_MODULE_1__.fromEvent)(element, event);
-}
-/**
- * @param plugin
- * @param methodName
- * @param pluginName
- */
-function checkAvailability(plugin, methodName, pluginName) {
-    var pluginRef, pluginPackage;
-    if (typeof plugin === 'string') {
-        pluginRef = plugin;
-    }
-    else {
-        pluginRef = plugin.constructor.getPluginRef();
-        pluginName = plugin.constructor.getPluginName();
-        pluginPackage = plugin.constructor.getPluginInstallName();
-    }
-    var pluginInstance = getPlugin(pluginRef);
-    if (!pluginInstance || (!!methodName && typeof pluginInstance[methodName] === 'undefined')) {
-        if (typeof window === 'undefined' || !window.cordova) {
-            cordovaWarn(pluginName, methodName);
-            return ERR_CORDOVA_NOT_AVAILABLE;
-        }
-        pluginWarn(pluginName, pluginPackage, methodName);
-        return ERR_PLUGIN_NOT_INSTALLED;
-    }
-    return true;
-}
-/**
- * Checks if _objectInstance exists and has the method/property
- *
- * @param pluginObj
- * @param methodName
- * @private
- */
-function instanceAvailability(pluginObj, methodName) {
-    return pluginObj._objectInstance && (!methodName || typeof pluginObj._objectInstance[methodName] !== 'undefined');
-}
-/**
- * @param args
- * @param opts
- * @param resolve
- * @param reject
- */
-function setIndex(args, opts, resolve, reject) {
-    if (opts === void 0) { opts = {}; }
-    // ignore resolve and reject in case sync
-    if (opts.sync) {
-        return args;
-    }
-    // If the plugin method expects myMethod(success, err, options)
-    if (opts.callbackOrder === 'reverse') {
-        // Get those arguments in the order [resolve, reject, ...restOfArgs]
-        args.unshift(reject);
-        args.unshift(resolve);
-    }
-    else if (opts.callbackStyle === 'node') {
-        args.push(function (err, result) {
-            if (err) {
-                reject(err);
-            }
-            else {
-                resolve(result);
-            }
-        });
-    }
-    else if (opts.callbackStyle === 'object' && opts.successName && opts.errorName) {
-        var obj = {};
-        obj[opts.successName] = resolve;
-        obj[opts.errorName] = reject;
-        args.push(obj);
-    }
-    else if (typeof opts.successIndex !== 'undefined' || typeof opts.errorIndex !== 'undefined') {
-        var setSuccessIndex = function () {
-            // If we've specified a success/error index
-            if (opts.successIndex > args.length) {
-                args[opts.successIndex] = resolve;
-            }
-            else {
-                args.splice(opts.successIndex, 0, resolve);
-            }
-        };
-        var setErrorIndex = function () {
-            // We don't want that the reject cb gets spliced into the position of an optional argument that has not been
-            // defined and thus causing non expected behavior.
-            if (opts.errorIndex > args.length) {
-                args[opts.errorIndex] = reject; // insert the reject fn at the correct specific index
-            }
-            else {
-                args.splice(opts.errorIndex, 0, reject); // otherwise just splice it into the array
-            }
-        };
-        if (opts.successIndex > opts.errorIndex) {
-            setErrorIndex();
-            setSuccessIndex();
-        }
-        else {
-            setSuccessIndex();
-            setErrorIndex();
-        }
-    }
-    else {
-        // Otherwise, let's tack them on to the end of the argument list
-        // which is 90% of cases
-        args.push(resolve);
-        args.push(reject);
-    }
-    return args;
-}
-/**
- * @param pluginObj
- * @param methodName
- * @param args
- * @param opts
- * @param resolve
- * @param reject
- */
-function callCordovaPlugin(pluginObj, methodName, args, opts, resolve, reject) {
-    if (opts === void 0) { opts = {}; }
-    // Try to figure out where the success/error callbacks need to be bound
-    // to our promise resolve/reject handlers.
-    args = setIndex(args, opts, resolve, reject);
-    var availabilityCheck = checkAvailability(pluginObj, methodName);
-    if (availabilityCheck === true) {
-        var pluginInstance = getPlugin(pluginObj.constructor.getPluginRef());
-        // eslint-disable-next-line prefer-spread
-        return pluginInstance[methodName].apply(pluginInstance, args);
-    }
-    else {
-        return availabilityCheck;
-    }
-}
-/**
- * @param pluginObj
- * @param methodName
- * @param args
- * @param opts
- * @param resolve
- * @param reject
- */
-function callInstance(pluginObj, methodName, args, opts, resolve, reject) {
-    if (opts === void 0) { opts = {}; }
-    args = setIndex(args, opts, resolve, reject);
-    if (instanceAvailability(pluginObj, methodName)) {
-        // eslint-disable-next-line prefer-spread
-        return pluginObj._objectInstance[methodName].apply(pluginObj._objectInstance, args);
-    }
-}
-/**
- * @param pluginRef
- */
-function getPlugin(pluginRef) {
-    if (typeof window !== 'undefined') {
-        return get(window, pluginRef);
-    }
-    return null;
-}
-/**
- * @param element
- * @param path
- */
-function get(element, path) {
-    var paths = path.split('.');
-    var obj = element;
-    for (var i = 0; i < paths.length; i++) {
-        if (!obj) {
-            return null;
-        }
-        obj = obj[paths[i]];
-    }
-    return obj;
-}
-/**
- * @param pluginName
- * @param plugin
- * @param method
- */
-function pluginWarn(pluginName, plugin, method) {
-    if (method) {
-        console.warn('Native: tried calling ' + pluginName + '.' + method + ', but the ' + pluginName + ' plugin is not installed.');
-    }
-    else {
-        console.warn("Native: tried accessing the " + pluginName + " plugin but it's not installed.");
-    }
-    if (plugin) {
-        console.warn("Install the " + pluginName + " plugin: 'ionic cordova plugin add " + plugin + "'");
-    }
-}
-/**
- * @private
- * @param pluginName
- * @param method
- */
-function cordovaWarn(pluginName, method) {
-    if (typeof process === 'undefined') {
-        if (method) {
-            console.warn('Native: tried calling ' +
-                pluginName +
-                '.' +
-                method +
-                ', but Cordova is not available. Make sure to include cordova.js or run in a device/simulator');
-        }
-        else {
-            console.warn('Native: tried accessing the ' +
-                pluginName +
-                ' plugin but Cordova is not available. Make sure to include cordova.js or run in a device/simulator');
-        }
-    }
-}
-/**
- * @param pluginObj
- * @param methodName
- * @param opts
- * @private
- */
-var wrap = function (pluginObj, methodName, opts) {
-    if (opts === void 0) { opts = {}; }
-    return function () {
-        var args = [];
-        for (var _i = 0; _i < arguments.length; _i++) {
-            args[_i] = arguments[_i];
-        }
-        if (opts.sync) {
-            // Sync doesn't wrap the plugin with a promise or observable, it returns the result as-is
-            return callCordovaPlugin(pluginObj, methodName, args, opts);
-        }
-        else if (opts.observable) {
-            return wrapObservable(pluginObj, methodName, args, opts);
-        }
-        else if (opts.eventObservable && opts.event) {
-            return wrapEventObservable(opts.event, opts.element);
-        }
-        else if (opts.otherPromise) {
-            return wrapOtherPromise(pluginObj, methodName, args, opts);
-        }
-        else {
-            return wrapPromise(pluginObj, methodName, args, opts);
-        }
-    };
-};
-/**
- * @param pluginObj
- * @param methodName
- * @param opts
- * @private
- */
-function wrapInstance(pluginObj, methodName, opts) {
-    if (opts === void 0) { opts = {}; }
-    return function () {
-        var args = [];
-        for (var _i = 0; _i < arguments.length; _i++) {
-            args[_i] = arguments[_i];
-        }
-        if (opts.sync) {
-            return callInstance(pluginObj, methodName, args, opts);
-        }
-        else if (opts.observable) {
-            return new rxjs__WEBPACK_IMPORTED_MODULE_0__.Observable(function (observer) {
-                var pluginResult;
-                if (opts.destruct) {
-                    pluginResult = callInstance(pluginObj, methodName, args, opts, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return observer.next(args);
-                    }, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return observer.error(args);
-                    });
-                }
-                else {
-                    pluginResult = callInstance(pluginObj, methodName, args, opts, observer.next.bind(observer), observer.error.bind(observer));
-                }
-                if (pluginResult && pluginResult.error) {
-                    observer.error(pluginResult.error);
-                }
-                return function () {
-                    try {
-                        if (opts.clearWithArgs) {
-                            return callInstance(pluginObj, opts.clearFunction, args, opts, observer.next.bind(observer), observer.error.bind(observer));
-                        }
-                        return callInstance(pluginObj, opts.clearFunction, []);
-                    }
-                    catch (e) {
-                        console.warn('Unable to clear the previous observable watch for', pluginObj.constructor.getPluginName(), methodName);
-                        console.warn(e);
-                    }
-                };
-            });
-        }
-        else if (opts.otherPromise) {
-            return getPromise(function (resolve, reject) {
-                var result;
-                if (opts.destruct) {
-                    result = callInstance(pluginObj, methodName, args, opts, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return resolve(args);
-                    }, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return reject(args);
-                    });
-                }
-                else {
-                    result = callInstance(pluginObj, methodName, args, opts, resolve, reject);
-                }
-                if (result && result.then) {
-                    result.then(resolve, reject);
-                }
-                else {
-                    reject();
-                }
-            });
-        }
-        else {
-            var pluginResult_1, rej_1;
-            var p = getPromise(function (resolve, reject) {
-                if (opts.destruct) {
-                    pluginResult_1 = callInstance(pluginObj, methodName, args, opts, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return resolve(args);
-                    }, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return reject(args);
-                    });
-                }
-                else {
-                    pluginResult_1 = callInstance(pluginObj, methodName, args, opts, resolve, reject);
-                }
-                rej_1 = reject;
-            });
-            // Angular throws an error on unhandled rejection, but in this case we have already printed
-            // a warning that Cordova is undefined or the plugin is uninstalled, so there is no reason
-            // to error
-            if (pluginResult_1 && pluginResult_1.error) {
-                p.catch(function () { });
-                typeof rej_1 === 'function' && rej_1(pluginResult_1.error);
-            }
-            return p;
-        }
-    };
-}
-
-
-/***/ }),
-
-/***/ 94479:
-/*!********************************************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/decorators/cordova-function-override.js ***!
-  \********************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "cordovaFunctionOverride": () => (/* binding */ cordovaFunctionOverride)
-/* harmony export */ });
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 12378);
-/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 92580);
-
-
-/**
- * @param pluginObj
- * @param methodName
- */
-function overrideFunction(pluginObj, methodName) {
-    return new rxjs__WEBPACK_IMPORTED_MODULE_1__.Observable(function (observer) {
-        var availabilityCheck = (0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, methodName);
-        if (availabilityCheck === true) {
-            var pluginInstance_1 = (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef());
-            pluginInstance_1[methodName] = observer.next.bind(observer);
-            return function () { return (pluginInstance_1[methodName] = function () { }); };
-        }
-        else {
-            observer.error(availabilityCheck);
-            observer.complete();
-        }
-    });
-}
-/**
- * @param pluginObj
- * @param methodName
- * @param args
- */
-function cordovaFunctionOverride(pluginObj, methodName, args) {
-    if (args === void 0) { args = []; }
-    return overrideFunction(pluginObj, methodName);
-}
-
-
-/***/ }),
-
-/***/ 65621:
-/*!***********************************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/decorators/cordova-instance.js ***!
-  \***********************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "cordovaInstance": () => (/* binding */ cordovaInstance)
-/* harmony export */ });
-/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 92580);
-
-/**
- * @param pluginObj
- * @param methodName
- * @param config
- * @param args
- */
-function cordovaInstance(pluginObj, methodName, config, args) {
-    args = Array.from(args);
-    return (0,_common__WEBPACK_IMPORTED_MODULE_0__.wrapInstance)(pluginObj, methodName, config).apply(this, args);
-}
-
-
-/***/ }),
-
-/***/ 58223:
-/*!***********************************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/decorators/cordova-property.js ***!
-  \***********************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "cordovaPropertyGet": () => (/* binding */ cordovaPropertyGet),
-/* harmony export */   "cordovaPropertySet": () => (/* binding */ cordovaPropertySet)
-/* harmony export */ });
-/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 92580);
-
-/**
- * @param pluginObj
- * @param key
- */
-function cordovaPropertyGet(pluginObj, key) {
-    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, key) === true) {
-        return (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef())[key];
-    }
-    return null;
-}
-/**
- * @param pluginObj
- * @param key
- * @param value
- */
-function cordovaPropertySet(pluginObj, key, value) {
-    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, key) === true) {
-        (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef())[key] = value;
-    }
-}
-
-
-/***/ }),
-
-/***/ 72413:
-/*!**************************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/decorators/cordova.js ***!
-  \**************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "cordova": () => (/* binding */ cordova)
-/* harmony export */ });
-/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 92580);
-
-/**
- * @param pluginObj
- * @param methodName
- * @param config
- * @param args
- */
-function cordova(pluginObj, methodName, config, args) {
-    return (0,_common__WEBPACK_IMPORTED_MODULE_0__.wrap)(pluginObj, methodName, config).apply(this, args);
-}
-
-
-/***/ }),
-
-/***/ 29641:
-/*!************************************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/decorators/instance-property.js ***!
-  \************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "instancePropertyGet": () => (/* binding */ instancePropertyGet),
-/* harmony export */   "instancePropertySet": () => (/* binding */ instancePropertySet)
-/* harmony export */ });
-/**
- * @param pluginObj
- * @param key
- */
-function instancePropertyGet(pluginObj, key) {
-    if (pluginObj._objectInstance && pluginObj._objectInstance[key]) {
-        return pluginObj._objectInstance[key];
-    }
-    return null;
-}
-/**
- * @param pluginObj
- * @param key
- * @param value
- */
-function instancePropertySet(pluginObj, key, value) {
-    if (pluginObj._objectInstance) {
-        pluginObj._objectInstance[key] = value;
-    }
-}
-
-
-/***/ }),
-
-/***/ 64230:
-/*!*****************************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/decorators/interfaces.js ***!
-  \*****************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-
-
-
-/***/ }),
-
-/***/ 49471:
-/*!*************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/index.js ***!
-  \*************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "AwesomeCordovaNativePlugin": () => (/* reexport safe */ _awesome_cordova_plugin__WEBPACK_IMPORTED_MODULE_1__.AwesomeCordovaNativePlugin),
-/* harmony export */   "checkAvailability": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.checkAvailability),
-/* harmony export */   "instanceAvailability": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.instanceAvailability),
-/* harmony export */   "wrap": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.wrap),
-/* harmony export */   "getPromise": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.getPromise),
-/* harmony export */   "cordova": () => (/* reexport safe */ _decorators_cordova__WEBPACK_IMPORTED_MODULE_3__.cordova),
-/* harmony export */   "cordovaFunctionOverride": () => (/* reexport safe */ _decorators_cordova_function_override__WEBPACK_IMPORTED_MODULE_4__.cordovaFunctionOverride),
-/* harmony export */   "cordovaInstance": () => (/* reexport safe */ _decorators_cordova_instance__WEBPACK_IMPORTED_MODULE_5__.cordovaInstance),
-/* harmony export */   "cordovaPropertyGet": () => (/* reexport safe */ _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__.cordovaPropertyGet),
-/* harmony export */   "cordovaPropertySet": () => (/* reexport safe */ _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__.cordovaPropertySet),
-/* harmony export */   "instancePropertyGet": () => (/* reexport safe */ _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__.instancePropertyGet),
-/* harmony export */   "instancePropertySet": () => (/* reexport safe */ _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__.instancePropertySet)
-/* harmony export */ });
-/* harmony import */ var _bootstrap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./bootstrap */ 15712);
-/* harmony import */ var _awesome_cordova_plugin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./awesome-cordova-plugin */ 96881);
-/* harmony import */ var _decorators_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./decorators/common */ 92580);
-/* harmony import */ var _decorators_cordova__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./decorators/cordova */ 72413);
-/* harmony import */ var _decorators_cordova_function_override__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./decorators/cordova-function-override */ 94479);
-/* harmony import */ var _decorators_cordova_instance__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./decorators/cordova-instance */ 65621);
-/* harmony import */ var _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./decorators/cordova-property */ 58223);
-/* harmony import */ var _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./decorators/instance-property */ 29641);
-/* harmony import */ var _decorators_interfaces__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./decorators/interfaces */ 64230);
-
-
-// Decorators
-
-
-
-
-
-
-
-(0,_bootstrap__WEBPACK_IMPORTED_MODULE_0__.checkReady)();
-
-
-/***/ }),
-
-/***/ 33627:
-/*!************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/core/util.js ***!
-  \************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "get": () => (/* binding */ get),
-/* harmony export */   "getPromise": () => (/* binding */ getPromise)
-/* harmony export */ });
-/**
- * @param element
- * @param path
- * @private
- */
-function get(element, path) {
-    var paths = path.split('.');
-    var obj = element;
-    for (var i = 0; i < paths.length; i++) {
-        if (!obj) {
-            return null;
-        }
-        obj = obj[paths[i]];
-    }
-    return obj;
-}
-/**
- * @param callback
- * @private
- */
-function getPromise(callback) {
-    if (callback === void 0) { callback = function () { }; }
-    var tryNativePromise = function () {
-        if (typeof Promise === 'function' || (typeof window !== 'undefined' && window.Promise)) {
-            return new Promise(function (resolve, reject) {
-                callback(resolve, reject);
-            });
-        }
-        else {
-            console.error('No Promise support or polyfill found. To enable Ionic Native support, please add the es6-promise polyfill before this script, or run with a library like Angular or on a recent browser.');
-        }
-    };
-    return tryNativePromise();
-}
-
-
-/***/ }),
-
-/***/ 59427:
-/*!******************************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/location-accuracy/ngx/index.js ***!
-  \******************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "LocationAccuracy": () => (/* binding */ LocationAccuracy)
-/* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tslib */ 34929);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @awesome-cordova-plugins/core */ 49471);
-
-
-
-var LocationAccuracy = /** @class */ (function (_super) {
-    (0,tslib__WEBPACK_IMPORTED_MODULE_1__.__extends)(LocationAccuracy, _super);
-    function LocationAccuracy() {
-        var _this = _super !== null && _super.apply(this, arguments) || this;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.REQUEST_PRIORITY_NO_POWER = 0;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.REQUEST_PRIORITY_LOW_POWER = 1;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.REQUEST_PRIORITY_BALANCED_POWER_ACCURACY = 2;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.REQUEST_PRIORITY_HIGH_ACCURACY = 3;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.SUCCESS_SETTINGS_SATISFIED = 0;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.SUCCESS_USER_AGREED = 1;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.ERROR_ALREADY_REQUESTING = -1;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.ERROR_INVALID_ACTION = 0;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.ERROR_INVALID_ACCURACY = 1;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.ERROR_EXCEPTION = 1;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.ERROR_CANNOT_CHANGE_ACCURACY = 3;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.ERROR_USER_DISAGREED = 4;
-        /**
-         * Convenience constant
-         *
-         * @type {number}
-         */
-        _this.ERROR_GOOGLE_API_CONNECTION_FAILED = 4;
-        return _this;
-    }
-    LocationAccuracy.prototype.canRequest = function () { return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "canRequest", {}, arguments); };
-    LocationAccuracy.prototype.isRequesting = function () { return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "isRequesting", {}, arguments); };
-    LocationAccuracy.prototype.request = function (accuracy) { return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "request", { "callbackOrder": "reverse" }, arguments); };
-    LocationAccuracy.pluginName = "LocationAccuracy";
-    LocationAccuracy.plugin = "cordova-plugin-request-location-accuracy";
-    LocationAccuracy.pluginRef = "cordova.plugins.locationAccuracy";
-    LocationAccuracy.repo = "https://github.com/dpa99c/cordova-plugin-request-location-accuracy";
-    LocationAccuracy.platforms = ["Android", "iOS"];
-    LocationAccuracy.decorators = [
-        { type: _angular_core__WEBPACK_IMPORTED_MODULE_2__.Injectable }
-    ];
-    return LocationAccuracy;
-}(_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.AwesomeCordovaNativePlugin));
-
-
-
-/***/ }),
-
-/***/ 68509:
-/*!********************************************************************!*\
-  !*** ./node_modules/@awesome-cordova-plugins/printer/ngx/index.js ***!
-  \********************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "Printer": () => (/* binding */ Printer)
-/* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tslib */ 34929);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @awesome-cordova-plugins/core */ 49471);
-
-
-
-var Printer = /** @class */ (function (_super) {
-    (0,tslib__WEBPACK_IMPORTED_MODULE_1__.__extends)(Printer, _super);
-    function Printer() {
-        return _super !== null && _super.apply(this, arguments) || this;
-    }
-    /**
-     * Checks whether the device is capable of printing (uses `check()` internally)
-     *
-     * @returns {Promise<boolean>}
-     */
-    Printer.prototype.isAvailable = function () {
-        return this.check().then(function (res) { return Promise.resolve(res.avail); });
-    };
-    Printer.prototype.check = function () {
-        var _this = this;
-        return (function () {
-            if ((0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(_this) === true) {
-                return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.getPromise)(function (resolve) {
-                    Printer.getPlugin().canPrintItem(function (avail, count) {
-                        resolve({ avail: avail, count: count });
-                    });
-                });
-            }
-        })();
-    };
-    Printer.prototype.pick = function () { return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "pick", {}, arguments); };
-    Printer.prototype.print = function (content, options) { return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "print", { "successIndex": 2, "errorIndex": 4 }, arguments); };
-    Printer.pluginName = "Printer";
-    Printer.plugin = "cordova-plugin-printer";
-    Printer.pluginRef = "cordova.plugins.printer";
-    Printer.repo = "https://github.com/katzer/cordova-plugin-printer";
-    Printer.platforms = ["Android", "iOS", "Windows"];
-    Printer.decorators = [
-        { type: _angular_core__WEBPACK_IMPORTED_MODULE_2__.Injectable }
-    ];
-    return Printer;
-}(_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.AwesomeCordovaNativePlugin));
-
-
-
-/***/ }),
-
 /***/ 28426:
 /*!*****************************************************!*\
   !*** ./node_modules/@cordobo/qrcode/lib/browser.js ***!
@@ -3992,1007 +2875,6 @@ exports.qrToImageData = function qrToImageData (imgData, qr, opts) {
     }
   }
 }
-
-
-/***/ }),
-
-/***/ 81054:
-/*!******************************************************!*\
-  !*** ./node_modules/@ionic-native/core/bootstrap.js ***!
-  \******************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "checkReady": () => (/* binding */ checkReady)
-/* harmony export */ });
-function checkReady() {
-    if (typeof process === 'undefined') {
-        var win_1 = typeof window !== 'undefined' ? window : {};
-        var DEVICE_READY_TIMEOUT_1 = 5000;
-        // To help developers using cordova, we listen for the device ready event and
-        // log an error if it didn't fire in a reasonable amount of time. Generally,
-        // when this happens, developers should remove and reinstall plugins, since
-        // an inconsistent plugin is often the culprit.
-        var before_1 = Date.now();
-        var didFireReady_1 = false;
-        win_1.document.addEventListener('deviceready', function () {
-            console.log("Ionic Native: deviceready event fired after " + (Date.now() - before_1) + " ms");
-            didFireReady_1 = true;
-        });
-        setTimeout(function () {
-            if (!didFireReady_1 && win_1.cordova) {
-                console.warn("Ionic Native: deviceready did not fire within " + DEVICE_READY_TIMEOUT_1 + "ms. This can happen when plugins are in an inconsistent state. Try removing plugins from plugins/ and reinstalling them.");
-            }
-        }, DEVICE_READY_TIMEOUT_1);
-    }
-}
-
-
-/***/ }),
-
-/***/ 25898:
-/*!**************************************************************!*\
-  !*** ./node_modules/@ionic-native/core/decorators/common.js ***!
-  \**************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "ERR_CORDOVA_NOT_AVAILABLE": () => (/* binding */ ERR_CORDOVA_NOT_AVAILABLE),
-/* harmony export */   "ERR_PLUGIN_NOT_INSTALLED": () => (/* binding */ ERR_PLUGIN_NOT_INSTALLED),
-/* harmony export */   "getPromise": () => (/* binding */ getPromise),
-/* harmony export */   "wrapPromise": () => (/* binding */ wrapPromise),
-/* harmony export */   "checkAvailability": () => (/* binding */ checkAvailability),
-/* harmony export */   "instanceAvailability": () => (/* binding */ instanceAvailability),
-/* harmony export */   "setIndex": () => (/* binding */ setIndex),
-/* harmony export */   "callCordovaPlugin": () => (/* binding */ callCordovaPlugin),
-/* harmony export */   "callInstance": () => (/* binding */ callInstance),
-/* harmony export */   "getPlugin": () => (/* binding */ getPlugin),
-/* harmony export */   "get": () => (/* binding */ get),
-/* harmony export */   "pluginWarn": () => (/* binding */ pluginWarn),
-/* harmony export */   "cordovaWarn": () => (/* binding */ cordovaWarn),
-/* harmony export */   "wrap": () => (/* binding */ wrap),
-/* harmony export */   "wrapInstance": () => (/* binding */ wrapInstance)
-/* harmony export */ });
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! rxjs */ 12378);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 36312);
-
-var ERR_CORDOVA_NOT_AVAILABLE = { error: 'cordova_not_available' };
-var ERR_PLUGIN_NOT_INSTALLED = { error: 'plugin_not_installed' };
-function getPromise(callback) {
-    var tryNativePromise = function () {
-        if (Promise) {
-            return new Promise(function (resolve, reject) {
-                callback(resolve, reject);
-            });
-        }
-        else {
-            console.error('No Promise support or polyfill found. To enable Ionic Native support, please add the es6-promise polyfill before this script, or run with a library like Angular or on a recent browser.');
-        }
-    };
-    if (typeof window !== 'undefined' && window.angular) {
-        var doc = window.document;
-        var injector = window.angular.element(doc.querySelector('[ng-app]') || doc.body).injector();
-        if (injector) {
-            var $q = injector.get('$q');
-            return $q(function (resolve, reject) {
-                callback(resolve, reject);
-            });
-        }
-        console.warn("Angular 1 was detected but $q couldn't be retrieved. This is usually when the app is not bootstrapped on the html or body tag. Falling back to native promises which won't trigger an automatic digest when promises resolve.");
-    }
-    return tryNativePromise();
-}
-function wrapPromise(pluginObj, methodName, args, opts) {
-    if (opts === void 0) { opts = {}; }
-    var pluginResult, rej;
-    var p = getPromise(function (resolve, reject) {
-        if (opts.destruct) {
-            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, function () {
-                var args = [];
-                for (var _i = 0; _i < arguments.length; _i++) {
-                    args[_i] = arguments[_i];
-                }
-                return resolve(args);
-            }, function () {
-                var args = [];
-                for (var _i = 0; _i < arguments.length; _i++) {
-                    args[_i] = arguments[_i];
-                }
-                return reject(args);
-            });
-        }
-        else {
-            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, resolve, reject);
-        }
-        rej = reject;
-    });
-    // Angular throws an error on unhandled rejection, but in this case we have already printed
-    // a warning that Cordova is undefined or the plugin is uninstalled, so there is no reason
-    // to error
-    if (pluginResult && pluginResult.error) {
-        p.catch(function () { });
-        typeof rej === 'function' && rej(pluginResult.error);
-    }
-    return p;
-}
-function wrapOtherPromise(pluginObj, methodName, args, opts) {
-    if (opts === void 0) { opts = {}; }
-    return getPromise(function (resolve, reject) {
-        var pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts);
-        if (pluginResult) {
-            if (pluginResult.error) {
-                reject(pluginResult.error);
-            }
-            else if (pluginResult.then) {
-                pluginResult.then(resolve).catch(reject);
-            }
-        }
-        else {
-            reject({ error: 'unexpected_error' });
-        }
-    });
-}
-function wrapObservable(pluginObj, methodName, args, opts) {
-    if (opts === void 0) { opts = {}; }
-    return new rxjs__WEBPACK_IMPORTED_MODULE_0__.Observable(function (observer) {
-        var pluginResult;
-        if (opts.destruct) {
-            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, function () {
-                var args = [];
-                for (var _i = 0; _i < arguments.length; _i++) {
-                    args[_i] = arguments[_i];
-                }
-                return observer.next(args);
-            }, function () {
-                var args = [];
-                for (var _i = 0; _i < arguments.length; _i++) {
-                    args[_i] = arguments[_i];
-                }
-                return observer.error(args);
-            });
-        }
-        else {
-            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, observer.next.bind(observer), observer.error.bind(observer));
-        }
-        if (pluginResult && pluginResult.error) {
-            observer.error(pluginResult.error);
-            observer.complete();
-        }
-        return function () {
-            try {
-                if (opts.clearFunction) {
-                    if (opts.clearWithArgs) {
-                        return callCordovaPlugin(pluginObj, opts.clearFunction, args, opts, observer.next.bind(observer), observer.error.bind(observer));
-                    }
-                    return callCordovaPlugin(pluginObj, opts.clearFunction, []);
-                }
-            }
-            catch (e) {
-                console.warn('Unable to clear the previous observable watch for', pluginObj.constructor.getPluginName(), methodName);
-                console.warn(e);
-            }
-        };
-    });
-}
-/**
- * Wrap the event with an observable
- * @private
- * @param event event name
- * @param element The element to attach the event listener to
- * @returns {Observable}
- */
-function wrapEventObservable(event, element) {
-    element =
-        typeof window !== 'undefined' && element
-            ? get(window, element)
-            : element || (typeof window !== 'undefined' ? window : {});
-    return (0,rxjs__WEBPACK_IMPORTED_MODULE_1__.fromEvent)(element, event);
-}
-function checkAvailability(plugin, methodName, pluginName) {
-    var pluginRef, pluginInstance, pluginPackage;
-    if (typeof plugin === 'string') {
-        pluginRef = plugin;
-    }
-    else {
-        pluginRef = plugin.constructor.getPluginRef();
-        pluginName = plugin.constructor.getPluginName();
-        pluginPackage = plugin.constructor.getPluginInstallName();
-    }
-    pluginInstance = getPlugin(pluginRef);
-    if (!pluginInstance || (!!methodName && typeof pluginInstance[methodName] === 'undefined')) {
-        if (typeof window === 'undefined' || !window.cordova) {
-            cordovaWarn(pluginName, methodName);
-            return ERR_CORDOVA_NOT_AVAILABLE;
-        }
-        pluginWarn(pluginName, pluginPackage, methodName);
-        return ERR_PLUGIN_NOT_INSTALLED;
-    }
-    return true;
-}
-/**
- * Checks if _objectInstance exists and has the method/property
- * @private
- */
-function instanceAvailability(pluginObj, methodName) {
-    return pluginObj._objectInstance && (!methodName || typeof pluginObj._objectInstance[methodName] !== 'undefined');
-}
-function setIndex(args, opts, resolve, reject) {
-    if (opts === void 0) { opts = {}; }
-    // ignore resolve and reject in case sync
-    if (opts.sync) {
-        return args;
-    }
-    // If the plugin method expects myMethod(success, err, options)
-    if (opts.callbackOrder === 'reverse') {
-        // Get those arguments in the order [resolve, reject, ...restOfArgs]
-        args.unshift(reject);
-        args.unshift(resolve);
-    }
-    else if (opts.callbackStyle === 'node') {
-        args.push(function (err, result) {
-            if (err) {
-                reject(err);
-            }
-            else {
-                resolve(result);
-            }
-        });
-    }
-    else if (opts.callbackStyle === 'object' && opts.successName && opts.errorName) {
-        var obj = {};
-        obj[opts.successName] = resolve;
-        obj[opts.errorName] = reject;
-        args.push(obj);
-    }
-    else if (typeof opts.successIndex !== 'undefined' || typeof opts.errorIndex !== 'undefined') {
-        var setSuccessIndex = function () {
-            // If we've specified a success/error index
-            if (opts.successIndex > args.length) {
-                args[opts.successIndex] = resolve;
-            }
-            else {
-                args.splice(opts.successIndex, 0, resolve);
-            }
-        };
-        var setErrorIndex = function () {
-            // We don't want that the reject cb gets spliced into the position of an optional argument that has not been
-            // defined and thus causing non expected behavior.
-            if (opts.errorIndex > args.length) {
-                args[opts.errorIndex] = reject; // insert the reject fn at the correct specific index
-            }
-            else {
-                args.splice(opts.errorIndex, 0, reject); // otherwise just splice it into the array
-            }
-        };
-        if (opts.successIndex > opts.errorIndex) {
-            setErrorIndex();
-            setSuccessIndex();
-        }
-        else {
-            setSuccessIndex();
-            setErrorIndex();
-        }
-    }
-    else {
-        // Otherwise, let's tack them on to the end of the argument list
-        // which is 90% of cases
-        args.push(resolve);
-        args.push(reject);
-    }
-    return args;
-}
-function callCordovaPlugin(pluginObj, methodName, args, opts, resolve, reject) {
-    if (opts === void 0) { opts = {}; }
-    // Try to figure out where the success/error callbacks need to be bound
-    // to our promise resolve/reject handlers.
-    args = setIndex(args, opts, resolve, reject);
-    var availabilityCheck = checkAvailability(pluginObj, methodName);
-    if (availabilityCheck === true) {
-        var pluginInstance = getPlugin(pluginObj.constructor.getPluginRef());
-        return pluginInstance[methodName].apply(pluginInstance, args);
-    }
-    else {
-        return availabilityCheck;
-    }
-}
-function callInstance(pluginObj, methodName, args, opts, resolve, reject) {
-    if (opts === void 0) { opts = {}; }
-    args = setIndex(args, opts, resolve, reject);
-    if (instanceAvailability(pluginObj, methodName)) {
-        return pluginObj._objectInstance[methodName].apply(pluginObj._objectInstance, args);
-    }
-}
-function getPlugin(pluginRef) {
-    if (typeof window !== 'undefined') {
-        return get(window, pluginRef);
-    }
-    return null;
-}
-function get(element, path) {
-    var paths = path.split('.');
-    var obj = element;
-    for (var i = 0; i < paths.length; i++) {
-        if (!obj) {
-            return null;
-        }
-        obj = obj[paths[i]];
-    }
-    return obj;
-}
-function pluginWarn(pluginName, plugin, method) {
-    if (method) {
-        console.warn('Native: tried calling ' + pluginName + '.' + method + ', but the ' + pluginName + ' plugin is not installed.');
-    }
-    else {
-        console.warn("Native: tried accessing the " + pluginName + " plugin but it's not installed.");
-    }
-    if (plugin) {
-        console.warn("Install the " + pluginName + " plugin: 'ionic cordova plugin add " + plugin + "'");
-    }
-}
-/**
- * @private
- * @param pluginName
- * @param method
- */
-function cordovaWarn(pluginName, method) {
-    if (typeof process === 'undefined') {
-        if (method) {
-            console.warn('Native: tried calling ' +
-                pluginName +
-                '.' +
-                method +
-                ', but Cordova is not available. Make sure to include cordova.js or run in a device/simulator');
-        }
-        else {
-            console.warn('Native: tried accessing the ' +
-                pluginName +
-                ' plugin but Cordova is not available. Make sure to include cordova.js or run in a device/simulator');
-        }
-    }
-}
-/**
- * @private
- */
-var wrap = function (pluginObj, methodName, opts) {
-    if (opts === void 0) { opts = {}; }
-    return function () {
-        var args = [];
-        for (var _i = 0; _i < arguments.length; _i++) {
-            args[_i] = arguments[_i];
-        }
-        if (opts.sync) {
-            // Sync doesn't wrap the plugin with a promise or observable, it returns the result as-is
-            return callCordovaPlugin(pluginObj, methodName, args, opts);
-        }
-        else if (opts.observable) {
-            return wrapObservable(pluginObj, methodName, args, opts);
-        }
-        else if (opts.eventObservable && opts.event) {
-            return wrapEventObservable(opts.event, opts.element);
-        }
-        else if (opts.otherPromise) {
-            return wrapOtherPromise(pluginObj, methodName, args, opts);
-        }
-        else {
-            return wrapPromise(pluginObj, methodName, args, opts);
-        }
-    };
-};
-/**
- * @private
- */
-function wrapInstance(pluginObj, methodName, opts) {
-    if (opts === void 0) { opts = {}; }
-    return function () {
-        var args = [];
-        for (var _i = 0; _i < arguments.length; _i++) {
-            args[_i] = arguments[_i];
-        }
-        if (opts.sync) {
-            return callInstance(pluginObj, methodName, args, opts);
-        }
-        else if (opts.observable) {
-            return new rxjs__WEBPACK_IMPORTED_MODULE_0__.Observable(function (observer) {
-                var pluginResult;
-                if (opts.destruct) {
-                    pluginResult = callInstance(pluginObj, methodName, args, opts, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return observer.next(args);
-                    }, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return observer.error(args);
-                    });
-                }
-                else {
-                    pluginResult = callInstance(pluginObj, methodName, args, opts, observer.next.bind(observer), observer.error.bind(observer));
-                }
-                if (pluginResult && pluginResult.error) {
-                    observer.error(pluginResult.error);
-                }
-                return function () {
-                    try {
-                        if (opts.clearWithArgs) {
-                            return callInstance(pluginObj, opts.clearFunction, args, opts, observer.next.bind(observer), observer.error.bind(observer));
-                        }
-                        return callInstance(pluginObj, opts.clearFunction, []);
-                    }
-                    catch (e) {
-                        console.warn('Unable to clear the previous observable watch for', pluginObj.constructor.getPluginName(), methodName);
-                        console.warn(e);
-                    }
-                };
-            });
-        }
-        else if (opts.otherPromise) {
-            return getPromise(function (resolve, reject) {
-                var result;
-                if (opts.destruct) {
-                    result = callInstance(pluginObj, methodName, args, opts, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return resolve(args);
-                    }, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return reject(args);
-                    });
-                }
-                else {
-                    result = callInstance(pluginObj, methodName, args, opts, resolve, reject);
-                }
-                if (result && result.then) {
-                    result.then(resolve, reject);
-                }
-                else {
-                    reject();
-                }
-            });
-        }
-        else {
-            var pluginResult_1, rej_1;
-            var p = getPromise(function (resolve, reject) {
-                if (opts.destruct) {
-                    pluginResult_1 = callInstance(pluginObj, methodName, args, opts, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return resolve(args);
-                    }, function () {
-                        var args = [];
-                        for (var _i = 0; _i < arguments.length; _i++) {
-                            args[_i] = arguments[_i];
-                        }
-                        return reject(args);
-                    });
-                }
-                else {
-                    pluginResult_1 = callInstance(pluginObj, methodName, args, opts, resolve, reject);
-                }
-                rej_1 = reject;
-            });
-            // Angular throws an error on unhandled rejection, but in this case we have already printed
-            // a warning that Cordova is undefined or the plugin is uninstalled, so there is no reason
-            // to error
-            if (pluginResult_1 && pluginResult_1.error) {
-                p.catch(function () { });
-                typeof rej_1 === 'function' && rej_1(pluginResult_1.error);
-            }
-            return p;
-        }
-    };
-}
-
-
-/***/ }),
-
-/***/ 30277:
-/*!*********************************************************************************!*\
-  !*** ./node_modules/@ionic-native/core/decorators/cordova-function-override.js ***!
-  \*********************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "cordovaFunctionOverride": () => (/* binding */ cordovaFunctionOverride)
-/* harmony export */ });
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 12378);
-/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 25898);
-
-
-function overrideFunction(pluginObj, methodName) {
-    return new rxjs__WEBPACK_IMPORTED_MODULE_1__.Observable(function (observer) {
-        var availabilityCheck = (0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, methodName);
-        if (availabilityCheck === true) {
-            var pluginInstance_1 = (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef());
-            pluginInstance_1[methodName] = observer.next.bind(observer);
-            return function () { return (pluginInstance_1[methodName] = function () { }); };
-        }
-        else {
-            observer.error(availabilityCheck);
-            observer.complete();
-        }
-    });
-}
-function cordovaFunctionOverride(pluginObj, methodName, args) {
-    if (args === void 0) { args = []; }
-    return overrideFunction(pluginObj, methodName);
-}
-
-
-/***/ }),
-
-/***/ 52234:
-/*!************************************************************************!*\
-  !*** ./node_modules/@ionic-native/core/decorators/cordova-instance.js ***!
-  \************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "cordovaInstance": () => (/* binding */ cordovaInstance)
-/* harmony export */ });
-/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 25898);
-
-function cordovaInstance(pluginObj, methodName, config, args) {
-    args = Array.from(args);
-    return (0,_common__WEBPACK_IMPORTED_MODULE_0__.wrapInstance)(pluginObj, methodName, config).apply(this, args);
-}
-
-
-/***/ }),
-
-/***/ 71776:
-/*!************************************************************************!*\
-  !*** ./node_modules/@ionic-native/core/decorators/cordova-property.js ***!
-  \************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "cordovaPropertyGet": () => (/* binding */ cordovaPropertyGet),
-/* harmony export */   "cordovaPropertySet": () => (/* binding */ cordovaPropertySet)
-/* harmony export */ });
-/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 25898);
-
-function cordovaPropertyGet(pluginObj, key) {
-    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, key) === true) {
-        return (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef())[key];
-    }
-    return null;
-}
-function cordovaPropertySet(pluginObj, key, value) {
-    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, key) === true) {
-        (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef())[key] = value;
-    }
-}
-
-
-/***/ }),
-
-/***/ 42475:
-/*!***************************************************************!*\
-  !*** ./node_modules/@ionic-native/core/decorators/cordova.js ***!
-  \***************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "cordova": () => (/* binding */ cordova)
-/* harmony export */ });
-/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 25898);
-
-function cordova(pluginObj, methodName, config, args) {
-    return (0,_common__WEBPACK_IMPORTED_MODULE_0__.wrap)(pluginObj, methodName, config).apply(this, args);
-}
-
-
-/***/ }),
-
-/***/ 56484:
-/*!*************************************************************************!*\
-  !*** ./node_modules/@ionic-native/core/decorators/instance-property.js ***!
-  \*************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "instancePropertyGet": () => (/* binding */ instancePropertyGet),
-/* harmony export */   "instancePropertySet": () => (/* binding */ instancePropertySet)
-/* harmony export */ });
-function instancePropertyGet(pluginObj, key) {
-    if (pluginObj._objectInstance && pluginObj._objectInstance[key]) {
-        return pluginObj._objectInstance[key];
-    }
-    return null;
-}
-function instancePropertySet(pluginObj, key, value) {
-    if (pluginObj._objectInstance) {
-        pluginObj._objectInstance[key] = value;
-    }
-}
-
-
-/***/ }),
-
-/***/ 20181:
-/*!******************************************************************!*\
-  !*** ./node_modules/@ionic-native/core/decorators/interfaces.js ***!
-  \******************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-
-
-
-/***/ }),
-
-/***/ 23188:
-/*!**************************************************!*\
-  !*** ./node_modules/@ionic-native/core/index.js ***!
-  \**************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "IonicNativePlugin": () => (/* reexport safe */ _ionic_native_plugin__WEBPACK_IMPORTED_MODULE_1__.IonicNativePlugin),
-/* harmony export */   "checkAvailability": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.checkAvailability),
-/* harmony export */   "instanceAvailability": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.instanceAvailability),
-/* harmony export */   "wrap": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.wrap),
-/* harmony export */   "getPromise": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.getPromise),
-/* harmony export */   "cordova": () => (/* reexport safe */ _decorators_cordova__WEBPACK_IMPORTED_MODULE_3__.cordova),
-/* harmony export */   "cordovaFunctionOverride": () => (/* reexport safe */ _decorators_cordova_function_override__WEBPACK_IMPORTED_MODULE_4__.cordovaFunctionOverride),
-/* harmony export */   "cordovaInstance": () => (/* reexport safe */ _decorators_cordova_instance__WEBPACK_IMPORTED_MODULE_5__.cordovaInstance),
-/* harmony export */   "cordovaPropertyGet": () => (/* reexport safe */ _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__.cordovaPropertyGet),
-/* harmony export */   "cordovaPropertySet": () => (/* reexport safe */ _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__.cordovaPropertySet),
-/* harmony export */   "instancePropertyGet": () => (/* reexport safe */ _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__.instancePropertyGet),
-/* harmony export */   "instancePropertySet": () => (/* reexport safe */ _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__.instancePropertySet)
-/* harmony export */ });
-/* harmony import */ var _bootstrap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./bootstrap */ 81054);
-/* harmony import */ var _ionic_native_plugin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ionic-native-plugin */ 20188);
-/* harmony import */ var _decorators_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./decorators/common */ 25898);
-/* harmony import */ var _decorators_cordova__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./decorators/cordova */ 42475);
-/* harmony import */ var _decorators_cordova_function_override__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./decorators/cordova-function-override */ 30277);
-/* harmony import */ var _decorators_cordova_instance__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./decorators/cordova-instance */ 52234);
-/* harmony import */ var _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./decorators/cordova-property */ 71776);
-/* harmony import */ var _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./decorators/instance-property */ 56484);
-/* harmony import */ var _decorators_interfaces__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./decorators/interfaces */ 20181);
-
-
-// Decorators
-
-
-
-
-
-
-
-(0,_bootstrap__WEBPACK_IMPORTED_MODULE_0__.checkReady)();
-
-
-/***/ }),
-
-/***/ 20188:
-/*!****************************************************************!*\
-  !*** ./node_modules/@ionic-native/core/ionic-native-plugin.js ***!
-  \****************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "IonicNativePlugin": () => (/* binding */ IonicNativePlugin)
-/* harmony export */ });
-/* harmony import */ var _decorators_common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./decorators/common */ 25898);
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ 6027);
-
-
-var IonicNativePlugin = /** @class */ (function () {
-    function IonicNativePlugin() {
-    }
-    /**
-     * Returns a boolean that indicates whether the plugin is installed
-     * @return {boolean}
-     */
-    IonicNativePlugin.installed = function () {
-        var isAvailable = (0,_decorators_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(this.pluginRef) === true;
-        return isAvailable;
-    };
-    /**
-     * Returns the original plugin object
-     */
-    IonicNativePlugin.getPlugin = function () {
-        if (typeof window !== 'undefined') {
-            return (0,_util__WEBPACK_IMPORTED_MODULE_1__.get)(window, this.pluginRef);
-        }
-        return null;
-    };
-    /**
-     * Returns the plugin's name
-     */
-    IonicNativePlugin.getPluginName = function () {
-        var pluginName = this.pluginName;
-        return pluginName;
-    };
-    /**
-     * Returns the plugin's reference
-     */
-    IonicNativePlugin.getPluginRef = function () {
-        var pluginRef = this.pluginRef;
-        return pluginRef;
-    };
-    /**
-     * Returns the plugin's install name
-     */
-    IonicNativePlugin.getPluginInstallName = function () {
-        var plugin = this.plugin;
-        return plugin;
-    };
-    /**
-     * Returns the plugin's supported platforms
-     */
-    IonicNativePlugin.getSupportedPlatforms = function () {
-        var platform = this.platforms;
-        return platform;
-    };
-    IonicNativePlugin.pluginName = '';
-    IonicNativePlugin.pluginRef = '';
-    IonicNativePlugin.plugin = '';
-    IonicNativePlugin.repo = '';
-    IonicNativePlugin.platforms = [];
-    IonicNativePlugin.install = '';
-    return IonicNativePlugin;
-}());
-
-
-
-/***/ }),
-
-/***/ 6027:
-/*!*************************************************!*\
-  !*** ./node_modules/@ionic-native/core/util.js ***!
-  \*************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "get": () => (/* binding */ get),
-/* harmony export */   "getPromise": () => (/* binding */ getPromise)
-/* harmony export */ });
-/**
- * @private
- */
-function get(element, path) {
-    var paths = path.split('.');
-    var obj = element;
-    for (var i = 0; i < paths.length; i++) {
-        if (!obj) {
-            return null;
-        }
-        obj = obj[paths[i]];
-    }
-    return obj;
-}
-/**
- * @private
- */
-function getPromise(callback) {
-    if (callback === void 0) { callback = function () { }; }
-    var tryNativePromise = function () {
-        if (typeof Promise === 'function' || (typeof window !== 'undefined' && window.Promise)) {
-            return new Promise(function (resolve, reject) {
-                callback(resolve, reject);
-            });
-        }
-        else {
-            console.error('No Promise support or polyfill found. To enable Ionic Native support, please add the es6-promise polyfill before this script, or run with a library like Angular or on a recent browser.');
-        }
-    };
-    return tryNativePromise();
-}
-
-
-/***/ }),
-
-/***/ 33532:
-/*!*********************************************************!*\
-  !*** ./node_modules/@ionic-native/network/ngx/index.js ***!
-  \*********************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "Connection": () => (/* binding */ Connection),
-/* harmony export */   "Network": () => (/* binding */ Network)
-/* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tslib */ 34929);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _ionic_native_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/core */ 23188);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! rxjs */ 88623);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ 29361);
-
-
-
-
-
-var Connection;
-(function (Connection) {
-    Connection["UNKNOWN"] = "unknown";
-    Connection["ETHERNET"] = "ethernet";
-    Connection["WIFI"] = "wifi";
-    Connection["CELL_2G"] = "2g";
-    Connection["CELL_3G"] = "3g";
-    Connection["CELL_4G"] = "4g";
-    Connection["CELL"] = "cellular";
-    Connection["NONE"] = "none";
-})(Connection || (Connection = {}));
-var Network = /** @class */ (function (_super) {
-    (0,tslib__WEBPACK_IMPORTED_MODULE_1__.__extends)(Network, _super);
-    function Network() {
-        var _this = _super !== null && _super.apply(this, arguments) || this;
-        /**
-         * Constants for possible connection types
-         */
-        _this.Connection = {
-            UNKNOWN: 'unknown',
-            ETHERNET: 'ethernet',
-            WIFI: 'wifi',
-            CELL_2G: '2g',
-            CELL_3G: '3g',
-            CELL_4G: '4g',
-            CELL: 'cellular',
-            NONE: 'none',
-        };
-        return _this;
-    }
-    Network.prototype.onChange = function () {
-        var _this = this;
-        return (function () {
-            if ((0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(_this) === true) {
-                return (0,rxjs__WEBPACK_IMPORTED_MODULE_2__.merge)(_this.onConnect().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.mapTo)('connected')), _this.onDisconnect().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.mapTo)('disconnected')));
-            }
-        })();
-    };
-    Network.prototype.onDisconnect = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "onDisconnect", { "eventObservable": true, "event": "offline", "element": "document" }, arguments); };
-    Network.prototype.onConnect = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "onConnect", { "eventObservable": true, "event": "online", "element": "document" }, arguments); };
-    Object.defineProperty(Network.prototype, "type", {
-        get: function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertyGet)(this, "type"); },
-        set: function (value) { (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertySet)(this, "type", value); },
-        enumerable: false,
-        configurable: true
-    });
-    Object.defineProperty(Network.prototype, "downlinkMax", {
-        get: function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertyGet)(this, "downlinkMax"); },
-        set: function (value) { (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertySet)(this, "downlinkMax", value); },
-        enumerable: false,
-        configurable: true
-    });
-    Network.pluginName = "Network";
-    Network.plugin = "cordova-plugin-network-information";
-    Network.pluginRef = "navigator.connection";
-    Network.repo = "https://github.com/apache/cordova-plugin-network-information";
-    Network.platforms = ["Amazon Fire OS", "Android", "Browser", "iOS", "Windows"];
-    Network.decorators = [
-        { type: _angular_core__WEBPACK_IMPORTED_MODULE_4__.Injectable }
-    ];
-    return Network;
-}(_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.IonicNativePlugin));
-
-
-
-/***/ }),
-
-/***/ 16618:
-/*!***************************************************************!*\
-  !*** ./node_modules/@ionic-native/splash-screen/ngx/index.js ***!
-  \***************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "SplashScreen": () => (/* binding */ SplashScreen)
-/* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tslib */ 34929);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _ionic_native_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/core */ 23188);
-
-
-
-var SplashScreen = /** @class */ (function (_super) {
-    (0,tslib__WEBPACK_IMPORTED_MODULE_1__.__extends)(SplashScreen, _super);
-    function SplashScreen() {
-        return _super !== null && _super.apply(this, arguments) || this;
-    }
-    SplashScreen.prototype.show = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "show", { "sync": true }, arguments); };
-    SplashScreen.prototype.hide = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "hide", { "sync": true }, arguments); };
-    SplashScreen.pluginName = "SplashScreen";
-    SplashScreen.plugin = "cordova-plugin-splashscreen";
-    SplashScreen.pluginRef = "navigator.splashscreen";
-    SplashScreen.repo = "https://github.com/apache/cordova-plugin-splashscreen";
-    SplashScreen.platforms = ["Amazon Fire OS", "Android", "iOS", "Windows"];
-    SplashScreen.decorators = [
-        { type: _angular_core__WEBPACK_IMPORTED_MODULE_2__.Injectable }
-    ];
-    return SplashScreen;
-}(_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.IonicNativePlugin));
-
-
-
-/***/ }),
-
-/***/ 68:
-/*!************************************************************!*\
-  !*** ./node_modules/@ionic-native/status-bar/ngx/index.js ***!
-  \************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "StatusBar": () => (/* binding */ StatusBar)
-/* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tslib */ 34929);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _ionic_native_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/core */ 23188);
-
-
-
-var StatusBar = /** @class */ (function (_super) {
-    (0,tslib__WEBPACK_IMPORTED_MODULE_1__.__extends)(StatusBar, _super);
-    function StatusBar() {
-        return _super !== null && _super.apply(this, arguments) || this;
-    }
-    StatusBar.prototype.overlaysWebView = function (doesOverlay) { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "overlaysWebView", { "sync": true }, arguments); };
-    StatusBar.prototype.styleDefault = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "styleDefault", { "sync": true }, arguments); };
-    StatusBar.prototype.styleLightContent = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "styleLightContent", { "sync": true }, arguments); };
-    StatusBar.prototype.styleBlackTranslucent = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "styleBlackTranslucent", { "sync": true }, arguments); };
-    StatusBar.prototype.styleBlackOpaque = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "styleBlackOpaque", { "sync": true }, arguments); };
-    StatusBar.prototype.backgroundColorByName = function (colorName) { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "backgroundColorByName", { "sync": true }, arguments); };
-    StatusBar.prototype.backgroundColorByHexString = function (hexString) { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "backgroundColorByHexString", { "sync": true }, arguments); };
-    StatusBar.prototype.hide = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "hide", { "sync": true }, arguments); };
-    StatusBar.prototype.show = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "show", { "sync": true }, arguments); };
-    Object.defineProperty(StatusBar.prototype, "isVisible", {
-        get: function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertyGet)(this, "isVisible"); },
-        set: function (value) { (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertySet)(this, "isVisible", value); },
-        enumerable: false,
-        configurable: true
-    });
-    StatusBar.pluginName = "StatusBar";
-    StatusBar.plugin = "cordova-plugin-statusbar";
-    StatusBar.pluginRef = "StatusBar";
-    StatusBar.repo = "https://github.com/apache/cordova-plugin-statusbar";
-    StatusBar.platforms = ["Android", "iOS", "Windows"];
-    StatusBar.decorators = [
-        { type: _angular_core__WEBPACK_IMPORTED_MODULE_2__.Injectable }
-    ];
-    return StatusBar;
-}(_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.IonicNativePlugin));
-
 
 
 /***/ }),
@@ -15292,7 +13174,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "blockHardwareBackButton": () => (/* binding */ blockHardwareBackButton),
 /* harmony export */   "startHardwareBackButton": () => (/* binding */ startHardwareBackButton)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 
 
 /*!
@@ -15339,7 +13221,7 @@ const startHardwareBackButton = () => {
     doc.dispatchEvent(ev);
 
     const executeAction = /*#__PURE__*/function () {
-      var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (handlerRegister) {
+      var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (handlerRegister) {
         try {
           if (handlerRegister && handlerRegister.handler) {
             const result = handlerRegister.handler(processHandlers);
@@ -15769,7 +13651,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "m": () => (/* binding */ menuController)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _hardware_back_button_ace6a71b_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./hardware-back-button-ace6a71b.js */ 26826);
 /* harmony import */ var _helpers_6e1e5b65_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./helpers-6e1e5b65.js */ 88345);
 /* harmony import */ var _ionic_global_251fa371_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ionic-global-251fa371.js */ 22906);
@@ -15878,7 +13760,7 @@ const createMenuController = () => {
   const menus = [];
 
   const open = /*#__PURE__*/function () {
-    var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       const menuEl = yield get(menu);
 
       if (menuEl) {
@@ -15894,7 +13776,7 @@ const createMenuController = () => {
   }();
 
   const close = /*#__PURE__*/function () {
-    var _ref2 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref2 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       const menuEl = yield menu !== undefined ? get(menu) : getOpen();
 
       if (menuEl !== undefined) {
@@ -15910,7 +13792,7 @@ const createMenuController = () => {
   }();
 
   const toggle = /*#__PURE__*/function () {
-    var _ref3 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref3 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       const menuEl = yield get(menu);
 
       if (menuEl) {
@@ -15926,7 +13808,7 @@ const createMenuController = () => {
   }();
 
   const enable = /*#__PURE__*/function () {
-    var _ref4 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (shouldEnable, menu) {
+    var _ref4 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (shouldEnable, menu) {
       const menuEl = yield get(menu);
 
       if (menuEl) {
@@ -15942,7 +13824,7 @@ const createMenuController = () => {
   }();
 
   const swipeGesture = /*#__PURE__*/function () {
-    var _ref5 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (shouldEnable, menu) {
+    var _ref5 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (shouldEnable, menu) {
       const menuEl = yield get(menu);
 
       if (menuEl) {
@@ -15958,7 +13840,7 @@ const createMenuController = () => {
   }();
 
   const isOpen = /*#__PURE__*/function () {
-    var _ref6 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref6 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       if (menu != null) {
         const menuEl = yield get(menu);
         return menuEl !== undefined && menuEl.isOpen();
@@ -15974,7 +13856,7 @@ const createMenuController = () => {
   }();
 
   const isEnabled = /*#__PURE__*/function () {
-    var _ref7 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref7 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       const menuEl = yield get(menu);
 
       if (menuEl) {
@@ -15990,7 +13872,7 @@ const createMenuController = () => {
   }();
 
   const get = /*#__PURE__*/function () {
-    var _ref8 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref8 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       yield waitUntilReady();
 
       if (menu === 'start' || menu === 'end') {
@@ -16032,7 +13914,7 @@ const createMenuController = () => {
 
 
   const getOpen = /*#__PURE__*/function () {
-    var _ref9 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    var _ref9 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield waitUntilReady();
       return _getOpenSync();
     });
@@ -16047,7 +13929,7 @@ const createMenuController = () => {
 
 
   const getMenus = /*#__PURE__*/function () {
-    var _ref10 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    var _ref10 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield waitUntilReady();
       return getMenusSync();
     });
@@ -16063,7 +13945,7 @@ const createMenuController = () => {
 
 
   const isAnimating = /*#__PURE__*/function () {
-    var _ref11 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    var _ref11 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield waitUntilReady();
       return isAnimatingSync();
     });
@@ -16104,7 +13986,7 @@ const createMenuController = () => {
   };
 
   const _setOpen = /*#__PURE__*/function () {
-    var _ref12 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu, shouldOpen, animated) {
+    var _ref12 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu, shouldOpen, animated) {
       if (isAnimatingSync()) {
         return false;
       }
@@ -16702,7 +14584,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "s": () => (/* binding */ setPlatformHelpers),
 /* harmony export */   "w": () => (/* binding */ win)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 
 
 /*!
@@ -18018,7 +15900,7 @@ const dispatchHooks = (hostRef, isInitialLoad) => {
 };
 
 const updateComponent = /*#__PURE__*/function () {
-  var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (hostRef, instance, isInitialLoad) {
+  var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (hostRef, instance, isInitialLoad) {
     // updateComponent
     const elm = hostRef.$hostElement$;
     const endUpdate = createTime('update', hostRef.$cmpMeta$.$tagName$);
@@ -18673,7 +16555,7 @@ const proxyComponent = (Cstr, cmpMeta, flags) => {
 };
 
 const initializeComponent = /*#__PURE__*/function () {
-  var _ref2 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (elm, hostRef, cmpMeta, hmrVersionId, Cstr) {
+  var _ref2 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (elm, hostRef, cmpMeta, hmrVersionId, Cstr) {
     // initializeComponent
     if ((hostRef.$flags$ & 32
     /* hasInitializedComponent */
@@ -19184,7 +17066,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "s": () => (/* binding */ setPageHidden),
 /* harmony export */   "t": () => (/* binding */ transition)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _index_a66b15c9_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./index-a66b15c9.js */ 23962);
 /* harmony import */ var _helpers_6e1e5b65_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./helpers-6e1e5b65.js */ 88345);
 
@@ -19251,7 +17133,7 @@ const beforeTransition = opts => {
 };
 
 const runTransition = /*#__PURE__*/function () {
-  var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
+  var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
     const animationBuilder = yield getAnimationBuilder(opts);
     const ani = animationBuilder && _index_a66b15c9_js__WEBPACK_IMPORTED_MODULE_1__.B.isBrowser ? animation(animationBuilder, opts) : noAnimation(opts); // fast path for no animation
 
@@ -19276,7 +17158,7 @@ const afterTransition = opts => {
 };
 
 const getAnimationBuilder = /*#__PURE__*/function () {
-  var _ref2 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
+  var _ref2 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
     if (!opts.leavingEl || !opts.animated || opts.duration === 0) {
       return undefined;
     }
@@ -19295,7 +17177,7 @@ const getAnimationBuilder = /*#__PURE__*/function () {
 }();
 
 const animation = /*#__PURE__*/function () {
-  var _ref3 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (animationBuilder, opts) {
+  var _ref3 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (animationBuilder, opts) {
     yield waitForReady(opts, true);
     const trans = animationBuilder(opts.baseEl, opts);
     fireWillEvents(opts.enteringEl, opts.leavingEl);
@@ -19321,7 +17203,7 @@ const animation = /*#__PURE__*/function () {
 }();
 
 const noAnimation = /*#__PURE__*/function () {
-  var _ref4 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
+  var _ref4 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
     const enteringEl = opts.enteringEl;
     const leavingEl = opts.leavingEl;
     yield waitForReady(opts, false);
@@ -19338,7 +17220,7 @@ const noAnimation = /*#__PURE__*/function () {
 }();
 
 const waitForReady = /*#__PURE__*/function () {
-  var _ref5 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts, defaultDeep) {
+  var _ref5 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts, defaultDeep) {
     const deep = opts.deepWait !== undefined ? opts.deepWait : defaultDeep;
     const promises = deep ? [deepReady(opts.enteringEl), deepReady(opts.leavingEl)] : [shallowReady(opts.enteringEl), shallowReady(opts.leavingEl)];
     yield Promise.all(promises);
@@ -19351,7 +17233,7 @@ const waitForReady = /*#__PURE__*/function () {
 }();
 
 const notifyViewReady = /*#__PURE__*/function () {
-  var _ref6 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (viewIsReady, enteringEl) {
+  var _ref6 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (viewIsReady, enteringEl) {
     if (viewIsReady) {
       yield viewIsReady(enteringEl);
     }
@@ -19413,7 +17295,7 @@ const shallowReady = el => {
 };
 
 const deepReady = /*#__PURE__*/function () {
-  var _ref7 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (el) {
+  var _ref7 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (el) {
     const element = el;
 
     if (element) {
@@ -20829,7 +18711,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "s": () => (/* binding */ safeCall),
 /* harmony export */   "t": () => (/* binding */ toastController)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _ionic_global_251fa371_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ionic-global-251fa371.js */ 22906);
 /* harmony import */ var _hardware_back_button_ace6a71b_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./hardware-back-button-ace6a71b.js */ 26826);
 /* harmony import */ var _helpers_6e1e5b65_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./helpers-6e1e5b65.js */ 88345);
@@ -20855,7 +18737,7 @@ const createController = tagName => {
     },
 
     getTop() {
-      return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return getOverlay(document, tagName);
       })();
     }
@@ -21214,7 +19096,7 @@ const setRootAriaHidden = (hidden = false) => {
 };
 
 const present = /*#__PURE__*/function () {
-  var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, name, iosEnterAnimation, mdEnterAnimation, opts) {
+  var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, name, iosEnterAnimation, mdEnterAnimation, opts) {
     var _a, _b;
 
     if (overlay.presented) {
@@ -21270,7 +19152,7 @@ const present = /*#__PURE__*/function () {
 
 
 const focusPreviousElementOnDismiss = /*#__PURE__*/function () {
-  var _ref2 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlayEl) {
+  var _ref2 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlayEl) {
     let previousElement = document.activeElement;
 
     if (!previousElement) {
@@ -21294,7 +19176,7 @@ const focusPreviousElementOnDismiss = /*#__PURE__*/function () {
 }();
 
 const dismiss = /*#__PURE__*/function () {
-  var _ref3 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, data, role, name, iosLeaveAnimation, mdLeaveAnimation, opts) {
+  var _ref3 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, data, role, name, iosLeaveAnimation, mdLeaveAnimation, opts) {
     var _a, _b;
 
     if (!overlay.presented) {
@@ -21357,7 +19239,7 @@ const getAppRoot = doc => {
 };
 
 const overlayAnimation = /*#__PURE__*/function () {
-  var _ref4 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, animationBuilder, baseEl, opts) {
+  var _ref4 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, animationBuilder, baseEl, opts) {
     // Make overlay visible in case it's hidden
     baseEl.classList.remove('overlay-hidden');
     const aniRoot = overlay.el;
@@ -21512,106 +19394,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ 65640:
-/*!*******************************************************************************!*\
-  !*** ./node_modules/@ionic/storage-angular/fesm2015/ionic-storage-angular.js ***!
-  \*******************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "Storage": () => (/* reexport safe */ _ionic_storage__WEBPACK_IMPORTED_MODULE_0__.Storage),
-/* harmony export */   "IonicStorageModule": () => (/* binding */ IonicStorageModule),
-/* harmony export */   "StorageConfigToken": () => (/* binding */ StorageConfigToken),
-/* harmony export */   "provideStorage": () => (/* binding */ provideStorage)
-/* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! tslib */ 41676);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _ionic_storage__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic/storage */ 80190);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/common */ 36362);
-
-
-
-
-
-
-var IonicStorageModule_1;
-const StorageConfigToken = new _angular_core__WEBPACK_IMPORTED_MODULE_1__.InjectionToken('STORAGE_CONFIG_TOKEN');
-class NoopStorage extends _ionic_storage__WEBPACK_IMPORTED_MODULE_0__.Storage {
-    constructor() {
-        super();
-    }
-    create() {
-        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () {
-            return this;
-        });
-    }
-    defineDriver() {
-        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () {
-        });
-    }
-    get driver() {
-        return 'noop';
-    }
-    get(key) {
-        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { return null; });
-    }
-    set(key, value) {
-        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { });
-    }
-    remove(key) {
-        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { });
-    }
-    clear() {
-        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { });
-    }
-    length() {
-        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { return 0; });
-    }
-    keys() {
-        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { return []; });
-    }
-    forEach(iteratorCallback) {
-        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { });
-    }
-    setEncryptionKey(key) { }
-}
-function provideStorage(storageConfig) {
-    if ((0,_angular_common__WEBPACK_IMPORTED_MODULE_3__.isPlatformServer)(this.platformId)) {
-        // When running in a server context return the NoopStorage
-        return new NoopStorage();
-    }
-    return new _ionic_storage__WEBPACK_IMPORTED_MODULE_0__.Storage(storageConfig);
-}
-let IonicStorageModule = IonicStorageModule_1 = class IonicStorageModule {
-    static forRoot(storageConfig = null) {
-        return {
-            ngModule: IonicStorageModule_1,
-            providers: [
-                { provide: StorageConfigToken, useValue: storageConfig },
-                {
-                    provide: _ionic_storage__WEBPACK_IMPORTED_MODULE_0__.Storage,
-                    useFactory: provideStorage,
-                    deps: [StorageConfigToken]
-                }
-            ]
-        };
-    }
-};
-IonicStorageModule = IonicStorageModule_1 = (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__decorate)([
-    (0,_angular_core__WEBPACK_IMPORTED_MODULE_1__.NgModule)()
-], IonicStorageModule);
-
-/**
- * Generated bundle index. Do not edit.
- */
-
-
-
-
-/***/ }),
-
 /***/ 80190:
 /*!*******************************************************!*\
   !*** ./node_modules/@ionic/storage/dist/esm/index.js ***!
@@ -21624,7 +19406,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "Drivers": () => (/* binding */ Drivers),
 /* harmony export */   "Storage": () => (/* binding */ Storage)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var localforage__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! localforage */ 26477);
 /* harmony import */ var localforage__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(localforage__WEBPACK_IMPORTED_MODULE_1__);
 
@@ -21663,7 +19445,7 @@ class Storage {
   create() {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const db = localforage__WEBPACK_IMPORTED_MODULE_1___default().createInstance(_this._config);
       _this._db = db;
       yield db.setDriver(_this._config.driverOrder || []);
@@ -21682,7 +19464,7 @@ class Storage {
   defineDriver(driver) {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (driver._driver === Drivers.SecureStorage) {
         _this2._secureStorageDriver = driver;
       }
@@ -21850,7 +19632,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "AccessTokenHttpClient": () => (/* binding */ AccessTokenHttpClient)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _HeaderNames__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./HeaderNames */ 25018);
 /* harmony import */ var _HttpClient__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./HttpClient */ 20170);
 
@@ -21870,7 +19652,7 @@ class AccessTokenHttpClient extends _HttpClient__WEBPACK_IMPORTED_MODULE_1__.Htt
   send(request) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let allowRetry = true;
 
       if (_this._accessTokenFactory && (!_this._accessToken || request.url && request.url.indexOf("/negotiate?") > 0)) {
@@ -22172,7 +19954,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "FetchHttpClient": () => (/* binding */ FetchHttpClient)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _Errors__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Errors */ 78139);
 /* harmony import */ var _HttpClient__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./HttpClient */ 20170);
 /* harmony import */ var _ILogger__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./ILogger */ 14449);
@@ -22227,7 +20009,7 @@ class FetchHttpClient extends _HttpClient__WEBPACK_IMPORTED_MODULE_1__.HttpClien
   send(request) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       // Check that abort was not signaled before calling send
       if (request.abortSignal && request.abortSignal.aborted) {
         throw new _Errors__WEBPACK_IMPORTED_MODULE_3__.AbortError();
@@ -22528,7 +20310,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "HttpConnection": () => (/* binding */ HttpConnection),
 /* harmony export */   "TransportSendQueue": () => (/* binding */ TransportSendQueue)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _AccessTokenHttpClient__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./AccessTokenHttpClient */ 73743);
 /* harmony import */ var _DefaultHttpClient__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./DefaultHttpClient */ 14730);
 /* harmony import */ var _Errors__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Errors */ 78139);
@@ -22612,7 +20394,7 @@ class HttpConnection {
   start(transferFormat) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       transferFormat = transferFormat || _ITransport__WEBPACK_IMPORTED_MODULE_4__.TransferFormat.Binary;
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isIn(transferFormat, _ITransport__WEBPACK_IMPORTED_MODULE_4__.TransferFormat, "transferFormat");
 
@@ -22674,7 +20456,7 @@ class HttpConnection {
   stop(error) {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this2._connectionState === "Disconnected"
       /* ConnectionState.Disconnected */
       ) {
@@ -22707,7 +20489,7 @@ class HttpConnection {
   _stopInternal(error) {
     var _this3 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       // Set error as soon as possible otherwise there is a race between
       // the transport closing and providing an error and the error from a close message
       // We would prefer the close message error.
@@ -22740,7 +20522,7 @@ class HttpConnection {
   _startInternal(transferFormat) {
     var _this4 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       // Store the original base url and the access token factory since they may change
       // as part of negotiating
       let url = _this4.baseUrl;
@@ -22843,7 +20625,7 @@ class HttpConnection {
   _getNegotiationResponse(url) {
     var _this5 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const headers = {};
       const [name, value] = (0,_Utils__WEBPACK_IMPORTED_MODULE_1__.getUserAgentHeader)();
       headers[name] = value;
@@ -22906,7 +20688,7 @@ class HttpConnection {
   _createTransport(url, requestedTransport, negotiateResponse, requestedTransferFormat) {
     var _this6 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let connectUrl = _this6._createConnectUrl(url, negotiateResponse.connectionToken);
 
       if (_this6._isITransport(requestedTransport)) {
@@ -23004,7 +20786,7 @@ class HttpConnection {
 
     if (this.features.reconnect) {
       this.transport.onclose = /*#__PURE__*/function () {
-        var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+        var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
           let callStop = false;
 
           if (_this7.features.reconnect) {
@@ -23244,7 +21026,7 @@ class TransportSendQueue {
   _sendLoop() {
     var _this8 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       while (true) {
         yield _this8._sendBufferedData.promise;
 
@@ -23316,7 +21098,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "HubConnectionState": () => (/* binding */ HubConnectionState),
 /* harmony export */   "HubConnection": () => (/* binding */ HubConnection)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _HandshakeProtocol__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./HandshakeProtocol */ 48427);
 /* harmony import */ var _Errors__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Errors */ 78139);
 /* harmony import */ var _IHubProtocol__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./IHubProtocol */ 82362);
@@ -23458,7 +21240,7 @@ class HubConnection {
   _startWithStateTransitions() {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this._connectionState !== HubConnectionState.Disconnected) {
         return Promise.reject(new Error("Cannot start a HubConnection that is not in the 'Disconnected' state."));
       }
@@ -23492,7 +21274,7 @@ class HubConnection {
   _startInternal() {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this2._stopDuringStartError = undefined;
       _this2._receivedHandshakeResponse = false; // Set up the promise before any connection is (re)started otherwise it could race with received messages
 
@@ -23580,7 +21362,7 @@ class HubConnection {
   stop() {
     var _this3 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       // Capture the start promise before the connection might be restarted in an onclose callback.
       const startPromise = _this3._startPromise;
       _this3.connection.features.reconnect = false;
@@ -23646,7 +21428,7 @@ class HubConnection {
   _sendCloseMessage() {
     var _this4 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield _this4._sendWithProtocol(_this4._createCloseMessage());
       } catch {// Ignore, this is a best effort attempt to let the server know the client closed gracefully.
@@ -24033,7 +21815,7 @@ class HubConnection {
         } // The timer needs to be set from a networking callback to avoid Chrome timer throttling from causing timers to run once a minute
 
 
-        this._pingServerHandle = setTimeout( /*#__PURE__*/(0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+        this._pingServerHandle = setTimeout( /*#__PURE__*/(0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
           if (_this5._connectionState === HubConnectionState.Connected) {
             try {
               yield _this5._sendMessage(_this5._cachedPingMessage);
@@ -24059,7 +21841,7 @@ class HubConnection {
   _invokeClientMethod(invocationMessage) {
     var _this6 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const methodName = invocationMessage.target.toLowerCase();
       const methods = _this6._methods[methodName];
 
@@ -24187,7 +21969,7 @@ class HubConnection {
   _reconnect(error) {
     var _this7 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const reconnectStartTime = Date.now();
       let previousReconnectAttempts = 0;
       let retryError = error !== undefined ? error : new Error("Attempting to reconnect due to a unknown error.");
@@ -24941,7 +22723,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "LongPollingTransport": () => (/* binding */ LongPollingTransport)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _AbortController__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AbortController */ 38591);
 /* harmony import */ var _Errors__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Errors */ 78139);
 /* harmony import */ var _ILogger__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./ILogger */ 14449);
@@ -24977,7 +22759,7 @@ class LongPollingTransport {
   connect(url, transferFormat) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _Utils__WEBPACK_IMPORTED_MODULE_2__.Arg.isRequired(url, "url");
       _Utils__WEBPACK_IMPORTED_MODULE_2__.Arg.isRequired(transferFormat, "transferFormat");
       _Utils__WEBPACK_IMPORTED_MODULE_2__.Arg.isIn(transferFormat, _ITransport__WEBPACK_IMPORTED_MODULE_3__.TransferFormat, "transferFormat");
@@ -25031,7 +22813,7 @@ class LongPollingTransport {
   _poll(url, pollOptions) {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         while (_this2._running) {
           try {
@@ -25095,7 +22877,7 @@ class LongPollingTransport {
   send(data) {
     var _this3 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this3._running) {
         return Promise.reject(new Error("Cannot send until the transport is connected"));
       }
@@ -25107,7 +22889,7 @@ class LongPollingTransport {
   stop() {
     var _this4 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this4._logger.log(_ILogger__WEBPACK_IMPORTED_MODULE_4__.LogLevel.Trace, "(LongPolling transport) Stopping polling."); // Tell receiving loop to stop, abort any current request, and then wait for it to finish
 
 
@@ -25188,7 +22970,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "MessageBuffer": () => (/* binding */ MessageBuffer)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _IHubProtocol__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./IHubProtocol */ 82362);
 /* harmony import */ var _Utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Utils */ 7375);
 
@@ -25217,7 +22999,7 @@ class MessageBuffer {
   _send(message) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const serializedMessage = _this._protocol.writeMessage(message);
 
       let backpressurePromise = Promise.resolve(); // Only count invocation messages. Acks, pings, etc. don't need to be resent on reconnect
@@ -25348,7 +23130,7 @@ class MessageBuffer {
   _resend() {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const sequenceId = _this2._messages.length !== 0 ? _this2._messages[0]._id : _this2._totalMessageCount + 1;
       yield _this2._connection.send(_this2._protocol.writeMessage({
         type: _IHubProtocol__WEBPACK_IMPORTED_MODULE_2__.MessageType.Sequence,
@@ -25400,7 +23182,7 @@ class MessageBuffer {
     var _this3 = this;
 
     if (this._ackTimerHandle === undefined) {
-      this._ackTimerHandle = setTimeout( /*#__PURE__*/(0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      this._ackTimerHandle = setTimeout( /*#__PURE__*/(0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         try {
           if (!_this3._reconnectInProgress) {
             yield _this3._connection.send(_this3._protocol.writeMessage({
@@ -25442,7 +23224,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "ServerSentEventsTransport": () => (/* binding */ ServerSentEventsTransport)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _ILogger__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ILogger */ 14449);
 /* harmony import */ var _ITransport__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ITransport */ 84493);
 /* harmony import */ var _Utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Utils */ 7375);
@@ -25467,7 +23249,7 @@ class ServerSentEventsTransport {
   connect(url, transferFormat) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isRequired(url, "url");
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isRequired(transferFormat, "transferFormat");
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isIn(transferFormat, _ITransport__WEBPACK_IMPORTED_MODULE_2__.TransferFormat, "transferFormat");
@@ -25554,7 +23336,7 @@ class ServerSentEventsTransport {
   send(data) {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this2._eventSource) {
         return Promise.reject(new Error("Cannot send until the transport is connected"));
       }
@@ -25691,7 +23473,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "getErrorString": () => (/* binding */ getErrorString),
 /* harmony export */   "getGlobalThis": () => (/* binding */ getGlobalThis)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _ILogger__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ILogger */ 14449);
 /* harmony import */ var _Loggers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Loggers */ 96867);
 
@@ -25800,7 +23582,7 @@ function sendMessage(_x, _x2, _x3, _x4, _x5, _x6) {
 /** @private */
 
 function _sendMessage() {
-  _sendMessage = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (logger, transportName, httpClient, url, content, options) {
+  _sendMessage = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (logger, transportName, httpClient, url, content, options) {
     const headers = {};
     const [name, value] = getUserAgentHeader();
     headers[name] = value;
@@ -26017,7 +23799,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "WebSocketTransport": () => (/* binding */ WebSocketTransport)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _HeaderNames__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./HeaderNames */ 25018);
 /* harmony import */ var _ILogger__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ILogger */ 14449);
 /* harmony import */ var _ITransport__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ITransport */ 84493);
@@ -26046,7 +23828,7 @@ class WebSocketTransport {
   connect(url, transferFormat) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isRequired(url, "url");
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isRequired(transferFormat, "transferFormat");
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isIn(transferFormat, _ITransport__WEBPACK_IMPORTED_MODULE_2__.TransferFormat, "transferFormat");
@@ -26311,6 +24093,2251 @@ class XhrHttpClient extends _HttpClient__WEBPACK_IMPORTED_MODULE_0__.HttpClient 
         });
     }
 }
+
+
+/***/ }),
+
+/***/ 23234:
+/*!*******************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/awesome-cordova-plugin.js ***!
+  \*******************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "AwesomeCordovaNativePlugin": () => (/* binding */ AwesomeCordovaNativePlugin)
+/* harmony export */ });
+/* harmony import */ var _decorators_common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./decorators/common */ 47520);
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ 20449);
+
+
+var AwesomeCordovaNativePlugin = /** @class */ (function () {
+    function AwesomeCordovaNativePlugin() {
+    }
+    /**
+     * Returns a boolean that indicates whether the plugin is installed
+     *
+     * @returns {boolean}
+     */
+    AwesomeCordovaNativePlugin.installed = function () {
+        var isAvailable = (0,_decorators_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(this.pluginRef) === true;
+        return isAvailable;
+    };
+    /**
+     * Returns the original plugin object
+     */
+    AwesomeCordovaNativePlugin.getPlugin = function () {
+        if (typeof window !== 'undefined') {
+            return (0,_util__WEBPACK_IMPORTED_MODULE_1__.get)(window, this.pluginRef);
+        }
+        return null;
+    };
+    /**
+     * Returns the plugin's name
+     */
+    AwesomeCordovaNativePlugin.getPluginName = function () {
+        var pluginName = this.pluginName;
+        return pluginName;
+    };
+    /**
+     * Returns the plugin's reference
+     */
+    AwesomeCordovaNativePlugin.getPluginRef = function () {
+        var pluginRef = this.pluginRef;
+        return pluginRef;
+    };
+    /**
+     * Returns the plugin's install name
+     */
+    AwesomeCordovaNativePlugin.getPluginInstallName = function () {
+        var plugin = this.plugin;
+        return plugin;
+    };
+    /**
+     * Returns the plugin's supported platforms
+     */
+    AwesomeCordovaNativePlugin.getSupportedPlatforms = function () {
+        var platform = this.platforms;
+        return platform;
+    };
+    AwesomeCordovaNativePlugin.pluginName = '';
+    AwesomeCordovaNativePlugin.pluginRef = '';
+    AwesomeCordovaNativePlugin.plugin = '';
+    AwesomeCordovaNativePlugin.repo = '';
+    AwesomeCordovaNativePlugin.platforms = [];
+    AwesomeCordovaNativePlugin.install = '';
+    return AwesomeCordovaNativePlugin;
+}());
+
+
+
+/***/ }),
+
+/***/ 95017:
+/*!******************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/bootstrap.js ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "checkReady": () => (/* binding */ checkReady)
+/* harmony export */ });
+/**
+ *
+ */
+function checkReady() {
+    if (typeof process === 'undefined') {
+        var win_1 = typeof window !== 'undefined' ? window : {};
+        var DEVICE_READY_TIMEOUT_1 = 5000;
+        // To help developers using cordova, we listen for the device ready event and
+        // log an error if it didn't fire in a reasonable amount of time. Generally,
+        // when this happens, developers should remove and reinstall plugins, since
+        // an inconsistent plugin is often the culprit.
+        var before_1 = Date.now();
+        var didFireReady_1 = false;
+        win_1.document.addEventListener('deviceready', function () {
+            console.log("Ionic Native: deviceready event fired after " + (Date.now() - before_1) + " ms");
+            didFireReady_1 = true;
+        });
+        setTimeout(function () {
+            if (!didFireReady_1 && win_1.cordova) {
+                console.warn("Ionic Native: deviceready did not fire within " + DEVICE_READY_TIMEOUT_1 + "ms. This can happen when plugins are in an inconsistent state. Try removing plugins from plugins/ and reinstalling them.");
+            }
+        }, DEVICE_READY_TIMEOUT_1);
+    }
+}
+
+
+/***/ }),
+
+/***/ 47520:
+/*!**************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/decorators/common.js ***!
+  \**************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "ERR_CORDOVA_NOT_AVAILABLE": () => (/* binding */ ERR_CORDOVA_NOT_AVAILABLE),
+/* harmony export */   "ERR_PLUGIN_NOT_INSTALLED": () => (/* binding */ ERR_PLUGIN_NOT_INSTALLED),
+/* harmony export */   "getPromise": () => (/* binding */ getPromise),
+/* harmony export */   "wrapPromise": () => (/* binding */ wrapPromise),
+/* harmony export */   "checkAvailability": () => (/* binding */ checkAvailability),
+/* harmony export */   "instanceAvailability": () => (/* binding */ instanceAvailability),
+/* harmony export */   "setIndex": () => (/* binding */ setIndex),
+/* harmony export */   "callCordovaPlugin": () => (/* binding */ callCordovaPlugin),
+/* harmony export */   "callInstance": () => (/* binding */ callInstance),
+/* harmony export */   "getPlugin": () => (/* binding */ getPlugin),
+/* harmony export */   "get": () => (/* binding */ get),
+/* harmony export */   "pluginWarn": () => (/* binding */ pluginWarn),
+/* harmony export */   "cordovaWarn": () => (/* binding */ cordovaWarn),
+/* harmony export */   "wrap": () => (/* binding */ wrap),
+/* harmony export */   "wrapInstance": () => (/* binding */ wrapInstance)
+/* harmony export */ });
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! rxjs */ 12378);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 36312);
+
+var ERR_CORDOVA_NOT_AVAILABLE = { error: 'cordova_not_available' };
+var ERR_PLUGIN_NOT_INSTALLED = { error: 'plugin_not_installed' };
+/**
+ * @param callback
+ */
+function getPromise(callback) {
+    var tryNativePromise = function () {
+        if (Promise) {
+            return new Promise(function (resolve, reject) {
+                callback(resolve, reject);
+            });
+        }
+        else {
+            console.error('No Promise support or polyfill found. To enable Ionic Native support, please add the es6-promise polyfill before this script, or run with a library like Angular or on a recent browser.');
+        }
+    };
+    if (typeof window !== 'undefined' && window.angular) {
+        var doc = window.document;
+        var injector = window.angular.element(doc.querySelector('[ng-app]') || doc.body).injector();
+        if (injector) {
+            var $q = injector.get('$q');
+            return $q(function (resolve, reject) {
+                callback(resolve, reject);
+            });
+        }
+        console.warn("Angular 1 was detected but $q couldn't be retrieved. This is usually when the app is not bootstrapped on the html or body tag. Falling back to native promises which won't trigger an automatic digest when promises resolve.");
+    }
+    return tryNativePromise();
+}
+/**
+ * @param pluginObj
+ * @param methodName
+ * @param args
+ * @param opts
+ */
+function wrapPromise(pluginObj, methodName, args, opts) {
+    if (opts === void 0) { opts = {}; }
+    var pluginResult, rej;
+    var p = getPromise(function (resolve, reject) {
+        if (opts.destruct) {
+            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                return resolve(args);
+            }, function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                return reject(args);
+            });
+        }
+        else {
+            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, resolve, reject);
+        }
+        rej = reject;
+    });
+    // Angular throws an error on unhandled rejection, but in this case we have already printed
+    // a warning that Cordova is undefined or the plugin is uninstalled, so there is no reason
+    // to error
+    if (pluginResult && pluginResult.error) {
+        p.catch(function () { });
+        typeof rej === 'function' && rej(pluginResult.error);
+    }
+    return p;
+}
+/**
+ * @param pluginObj
+ * @param methodName
+ * @param args
+ * @param opts
+ */
+function wrapOtherPromise(pluginObj, methodName, args, opts) {
+    if (opts === void 0) { opts = {}; }
+    return getPromise(function (resolve, reject) {
+        var pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts);
+        if (pluginResult) {
+            if (pluginResult.error) {
+                reject(pluginResult.error);
+            }
+            else if (pluginResult.then) {
+                pluginResult.then(resolve).catch(reject);
+            }
+        }
+        else {
+            reject({ error: 'unexpected_error' });
+        }
+    });
+}
+/**
+ * @param pluginObj
+ * @param methodName
+ * @param args
+ * @param opts
+ */
+function wrapObservable(pluginObj, methodName, args, opts) {
+    if (opts === void 0) { opts = {}; }
+    return new rxjs__WEBPACK_IMPORTED_MODULE_0__.Observable(function (observer) {
+        var pluginResult;
+        if (opts.destruct) {
+            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                return observer.next(args);
+            }, function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                return observer.error(args);
+            });
+        }
+        else {
+            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, observer.next.bind(observer), observer.error.bind(observer));
+        }
+        if (pluginResult && pluginResult.error) {
+            observer.error(pluginResult.error);
+            observer.complete();
+        }
+        return function () {
+            try {
+                if (opts.clearFunction) {
+                    if (opts.clearWithArgs) {
+                        return callCordovaPlugin(pluginObj, opts.clearFunction, args, opts, observer.next.bind(observer), observer.error.bind(observer));
+                    }
+                    return callCordovaPlugin(pluginObj, opts.clearFunction, []);
+                }
+            }
+            catch (e) {
+                console.warn('Unable to clear the previous observable watch for', pluginObj.constructor.getPluginName(), methodName);
+                console.warn(e);
+            }
+        };
+    });
+}
+/**
+ * Wrap the event with an observable
+ *
+ * @private
+ * @param event event name
+ * @param element The element to attach the event listener to
+ * @returns {Observable}
+ */
+function wrapEventObservable(event, element) {
+    element =
+        typeof window !== 'undefined' && element
+            ? get(window, element)
+            : element || (typeof window !== 'undefined' ? window : {});
+    return (0,rxjs__WEBPACK_IMPORTED_MODULE_1__.fromEvent)(element, event);
+}
+/**
+ * @param plugin
+ * @param methodName
+ * @param pluginName
+ */
+function checkAvailability(plugin, methodName, pluginName) {
+    var pluginRef, pluginPackage;
+    if (typeof plugin === 'string') {
+        pluginRef = plugin;
+    }
+    else {
+        pluginRef = plugin.constructor.getPluginRef();
+        pluginName = plugin.constructor.getPluginName();
+        pluginPackage = plugin.constructor.getPluginInstallName();
+    }
+    var pluginInstance = getPlugin(pluginRef);
+    if (!pluginInstance || (!!methodName && typeof pluginInstance[methodName] === 'undefined')) {
+        if (typeof window === 'undefined' || !window.cordova) {
+            cordovaWarn(pluginName, methodName);
+            return ERR_CORDOVA_NOT_AVAILABLE;
+        }
+        pluginWarn(pluginName, pluginPackage, methodName);
+        return ERR_PLUGIN_NOT_INSTALLED;
+    }
+    return true;
+}
+/**
+ * Checks if _objectInstance exists and has the method/property
+ *
+ * @param pluginObj
+ * @param methodName
+ * @private
+ */
+function instanceAvailability(pluginObj, methodName) {
+    return pluginObj._objectInstance && (!methodName || typeof pluginObj._objectInstance[methodName] !== 'undefined');
+}
+/**
+ * @param args
+ * @param opts
+ * @param resolve
+ * @param reject
+ */
+function setIndex(args, opts, resolve, reject) {
+    if (opts === void 0) { opts = {}; }
+    // ignore resolve and reject in case sync
+    if (opts.sync) {
+        return args;
+    }
+    // If the plugin method expects myMethod(success, err, options)
+    if (opts.callbackOrder === 'reverse') {
+        // Get those arguments in the order [resolve, reject, ...restOfArgs]
+        args.unshift(reject);
+        args.unshift(resolve);
+    }
+    else if (opts.callbackStyle === 'node') {
+        args.push(function (err, result) {
+            if (err) {
+                reject(err);
+            }
+            else {
+                resolve(result);
+            }
+        });
+    }
+    else if (opts.callbackStyle === 'object' && opts.successName && opts.errorName) {
+        var obj = {};
+        obj[opts.successName] = resolve;
+        obj[opts.errorName] = reject;
+        args.push(obj);
+    }
+    else if (typeof opts.successIndex !== 'undefined' || typeof opts.errorIndex !== 'undefined') {
+        var setSuccessIndex = function () {
+            // If we've specified a success/error index
+            if (opts.successIndex > args.length) {
+                args[opts.successIndex] = resolve;
+            }
+            else {
+                args.splice(opts.successIndex, 0, resolve);
+            }
+        };
+        var setErrorIndex = function () {
+            // We don't want that the reject cb gets spliced into the position of an optional argument that has not been
+            // defined and thus causing non expected behavior.
+            if (opts.errorIndex > args.length) {
+                args[opts.errorIndex] = reject; // insert the reject fn at the correct specific index
+            }
+            else {
+                args.splice(opts.errorIndex, 0, reject); // otherwise just splice it into the array
+            }
+        };
+        if (opts.successIndex > opts.errorIndex) {
+            setErrorIndex();
+            setSuccessIndex();
+        }
+        else {
+            setSuccessIndex();
+            setErrorIndex();
+        }
+    }
+    else {
+        // Otherwise, let's tack them on to the end of the argument list
+        // which is 90% of cases
+        args.push(resolve);
+        args.push(reject);
+    }
+    return args;
+}
+/**
+ * @param pluginObj
+ * @param methodName
+ * @param args
+ * @param opts
+ * @param resolve
+ * @param reject
+ */
+function callCordovaPlugin(pluginObj, methodName, args, opts, resolve, reject) {
+    if (opts === void 0) { opts = {}; }
+    // Try to figure out where the success/error callbacks need to be bound
+    // to our promise resolve/reject handlers.
+    args = setIndex(args, opts, resolve, reject);
+    var availabilityCheck = checkAvailability(pluginObj, methodName);
+    if (availabilityCheck === true) {
+        var pluginInstance = getPlugin(pluginObj.constructor.getPluginRef());
+        // eslint-disable-next-line prefer-spread
+        return pluginInstance[methodName].apply(pluginInstance, args);
+    }
+    else {
+        return availabilityCheck;
+    }
+}
+/**
+ * @param pluginObj
+ * @param methodName
+ * @param args
+ * @param opts
+ * @param resolve
+ * @param reject
+ */
+function callInstance(pluginObj, methodName, args, opts, resolve, reject) {
+    if (opts === void 0) { opts = {}; }
+    args = setIndex(args, opts, resolve, reject);
+    if (instanceAvailability(pluginObj, methodName)) {
+        // eslint-disable-next-line prefer-spread
+        return pluginObj._objectInstance[methodName].apply(pluginObj._objectInstance, args);
+    }
+}
+/**
+ * @param pluginRef
+ */
+function getPlugin(pluginRef) {
+    if (typeof window !== 'undefined') {
+        return get(window, pluginRef);
+    }
+    return null;
+}
+/**
+ * @param element
+ * @param path
+ */
+function get(element, path) {
+    var paths = path.split('.');
+    var obj = element;
+    for (var i = 0; i < paths.length; i++) {
+        if (!obj) {
+            return null;
+        }
+        obj = obj[paths[i]];
+    }
+    return obj;
+}
+/**
+ * @param pluginName
+ * @param plugin
+ * @param method
+ */
+function pluginWarn(pluginName, plugin, method) {
+    if (method) {
+        console.warn('Native: tried calling ' + pluginName + '.' + method + ', but the ' + pluginName + ' plugin is not installed.');
+    }
+    else {
+        console.warn("Native: tried accessing the " + pluginName + " plugin but it's not installed.");
+    }
+    if (plugin) {
+        console.warn("Install the " + pluginName + " plugin: 'ionic cordova plugin add " + plugin + "'");
+    }
+}
+/**
+ * @private
+ * @param pluginName
+ * @param method
+ */
+function cordovaWarn(pluginName, method) {
+    if (typeof process === 'undefined') {
+        if (method) {
+            console.warn('Native: tried calling ' +
+                pluginName +
+                '.' +
+                method +
+                ', but Cordova is not available. Make sure to include cordova.js or run in a device/simulator');
+        }
+        else {
+            console.warn('Native: tried accessing the ' +
+                pluginName +
+                ' plugin but Cordova is not available. Make sure to include cordova.js or run in a device/simulator');
+        }
+    }
+}
+/**
+ * @param pluginObj
+ * @param methodName
+ * @param opts
+ * @private
+ */
+var wrap = function (pluginObj, methodName, opts) {
+    if (opts === void 0) { opts = {}; }
+    return function () {
+        var args = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            args[_i] = arguments[_i];
+        }
+        if (opts.sync) {
+            // Sync doesn't wrap the plugin with a promise or observable, it returns the result as-is
+            return callCordovaPlugin(pluginObj, methodName, args, opts);
+        }
+        else if (opts.observable) {
+            return wrapObservable(pluginObj, methodName, args, opts);
+        }
+        else if (opts.eventObservable && opts.event) {
+            return wrapEventObservable(opts.event, opts.element);
+        }
+        else if (opts.otherPromise) {
+            return wrapOtherPromise(pluginObj, methodName, args, opts);
+        }
+        else {
+            return wrapPromise(pluginObj, methodName, args, opts);
+        }
+    };
+};
+/**
+ * @param pluginObj
+ * @param methodName
+ * @param opts
+ * @private
+ */
+function wrapInstance(pluginObj, methodName, opts) {
+    if (opts === void 0) { opts = {}; }
+    return function () {
+        var args = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            args[_i] = arguments[_i];
+        }
+        if (opts.sync) {
+            return callInstance(pluginObj, methodName, args, opts);
+        }
+        else if (opts.observable) {
+            return new rxjs__WEBPACK_IMPORTED_MODULE_0__.Observable(function (observer) {
+                var pluginResult;
+                if (opts.destruct) {
+                    pluginResult = callInstance(pluginObj, methodName, args, opts, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return observer.next(args);
+                    }, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return observer.error(args);
+                    });
+                }
+                else {
+                    pluginResult = callInstance(pluginObj, methodName, args, opts, observer.next.bind(observer), observer.error.bind(observer));
+                }
+                if (pluginResult && pluginResult.error) {
+                    observer.error(pluginResult.error);
+                }
+                return function () {
+                    try {
+                        if (opts.clearWithArgs) {
+                            return callInstance(pluginObj, opts.clearFunction, args, opts, observer.next.bind(observer), observer.error.bind(observer));
+                        }
+                        return callInstance(pluginObj, opts.clearFunction, []);
+                    }
+                    catch (e) {
+                        console.warn('Unable to clear the previous observable watch for', pluginObj.constructor.getPluginName(), methodName);
+                        console.warn(e);
+                    }
+                };
+            });
+        }
+        else if (opts.otherPromise) {
+            return getPromise(function (resolve, reject) {
+                var result;
+                if (opts.destruct) {
+                    result = callInstance(pluginObj, methodName, args, opts, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return resolve(args);
+                    }, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return reject(args);
+                    });
+                }
+                else {
+                    result = callInstance(pluginObj, methodName, args, opts, resolve, reject);
+                }
+                if (result && result.then) {
+                    result.then(resolve, reject);
+                }
+                else {
+                    reject();
+                }
+            });
+        }
+        else {
+            var pluginResult_1, rej_1;
+            var p = getPromise(function (resolve, reject) {
+                if (opts.destruct) {
+                    pluginResult_1 = callInstance(pluginObj, methodName, args, opts, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return resolve(args);
+                    }, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return reject(args);
+                    });
+                }
+                else {
+                    pluginResult_1 = callInstance(pluginObj, methodName, args, opts, resolve, reject);
+                }
+                rej_1 = reject;
+            });
+            // Angular throws an error on unhandled rejection, but in this case we have already printed
+            // a warning that Cordova is undefined or the plugin is uninstalled, so there is no reason
+            // to error
+            if (pluginResult_1 && pluginResult_1.error) {
+                p.catch(function () { });
+                typeof rej_1 === 'function' && rej_1(pluginResult_1.error);
+            }
+            return p;
+        }
+    };
+}
+
+
+/***/ }),
+
+/***/ 85419:
+/*!*********************************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/decorators/cordova-function-override.js ***!
+  \*********************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "cordovaFunctionOverride": () => (/* binding */ cordovaFunctionOverride)
+/* harmony export */ });
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 12378);
+/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 47520);
+
+
+/**
+ * @param pluginObj
+ * @param methodName
+ */
+function overrideFunction(pluginObj, methodName) {
+    return new rxjs__WEBPACK_IMPORTED_MODULE_1__.Observable(function (observer) {
+        var availabilityCheck = (0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, methodName);
+        if (availabilityCheck === true) {
+            var pluginInstance_1 = (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef());
+            pluginInstance_1[methodName] = observer.next.bind(observer);
+            return function () { return (pluginInstance_1[methodName] = function () { }); };
+        }
+        else {
+            observer.error(availabilityCheck);
+            observer.complete();
+        }
+    });
+}
+/**
+ * @param pluginObj
+ * @param methodName
+ * @param args
+ */
+function cordovaFunctionOverride(pluginObj, methodName, args) {
+    if (args === void 0) { args = []; }
+    return overrideFunction(pluginObj, methodName);
+}
+
+
+/***/ }),
+
+/***/ 49755:
+/*!************************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/decorators/cordova-instance.js ***!
+  \************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "cordovaInstance": () => (/* binding */ cordovaInstance)
+/* harmony export */ });
+/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 47520);
+
+/**
+ * @param pluginObj
+ * @param methodName
+ * @param config
+ * @param args
+ */
+function cordovaInstance(pluginObj, methodName, config, args) {
+    args = Array.from(args);
+    return (0,_common__WEBPACK_IMPORTED_MODULE_0__.wrapInstance)(pluginObj, methodName, config).apply(this, args);
+}
+
+
+/***/ }),
+
+/***/ 32010:
+/*!************************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/decorators/cordova-property.js ***!
+  \************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "cordovaPropertyGet": () => (/* binding */ cordovaPropertyGet),
+/* harmony export */   "cordovaPropertySet": () => (/* binding */ cordovaPropertySet)
+/* harmony export */ });
+/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 47520);
+
+/**
+ * @param pluginObj
+ * @param key
+ */
+function cordovaPropertyGet(pluginObj, key) {
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, key) === true) {
+        return (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef())[key];
+    }
+    return null;
+}
+/**
+ * @param pluginObj
+ * @param key
+ * @param value
+ */
+function cordovaPropertySet(pluginObj, key, value) {
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, key) === true) {
+        (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef())[key] = value;
+    }
+}
+
+
+/***/ }),
+
+/***/ 57537:
+/*!***************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/decorators/cordova.js ***!
+  \***************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "cordova": () => (/* binding */ cordova)
+/* harmony export */ });
+/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 47520);
+
+/**
+ * @param pluginObj
+ * @param methodName
+ * @param config
+ * @param args
+ */
+function cordova(pluginObj, methodName, config, args) {
+    return (0,_common__WEBPACK_IMPORTED_MODULE_0__.wrap)(pluginObj, methodName, config).apply(this, args);
+}
+
+
+/***/ }),
+
+/***/ 36505:
+/*!*************************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/decorators/instance-property.js ***!
+  \*************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "instancePropertyGet": () => (/* binding */ instancePropertyGet),
+/* harmony export */   "instancePropertySet": () => (/* binding */ instancePropertySet)
+/* harmony export */ });
+/**
+ * @param pluginObj
+ * @param key
+ */
+function instancePropertyGet(pluginObj, key) {
+    if (pluginObj._objectInstance && pluginObj._objectInstance[key]) {
+        return pluginObj._objectInstance[key];
+    }
+    return null;
+}
+/**
+ * @param pluginObj
+ * @param key
+ * @param value
+ */
+function instancePropertySet(pluginObj, key, value) {
+    if (pluginObj._objectInstance) {
+        pluginObj._objectInstance[key] = value;
+    }
+}
+
+
+/***/ }),
+
+/***/ 44132:
+/*!******************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/decorators/interfaces.js ***!
+  \******************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+
+
+
+/***/ }),
+
+/***/ 38912:
+/*!**************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/index.js ***!
+  \**************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "AwesomeCordovaNativePlugin": () => (/* reexport safe */ _awesome_cordova_plugin__WEBPACK_IMPORTED_MODULE_1__.AwesomeCordovaNativePlugin),
+/* harmony export */   "checkAvailability": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.checkAvailability),
+/* harmony export */   "instanceAvailability": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.instanceAvailability),
+/* harmony export */   "wrap": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.wrap),
+/* harmony export */   "getPromise": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.getPromise),
+/* harmony export */   "cordova": () => (/* reexport safe */ _decorators_cordova__WEBPACK_IMPORTED_MODULE_3__.cordova),
+/* harmony export */   "cordovaFunctionOverride": () => (/* reexport safe */ _decorators_cordova_function_override__WEBPACK_IMPORTED_MODULE_4__.cordovaFunctionOverride),
+/* harmony export */   "cordovaInstance": () => (/* reexport safe */ _decorators_cordova_instance__WEBPACK_IMPORTED_MODULE_5__.cordovaInstance),
+/* harmony export */   "cordovaPropertyGet": () => (/* reexport safe */ _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__.cordovaPropertyGet),
+/* harmony export */   "cordovaPropertySet": () => (/* reexport safe */ _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__.cordovaPropertySet),
+/* harmony export */   "instancePropertyGet": () => (/* reexport safe */ _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__.instancePropertyGet),
+/* harmony export */   "instancePropertySet": () => (/* reexport safe */ _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__.instancePropertySet)
+/* harmony export */ });
+/* harmony import */ var _bootstrap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./bootstrap */ 95017);
+/* harmony import */ var _awesome_cordova_plugin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./awesome-cordova-plugin */ 23234);
+/* harmony import */ var _decorators_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./decorators/common */ 47520);
+/* harmony import */ var _decorators_cordova__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./decorators/cordova */ 57537);
+/* harmony import */ var _decorators_cordova_function_override__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./decorators/cordova-function-override */ 85419);
+/* harmony import */ var _decorators_cordova_instance__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./decorators/cordova-instance */ 49755);
+/* harmony import */ var _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./decorators/cordova-property */ 32010);
+/* harmony import */ var _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./decorators/instance-property */ 36505);
+/* harmony import */ var _decorators_interfaces__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./decorators/interfaces */ 44132);
+
+
+// Decorators
+
+
+
+
+
+
+
+(0,_bootstrap__WEBPACK_IMPORTED_MODULE_0__.checkReady)();
+
+
+
+/***/ }),
+
+/***/ 20449:
+/*!*************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/core/util.js ***!
+  \*************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "get": () => (/* binding */ get),
+/* harmony export */   "getPromise": () => (/* binding */ getPromise)
+/* harmony export */ });
+/**
+ * @param element
+ * @param path
+ * @private
+ */
+function get(element, path) {
+    var paths = path.split('.');
+    var obj = element;
+    for (var i = 0; i < paths.length; i++) {
+        if (!obj) {
+            return null;
+        }
+        obj = obj[paths[i]];
+    }
+    return obj;
+}
+/**
+ * @param callback
+ * @private
+ */
+function getPromise(callback) {
+    if (callback === void 0) { callback = function () { }; }
+    var tryNativePromise = function () {
+        if (typeof Promise === 'function' || (typeof window !== 'undefined' && window.Promise)) {
+            return new Promise(function (resolve, reject) {
+                callback(resolve, reject);
+            });
+        }
+        else {
+            console.error('No Promise support or polyfill found. To enable Ionic Native support, please add the es6-promise polyfill before this script, or run with a library like Angular or on a recent browser.');
+        }
+    };
+    return tryNativePromise();
+}
+
+
+/***/ }),
+
+/***/ 72041:
+/*!*******************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/location-accuracy/ngx/index.js ***!
+  \*******************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "LocationAccuracy": () => (/* binding */ LocationAccuracy)
+/* harmony export */ });
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @awesome-cordova-plugins/core */ 38912);
+
+
+
+
+var LocationAccuracy = /** @class */ (function (_super) {
+    (0,tslib__WEBPACK_IMPORTED_MODULE_1__.__extends)(LocationAccuracy, _super);
+    function LocationAccuracy() {
+        var _this = _super !== null && _super.apply(this, arguments) || this;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.REQUEST_PRIORITY_NO_POWER = 0;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.REQUEST_PRIORITY_LOW_POWER = 1;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.REQUEST_PRIORITY_BALANCED_POWER_ACCURACY = 2;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.REQUEST_PRIORITY_HIGH_ACCURACY = 3;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.SUCCESS_SETTINGS_SATISFIED = 0;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.SUCCESS_USER_AGREED = 1;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.ERROR_ALREADY_REQUESTING = -1;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.ERROR_INVALID_ACTION = 0;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.ERROR_INVALID_ACCURACY = 1;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.ERROR_EXCEPTION = 1;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.ERROR_CANNOT_CHANGE_ACCURACY = 3;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.ERROR_USER_DISAGREED = 4;
+        /**
+         * Convenience constant
+         *
+         * @type {number}
+         */
+        _this.ERROR_GOOGLE_API_CONNECTION_FAILED = 4;
+        return _this;
+    }
+    LocationAccuracy.prototype.canRequest = function () { return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "canRequest", {}, arguments); };
+    LocationAccuracy.prototype.isRequesting = function () { return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "isRequesting", {}, arguments); };
+    LocationAccuracy.prototype.request = function (accuracy) { return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "request", { "callbackOrder": "reverse" }, arguments); };
+    LocationAccuracy.pluginName = "LocationAccuracy";
+    LocationAccuracy.plugin = "cordova-plugin-request-location-accuracy";
+    LocationAccuracy.pluginRef = "cordova.plugins.locationAccuracy";
+    LocationAccuracy.repo = "https://github.com/dpa99c/cordova-plugin-request-location-accuracy";
+    LocationAccuracy.platforms = ["Android", "iOS"];
+LocationAccuracy.ɵfac = /*@__PURE__*/ function () { var ɵLocationAccuracy_BaseFactory; return function LocationAccuracy_Factory(t) { return (ɵLocationAccuracy_BaseFactory || (ɵLocationAccuracy_BaseFactory = _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵgetInheritedFactory"](LocationAccuracy)))(t || LocationAccuracy); }; }();
+LocationAccuracy.ɵprov = /*@__PURE__*/ _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵdefineInjectable"]({ token: LocationAccuracy, factory: function (t) { return LocationAccuracy.ɵfac(t); } });
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵsetClassMetadata"](LocationAccuracy, [{
+        type: _angular_core__WEBPACK_IMPORTED_MODULE_2__.Injectable
+    }], null, null); })();
+    return LocationAccuracy;
+}(_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.AwesomeCordovaNativePlugin));
+
+
+
+
+/***/ }),
+
+/***/ 10137:
+/*!*********************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@awesome-cordova-plugins/printer/ngx/index.js ***!
+  \*********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Printer": () => (/* binding */ Printer)
+/* harmony export */ });
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @awesome-cordova-plugins/core */ 38912);
+
+
+
+
+var Printer = /** @class */ (function (_super) {
+    (0,tslib__WEBPACK_IMPORTED_MODULE_1__.__extends)(Printer, _super);
+    function Printer() {
+        return _super !== null && _super.apply(this, arguments) || this;
+    }
+    /**
+     * Checks whether the device is capable of printing (uses `check()` internally)
+     *
+     * @returns {Promise<boolean>}
+     */
+    Printer.prototype.isAvailable = function () {
+        return this.check().then(function (res) { return Promise.resolve(res.avail); });
+    };
+    Printer.prototype.check = function () {
+        var _this = this;
+        return (function () {
+            if ((0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(_this) === true) {
+                return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.getPromise)(function (resolve) {
+                    Printer.getPlugin().canPrintItem(function (avail, count) {
+                        resolve({ avail: avail, count: count });
+                    });
+                });
+            }
+        })();
+    };
+    Printer.prototype.pick = function () { return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "pick", {}, arguments); };
+    Printer.prototype.print = function (content, options) { return (0,_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "print", { "successIndex": 2, "errorIndex": 4 }, arguments); };
+    Printer.pluginName = "Printer";
+    Printer.plugin = "cordova-plugin-printer";
+    Printer.pluginRef = "cordova.plugins.printer";
+    Printer.repo = "https://github.com/katzer/cordova-plugin-printer";
+    Printer.platforms = ["Android", "iOS", "Windows"];
+Printer.ɵfac = /*@__PURE__*/ function () { var ɵPrinter_BaseFactory; return function Printer_Factory(t) { return (ɵPrinter_BaseFactory || (ɵPrinter_BaseFactory = _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵgetInheritedFactory"](Printer)))(t || Printer); }; }();
+Printer.ɵprov = /*@__PURE__*/ _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵdefineInjectable"]({ token: Printer, factory: function (t) { return Printer.ɵfac(t); } });
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵsetClassMetadata"](Printer, [{
+        type: _angular_core__WEBPACK_IMPORTED_MODULE_2__.Injectable
+    }], null, null); })();
+    return Printer;
+}(_awesome_cordova_plugins_core__WEBPACK_IMPORTED_MODULE_0__.AwesomeCordovaNativePlugin));
+
+
+
+
+/***/ }),
+
+/***/ 63139:
+/*!*******************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/bootstrap.js ***!
+  \*******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "checkReady": () => (/* binding */ checkReady)
+/* harmony export */ });
+function checkReady() {
+    if (typeof process === 'undefined') {
+        var win_1 = typeof window !== 'undefined' ? window : {};
+        var DEVICE_READY_TIMEOUT_1 = 5000;
+        // To help developers using cordova, we listen for the device ready event and
+        // log an error if it didn't fire in a reasonable amount of time. Generally,
+        // when this happens, developers should remove and reinstall plugins, since
+        // an inconsistent plugin is often the culprit.
+        var before_1 = Date.now();
+        var didFireReady_1 = false;
+        win_1.document.addEventListener('deviceready', function () {
+            console.log("Ionic Native: deviceready event fired after " + (Date.now() - before_1) + " ms");
+            didFireReady_1 = true;
+        });
+        setTimeout(function () {
+            if (!didFireReady_1 && win_1.cordova) {
+                console.warn("Ionic Native: deviceready did not fire within " + DEVICE_READY_TIMEOUT_1 + "ms. This can happen when plugins are in an inconsistent state. Try removing plugins from plugins/ and reinstalling them.");
+            }
+        }, DEVICE_READY_TIMEOUT_1);
+    }
+}
+
+
+/***/ }),
+
+/***/ 12621:
+/*!***************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/decorators/common.js ***!
+  \***************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "ERR_CORDOVA_NOT_AVAILABLE": () => (/* binding */ ERR_CORDOVA_NOT_AVAILABLE),
+/* harmony export */   "ERR_PLUGIN_NOT_INSTALLED": () => (/* binding */ ERR_PLUGIN_NOT_INSTALLED),
+/* harmony export */   "getPromise": () => (/* binding */ getPromise),
+/* harmony export */   "wrapPromise": () => (/* binding */ wrapPromise),
+/* harmony export */   "checkAvailability": () => (/* binding */ checkAvailability),
+/* harmony export */   "instanceAvailability": () => (/* binding */ instanceAvailability),
+/* harmony export */   "setIndex": () => (/* binding */ setIndex),
+/* harmony export */   "callCordovaPlugin": () => (/* binding */ callCordovaPlugin),
+/* harmony export */   "callInstance": () => (/* binding */ callInstance),
+/* harmony export */   "getPlugin": () => (/* binding */ getPlugin),
+/* harmony export */   "get": () => (/* binding */ get),
+/* harmony export */   "pluginWarn": () => (/* binding */ pluginWarn),
+/* harmony export */   "cordovaWarn": () => (/* binding */ cordovaWarn),
+/* harmony export */   "wrap": () => (/* binding */ wrap),
+/* harmony export */   "wrapInstance": () => (/* binding */ wrapInstance)
+/* harmony export */ });
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! rxjs */ 12378);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 36312);
+
+var ERR_CORDOVA_NOT_AVAILABLE = { error: 'cordova_not_available' };
+var ERR_PLUGIN_NOT_INSTALLED = { error: 'plugin_not_installed' };
+function getPromise(callback) {
+    var tryNativePromise = function () {
+        if (Promise) {
+            return new Promise(function (resolve, reject) {
+                callback(resolve, reject);
+            });
+        }
+        else {
+            console.error('No Promise support or polyfill found. To enable Ionic Native support, please add the es6-promise polyfill before this script, or run with a library like Angular or on a recent browser.');
+        }
+    };
+    if (typeof window !== 'undefined' && window.angular) {
+        var doc = window.document;
+        var injector = window.angular.element(doc.querySelector('[ng-app]') || doc.body).injector();
+        if (injector) {
+            var $q = injector.get('$q');
+            return $q(function (resolve, reject) {
+                callback(resolve, reject);
+            });
+        }
+        console.warn("Angular 1 was detected but $q couldn't be retrieved. This is usually when the app is not bootstrapped on the html or body tag. Falling back to native promises which won't trigger an automatic digest when promises resolve.");
+    }
+    return tryNativePromise();
+}
+function wrapPromise(pluginObj, methodName, args, opts) {
+    if (opts === void 0) { opts = {}; }
+    var pluginResult, rej;
+    var p = getPromise(function (resolve, reject) {
+        if (opts.destruct) {
+            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                return resolve(args);
+            }, function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                return reject(args);
+            });
+        }
+        else {
+            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, resolve, reject);
+        }
+        rej = reject;
+    });
+    // Angular throws an error on unhandled rejection, but in this case we have already printed
+    // a warning that Cordova is undefined or the plugin is uninstalled, so there is no reason
+    // to error
+    if (pluginResult && pluginResult.error) {
+        p.catch(function () { });
+        typeof rej === 'function' && rej(pluginResult.error);
+    }
+    return p;
+}
+function wrapOtherPromise(pluginObj, methodName, args, opts) {
+    if (opts === void 0) { opts = {}; }
+    return getPromise(function (resolve, reject) {
+        var pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts);
+        if (pluginResult) {
+            if (pluginResult.error) {
+                reject(pluginResult.error);
+            }
+            else if (pluginResult.then) {
+                pluginResult.then(resolve).catch(reject);
+            }
+        }
+        else {
+            reject({ error: 'unexpected_error' });
+        }
+    });
+}
+function wrapObservable(pluginObj, methodName, args, opts) {
+    if (opts === void 0) { opts = {}; }
+    return new rxjs__WEBPACK_IMPORTED_MODULE_0__.Observable(function (observer) {
+        var pluginResult;
+        if (opts.destruct) {
+            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                return observer.next(args);
+            }, function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                return observer.error(args);
+            });
+        }
+        else {
+            pluginResult = callCordovaPlugin(pluginObj, methodName, args, opts, observer.next.bind(observer), observer.error.bind(observer));
+        }
+        if (pluginResult && pluginResult.error) {
+            observer.error(pluginResult.error);
+            observer.complete();
+        }
+        return function () {
+            try {
+                if (opts.clearFunction) {
+                    if (opts.clearWithArgs) {
+                        return callCordovaPlugin(pluginObj, opts.clearFunction, args, opts, observer.next.bind(observer), observer.error.bind(observer));
+                    }
+                    return callCordovaPlugin(pluginObj, opts.clearFunction, []);
+                }
+            }
+            catch (e) {
+                console.warn('Unable to clear the previous observable watch for', pluginObj.constructor.getPluginName(), methodName);
+                console.warn(e);
+            }
+        };
+    });
+}
+/**
+ * Wrap the event with an observable
+ * @private
+ * @param event event name
+ * @param element The element to attach the event listener to
+ * @returns {Observable}
+ */
+function wrapEventObservable(event, element) {
+    element =
+        typeof window !== 'undefined' && element
+            ? get(window, element)
+            : element || (typeof window !== 'undefined' ? window : {});
+    return (0,rxjs__WEBPACK_IMPORTED_MODULE_1__.fromEvent)(element, event);
+}
+function checkAvailability(plugin, methodName, pluginName) {
+    var pluginRef, pluginInstance, pluginPackage;
+    if (typeof plugin === 'string') {
+        pluginRef = plugin;
+    }
+    else {
+        pluginRef = plugin.constructor.getPluginRef();
+        pluginName = plugin.constructor.getPluginName();
+        pluginPackage = plugin.constructor.getPluginInstallName();
+    }
+    pluginInstance = getPlugin(pluginRef);
+    if (!pluginInstance || (!!methodName && typeof pluginInstance[methodName] === 'undefined')) {
+        if (typeof window === 'undefined' || !window.cordova) {
+            cordovaWarn(pluginName, methodName);
+            return ERR_CORDOVA_NOT_AVAILABLE;
+        }
+        pluginWarn(pluginName, pluginPackage, methodName);
+        return ERR_PLUGIN_NOT_INSTALLED;
+    }
+    return true;
+}
+/**
+ * Checks if _objectInstance exists and has the method/property
+ * @private
+ */
+function instanceAvailability(pluginObj, methodName) {
+    return pluginObj._objectInstance && (!methodName || typeof pluginObj._objectInstance[methodName] !== 'undefined');
+}
+function setIndex(args, opts, resolve, reject) {
+    if (opts === void 0) { opts = {}; }
+    // ignore resolve and reject in case sync
+    if (opts.sync) {
+        return args;
+    }
+    // If the plugin method expects myMethod(success, err, options)
+    if (opts.callbackOrder === 'reverse') {
+        // Get those arguments in the order [resolve, reject, ...restOfArgs]
+        args.unshift(reject);
+        args.unshift(resolve);
+    }
+    else if (opts.callbackStyle === 'node') {
+        args.push(function (err, result) {
+            if (err) {
+                reject(err);
+            }
+            else {
+                resolve(result);
+            }
+        });
+    }
+    else if (opts.callbackStyle === 'object' && opts.successName && opts.errorName) {
+        var obj = {};
+        obj[opts.successName] = resolve;
+        obj[opts.errorName] = reject;
+        args.push(obj);
+    }
+    else if (typeof opts.successIndex !== 'undefined' || typeof opts.errorIndex !== 'undefined') {
+        var setSuccessIndex = function () {
+            // If we've specified a success/error index
+            if (opts.successIndex > args.length) {
+                args[opts.successIndex] = resolve;
+            }
+            else {
+                args.splice(opts.successIndex, 0, resolve);
+            }
+        };
+        var setErrorIndex = function () {
+            // We don't want that the reject cb gets spliced into the position of an optional argument that has not been
+            // defined and thus causing non expected behavior.
+            if (opts.errorIndex > args.length) {
+                args[opts.errorIndex] = reject; // insert the reject fn at the correct specific index
+            }
+            else {
+                args.splice(opts.errorIndex, 0, reject); // otherwise just splice it into the array
+            }
+        };
+        if (opts.successIndex > opts.errorIndex) {
+            setErrorIndex();
+            setSuccessIndex();
+        }
+        else {
+            setSuccessIndex();
+            setErrorIndex();
+        }
+    }
+    else {
+        // Otherwise, let's tack them on to the end of the argument list
+        // which is 90% of cases
+        args.push(resolve);
+        args.push(reject);
+    }
+    return args;
+}
+function callCordovaPlugin(pluginObj, methodName, args, opts, resolve, reject) {
+    if (opts === void 0) { opts = {}; }
+    // Try to figure out where the success/error callbacks need to be bound
+    // to our promise resolve/reject handlers.
+    args = setIndex(args, opts, resolve, reject);
+    var availabilityCheck = checkAvailability(pluginObj, methodName);
+    if (availabilityCheck === true) {
+        var pluginInstance = getPlugin(pluginObj.constructor.getPluginRef());
+        return pluginInstance[methodName].apply(pluginInstance, args);
+    }
+    else {
+        return availabilityCheck;
+    }
+}
+function callInstance(pluginObj, methodName, args, opts, resolve, reject) {
+    if (opts === void 0) { opts = {}; }
+    args = setIndex(args, opts, resolve, reject);
+    if (instanceAvailability(pluginObj, methodName)) {
+        return pluginObj._objectInstance[methodName].apply(pluginObj._objectInstance, args);
+    }
+}
+function getPlugin(pluginRef) {
+    if (typeof window !== 'undefined') {
+        return get(window, pluginRef);
+    }
+    return null;
+}
+function get(element, path) {
+    var paths = path.split('.');
+    var obj = element;
+    for (var i = 0; i < paths.length; i++) {
+        if (!obj) {
+            return null;
+        }
+        obj = obj[paths[i]];
+    }
+    return obj;
+}
+function pluginWarn(pluginName, plugin, method) {
+    if (method) {
+        console.warn('Native: tried calling ' + pluginName + '.' + method + ', but the ' + pluginName + ' plugin is not installed.');
+    }
+    else {
+        console.warn("Native: tried accessing the " + pluginName + " plugin but it's not installed.");
+    }
+    if (plugin) {
+        console.warn("Install the " + pluginName + " plugin: 'ionic cordova plugin add " + plugin + "'");
+    }
+}
+/**
+ * @private
+ * @param pluginName
+ * @param method
+ */
+function cordovaWarn(pluginName, method) {
+    if (typeof process === 'undefined') {
+        if (method) {
+            console.warn('Native: tried calling ' +
+                pluginName +
+                '.' +
+                method +
+                ', but Cordova is not available. Make sure to include cordova.js or run in a device/simulator');
+        }
+        else {
+            console.warn('Native: tried accessing the ' +
+                pluginName +
+                ' plugin but Cordova is not available. Make sure to include cordova.js or run in a device/simulator');
+        }
+    }
+}
+/**
+ * @private
+ */
+var wrap = function (pluginObj, methodName, opts) {
+    if (opts === void 0) { opts = {}; }
+    return function () {
+        var args = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            args[_i] = arguments[_i];
+        }
+        if (opts.sync) {
+            // Sync doesn't wrap the plugin with a promise or observable, it returns the result as-is
+            return callCordovaPlugin(pluginObj, methodName, args, opts);
+        }
+        else if (opts.observable) {
+            return wrapObservable(pluginObj, methodName, args, opts);
+        }
+        else if (opts.eventObservable && opts.event) {
+            return wrapEventObservable(opts.event, opts.element);
+        }
+        else if (opts.otherPromise) {
+            return wrapOtherPromise(pluginObj, methodName, args, opts);
+        }
+        else {
+            return wrapPromise(pluginObj, methodName, args, opts);
+        }
+    };
+};
+/**
+ * @private
+ */
+function wrapInstance(pluginObj, methodName, opts) {
+    if (opts === void 0) { opts = {}; }
+    return function () {
+        var args = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            args[_i] = arguments[_i];
+        }
+        if (opts.sync) {
+            return callInstance(pluginObj, methodName, args, opts);
+        }
+        else if (opts.observable) {
+            return new rxjs__WEBPACK_IMPORTED_MODULE_0__.Observable(function (observer) {
+                var pluginResult;
+                if (opts.destruct) {
+                    pluginResult = callInstance(pluginObj, methodName, args, opts, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return observer.next(args);
+                    }, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return observer.error(args);
+                    });
+                }
+                else {
+                    pluginResult = callInstance(pluginObj, methodName, args, opts, observer.next.bind(observer), observer.error.bind(observer));
+                }
+                if (pluginResult && pluginResult.error) {
+                    observer.error(pluginResult.error);
+                }
+                return function () {
+                    try {
+                        if (opts.clearWithArgs) {
+                            return callInstance(pluginObj, opts.clearFunction, args, opts, observer.next.bind(observer), observer.error.bind(observer));
+                        }
+                        return callInstance(pluginObj, opts.clearFunction, []);
+                    }
+                    catch (e) {
+                        console.warn('Unable to clear the previous observable watch for', pluginObj.constructor.getPluginName(), methodName);
+                        console.warn(e);
+                    }
+                };
+            });
+        }
+        else if (opts.otherPromise) {
+            return getPromise(function (resolve, reject) {
+                var result;
+                if (opts.destruct) {
+                    result = callInstance(pluginObj, methodName, args, opts, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return resolve(args);
+                    }, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return reject(args);
+                    });
+                }
+                else {
+                    result = callInstance(pluginObj, methodName, args, opts, resolve, reject);
+                }
+                if (result && result.then) {
+                    result.then(resolve, reject);
+                }
+                else {
+                    reject();
+                }
+            });
+        }
+        else {
+            var pluginResult_1, rej_1;
+            var p = getPromise(function (resolve, reject) {
+                if (opts.destruct) {
+                    pluginResult_1 = callInstance(pluginObj, methodName, args, opts, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return resolve(args);
+                    }, function () {
+                        var args = [];
+                        for (var _i = 0; _i < arguments.length; _i++) {
+                            args[_i] = arguments[_i];
+                        }
+                        return reject(args);
+                    });
+                }
+                else {
+                    pluginResult_1 = callInstance(pluginObj, methodName, args, opts, resolve, reject);
+                }
+                rej_1 = reject;
+            });
+            // Angular throws an error on unhandled rejection, but in this case we have already printed
+            // a warning that Cordova is undefined or the plugin is uninstalled, so there is no reason
+            // to error
+            if (pluginResult_1 && pluginResult_1.error) {
+                p.catch(function () { });
+                typeof rej_1 === 'function' && rej_1(pluginResult_1.error);
+            }
+            return p;
+        }
+    };
+}
+
+
+/***/ }),
+
+/***/ 93635:
+/*!**********************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/decorators/cordova-function-override.js ***!
+  \**********************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "cordovaFunctionOverride": () => (/* binding */ cordovaFunctionOverride)
+/* harmony export */ });
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 12378);
+/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 12621);
+
+
+function overrideFunction(pluginObj, methodName) {
+    return new rxjs__WEBPACK_IMPORTED_MODULE_1__.Observable(function (observer) {
+        var availabilityCheck = (0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, methodName);
+        if (availabilityCheck === true) {
+            var pluginInstance_1 = (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef());
+            pluginInstance_1[methodName] = observer.next.bind(observer);
+            return function () { return (pluginInstance_1[methodName] = function () { }); };
+        }
+        else {
+            observer.error(availabilityCheck);
+            observer.complete();
+        }
+    });
+}
+function cordovaFunctionOverride(pluginObj, methodName, args) {
+    if (args === void 0) { args = []; }
+    return overrideFunction(pluginObj, methodName);
+}
+
+
+/***/ }),
+
+/***/ 4888:
+/*!*************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/decorators/cordova-instance.js ***!
+  \*************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "cordovaInstance": () => (/* binding */ cordovaInstance)
+/* harmony export */ });
+/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 12621);
+
+function cordovaInstance(pluginObj, methodName, config, args) {
+    args = Array.from(args);
+    return (0,_common__WEBPACK_IMPORTED_MODULE_0__.wrapInstance)(pluginObj, methodName, config).apply(this, args);
+}
+
+
+/***/ }),
+
+/***/ 38184:
+/*!*************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/decorators/cordova-property.js ***!
+  \*************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "cordovaPropertyGet": () => (/* binding */ cordovaPropertyGet),
+/* harmony export */   "cordovaPropertySet": () => (/* binding */ cordovaPropertySet)
+/* harmony export */ });
+/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 12621);
+
+function cordovaPropertyGet(pluginObj, key) {
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, key) === true) {
+        return (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef())[key];
+    }
+    return null;
+}
+function cordovaPropertySet(pluginObj, key, value) {
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(pluginObj, key) === true) {
+        (0,_common__WEBPACK_IMPORTED_MODULE_0__.getPlugin)(pluginObj.constructor.getPluginRef())[key] = value;
+    }
+}
+
+
+/***/ }),
+
+/***/ 14207:
+/*!****************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/decorators/cordova.js ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "cordova": () => (/* binding */ cordova)
+/* harmony export */ });
+/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ 12621);
+
+function cordova(pluginObj, methodName, config, args) {
+    return (0,_common__WEBPACK_IMPORTED_MODULE_0__.wrap)(pluginObj, methodName, config).apply(this, args);
+}
+
+
+/***/ }),
+
+/***/ 31322:
+/*!**************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/decorators/instance-property.js ***!
+  \**************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "instancePropertyGet": () => (/* binding */ instancePropertyGet),
+/* harmony export */   "instancePropertySet": () => (/* binding */ instancePropertySet)
+/* harmony export */ });
+function instancePropertyGet(pluginObj, key) {
+    if (pluginObj._objectInstance && pluginObj._objectInstance[key]) {
+        return pluginObj._objectInstance[key];
+    }
+    return null;
+}
+function instancePropertySet(pluginObj, key, value) {
+    if (pluginObj._objectInstance) {
+        pluginObj._objectInstance[key] = value;
+    }
+}
+
+
+/***/ }),
+
+/***/ 29396:
+/*!*******************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/decorators/interfaces.js ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+
+
+
+/***/ }),
+
+/***/ 10523:
+/*!***************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/index.js ***!
+  \***************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "IonicNativePlugin": () => (/* reexport safe */ _ionic_native_plugin__WEBPACK_IMPORTED_MODULE_1__.IonicNativePlugin),
+/* harmony export */   "checkAvailability": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.checkAvailability),
+/* harmony export */   "instanceAvailability": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.instanceAvailability),
+/* harmony export */   "wrap": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.wrap),
+/* harmony export */   "getPromise": () => (/* reexport safe */ _decorators_common__WEBPACK_IMPORTED_MODULE_2__.getPromise),
+/* harmony export */   "cordova": () => (/* reexport safe */ _decorators_cordova__WEBPACK_IMPORTED_MODULE_3__.cordova),
+/* harmony export */   "cordovaFunctionOverride": () => (/* reexport safe */ _decorators_cordova_function_override__WEBPACK_IMPORTED_MODULE_4__.cordovaFunctionOverride),
+/* harmony export */   "cordovaInstance": () => (/* reexport safe */ _decorators_cordova_instance__WEBPACK_IMPORTED_MODULE_5__.cordovaInstance),
+/* harmony export */   "cordovaPropertyGet": () => (/* reexport safe */ _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__.cordovaPropertyGet),
+/* harmony export */   "cordovaPropertySet": () => (/* reexport safe */ _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__.cordovaPropertySet),
+/* harmony export */   "instancePropertyGet": () => (/* reexport safe */ _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__.instancePropertyGet),
+/* harmony export */   "instancePropertySet": () => (/* reexport safe */ _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__.instancePropertySet)
+/* harmony export */ });
+/* harmony import */ var _bootstrap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./bootstrap */ 63139);
+/* harmony import */ var _ionic_native_plugin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ionic-native-plugin */ 57041);
+/* harmony import */ var _decorators_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./decorators/common */ 12621);
+/* harmony import */ var _decorators_cordova__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./decorators/cordova */ 14207);
+/* harmony import */ var _decorators_cordova_function_override__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./decorators/cordova-function-override */ 93635);
+/* harmony import */ var _decorators_cordova_instance__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./decorators/cordova-instance */ 4888);
+/* harmony import */ var _decorators_cordova_property__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./decorators/cordova-property */ 38184);
+/* harmony import */ var _decorators_instance_property__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./decorators/instance-property */ 31322);
+/* harmony import */ var _decorators_interfaces__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./decorators/interfaces */ 29396);
+
+
+// Decorators
+
+
+
+
+
+
+
+(0,_bootstrap__WEBPACK_IMPORTED_MODULE_0__.checkReady)();
+
+
+
+/***/ }),
+
+/***/ 57041:
+/*!*****************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/ionic-native-plugin.js ***!
+  \*****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "IonicNativePlugin": () => (/* binding */ IonicNativePlugin)
+/* harmony export */ });
+/* harmony import */ var _decorators_common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./decorators/common */ 12621);
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ 10792);
+
+
+var IonicNativePlugin = /** @class */ (function () {
+    function IonicNativePlugin() {
+    }
+    /**
+     * Returns a boolean that indicates whether the plugin is installed
+     * @return {boolean}
+     */
+    IonicNativePlugin.installed = function () {
+        var isAvailable = (0,_decorators_common__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(this.pluginRef) === true;
+        return isAvailable;
+    };
+    /**
+     * Returns the original plugin object
+     */
+    IonicNativePlugin.getPlugin = function () {
+        if (typeof window !== 'undefined') {
+            return (0,_util__WEBPACK_IMPORTED_MODULE_1__.get)(window, this.pluginRef);
+        }
+        return null;
+    };
+    /**
+     * Returns the plugin's name
+     */
+    IonicNativePlugin.getPluginName = function () {
+        var pluginName = this.pluginName;
+        return pluginName;
+    };
+    /**
+     * Returns the plugin's reference
+     */
+    IonicNativePlugin.getPluginRef = function () {
+        var pluginRef = this.pluginRef;
+        return pluginRef;
+    };
+    /**
+     * Returns the plugin's install name
+     */
+    IonicNativePlugin.getPluginInstallName = function () {
+        var plugin = this.plugin;
+        return plugin;
+    };
+    /**
+     * Returns the plugin's supported platforms
+     */
+    IonicNativePlugin.getSupportedPlatforms = function () {
+        var platform = this.platforms;
+        return platform;
+    };
+    IonicNativePlugin.pluginName = '';
+    IonicNativePlugin.pluginRef = '';
+    IonicNativePlugin.plugin = '';
+    IonicNativePlugin.repo = '';
+    IonicNativePlugin.platforms = [];
+    IonicNativePlugin.install = '';
+    return IonicNativePlugin;
+}());
+
+
+
+/***/ }),
+
+/***/ 10792:
+/*!**************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/core/util.js ***!
+  \**************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "get": () => (/* binding */ get),
+/* harmony export */   "getPromise": () => (/* binding */ getPromise)
+/* harmony export */ });
+/**
+ * @private
+ */
+function get(element, path) {
+    var paths = path.split('.');
+    var obj = element;
+    for (var i = 0; i < paths.length; i++) {
+        if (!obj) {
+            return null;
+        }
+        obj = obj[paths[i]];
+    }
+    return obj;
+}
+/**
+ * @private
+ */
+function getPromise(callback) {
+    if (callback === void 0) { callback = function () { }; }
+    var tryNativePromise = function () {
+        if (typeof Promise === 'function' || (typeof window !== 'undefined' && window.Promise)) {
+            return new Promise(function (resolve, reject) {
+                callback(resolve, reject);
+            });
+        }
+        else {
+            console.error('No Promise support or polyfill found. To enable Ionic Native support, please add the es6-promise polyfill before this script, or run with a library like Angular or on a recent browser.');
+        }
+    };
+    return tryNativePromise();
+}
+
+
+/***/ }),
+
+/***/ 74584:
+/*!**********************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/network/ngx/index.js ***!
+  \**********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Connection": () => (/* binding */ Connection),
+/* harmony export */   "Network": () => (/* binding */ Network)
+/* harmony export */ });
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _ionic_native_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/core */ 10523);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! rxjs */ 88623);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ 29361);
+
+
+
+
+
+
+var Connection;
+(function (Connection) {
+    Connection["UNKNOWN"] = "unknown";
+    Connection["ETHERNET"] = "ethernet";
+    Connection["WIFI"] = "wifi";
+    Connection["CELL_2G"] = "2g";
+    Connection["CELL_3G"] = "3g";
+    Connection["CELL_4G"] = "4g";
+    Connection["CELL"] = "cellular";
+    Connection["NONE"] = "none";
+})(Connection || (Connection = {}));
+var Network = /** @class */ (function (_super) {
+    (0,tslib__WEBPACK_IMPORTED_MODULE_1__.__extends)(Network, _super);
+    function Network() {
+        var _this = _super !== null && _super.apply(this, arguments) || this;
+        /**
+         * Constants for possible connection types
+         */
+        _this.Connection = {
+            UNKNOWN: 'unknown',
+            ETHERNET: 'ethernet',
+            WIFI: 'wifi',
+            CELL_2G: '2g',
+            CELL_3G: '3g',
+            CELL_4G: '4g',
+            CELL: 'cellular',
+            NONE: 'none',
+        };
+        return _this;
+    }
+    Network.prototype.onChange = function () {
+        var _this = this;
+        return (function () {
+            if ((0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.checkAvailability)(_this) === true) {
+                return (0,rxjs__WEBPACK_IMPORTED_MODULE_2__.merge)(_this.onConnect().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.mapTo)('connected')), _this.onDisconnect().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.mapTo)('disconnected')));
+            }
+        })();
+    };
+    Network.prototype.onDisconnect = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "onDisconnect", { "eventObservable": true, "event": "offline", "element": "document" }, arguments); };
+    Network.prototype.onConnect = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "onConnect", { "eventObservable": true, "event": "online", "element": "document" }, arguments); };
+    Object.defineProperty(Network.prototype, "type", {
+        get: function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertyGet)(this, "type"); },
+        set: function (value) { (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertySet)(this, "type", value); },
+        enumerable: false,
+        configurable: true
+    });
+    Object.defineProperty(Network.prototype, "downlinkMax", {
+        get: function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertyGet)(this, "downlinkMax"); },
+        set: function (value) { (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertySet)(this, "downlinkMax", value); },
+        enumerable: false,
+        configurable: true
+    });
+    Network.pluginName = "Network";
+    Network.plugin = "cordova-plugin-network-information";
+    Network.pluginRef = "navigator.connection";
+    Network.repo = "https://github.com/apache/cordova-plugin-network-information";
+    Network.platforms = ["Amazon Fire OS", "Android", "Browser", "iOS", "Windows"];
+Network.ɵfac = /*@__PURE__*/ function () { var ɵNetwork_BaseFactory; return function Network_Factory(t) { return (ɵNetwork_BaseFactory || (ɵNetwork_BaseFactory = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵgetInheritedFactory"](Network)))(t || Network); }; }();
+Network.ɵprov = /*@__PURE__*/ _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵdefineInjectable"]({ token: Network, factory: function (t) { return Network.ɵfac(t); } });
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵsetClassMetadata"](Network, [{
+        type: _angular_core__WEBPACK_IMPORTED_MODULE_4__.Injectable
+    }], null, null); })();
+    return Network;
+}(_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.IonicNativePlugin));
+
+
+
+
+/***/ }),
+
+/***/ 56906:
+/*!****************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/splash-screen/ngx/index.js ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "SplashScreen": () => (/* binding */ SplashScreen)
+/* harmony export */ });
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _ionic_native_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/core */ 10523);
+
+
+
+
+var SplashScreen = /** @class */ (function (_super) {
+    (0,tslib__WEBPACK_IMPORTED_MODULE_1__.__extends)(SplashScreen, _super);
+    function SplashScreen() {
+        return _super !== null && _super.apply(this, arguments) || this;
+    }
+    SplashScreen.prototype.show = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "show", { "sync": true }, arguments); };
+    SplashScreen.prototype.hide = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "hide", { "sync": true }, arguments); };
+    SplashScreen.pluginName = "SplashScreen";
+    SplashScreen.plugin = "cordova-plugin-splashscreen";
+    SplashScreen.pluginRef = "navigator.splashscreen";
+    SplashScreen.repo = "https://github.com/apache/cordova-plugin-splashscreen";
+    SplashScreen.platforms = ["Amazon Fire OS", "Android", "iOS", "Windows"];
+SplashScreen.ɵfac = /*@__PURE__*/ function () { var ɵSplashScreen_BaseFactory; return function SplashScreen_Factory(t) { return (ɵSplashScreen_BaseFactory || (ɵSplashScreen_BaseFactory = _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵgetInheritedFactory"](SplashScreen)))(t || SplashScreen); }; }();
+SplashScreen.ɵprov = /*@__PURE__*/ _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵdefineInjectable"]({ token: SplashScreen, factory: function (t) { return SplashScreen.ɵfac(t); } });
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵsetClassMetadata"](SplashScreen, [{
+        type: _angular_core__WEBPACK_IMPORTED_MODULE_2__.Injectable
+    }], null, null); })();
+    return SplashScreen;
+}(_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.IonicNativePlugin));
+
+
+
+
+/***/ }),
+
+/***/ 55531:
+/*!*************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic-native/status-bar/ngx/index.js ***!
+  \*************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "StatusBar": () => (/* binding */ StatusBar)
+/* harmony export */ });
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _ionic_native_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/core */ 10523);
+
+
+
+
+var StatusBar = /** @class */ (function (_super) {
+    (0,tslib__WEBPACK_IMPORTED_MODULE_1__.__extends)(StatusBar, _super);
+    function StatusBar() {
+        return _super !== null && _super.apply(this, arguments) || this;
+    }
+    StatusBar.prototype.overlaysWebView = function (doesOverlay) { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "overlaysWebView", { "sync": true }, arguments); };
+    StatusBar.prototype.styleDefault = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "styleDefault", { "sync": true }, arguments); };
+    StatusBar.prototype.styleLightContent = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "styleLightContent", { "sync": true }, arguments); };
+    StatusBar.prototype.styleBlackTranslucent = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "styleBlackTranslucent", { "sync": true }, arguments); };
+    StatusBar.prototype.styleBlackOpaque = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "styleBlackOpaque", { "sync": true }, arguments); };
+    StatusBar.prototype.backgroundColorByName = function (colorName) { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "backgroundColorByName", { "sync": true }, arguments); };
+    StatusBar.prototype.backgroundColorByHexString = function (hexString) { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "backgroundColorByHexString", { "sync": true }, arguments); };
+    StatusBar.prototype.hide = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "hide", { "sync": true }, arguments); };
+    StatusBar.prototype.show = function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordova)(this, "show", { "sync": true }, arguments); };
+    Object.defineProperty(StatusBar.prototype, "isVisible", {
+        get: function () { return (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertyGet)(this, "isVisible"); },
+        set: function (value) { (0,_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.cordovaPropertySet)(this, "isVisible", value); },
+        enumerable: false,
+        configurable: true
+    });
+    StatusBar.pluginName = "StatusBar";
+    StatusBar.plugin = "cordova-plugin-statusbar";
+    StatusBar.pluginRef = "StatusBar";
+    StatusBar.repo = "https://github.com/apache/cordova-plugin-statusbar";
+    StatusBar.platforms = ["Android", "iOS", "Windows"];
+StatusBar.ɵfac = /*@__PURE__*/ function () { var ɵStatusBar_BaseFactory; return function StatusBar_Factory(t) { return (ɵStatusBar_BaseFactory || (ɵStatusBar_BaseFactory = _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵgetInheritedFactory"](StatusBar)))(t || StatusBar); }; }();
+StatusBar.ɵprov = /*@__PURE__*/ _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵdefineInjectable"]({ token: StatusBar, factory: function (t) { return StatusBar.ɵfac(t); } });
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵsetClassMetadata"](StatusBar, [{
+        type: _angular_core__WEBPACK_IMPORTED_MODULE_2__.Injectable
+    }], null, null); })();
+    return StatusBar;
+}(_ionic_native_core__WEBPACK_IMPORTED_MODULE_0__.IonicNativePlugin));
+
+
+
+
+/***/ }),
+
+/***/ 23756:
+/*!********************************************************************************************!*\
+  !*** ./node_modules/__ivy_ngcc__/@ionic/storage-angular/fesm2015/ionic-storage-angular.js ***!
+  \********************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Storage": () => (/* reexport safe */ _ionic_storage__WEBPACK_IMPORTED_MODULE_0__.Storage),
+/* harmony export */   "IonicStorageModule": () => (/* binding */ IonicStorageModule),
+/* harmony export */   "StorageConfigToken": () => (/* binding */ StorageConfigToken),
+/* harmony export */   "provideStorage": () => (/* binding */ provideStorage)
+/* harmony export */ });
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _ionic_storage__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic/storage */ 80190);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/common */ 36362);
+
+
+
+
+
+
+
+var IonicStorageModule_1;
+const StorageConfigToken = new _angular_core__WEBPACK_IMPORTED_MODULE_1__.InjectionToken('STORAGE_CONFIG_TOKEN');
+class NoopStorage extends _ionic_storage__WEBPACK_IMPORTED_MODULE_0__.Storage {
+    constructor() {
+        super();
+    }
+    create() {
+        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () {
+            return this;
+        });
+    }
+    defineDriver() {
+        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () {
+        });
+    }
+    get driver() {
+        return 'noop';
+    }
+    get(key) {
+        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { return null; });
+    }
+    set(key, value) {
+        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { });
+    }
+    remove(key) {
+        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { });
+    }
+    clear() {
+        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { });
+    }
+    length() {
+        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { return 0; });
+    }
+    keys() {
+        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { return []; });
+    }
+    forEach(iteratorCallback) {
+        return (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__awaiter)(this, void 0, void 0, function* () { });
+    }
+    setEncryptionKey(key) { }
+}
+function provideStorage(storageConfig) {
+    if ((0,_angular_common__WEBPACK_IMPORTED_MODULE_3__.isPlatformServer)(this.platformId)) {
+        // When running in a server context return the NoopStorage
+        return new NoopStorage();
+    }
+    return new _ionic_storage__WEBPACK_IMPORTED_MODULE_0__.Storage(storageConfig);
+}
+let IonicStorageModule = IonicStorageModule_1 = class IonicStorageModule {
+    static forRoot(storageConfig = null) {
+        return {
+            ngModule: IonicStorageModule_1,
+            providers: [
+                { provide: StorageConfigToken, useValue: storageConfig },
+                {
+                    provide: _ionic_storage__WEBPACK_IMPORTED_MODULE_0__.Storage,
+                    useFactory: provideStorage,
+                    deps: [StorageConfigToken]
+                }
+            ]
+        };
+    }
+};
+IonicStorageModule.ɵfac = function IonicStorageModule_Factory(t) { return new (t || IonicStorageModule)(); };
+IonicStorageModule.ɵmod = /*@__PURE__*/ _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineNgModule"]({ type: IonicStorageModule });
+IonicStorageModule.ɵinj = /*@__PURE__*/ _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineInjector"]({});
+(function () { (typeof ngDevMode === "undefined" || ngDevMode) && _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵsetClassMetadata"](IonicStorageModule, [{
+        type: _angular_core__WEBPACK_IMPORTED_MODULE_1__.NgModule
+    }], null, null); })();
+
+/**
+ * Generated bundle index. Do not edit.
+ */
+
+
+
 
 
 /***/ }),
@@ -33196,261 +33223,6 @@ function toSubscriber(nextOrObserver, error, complete) {
         return new _Subscriber__WEBPACK_IMPORTED_MODULE_0__.Subscriber(_Observer__WEBPACK_IMPORTED_MODULE_2__.empty);
     }
     return new _Subscriber__WEBPACK_IMPORTED_MODULE_0__.Subscriber(nextOrObserver, error, complete);
-}
-
-
-/***/ }),
-
-/***/ 41676:
-/*!*****************************************************************************!*\
-  !*** ./node_modules/@ionic/storage-angular/node_modules/tslib/tslib.es6.js ***!
-  \*****************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "__extends": () => (/* binding */ __extends),
-/* harmony export */   "__assign": () => (/* binding */ __assign),
-/* harmony export */   "__rest": () => (/* binding */ __rest),
-/* harmony export */   "__decorate": () => (/* binding */ __decorate),
-/* harmony export */   "__param": () => (/* binding */ __param),
-/* harmony export */   "__metadata": () => (/* binding */ __metadata),
-/* harmony export */   "__awaiter": () => (/* binding */ __awaiter),
-/* harmony export */   "__generator": () => (/* binding */ __generator),
-/* harmony export */   "__createBinding": () => (/* binding */ __createBinding),
-/* harmony export */   "__exportStar": () => (/* binding */ __exportStar),
-/* harmony export */   "__values": () => (/* binding */ __values),
-/* harmony export */   "__read": () => (/* binding */ __read),
-/* harmony export */   "__spread": () => (/* binding */ __spread),
-/* harmony export */   "__spreadArrays": () => (/* binding */ __spreadArrays),
-/* harmony export */   "__await": () => (/* binding */ __await),
-/* harmony export */   "__asyncGenerator": () => (/* binding */ __asyncGenerator),
-/* harmony export */   "__asyncDelegator": () => (/* binding */ __asyncDelegator),
-/* harmony export */   "__asyncValues": () => (/* binding */ __asyncValues),
-/* harmony export */   "__makeTemplateObject": () => (/* binding */ __makeTemplateObject),
-/* harmony export */   "__importStar": () => (/* binding */ __importStar),
-/* harmony export */   "__importDefault": () => (/* binding */ __importDefault),
-/* harmony export */   "__classPrivateFieldGet": () => (/* binding */ __classPrivateFieldGet),
-/* harmony export */   "__classPrivateFieldSet": () => (/* binding */ __classPrivateFieldSet)
-/* harmony export */ });
-/*! *****************************************************************************
-Copyright (c) Microsoft Corporation.
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
-AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
-LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
-OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
-PERFORMANCE OF THIS SOFTWARE.
-***************************************************************************** */
-/* global Reflect, Promise */
-
-var extendStatics = function(d, b) {
-    extendStatics = Object.setPrototypeOf ||
-        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
-        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
-    return extendStatics(d, b);
-};
-
-function __extends(d, b) {
-    extendStatics(d, b);
-    function __() { this.constructor = d; }
-    d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
-}
-
-var __assign = function() {
-    __assign = Object.assign || function __assign(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
-        }
-        return t;
-    }
-    return __assign.apply(this, arguments);
-}
-
-function __rest(s, e) {
-    var t = {};
-    for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
-        t[p] = s[p];
-    if (s != null && typeof Object.getOwnPropertySymbols === "function")
-        for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
-            if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
-                t[p[i]] = s[p[i]];
-        }
-    return t;
-}
-
-function __decorate(decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-}
-
-function __param(paramIndex, decorator) {
-    return function (target, key) { decorator(target, key, paramIndex); }
-}
-
-function __metadata(metadataKey, metadataValue) {
-    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(metadataKey, metadataValue);
-}
-
-function __awaiter(thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-}
-
-function __generator(thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
-    function verb(n) { return function (v) { return step([n, v]); }; }
-    function step(op) {
-        if (f) throw new TypeError("Generator is already executing.");
-        while (_) try {
-            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [op[0] & 2, t.value];
-            switch (op[0]) {
-                case 0: case 1: t = op; break;
-                case 4: _.label++; return { value: op[1], done: false };
-                case 5: _.label++; y = op[1]; op = [0]; continue;
-                case 7: op = _.ops.pop(); _.trys.pop(); continue;
-                default:
-                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
-                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
-                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
-                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
-                    if (t[2]) _.ops.pop();
-                    _.trys.pop(); continue;
-            }
-            op = body.call(thisArg, _);
-        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
-        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
-    }
-}
-
-function __createBinding(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}
-
-function __exportStar(m, exports) {
-    for (var p in m) if (p !== "default" && !exports.hasOwnProperty(p)) exports[p] = m[p];
-}
-
-function __values(o) {
-    var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
-    if (m) return m.call(o);
-    if (o && typeof o.length === "number") return {
-        next: function () {
-            if (o && i >= o.length) o = void 0;
-            return { value: o && o[i++], done: !o };
-        }
-    };
-    throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}
-
-function __read(o, n) {
-    var m = typeof Symbol === "function" && o[Symbol.iterator];
-    if (!m) return o;
-    var i = m.call(o), r, ar = [], e;
-    try {
-        while ((n === void 0 || n-- > 0) && !(r = i.next()).done) ar.push(r.value);
-    }
-    catch (error) { e = { error: error }; }
-    finally {
-        try {
-            if (r && !r.done && (m = i["return"])) m.call(i);
-        }
-        finally { if (e) throw e.error; }
-    }
-    return ar;
-}
-
-function __spread() {
-    for (var ar = [], i = 0; i < arguments.length; i++)
-        ar = ar.concat(__read(arguments[i]));
-    return ar;
-}
-
-function __spreadArrays() {
-    for (var s = 0, i = 0, il = arguments.length; i < il; i++) s += arguments[i].length;
-    for (var r = Array(s), k = 0, i = 0; i < il; i++)
-        for (var a = arguments[i], j = 0, jl = a.length; j < jl; j++, k++)
-            r[k] = a[j];
-    return r;
-};
-
-function __await(v) {
-    return this instanceof __await ? (this.v = v, this) : new __await(v);
-}
-
-function __asyncGenerator(thisArg, _arguments, generator) {
-    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-    var g = generator.apply(thisArg, _arguments || []), i, q = [];
-    return i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function () { return this; }, i;
-    function verb(n) { if (g[n]) i[n] = function (v) { return new Promise(function (a, b) { q.push([n, v, a, b]) > 1 || resume(n, v); }); }; }
-    function resume(n, v) { try { step(g[n](v)); } catch (e) { settle(q[0][3], e); } }
-    function step(r) { r.value instanceof __await ? Promise.resolve(r.value.v).then(fulfill, reject) : settle(q[0][2], r); }
-    function fulfill(value) { resume("next", value); }
-    function reject(value) { resume("throw", value); }
-    function settle(f, v) { if (f(v), q.shift(), q.length) resume(q[0][0], q[0][1]); }
-}
-
-function __asyncDelegator(o) {
-    var i, p;
-    return i = {}, verb("next"), verb("throw", function (e) { throw e; }), verb("return"), i[Symbol.iterator] = function () { return this; }, i;
-    function verb(n, f) { i[n] = o[n] ? function (v) { return (p = !p) ? { value: __await(o[n](v)), done: n === "return" } : f ? f(v) : v; } : f; }
-}
-
-function __asyncValues(o) {
-    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-    var m = o[Symbol.asyncIterator], i;
-    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function () { return this; }, i);
-    function verb(n) { i[n] = o[n] && function (v) { return new Promise(function (resolve, reject) { v = o[n](v), settle(resolve, reject, v.done, v.value); }); }; }
-    function settle(resolve, reject, d, v) { Promise.resolve(v).then(function(v) { resolve({ value: v, done: d }); }, reject); }
-}
-
-function __makeTemplateObject(cooked, raw) {
-    if (Object.defineProperty) { Object.defineProperty(cooked, "raw", { value: raw }); } else { cooked.raw = raw; }
-    return cooked;
-};
-
-function __importStar(mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
-    result.default = mod;
-    return result;
-}
-
-function __importDefault(mod) {
-    return (mod && mod.__esModule) ? mod : { default: mod };
-}
-
-function __classPrivateFieldGet(receiver, privateMap) {
-    if (!privateMap.has(receiver)) {
-        throw new TypeError("attempted to get private field on non-instance");
-    }
-    return privateMap.get(receiver);
-}
-
-function __classPrivateFieldSet(receiver, privateMap, value) {
-    if (!privateMap.has(receiver)) {
-        throw new TypeError("attempted to set private field on non-instance");
-    }
-    privateMap.set(receiver, value);
-    return value;
 }
 
 

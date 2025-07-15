@@ -116,6 +116,7 @@
           <form [formGroup]="frmCurrentMedicamento">
             <app-search-combo [data]="this.catalog.medicamentosConLotes" (selectedItemChange)="onMedicamentoSelected($event)"
               [(selectedItem)]="currentMedicamento.medicamento" label="Medicamento"></app-search-combo>
+            <app-loading [show]="cargandoLotes" text="Trayendo lotes..."></app-loading>
             <ion-item *ngIf="this.lotes.length>0">
               <ion-label position="floating">Lote (*)</ion-label>
               <ion-select (ionChange)="onLoteSelected($event)" formControlName="lote" >

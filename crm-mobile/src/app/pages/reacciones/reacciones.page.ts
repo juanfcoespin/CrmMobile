@@ -408,10 +408,34 @@ export class ReaccionesPage extends BasePage implements OnInit {
     }
     return true;
   }
+  public cargandoLotes:boolean=false;
   onMedicamentoSelected(medicamento){
+    //trae los lotes del servidor
     console.log(medicamento);
+    if(medicamento && medicamento.codArticulo){
+      this.cargandoLotes=true;
+      this.reaccionServices.getLotesByCodArticulo(medicamento.codArticulo).subscribe(me=>{
+        this.cargandoLotes=false;
+        console.log(me);
+        if(me){
+          if(me.error){
+            console.log(me.error);
+            this.show(me.error);
+          }
+          if(me.length>0){
+            this.lotes=me;      
+          }
+       }
+      }, error=>{
+        this.cargandoLotes=false;
+        console.log(error);
+        if(error.Message)
+          this.show(error.Message);
+      });
     if(medicamento && medicamento.lotes)//cuando se encera
       this.lotes=medicamento.lotes;
+    }
+    
   }
   onLoteSelected(e){
     if(!e.detail.value)

@@ -134,7 +134,7 @@ SplashPage = (0,tslib__WEBPACK_IMPORTED_MODULE_3__.__decorate)([
   \**********************************************************/
 /***/ ((module) => {
 
-module.exports = "ion-content {\n  --ion-padding: 0;\n  /* Establece el relleno a 0 */\n  --ion-background-color: #2480f6;\n}\n\n.image-container {\n  max-width: 100%;\n  width: 100%;\n  height: auto;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.image-container img {\n  max-width: 100%;\n  height: auto;\n  border: solid 1px #2480f6;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNwbGFzaC5wYWdlLnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDSSxnQkFBQTtFQUFrQiw2QkFBQTtFQUNsQiwrQkFBQTtBQUVKOztBQUFBO0VBQ0ksZUFBQTtFQUNBLFdBQUE7RUFDQSxZQUFBO0VBQ0EsYUFBQTtFQUNBLHVCQUFBO0VBQ0EsbUJBQUE7QUFHSjs7QUFEQTtFQUNJLGVBQUE7RUFDQSxZQUFBO0VBQ0EseUJBQUE7QUFJSiIsImZpbGUiOiJzcGxhc2gucGFnZS5zY3NzIiwic291cmNlc0NvbnRlbnQiOlsiaW9uLWNvbnRlbnQge1xyXG4gICAgLS1pb24tcGFkZGluZzogMDsgLyogRXN0YWJsZWNlIGVsIHJlbGxlbm8gYSAwICovXHJcbiAgICAtLWlvbi1iYWNrZ3JvdW5kLWNvbG9yOiAjMjQ4MGY2O1xyXG59XHJcbi5pbWFnZS1jb250YWluZXIge1xyXG4gICAgbWF4LXdpZHRoOiAxMDAlO1xyXG4gICAgd2lkdGg6IDEwMCU7XHJcbiAgICBoZWlnaHQ6IGF1dG87XHJcbiAgICBkaXNwbGF5OiBmbGV4O1xyXG4gICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XHJcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xyXG59XHJcbi5pbWFnZS1jb250YWluZXIgaW1nIHtcclxuICAgIG1heC13aWR0aDogMTAwJTtcclxuICAgIGhlaWdodDogYXV0bztcclxuICAgIGJvcmRlcjogc29saWQgMXB4ICMyNDgwZjY7XHJcbn0iXX0= */";
+module.exports = "ion-content {\n  --ion-padding: 0;\n  /* Establece el relleno a 0 */\n  --ion-background-color: #2480f6;\n}\n\n.image-container {\n  max-width: 100%;\n  width: 100%;\n  height: auto;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.image-container img {\n  max-width: 100%;\n  height: auto;\n  border: solid 1px #2480f6;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNwbGFzaC5wYWdlLnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDSSxnQkFBQTtFQUFrQiw2QkFBQTtFQUNsQiwrQkFBQTtBQUVKOztBQUFBO0VBQ0ksZUFBQTtFQUNBLFdBQUE7RUFDQSxZQUFBO0VBQ0EsYUFBQTtFQUNBLHVCQUFBO0VBQ0EsbUJBQUE7QUFHSjs7QUFEQTtFQUNJLGVBQUE7RUFDQSxZQUFBO0VBQ0EseUJBQUE7QUFJSiIsImZpbGUiOiJzcGxhc2gucGFnZS5zY3NzIiwic291cmNlc0NvbnRlbnQiOlsiaW9uLWNvbnRlbnQge1xuICAgIC0taW9uLXBhZGRpbmc6IDA7IC8qIEVzdGFibGVjZSBlbCByZWxsZW5vIGEgMCAqL1xuICAgIC0taW9uLWJhY2tncm91bmQtY29sb3I6ICMyNDgwZjY7XG59XG4uaW1hZ2UtY29udGFpbmVyIHtcbiAgICBtYXgtd2lkdGg6IDEwMCU7XG4gICAgd2lkdGg6IDEwMCU7XG4gICAgaGVpZ2h0OiBhdXRvO1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbn1cbi5pbWFnZS1jb250YWluZXIgaW1nIHtcbiAgICBtYXgtd2lkdGg6IDEwMCU7XG4gICAgaGVpZ2h0OiBhdXRvO1xuICAgIGJvcmRlcjogc29saWQgMXB4ICMyNDgwZjY7XG59Il19 */";
 
 /***/ }),
 
@@ -144,7 +144,7 @@ module.exports = "ion-content {\n  --ion-padding: 0;\n  /* Establece el relleno 
   \**********************************************************/
 /***/ ((module) => {
 
-module.exports = "<ion-content>\r\n  <div class=\"image-container\">\r\n    <img src=\"../../../assets/img/vmf/intro.gif\">\r\n  </div>\r\n</ion-content>\r\n";
+module.exports = "<ion-content>\n  <div class=\"image-container\">\n    <img src=\"../../../assets/img/vmf/intro.gif\">\n  </div>\n</ion-content>\n";
 
 /***/ })
 
