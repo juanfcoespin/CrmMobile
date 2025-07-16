@@ -96,7 +96,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/core */ 3184);
 /* harmony import */ var src_app_services_pagoServices__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! src/app/services/pagoServices */ 67225);
 /* harmony import */ var html_to_image__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! html-to-image */ 24971);
-/* harmony import */ var _awesome_cordova_plugins_printer_ngx__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @awesome-cordova-plugins/printer/ngx */ 10137);
+/* harmony import */ var _awesome_cordova_plugins_printer_ngx__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @awesome-cordova-plugins/printer/ngx */ 68509);
 /* harmony import */ var src_app_services_userServices__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! src/app/services/userServices */ 48048);
 /* harmony import */ var src_app_services_configServices__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! src/app/services/configServices */ 78042);
 

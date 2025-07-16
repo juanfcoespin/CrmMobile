@@ -79,17 +79,11 @@ export class PickingLoteComponent extends BasePage{
     });
     await actionSheet.present();
   }
-  quitarCodArticulo(me){
-    if(me && me.includes('&')){
-      let matrix = me.split('&')
-      return matrix[0];
-    }
-    return me;
-  }
+  
   agregarBulto(){
     console.log(this.current.Lote);
     console.log(this.current.loteSeleccionado);
-    this.current.loteSeleccionado=this.quitarCodArticulo(this.current.loteSeleccionado);
+    this.current.loteSeleccionado = BodegaServices.quitarCodArticuloDeLote(this.current.loteSeleccionado);
     console.log(this.current.loteSeleccionado);
     if(this.current.Lote!==this.current.loteSeleccionado){
       this.show("El lote seleccionado no corresponde con el solicitado")

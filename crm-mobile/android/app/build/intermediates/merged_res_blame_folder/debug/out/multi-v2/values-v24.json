@@ -4,7 +4,7 @@
             "outputFile": "mobile.jbp.com.ec.app-mergeDebugResources-27:/values-v24/values-v24.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Juan Espin\\.gradle\\caches\\transforms-3\\a8e52a507448d4b845688b4ff42bab35\\transformed\\appcompat-1.4.2\\res\\values-v24\\values-v24.xml",
+                    "source": "/Users/jespin/.gradle/caches/transforms-3/222361b7ec612e5a8c2b5419436ec4b3/transformed/appcompat-1.4.2/res/values-v24/values-v24.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
@@ -14,7 +14,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Juan Espin\\.gradle\\caches\\transforms-3\\779521c2388de1209781c77216fea879\\transformed\\media-1.0.0\\res\\values-v24\\values-v24.xml",
+                    "source": "/Users/jespin/.gradle/caches/transforms-3/1ca0464ff56afd3aa794b857d3c17a14/transformed/media-1.0.0/res/values-v24/values-v24.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",

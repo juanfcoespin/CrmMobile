@@ -50,6 +50,7 @@ export class MoverArticuloDePesajePage extends BasePage implements OnInit {
     }
     var param:any={}
     param.CodBodegaMat=UserServices.codBodegaPorDefecto;
+    lote=BodegaServices.quitarCodArticuloDeLote(lote);
     param.Lote=lote;
     this.ms.detalleLote={};
     this.borrarLogServer=true;

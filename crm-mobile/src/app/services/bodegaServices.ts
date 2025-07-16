@@ -16,6 +16,13 @@ export class BodegaServices{
   public entradaMercanciaCompraSave: Subject<boolean>=new Subject<boolean>();
   
   constructor(public http: HttpClient, private userService: UserServices, private catalogService: CatalogServices){}
+  static quitarCodArticuloDeLote(me){
+    if(me && me.includes('&')){
+      let matrix = me.split('&')
+      return matrix[0];
+    }
+    return me;
+  }
   getListadoBodegas(){
     let ms=[];
     let me=this.catalogService.getCatalogByName('bodegasConUbicaciones');
@@ -73,6 +80,7 @@ export class BodegaServices{
     let url = ConfigUtils.getUrlFromEndPointName('bodega');
     url+='/getDetalleLoteEnPesaje';
     console.log(url);
+    console.log(param);
     return this.http.post<any>(url,param);
   }
   guardarEntradaMercanciaPorCompra(documento){

@@ -146,7 +146,7 @@ module.exports = "\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW
   \************************************************************/
 /***/ ((module) => {
 
-module.exports = "<ion-content padding>\r\n  <div [innerHTML]=\"data | safe\"></div>\r\n</ion-content> \r\n  \r\n\r\n";
+module.exports = "<ion-content padding>\n  <div [innerHTML]=\"data | safe\"></div>\n</ion-content> \n  \n\n";
 
 /***/ })
 

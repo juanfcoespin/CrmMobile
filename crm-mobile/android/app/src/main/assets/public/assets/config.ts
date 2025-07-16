@@ -1,7 +1,7 @@
 //local
 /*const url="dev.jbp.com.ec";
 const urlVmf="localhost:3000";
-const urlAppWeb="apptest.jbp.com.ec";
+const urlAppWeb="app.jbp.com.ec";
 //const urlSignalR="http://localhost:5002";
 const urlSignalR="http://signalr.jbp.com.ec";*/
 

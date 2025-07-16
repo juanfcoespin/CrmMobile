@@ -201,8 +201,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./app.component.scss?ngResource */ 79259);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/core */ 3184);
 /* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ionic/angular */ 93819);
-/* harmony import */ var _ionic_native_splash_screen_ngx__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ionic-native/splash-screen/ngx */ 56906);
-/* harmony import */ var _ionic_native_status_bar_ngx__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ionic-native/status-bar/ngx */ 55531);
+/* harmony import */ var _ionic_native_splash_screen_ngx__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ionic-native/splash-screen/ngx */ 16618);
+/* harmony import */ var _ionic_native_status_bar_ngx__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ionic-native/status-bar/ngx */ 68);
 /* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/router */ 52816);
 /* harmony import */ var _services_orderServices__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./services/orderServices */ 30891);
 /* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs/operators */ 59151);
@@ -364,64 +364,64 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "AppModule": () => (/* binding */ AppModule)
 /* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! tslib */ 34929);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _angular_platform_browser__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! @angular/platform-browser */ 50318);
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _angular_platform_browser__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! @angular/platform-browser */ 50318);
 /* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(/*! @angular/router */ 52816);
-/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! @ionic/angular */ 93819);
-/* harmony import */ var _ionic_native_splash_screen_ngx__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/splash-screen/ngx */ 56906);
-/* harmony import */ var _ionic_native_status_bar_ngx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ionic-native/status-bar/ngx */ 55531);
+/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! @ionic/angular */ 93819);
+/* harmony import */ var _ionic_native_splash_screen_ngx__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/splash-screen/ngx */ 16618);
+/* harmony import */ var _ionic_native_status_bar_ngx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ionic-native/status-bar/ngx */ 68);
 /* harmony import */ var _app_routing_module__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./app-routing.module */ 90158);
 /* harmony import */ var _app_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./app.component */ 55041);
-/* harmony import */ var _ionic_native_network_ngx__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ionic-native/network/ngx */ 74584);
-/* harmony import */ var _ionic_storage_angular__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ionic/storage-angular */ 23756);
-/* harmony import */ var _services_networkServices__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./services/networkServices */ 60404);
-/* harmony import */ var _components_header_header_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/header/header.component */ 43646);
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! @angular/common/http */ 28784);
-/* harmony import */ var _services_clientServices__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./services/clientServices */ 94117);
-/* harmony import */ var _services_storageService__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./services/storageService */ 75532);
-/* harmony import */ var _services_orderServices__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./services/orderServices */ 30891);
-/* harmony import */ var _utils_stringUtils__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./utils/stringUtils */ 93277);
-/* harmony import */ var _utils_numberUtils__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./utils/numberUtils */ 35508);
-/* harmony import */ var _services_headerServices__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./services/headerServices */ 55493);
-/* harmony import */ var _services_notificationServices__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./services/notificationServices */ 58600);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! @angular/forms */ 90587);
-/* harmony import */ var _services_userServices__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./services/userServices */ 48048);
-/* harmony import */ var _services_catalogServices__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./services/catalogServices */ 32881);
-/* harmony import */ var _services_tabServices__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./services/tabServices */ 30884);
-/* harmony import */ var _services_pagoServices__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./services/pagoServices */ 67225);
-/* harmony import */ var _services_carteraServices__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./services/carteraServices */ 3857);
-/* harmony import */ var _utils_objectUtils__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./utils/objectUtils */ 7564);
-/* harmony import */ var _services_reaccionServices__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./services/reaccionServices */ 78765);
-/* harmony import */ var _services_loginServices__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./services/loginServices */ 91581);
-/* harmony import */ var _components_client_info_client_info_module__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./components/client-info/client-info.module */ 3842);
-/* harmony import */ var _components_loading_loading_module__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./components/loading/loading.module */ 39017);
-/* harmony import */ var _components_pago_item_pago_item_module__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./components/pago-item/pago-item.module */ 89991);
-/* harmony import */ var _pages_configPages_config_vendor_config_vendor_module__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./pages/configPages/config-vendor/config-vendor.module */ 27698);
-/* harmony import */ var _pages_configPages_sync_catalogs_sync_catalogs_module__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./pages/configPages/sync-catalogs/sync-catalogs.module */ 1825);
-/* harmony import */ var _services_bodegaServices__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./services/bodegaServices */ 39369);
-/* harmony import */ var _awesome_cordova_plugins_printer_ngx__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! @awesome-cordova-plugins/printer/ngx */ 10137);
-/* harmony import */ var angularx_qrcode__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! angularx-qrcode */ 49876);
-/* harmony import */ var _services_printServices__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./services/printServices */ 70453);
-/* harmony import */ var _pipes_safePipe__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./pipes/safePipe */ 25974);
-/* harmony import */ var _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! @awesome-cordova-plugins/location-accuracy/ngx */ 72041);
-/* harmony import */ var _services_solicitudTrasladoService__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./services/solicitudTrasladoService */ 42091);
-/* harmony import */ var _pages_bodega_picking_produccion_procesar_picking_produccion_picking_lote_picking_lote_component__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./pages/bodega/picking-produccion/procesar-picking-produccion/picking-lote/picking-lote.component */ 73845);
-/* harmony import */ var _services_pickingServices__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./services/pickingServices */ 21316);
-/* harmony import */ var _components_busca_bodega_busca_bodega_component__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./components/busca-bodega/busca-bodega.component */ 3393);
-/* harmony import */ var _services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./services/socioNegocioServices */ 14374);
-/* harmony import */ var _pages_bodega_EntradaMercancia_escoger_doc_origen_escoger_doc_origen_component__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./pages/bodega/EntradaMercancia/escoger-doc-origen/escoger-doc-origen.component */ 97026);
-/* harmony import */ var _components_product_info_product_info_component__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./components/product-info/product-info.component */ 9346);
-/* harmony import */ var _services_medicoServices__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./services/medicoServices */ 78539);
-/* harmony import */ var _services_visitaServices__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./services/visitaServices */ 92444);
-/* harmony import */ var _services_representanteServices__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./services/representanteServices */ 92857);
-/* harmony import */ var _services_pedidoServices__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./services/pedidoServices */ 30265);
-/* harmony import */ var _components_progress_kpi_progress_kpi_component__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./components/progress-kpi/progress-kpi.component */ 82852);
-/* harmony import */ var _pages_vmf_componentes_fichero_fichero_component__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./pages/vmf/componentes/fichero/fichero.component */ 57214);
-/* harmony import */ var _services_configServices__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./services/configServices */ 78042);
-/* harmony import */ var _services_vendedorNegocioServices__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./services/vendedorNegocioServices */ 49829);
-/* harmony import */ var _services_signalrServices__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./services/signalrServices */ 28671);
-/* harmony import */ var _pages_bodega_read_qr_read_qr_page__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! ./pages/bodega/read-qr/read-qr.page */ 87442);
+/* harmony import */ var _ionic_native_network_ngx__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ionic-native/network/ngx */ 33532);
+/* harmony import */ var _ionic_storage_angular__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! @ionic/storage-angular */ 65640);
+/* harmony import */ var _services_networkServices__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./services/networkServices */ 60404);
+/* harmony import */ var _components_header_header_component__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/header/header.component */ 43646);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! @angular/common/http */ 28784);
+/* harmony import */ var _services_clientServices__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./services/clientServices */ 94117);
+/* harmony import */ var _services_storageService__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./services/storageService */ 75532);
+/* harmony import */ var _services_orderServices__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./services/orderServices */ 30891);
+/* harmony import */ var _utils_stringUtils__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./utils/stringUtils */ 93277);
+/* harmony import */ var _utils_numberUtils__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./utils/numberUtils */ 35508);
+/* harmony import */ var _services_headerServices__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./services/headerServices */ 55493);
+/* harmony import */ var _services_notificationServices__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./services/notificationServices */ 58600);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! @angular/forms */ 90587);
+/* harmony import */ var _services_userServices__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./services/userServices */ 48048);
+/* harmony import */ var _services_catalogServices__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./services/catalogServices */ 32881);
+/* harmony import */ var _services_tabServices__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./services/tabServices */ 30884);
+/* harmony import */ var _services_pagoServices__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./services/pagoServices */ 67225);
+/* harmony import */ var _services_carteraServices__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./services/carteraServices */ 3857);
+/* harmony import */ var _utils_objectUtils__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./utils/objectUtils */ 7564);
+/* harmony import */ var _services_reaccionServices__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./services/reaccionServices */ 78765);
+/* harmony import */ var _services_loginServices__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./services/loginServices */ 91581);
+/* harmony import */ var _components_client_info_client_info_module__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./components/client-info/client-info.module */ 3842);
+/* harmony import */ var _components_loading_loading_module__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./components/loading/loading.module */ 39017);
+/* harmony import */ var _components_pago_item_pago_item_module__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./components/pago-item/pago-item.module */ 89991);
+/* harmony import */ var _pages_configPages_config_vendor_config_vendor_module__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./pages/configPages/config-vendor/config-vendor.module */ 27698);
+/* harmony import */ var _pages_configPages_sync_catalogs_sync_catalogs_module__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./pages/configPages/sync-catalogs/sync-catalogs.module */ 1825);
+/* harmony import */ var _services_bodegaServices__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./services/bodegaServices */ 39369);
+/* harmony import */ var _awesome_cordova_plugins_printer_ngx__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @awesome-cordova-plugins/printer/ngx */ 68509);
+/* harmony import */ var angularx_qrcode__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! angularx-qrcode */ 49876);
+/* harmony import */ var _services_printServices__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./services/printServices */ 70453);
+/* harmony import */ var _pipes_safePipe__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./pipes/safePipe */ 25974);
+/* harmony import */ var _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! @awesome-cordova-plugins/location-accuracy/ngx */ 59427);
+/* harmony import */ var _services_solicitudTrasladoService__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./services/solicitudTrasladoService */ 42091);
+/* harmony import */ var _pages_bodega_picking_produccion_procesar_picking_produccion_picking_lote_picking_lote_component__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./pages/bodega/picking-produccion/procesar-picking-produccion/picking-lote/picking-lote.component */ 73845);
+/* harmony import */ var _services_pickingServices__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./services/pickingServices */ 21316);
+/* harmony import */ var _components_busca_bodega_busca_bodega_component__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./components/busca-bodega/busca-bodega.component */ 3393);
+/* harmony import */ var _services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./services/socioNegocioServices */ 14374);
+/* harmony import */ var _pages_bodega_EntradaMercancia_escoger_doc_origen_escoger_doc_origen_component__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./pages/bodega/EntradaMercancia/escoger-doc-origen/escoger-doc-origen.component */ 97026);
+/* harmony import */ var _components_product_info_product_info_component__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./components/product-info/product-info.component */ 9346);
+/* harmony import */ var _services_medicoServices__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./services/medicoServices */ 78539);
+/* harmony import */ var _services_visitaServices__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./services/visitaServices */ 92444);
+/* harmony import */ var _services_representanteServices__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./services/representanteServices */ 92857);
+/* harmony import */ var _services_pedidoServices__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./services/pedidoServices */ 30265);
+/* harmony import */ var _components_progress_kpi_progress_kpi_component__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./components/progress-kpi/progress-kpi.component */ 82852);
+/* harmony import */ var _pages_vmf_componentes_fichero_fichero_component__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./pages/vmf/componentes/fichero/fichero.component */ 57214);
+/* harmony import */ var _services_configServices__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./services/configServices */ 78042);
+/* harmony import */ var _services_vendedorNegocioServices__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./services/vendedorNegocioServices */ 49829);
+/* harmony import */ var _services_signalrServices__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./services/signalrServices */ 28671);
+/* harmony import */ var _pages_bodega_read_qr_read_qr_page__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./pages/bodega/read-qr/read-qr.page */ 87442);
 
 
 
@@ -482,75 +482,75 @@ __webpack_require__.r(__webpack_exports__);
 
 let AppModule = class AppModule {
 };
-AppModule = (0,tslib__WEBPACK_IMPORTED_MODULE_50__.__decorate)([
-    (0,_angular_core__WEBPACK_IMPORTED_MODULE_51__.NgModule)({
+AppModule = (0,tslib__WEBPACK_IMPORTED_MODULE_49__.__decorate)([
+    (0,_angular_core__WEBPACK_IMPORTED_MODULE_50__.NgModule)({
         declarations: [
             _app_component__WEBPACK_IMPORTED_MODULE_3__.AppComponent,
-            _components_header_header_component__WEBPACK_IMPORTED_MODULE_7__.HeaderComponent,
-            _pipes_safePipe__WEBPACK_IMPORTED_MODULE_31__.SafePipe,
-            _pages_bodega_picking_produccion_procesar_picking_produccion_picking_lote_picking_lote_component__WEBPACK_IMPORTED_MODULE_34__.PickingLoteComponent,
-            _components_product_info_product_info_component__WEBPACK_IMPORTED_MODULE_39__.ProductInfoComponent,
-            _components_busca_bodega_busca_bodega_component__WEBPACK_IMPORTED_MODULE_36__.BuscaBodegaComponent,
-            _pages_vmf_componentes_fichero_fichero_component__WEBPACK_IMPORTED_MODULE_45__.FicheroComponent,
-            _pages_bodega_EntradaMercancia_escoger_doc_origen_escoger_doc_origen_component__WEBPACK_IMPORTED_MODULE_38__.EscogerDocOrigenComponent,
-            _components_progress_kpi_progress_kpi_component__WEBPACK_IMPORTED_MODULE_44__.ProgressKpiComponent,
+            _components_header_header_component__WEBPACK_IMPORTED_MODULE_6__.HeaderComponent,
+            _pipes_safePipe__WEBPACK_IMPORTED_MODULE_30__.SafePipe,
+            _pages_bodega_picking_produccion_procesar_picking_produccion_picking_lote_picking_lote_component__WEBPACK_IMPORTED_MODULE_33__.PickingLoteComponent,
+            _components_product_info_product_info_component__WEBPACK_IMPORTED_MODULE_38__.ProductInfoComponent,
+            _components_busca_bodega_busca_bodega_component__WEBPACK_IMPORTED_MODULE_35__.BuscaBodegaComponent,
+            _pages_vmf_componentes_fichero_fichero_component__WEBPACK_IMPORTED_MODULE_44__.FicheroComponent,
+            _pages_bodega_EntradaMercancia_escoger_doc_origen_escoger_doc_origen_component__WEBPACK_IMPORTED_MODULE_37__.EscogerDocOrigenComponent,
+            _components_progress_kpi_progress_kpi_component__WEBPACK_IMPORTED_MODULE_43__.ProgressKpiComponent,
             //SearchComboComponent,
-            _pages_bodega_read_qr_read_qr_page__WEBPACK_IMPORTED_MODULE_49__.ReadQrPage
+            _pages_bodega_read_qr_read_qr_page__WEBPACK_IMPORTED_MODULE_48__.ReadQrPage
         ],
         entryComponents: [],
         imports: [
-            _angular_platform_browser__WEBPACK_IMPORTED_MODULE_52__.BrowserModule,
-            _angular_common_http__WEBPACK_IMPORTED_MODULE_53__.HttpClientModule,
-            _components_client_info_client_info_module__WEBPACK_IMPORTED_MODULE_23__.ClientInfoModule,
-            _components_loading_loading_module__WEBPACK_IMPORTED_MODULE_24__.LoadingModule,
-            _components_pago_item_pago_item_module__WEBPACK_IMPORTED_MODULE_25__.PagoItemModule,
-            _pages_configPages_config_vendor_config_vendor_module__WEBPACK_IMPORTED_MODULE_26__.ConfigVendorPageModule,
-            _pages_configPages_sync_catalogs_sync_catalogs_module__WEBPACK_IMPORTED_MODULE_27__.SyncCatalogsPageModule,
-            _angular_forms__WEBPACK_IMPORTED_MODULE_54__.FormsModule,
-            angularx_qrcode__WEBPACK_IMPORTED_MODULE_55__.QRCodeModule,
-            _angular_forms__WEBPACK_IMPORTED_MODULE_54__.ReactiveFormsModule,
-            _ionic_angular__WEBPACK_IMPORTED_MODULE_56__.IonicModule.forRoot(),
-            _ionic_storage_angular__WEBPACK_IMPORTED_MODULE_5__.IonicStorageModule.forRoot(),
+            _angular_platform_browser__WEBPACK_IMPORTED_MODULE_51__.BrowserModule,
+            _angular_common_http__WEBPACK_IMPORTED_MODULE_52__.HttpClientModule,
+            _components_client_info_client_info_module__WEBPACK_IMPORTED_MODULE_22__.ClientInfoModule,
+            _components_loading_loading_module__WEBPACK_IMPORTED_MODULE_23__.LoadingModule,
+            _components_pago_item_pago_item_module__WEBPACK_IMPORTED_MODULE_24__.PagoItemModule,
+            _pages_configPages_config_vendor_config_vendor_module__WEBPACK_IMPORTED_MODULE_25__.ConfigVendorPageModule,
+            _pages_configPages_sync_catalogs_sync_catalogs_module__WEBPACK_IMPORTED_MODULE_26__.SyncCatalogsPageModule,
+            _angular_forms__WEBPACK_IMPORTED_MODULE_53__.FormsModule,
+            angularx_qrcode__WEBPACK_IMPORTED_MODULE_54__.QRCodeModule,
+            _angular_forms__WEBPACK_IMPORTED_MODULE_53__.ReactiveFormsModule,
+            _ionic_angular__WEBPACK_IMPORTED_MODULE_55__.IonicModule.forRoot(),
+            _ionic_storage_angular__WEBPACK_IMPORTED_MODULE_56__.IonicStorageModule.forRoot(),
             _app_routing_module__WEBPACK_IMPORTED_MODULE_2__.AppRoutingModule
         ],
         exports: [
-            _pipes_safePipe__WEBPACK_IMPORTED_MODULE_31__.SafePipe
+            _pipes_safePipe__WEBPACK_IMPORTED_MODULE_30__.SafePipe
         ],
         providers: [
             _ionic_native_status_bar_ngx__WEBPACK_IMPORTED_MODULE_1__.StatusBar,
             _ionic_native_splash_screen_ngx__WEBPACK_IMPORTED_MODULE_0__.SplashScreen,
             _ionic_native_network_ngx__WEBPACK_IMPORTED_MODULE_4__.Network,
-            { provide: _angular_router__WEBPACK_IMPORTED_MODULE_57__.RouteReuseStrategy, useClass: _ionic_angular__WEBPACK_IMPORTED_MODULE_56__.IonicRouteStrategy },
-            _services_networkServices__WEBPACK_IMPORTED_MODULE_6__.NetworkServices,
-            _services_clientServices__WEBPACK_IMPORTED_MODULE_8__.ClientServices,
-            _services_storageService__WEBPACK_IMPORTED_MODULE_9__.StorageServices,
-            _services_orderServices__WEBPACK_IMPORTED_MODULE_10__.OrderServices,
-            _utils_stringUtils__WEBPACK_IMPORTED_MODULE_11__.StringUtils,
-            _services_headerServices__WEBPACK_IMPORTED_MODULE_13__.HeaderServices,
-            _services_notificationServices__WEBPACK_IMPORTED_MODULE_14__.NotificationServices,
-            _services_userServices__WEBPACK_IMPORTED_MODULE_15__.UserServices,
-            _services_catalogServices__WEBPACK_IMPORTED_MODULE_16__.CatalogServices,
-            _services_tabServices__WEBPACK_IMPORTED_MODULE_17__.TabServices,
-            _services_pagoServices__WEBPACK_IMPORTED_MODULE_18__.PagoServices,
-            _utils_numberUtils__WEBPACK_IMPORTED_MODULE_12__.NumberUtils,
-            _utils_objectUtils__WEBPACK_IMPORTED_MODULE_20__.ObjectUtils,
-            _services_carteraServices__WEBPACK_IMPORTED_MODULE_19__.CarteraServices,
-            _services_reaccionServices__WEBPACK_IMPORTED_MODULE_21__.ReaccionServices,
-            _services_solicitudTrasladoService__WEBPACK_IMPORTED_MODULE_33__.SolicitudTrasladoServices,
-            _services_loginServices__WEBPACK_IMPORTED_MODULE_22__.LoginServices,
-            _services_bodegaServices__WEBPACK_IMPORTED_MODULE_28__.BodegaServices,
-            _services_printServices__WEBPACK_IMPORTED_MODULE_30__.PrintServices,
-            _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_32__.LocationAccuracy,
-            _awesome_cordova_plugins_printer_ngx__WEBPACK_IMPORTED_MODULE_29__.Printer,
-            _services_pickingServices__WEBPACK_IMPORTED_MODULE_35__.PickingServices,
-            _services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_37__.SocioNegocioServices,
-            _services_medicoServices__WEBPACK_IMPORTED_MODULE_40__.MedicoServices,
-            _services_visitaServices__WEBPACK_IMPORTED_MODULE_41__.VisitaServices,
-            _services_representanteServices__WEBPACK_IMPORTED_MODULE_42__.RepresentanteServices,
-            _services_pedidoServices__WEBPACK_IMPORTED_MODULE_43__.PedidoServices,
-            _services_configServices__WEBPACK_IMPORTED_MODULE_46__.ConfigServices,
-            _services_vendedorNegocioServices__WEBPACK_IMPORTED_MODULE_47__.VendedorServices,
-            _services_signalrServices__WEBPACK_IMPORTED_MODULE_48__.SignalRService,
+            { provide: _angular_router__WEBPACK_IMPORTED_MODULE_57__.RouteReuseStrategy, useClass: _ionic_angular__WEBPACK_IMPORTED_MODULE_55__.IonicRouteStrategy },
+            _services_networkServices__WEBPACK_IMPORTED_MODULE_5__.NetworkServices,
+            _services_clientServices__WEBPACK_IMPORTED_MODULE_7__.ClientServices,
+            _services_storageService__WEBPACK_IMPORTED_MODULE_8__.StorageServices,
+            _services_orderServices__WEBPACK_IMPORTED_MODULE_9__.OrderServices,
+            _utils_stringUtils__WEBPACK_IMPORTED_MODULE_10__.StringUtils,
+            _services_headerServices__WEBPACK_IMPORTED_MODULE_12__.HeaderServices,
+            _services_notificationServices__WEBPACK_IMPORTED_MODULE_13__.NotificationServices,
+            _services_userServices__WEBPACK_IMPORTED_MODULE_14__.UserServices,
+            _services_catalogServices__WEBPACK_IMPORTED_MODULE_15__.CatalogServices,
+            _services_tabServices__WEBPACK_IMPORTED_MODULE_16__.TabServices,
+            _services_pagoServices__WEBPACK_IMPORTED_MODULE_17__.PagoServices,
+            _utils_numberUtils__WEBPACK_IMPORTED_MODULE_11__.NumberUtils,
+            _utils_objectUtils__WEBPACK_IMPORTED_MODULE_19__.ObjectUtils,
+            _services_carteraServices__WEBPACK_IMPORTED_MODULE_18__.CarteraServices,
+            _services_reaccionServices__WEBPACK_IMPORTED_MODULE_20__.ReaccionServices,
+            _services_solicitudTrasladoService__WEBPACK_IMPORTED_MODULE_32__.SolicitudTrasladoServices,
+            _services_loginServices__WEBPACK_IMPORTED_MODULE_21__.LoginServices,
+            _services_bodegaServices__WEBPACK_IMPORTED_MODULE_27__.BodegaServices,
+            _services_printServices__WEBPACK_IMPORTED_MODULE_29__.PrintServices,
+            _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_31__.LocationAccuracy,
+            _awesome_cordova_plugins_printer_ngx__WEBPACK_IMPORTED_MODULE_28__.Printer,
+            _services_pickingServices__WEBPACK_IMPORTED_MODULE_34__.PickingServices,
+            _services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_36__.SocioNegocioServices,
+            _services_medicoServices__WEBPACK_IMPORTED_MODULE_39__.MedicoServices,
+            _services_visitaServices__WEBPACK_IMPORTED_MODULE_40__.VisitaServices,
+            _services_representanteServices__WEBPACK_IMPORTED_MODULE_41__.RepresentanteServices,
+            _services_pedidoServices__WEBPACK_IMPORTED_MODULE_42__.PedidoServices,
+            _services_configServices__WEBPACK_IMPORTED_MODULE_45__.ConfigServices,
+            _services_vendedorNegocioServices__WEBPACK_IMPORTED_MODULE_46__.VendedorServices,
+            _services_signalrServices__WEBPACK_IMPORTED_MODULE_47__.SignalRService,
         ],
         bootstrap: [_app_component__WEBPACK_IMPORTED_MODULE_3__.AppComponent]
     })
@@ -1444,17 +1444,10 @@ let PickingLoteComponent = class PickingLoteComponent extends src_app_pages_base
             yield actionSheet.present();
         });
     }
-    quitarCodArticulo(me) {
-        if (me && me.includes('&')) {
-            let matrix = me.split('&');
-            return matrix[0];
-        }
-        return me;
-    }
     agregarBulto() {
         console.log(this.current.Lote);
         console.log(this.current.loteSeleccionado);
-        this.current.loteSeleccionado = this.quitarCodArticulo(this.current.loteSeleccionado);
+        this.current.loteSeleccionado = src_app_services_bodegaServices__WEBPACK_IMPORTED_MODULE_3__.BodegaServices.quitarCodArticuloDeLote(this.current.loteSeleccionado);
         console.log(this.current.loteSeleccionado);
         if (this.current.Lote !== this.current.loteSeleccionado) {
             this.show("El lote seleccionado no corresponde con el solicitado");
@@ -2143,6 +2136,13 @@ let BodegaServices = class BodegaServices {
         this.catalogService = catalogService;
         this.entradaMercanciaCompraSave = new rxjs__WEBPACK_IMPORTED_MODULE_3__.Subject();
     }
+    static quitarCodArticuloDeLote(me) {
+        if (me && me.includes('&')) {
+            let matrix = me.split('&');
+            return matrix[0];
+        }
+        return me;
+    }
     getListadoBodegas() {
         let ms = [];
         let me = this.catalogService.getCatalogByName('bodegasConUbicaciones');
@@ -2201,6 +2201,7 @@ let BodegaServices = class BodegaServices {
         let url = _utils_configUtils__WEBPACK_IMPORTED_MODULE_0__.ConfigUtils.getUrlFromEndPointName('bodega');
         url += '/getDetalleLoteEnPesaje';
         console.log(url);
+        console.log(param);
         return this.http.post(url, param);
     }
     guardarEntradaMercanciaPorCompra(documento) {
@@ -3232,7 +3233,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "NetworkServices": () => (/* binding */ NetworkServices)
 /* harmony export */ });
 /* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! tslib */ 34929);
-/* harmony import */ var _ionic_native_network_ngx__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/network/ngx */ 74584);
+/* harmony import */ var _ionic_native_network_ngx__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/network/ngx */ 33532);
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 92218);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 3184);
 
@@ -4904,7 +4905,7 @@ __webpack_require__.r(__webpack_exports__);
 //local
 /*const url="dev.jbp.com.ec";
 const urlVmf="localhost:3000";
-const urlAppWeb="apptest.jbp.com.ec";
+const urlAppWeb="app.jbp.com.ec";
 //const urlSignalR="http://localhost:5002";
 const urlSignalR="http://signalr.jbp.com.ec";*/
 //pruebas

@@ -4,7 +4,7 @@
             "outputFile": "mobile.jbp.com.ec.app-mergeDebugResources-27:/values-watch-v21/values-watch-v21.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Juan Espin\\.gradle\\caches\\transforms-3\\a8e52a507448d4b845688b4ff42bab35\\transformed\\appcompat-1.4.2\\res\\values-watch-v21\\values-watch-v21.xml",
+                    "source": "/Users/jespin/.gradle/caches/transforms-3/222361b7ec612e5a8c2b5419436ec4b3/transformed/appcompat-1.4.2/res/values-watch-v21/values-watch-v21.xml",
                     "from": {
                         "startLines": "2,6,10",
                         "startColumns": "4,4,4",

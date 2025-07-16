@@ -15292,7 +15292,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "blockHardwareBackButton": () => (/* binding */ blockHardwareBackButton),
 /* harmony export */   "startHardwareBackButton": () => (/* binding */ startHardwareBackButton)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 
 
 /*!
@@ -15339,7 +15339,7 @@ const startHardwareBackButton = () => {
     doc.dispatchEvent(ev);
 
     const executeAction = /*#__PURE__*/function () {
-      var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (handlerRegister) {
+      var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (handlerRegister) {
         try {
           if (handlerRegister && handlerRegister.handler) {
             const result = handlerRegister.handler(processHandlers);
@@ -15769,7 +15769,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "m": () => (/* binding */ menuController)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _hardware_back_button_ace6a71b_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./hardware-back-button-ace6a71b.js */ 26826);
 /* harmony import */ var _helpers_6e1e5b65_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./helpers-6e1e5b65.js */ 88345);
 /* harmony import */ var _ionic_global_251fa371_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ionic-global-251fa371.js */ 22906);
@@ -15878,7 +15878,7 @@ const createMenuController = () => {
   const menus = [];
 
   const open = /*#__PURE__*/function () {
-    var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       const menuEl = yield get(menu);
 
       if (menuEl) {
@@ -15894,7 +15894,7 @@ const createMenuController = () => {
   }();
 
   const close = /*#__PURE__*/function () {
-    var _ref2 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref2 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       const menuEl = yield menu !== undefined ? get(menu) : getOpen();
 
       if (menuEl !== undefined) {
@@ -15910,7 +15910,7 @@ const createMenuController = () => {
   }();
 
   const toggle = /*#__PURE__*/function () {
-    var _ref3 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref3 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       const menuEl = yield get(menu);
 
       if (menuEl) {
@@ -15926,7 +15926,7 @@ const createMenuController = () => {
   }();
 
   const enable = /*#__PURE__*/function () {
-    var _ref4 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (shouldEnable, menu) {
+    var _ref4 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (shouldEnable, menu) {
       const menuEl = yield get(menu);
 
       if (menuEl) {
@@ -15942,7 +15942,7 @@ const createMenuController = () => {
   }();
 
   const swipeGesture = /*#__PURE__*/function () {
-    var _ref5 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (shouldEnable, menu) {
+    var _ref5 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (shouldEnable, menu) {
       const menuEl = yield get(menu);
 
       if (menuEl) {
@@ -15958,7 +15958,7 @@ const createMenuController = () => {
   }();
 
   const isOpen = /*#__PURE__*/function () {
-    var _ref6 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref6 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       if (menu != null) {
         const menuEl = yield get(menu);
         return menuEl !== undefined && menuEl.isOpen();
@@ -15974,7 +15974,7 @@ const createMenuController = () => {
   }();
 
   const isEnabled = /*#__PURE__*/function () {
-    var _ref7 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref7 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       const menuEl = yield get(menu);
 
       if (menuEl) {
@@ -15990,7 +15990,7 @@ const createMenuController = () => {
   }();
 
   const get = /*#__PURE__*/function () {
-    var _ref8 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
+    var _ref8 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu) {
       yield waitUntilReady();
 
       if (menu === 'start' || menu === 'end') {
@@ -16032,7 +16032,7 @@ const createMenuController = () => {
 
 
   const getOpen = /*#__PURE__*/function () {
-    var _ref9 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    var _ref9 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield waitUntilReady();
       return _getOpenSync();
     });
@@ -16047,7 +16047,7 @@ const createMenuController = () => {
 
 
   const getMenus = /*#__PURE__*/function () {
-    var _ref10 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    var _ref10 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield waitUntilReady();
       return getMenusSync();
     });
@@ -16063,7 +16063,7 @@ const createMenuController = () => {
 
 
   const isAnimating = /*#__PURE__*/function () {
-    var _ref11 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    var _ref11 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield waitUntilReady();
       return isAnimatingSync();
     });
@@ -16104,7 +16104,7 @@ const createMenuController = () => {
   };
 
   const _setOpen = /*#__PURE__*/function () {
-    var _ref12 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu, shouldOpen, animated) {
+    var _ref12 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (menu, shouldOpen, animated) {
       if (isAnimatingSync()) {
         return false;
       }
@@ -16702,7 +16702,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "s": () => (/* binding */ setPlatformHelpers),
 /* harmony export */   "w": () => (/* binding */ win)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 
 
 /*!
@@ -18018,7 +18018,7 @@ const dispatchHooks = (hostRef, isInitialLoad) => {
 };
 
 const updateComponent = /*#__PURE__*/function () {
-  var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (hostRef, instance, isInitialLoad) {
+  var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (hostRef, instance, isInitialLoad) {
     // updateComponent
     const elm = hostRef.$hostElement$;
     const endUpdate = createTime('update', hostRef.$cmpMeta$.$tagName$);
@@ -18673,7 +18673,7 @@ const proxyComponent = (Cstr, cmpMeta, flags) => {
 };
 
 const initializeComponent = /*#__PURE__*/function () {
-  var _ref2 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (elm, hostRef, cmpMeta, hmrVersionId, Cstr) {
+  var _ref2 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (elm, hostRef, cmpMeta, hmrVersionId, Cstr) {
     // initializeComponent
     if ((hostRef.$flags$ & 32
     /* hasInitializedComponent */
@@ -19184,7 +19184,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "s": () => (/* binding */ setPageHidden),
 /* harmony export */   "t": () => (/* binding */ transition)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _index_a66b15c9_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./index-a66b15c9.js */ 23962);
 /* harmony import */ var _helpers_6e1e5b65_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./helpers-6e1e5b65.js */ 88345);
 
@@ -19251,7 +19251,7 @@ const beforeTransition = opts => {
 };
 
 const runTransition = /*#__PURE__*/function () {
-  var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
+  var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
     const animationBuilder = yield getAnimationBuilder(opts);
     const ani = animationBuilder && _index_a66b15c9_js__WEBPACK_IMPORTED_MODULE_1__.B.isBrowser ? animation(animationBuilder, opts) : noAnimation(opts); // fast path for no animation
 
@@ -19276,7 +19276,7 @@ const afterTransition = opts => {
 };
 
 const getAnimationBuilder = /*#__PURE__*/function () {
-  var _ref2 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
+  var _ref2 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
     if (!opts.leavingEl || !opts.animated || opts.duration === 0) {
       return undefined;
     }
@@ -19295,7 +19295,7 @@ const getAnimationBuilder = /*#__PURE__*/function () {
 }();
 
 const animation = /*#__PURE__*/function () {
-  var _ref3 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (animationBuilder, opts) {
+  var _ref3 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (animationBuilder, opts) {
     yield waitForReady(opts, true);
     const trans = animationBuilder(opts.baseEl, opts);
     fireWillEvents(opts.enteringEl, opts.leavingEl);
@@ -19321,7 +19321,7 @@ const animation = /*#__PURE__*/function () {
 }();
 
 const noAnimation = /*#__PURE__*/function () {
-  var _ref4 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
+  var _ref4 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts) {
     const enteringEl = opts.enteringEl;
     const leavingEl = opts.leavingEl;
     yield waitForReady(opts, false);
@@ -19338,7 +19338,7 @@ const noAnimation = /*#__PURE__*/function () {
 }();
 
 const waitForReady = /*#__PURE__*/function () {
-  var _ref5 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts, defaultDeep) {
+  var _ref5 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (opts, defaultDeep) {
     const deep = opts.deepWait !== undefined ? opts.deepWait : defaultDeep;
     const promises = deep ? [deepReady(opts.enteringEl), deepReady(opts.leavingEl)] : [shallowReady(opts.enteringEl), shallowReady(opts.leavingEl)];
     yield Promise.all(promises);
@@ -19351,7 +19351,7 @@ const waitForReady = /*#__PURE__*/function () {
 }();
 
 const notifyViewReady = /*#__PURE__*/function () {
-  var _ref6 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (viewIsReady, enteringEl) {
+  var _ref6 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (viewIsReady, enteringEl) {
     if (viewIsReady) {
       yield viewIsReady(enteringEl);
     }
@@ -19413,7 +19413,7 @@ const shallowReady = el => {
 };
 
 const deepReady = /*#__PURE__*/function () {
-  var _ref7 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (el) {
+  var _ref7 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (el) {
     const element = el;
 
     if (element) {
@@ -20829,7 +20829,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "s": () => (/* binding */ safeCall),
 /* harmony export */   "t": () => (/* binding */ toastController)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _ionic_global_251fa371_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ionic-global-251fa371.js */ 22906);
 /* harmony import */ var _hardware_back_button_ace6a71b_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./hardware-back-button-ace6a71b.js */ 26826);
 /* harmony import */ var _helpers_6e1e5b65_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./helpers-6e1e5b65.js */ 88345);
@@ -20855,7 +20855,7 @@ const createController = tagName => {
     },
 
     getTop() {
-      return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return getOverlay(document, tagName);
       })();
     }
@@ -21214,7 +21214,7 @@ const setRootAriaHidden = (hidden = false) => {
 };
 
 const present = /*#__PURE__*/function () {
-  var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, name, iosEnterAnimation, mdEnterAnimation, opts) {
+  var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, name, iosEnterAnimation, mdEnterAnimation, opts) {
     var _a, _b;
 
     if (overlay.presented) {
@@ -21270,7 +21270,7 @@ const present = /*#__PURE__*/function () {
 
 
 const focusPreviousElementOnDismiss = /*#__PURE__*/function () {
-  var _ref2 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlayEl) {
+  var _ref2 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlayEl) {
     let previousElement = document.activeElement;
 
     if (!previousElement) {
@@ -21294,7 +21294,7 @@ const focusPreviousElementOnDismiss = /*#__PURE__*/function () {
 }();
 
 const dismiss = /*#__PURE__*/function () {
-  var _ref3 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, data, role, name, iosLeaveAnimation, mdLeaveAnimation, opts) {
+  var _ref3 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, data, role, name, iosLeaveAnimation, mdLeaveAnimation, opts) {
     var _a, _b;
 
     if (!overlay.presented) {
@@ -21357,7 +21357,7 @@ const getAppRoot = doc => {
 };
 
 const overlayAnimation = /*#__PURE__*/function () {
-  var _ref4 = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, animationBuilder, baseEl, opts) {
+  var _ref4 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (overlay, animationBuilder, baseEl, opts) {
     // Make overlay visible in case it's hidden
     baseEl.classList.remove('overlay-hidden');
     const aniRoot = overlay.el;
@@ -21624,7 +21624,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "Drivers": () => (/* binding */ Drivers),
 /* harmony export */   "Storage": () => (/* binding */ Storage)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var localforage__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! localforage */ 26477);
 /* harmony import */ var localforage__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(localforage__WEBPACK_IMPORTED_MODULE_1__);
 
@@ -21663,7 +21663,7 @@ class Storage {
   create() {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const db = localforage__WEBPACK_IMPORTED_MODULE_1___default().createInstance(_this._config);
       _this._db = db;
       yield db.setDriver(_this._config.driverOrder || []);
@@ -21682,7 +21682,7 @@ class Storage {
   defineDriver(driver) {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (driver._driver === Drivers.SecureStorage) {
         _this2._secureStorageDriver = driver;
       }
@@ -21850,7 +21850,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "AccessTokenHttpClient": () => (/* binding */ AccessTokenHttpClient)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _HeaderNames__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./HeaderNames */ 25018);
 /* harmony import */ var _HttpClient__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./HttpClient */ 20170);
 
@@ -21870,7 +21870,7 @@ class AccessTokenHttpClient extends _HttpClient__WEBPACK_IMPORTED_MODULE_1__.Htt
   send(request) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let allowRetry = true;
 
       if (_this._accessTokenFactory && (!_this._accessToken || request.url && request.url.indexOf("/negotiate?") > 0)) {
@@ -22172,7 +22172,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "FetchHttpClient": () => (/* binding */ FetchHttpClient)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _Errors__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Errors */ 78139);
 /* harmony import */ var _HttpClient__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./HttpClient */ 20170);
 /* harmony import */ var _ILogger__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./ILogger */ 14449);
@@ -22227,7 +22227,7 @@ class FetchHttpClient extends _HttpClient__WEBPACK_IMPORTED_MODULE_1__.HttpClien
   send(request) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       // Check that abort was not signaled before calling send
       if (request.abortSignal && request.abortSignal.aborted) {
         throw new _Errors__WEBPACK_IMPORTED_MODULE_3__.AbortError();
@@ -22528,7 +22528,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "HttpConnection": () => (/* binding */ HttpConnection),
 /* harmony export */   "TransportSendQueue": () => (/* binding */ TransportSendQueue)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _AccessTokenHttpClient__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./AccessTokenHttpClient */ 73743);
 /* harmony import */ var _DefaultHttpClient__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./DefaultHttpClient */ 14730);
 /* harmony import */ var _Errors__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Errors */ 78139);
@@ -22612,7 +22612,7 @@ class HttpConnection {
   start(transferFormat) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       transferFormat = transferFormat || _ITransport__WEBPACK_IMPORTED_MODULE_4__.TransferFormat.Binary;
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isIn(transferFormat, _ITransport__WEBPACK_IMPORTED_MODULE_4__.TransferFormat, "transferFormat");
 
@@ -22674,7 +22674,7 @@ class HttpConnection {
   stop(error) {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this2._connectionState === "Disconnected"
       /* ConnectionState.Disconnected */
       ) {
@@ -22707,7 +22707,7 @@ class HttpConnection {
   _stopInternal(error) {
     var _this3 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       // Set error as soon as possible otherwise there is a race between
       // the transport closing and providing an error and the error from a close message
       // We would prefer the close message error.
@@ -22740,7 +22740,7 @@ class HttpConnection {
   _startInternal(transferFormat) {
     var _this4 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       // Store the original base url and the access token factory since they may change
       // as part of negotiating
       let url = _this4.baseUrl;
@@ -22843,7 +22843,7 @@ class HttpConnection {
   _getNegotiationResponse(url) {
     var _this5 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const headers = {};
       const [name, value] = (0,_Utils__WEBPACK_IMPORTED_MODULE_1__.getUserAgentHeader)();
       headers[name] = value;
@@ -22906,7 +22906,7 @@ class HttpConnection {
   _createTransport(url, requestedTransport, negotiateResponse, requestedTransferFormat) {
     var _this6 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let connectUrl = _this6._createConnectUrl(url, negotiateResponse.connectionToken);
 
       if (_this6._isITransport(requestedTransport)) {
@@ -23004,7 +23004,7 @@ class HttpConnection {
 
     if (this.features.reconnect) {
       this.transport.onclose = /*#__PURE__*/function () {
-        var _ref = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+        var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
           let callStop = false;
 
           if (_this7.features.reconnect) {
@@ -23244,7 +23244,7 @@ class TransportSendQueue {
   _sendLoop() {
     var _this8 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       while (true) {
         yield _this8._sendBufferedData.promise;
 
@@ -23316,7 +23316,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "HubConnectionState": () => (/* binding */ HubConnectionState),
 /* harmony export */   "HubConnection": () => (/* binding */ HubConnection)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _HandshakeProtocol__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./HandshakeProtocol */ 48427);
 /* harmony import */ var _Errors__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Errors */ 78139);
 /* harmony import */ var _IHubProtocol__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./IHubProtocol */ 82362);
@@ -23458,7 +23458,7 @@ class HubConnection {
   _startWithStateTransitions() {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this._connectionState !== HubConnectionState.Disconnected) {
         return Promise.reject(new Error("Cannot start a HubConnection that is not in the 'Disconnected' state."));
       }
@@ -23492,7 +23492,7 @@ class HubConnection {
   _startInternal() {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this2._stopDuringStartError = undefined;
       _this2._receivedHandshakeResponse = false; // Set up the promise before any connection is (re)started otherwise it could race with received messages
 
@@ -23580,7 +23580,7 @@ class HubConnection {
   stop() {
     var _this3 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       // Capture the start promise before the connection might be restarted in an onclose callback.
       const startPromise = _this3._startPromise;
       _this3.connection.features.reconnect = false;
@@ -23646,7 +23646,7 @@ class HubConnection {
   _sendCloseMessage() {
     var _this4 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield _this4._sendWithProtocol(_this4._createCloseMessage());
       } catch {// Ignore, this is a best effort attempt to let the server know the client closed gracefully.
@@ -24033,7 +24033,7 @@ class HubConnection {
         } // The timer needs to be set from a networking callback to avoid Chrome timer throttling from causing timers to run once a minute
 
 
-        this._pingServerHandle = setTimeout( /*#__PURE__*/(0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+        this._pingServerHandle = setTimeout( /*#__PURE__*/(0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
           if (_this5._connectionState === HubConnectionState.Connected) {
             try {
               yield _this5._sendMessage(_this5._cachedPingMessage);
@@ -24059,7 +24059,7 @@ class HubConnection {
   _invokeClientMethod(invocationMessage) {
     var _this6 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const methodName = invocationMessage.target.toLowerCase();
       const methods = _this6._methods[methodName];
 
@@ -24187,7 +24187,7 @@ class HubConnection {
   _reconnect(error) {
     var _this7 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const reconnectStartTime = Date.now();
       let previousReconnectAttempts = 0;
       let retryError = error !== undefined ? error : new Error("Attempting to reconnect due to a unknown error.");
@@ -24941,7 +24941,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "LongPollingTransport": () => (/* binding */ LongPollingTransport)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _AbortController__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AbortController */ 38591);
 /* harmony import */ var _Errors__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Errors */ 78139);
 /* harmony import */ var _ILogger__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./ILogger */ 14449);
@@ -24977,7 +24977,7 @@ class LongPollingTransport {
   connect(url, transferFormat) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _Utils__WEBPACK_IMPORTED_MODULE_2__.Arg.isRequired(url, "url");
       _Utils__WEBPACK_IMPORTED_MODULE_2__.Arg.isRequired(transferFormat, "transferFormat");
       _Utils__WEBPACK_IMPORTED_MODULE_2__.Arg.isIn(transferFormat, _ITransport__WEBPACK_IMPORTED_MODULE_3__.TransferFormat, "transferFormat");
@@ -25031,7 +25031,7 @@ class LongPollingTransport {
   _poll(url, pollOptions) {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         while (_this2._running) {
           try {
@@ -25095,7 +25095,7 @@ class LongPollingTransport {
   send(data) {
     var _this3 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this3._running) {
         return Promise.reject(new Error("Cannot send until the transport is connected"));
       }
@@ -25107,7 +25107,7 @@ class LongPollingTransport {
   stop() {
     var _this4 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this4._logger.log(_ILogger__WEBPACK_IMPORTED_MODULE_4__.LogLevel.Trace, "(LongPolling transport) Stopping polling."); // Tell receiving loop to stop, abort any current request, and then wait for it to finish
 
 
@@ -25188,7 +25188,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "MessageBuffer": () => (/* binding */ MessageBuffer)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _IHubProtocol__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./IHubProtocol */ 82362);
 /* harmony import */ var _Utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Utils */ 7375);
 
@@ -25217,7 +25217,7 @@ class MessageBuffer {
   _send(message) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const serializedMessage = _this._protocol.writeMessage(message);
 
       let backpressurePromise = Promise.resolve(); // Only count invocation messages. Acks, pings, etc. don't need to be resent on reconnect
@@ -25348,7 +25348,7 @@ class MessageBuffer {
   _resend() {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const sequenceId = _this2._messages.length !== 0 ? _this2._messages[0]._id : _this2._totalMessageCount + 1;
       yield _this2._connection.send(_this2._protocol.writeMessage({
         type: _IHubProtocol__WEBPACK_IMPORTED_MODULE_2__.MessageType.Sequence,
@@ -25400,7 +25400,7 @@ class MessageBuffer {
     var _this3 = this;
 
     if (this._ackTimerHandle === undefined) {
-      this._ackTimerHandle = setTimeout( /*#__PURE__*/(0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      this._ackTimerHandle = setTimeout( /*#__PURE__*/(0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         try {
           if (!_this3._reconnectInProgress) {
             yield _this3._connection.send(_this3._protocol.writeMessage({
@@ -25442,7 +25442,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "ServerSentEventsTransport": () => (/* binding */ ServerSentEventsTransport)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _ILogger__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ILogger */ 14449);
 /* harmony import */ var _ITransport__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ITransport */ 84493);
 /* harmony import */ var _Utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Utils */ 7375);
@@ -25467,7 +25467,7 @@ class ServerSentEventsTransport {
   connect(url, transferFormat) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isRequired(url, "url");
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isRequired(transferFormat, "transferFormat");
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isIn(transferFormat, _ITransport__WEBPACK_IMPORTED_MODULE_2__.TransferFormat, "transferFormat");
@@ -25554,7 +25554,7 @@ class ServerSentEventsTransport {
   send(data) {
     var _this2 = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this2._eventSource) {
         return Promise.reject(new Error("Cannot send until the transport is connected"));
       }
@@ -25691,7 +25691,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "getErrorString": () => (/* binding */ getErrorString),
 /* harmony export */   "getGlobalThis": () => (/* binding */ getGlobalThis)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _ILogger__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ILogger */ 14449);
 /* harmony import */ var _Loggers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Loggers */ 96867);
 
@@ -25800,7 +25800,7 @@ function sendMessage(_x, _x2, _x3, _x4, _x5, _x6) {
 /** @private */
 
 function _sendMessage() {
-  _sendMessage = (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (logger, transportName, httpClient, url, content, options) {
+  _sendMessage = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (logger, transportName, httpClient, url, content, options) {
     const headers = {};
     const [name, value] = getUserAgentHeader();
     headers[name] = value;
@@ -26017,7 +26017,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "WebSocketTransport": () => (/* binding */ WebSocketTransport)
 /* harmony export */ });
-/* harmony import */ var D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _HeaderNames__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./HeaderNames */ 25018);
 /* harmony import */ var _ILogger__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ILogger */ 14449);
 /* harmony import */ var _ITransport__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ITransport */ 84493);
@@ -26046,7 +26046,7 @@ class WebSocketTransport {
   connect(url, transferFormat) {
     var _this = this;
 
-    return (0,D_DesarrolloSw_appMobile_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isRequired(url, "url");
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isRequired(transferFormat, "transferFormat");
       _Utils__WEBPACK_IMPORTED_MODULE_1__.Arg.isIn(transferFormat, _ITransport__WEBPACK_IMPORTED_MODULE_2__.TransferFormat, "transferFormat");

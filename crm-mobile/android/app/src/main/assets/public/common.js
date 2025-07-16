@@ -859,6 +859,7 @@ let MoverArticuloDePesajePage = class MoverArticuloDePesajePage extends _basePag
         }
         var param = {};
         param.CodBodegaMat = src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.codBodegaPorDefecto;
+        lote = src_app_services_bodegaServices__WEBPACK_IMPORTED_MODULE_2__.BodegaServices.quitarCodArticuloDeLote(lote);
         param.Lote = lote;
         this.ms.detalleLote = {};
         this.borrarLogServer = true;

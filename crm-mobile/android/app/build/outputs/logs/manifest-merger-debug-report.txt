@@ -1,359 +1,359 @@
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:30:9-38:20
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:30:9-38:20
 	android:grantUriPermissions
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:34:13-47
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:34:13-47
 	android:authorities
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:32:13-64
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:32:13-64
 	android:exported
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:33:13-37
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:33:13-37
 	android:name
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:31:13-62
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:31:13-62
 manifest
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
-MERGED from [:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-15:12
-MERGED from [:capacitor-android] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\android\capacitor\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
-MERGED from [:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-15:12
-MERGED from [com.google.android.material:material:1.3.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b8a47737c4480fd416221119b91f0fe8\transformed\material-1.3.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\7bb95931ba83d32c6b7575c99092e9e5\transformed\constraintlayout-2.0.1\AndroidManifest.xml:2:1-11:12
-MERGED from [androidx.appcompat:appcompat:1.4.2] C:\Users\Juan Espin\.gradle\caches\transforms-3\a8e52a507448d4b845688b4ff42bab35\transformed\appcompat-1.4.2\AndroidManifest.xml:17:1-24:12
-MERGED from [com.google.android.gms:play-services-location:16.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\c7af10099098a5408bcb2ed069aa1646\transformed\jetified-play-services-location-16.0.0\AndroidManifest.xml:2:1-9:12
-MERGED from [com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:17:1-29:12
-MERGED from [com.google.android.gms:play-services-places-placereport:16.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4d323614799f4ea05fd94767935d5253\transformed\jetified-play-services-places-placereport-16.0.0\AndroidManifest.xml:17:1-24:12
-MERGED from [com.google.android.gms:play-services-tasks:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\ee0205ab2c09c7ce2c3dd0aa366afaa0\transformed\jetified-play-services-tasks-16.0.1\AndroidManifest.xml:2:1-9:12
-MERGED from [com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:17:1-28:12
-MERGED from [androidx.legacy:legacy-support-v4:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\d6b890891f8d4b65c55f895708839979\transformed\legacy-support-v4-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\58a2048d07db1460a2563d5fc6e976ba\transformed\legacy-support-core-ui-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.2.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\96bfe7ff07b49e78a3a68f6b88db966e\transformed\coordinatorlayout-1.2.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.core:core-splashscreen:1.0.0-rc01] C:\Users\Juan Espin\.gradle\caches\transforms-3\86f2c94e123f7d631ee33b23bd175149\transformed\jetified-core-splashscreen-1.0.0-rc01\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\d4488bf82a46967f585a72807db195de\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.appcompat:appcompat-resources:1.4.2] C:\Users\Juan Espin\.gradle\caches\transforms-3\41d6025b73a5b19c933572877ed2e11c\transformed\jetified-appcompat-resources-1.4.2\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fb5f1a396d63e2855da3803514443261\transformed\drawerlayout-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\7a322cd0061dae1b270abb354d7835d4\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.fragment:fragment:1.4.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\5a219d3c068ea5506e18d296bb64f392\transformed\fragment-1.4.1\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.activity:activity:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\e71ceb52ca75293c5a48d5623b54fa45\transformed\jetified-activity-1.4.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.3.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\4b4e9ed46d1ee3454b142d39e515f7b5\transformed\jetified-lifecycle-viewmodel-savedstate-2.3.1\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.savedstate:savedstate:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\274cb68ed4def82466c61bde728c0c76\transformed\jetified-savedstate-1.1.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.emoji2:emoji2-views-helper:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\513c0c0696e5d489aa246e9add669fdb\transformed\jetified-emoji2-views-helper-1.0.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:17:1-37:12
-MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\24ffde749b47c7b823abec7492b898c2\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a54aa3ef23ce62803280185b3fa1d384\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.loader:loader:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\473ac422c13cd8be0cc878694deba9aa\transformed\loader-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.3.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\fc928c6024f0f10289319ffe6c0278c6\transformed\lifecycle-viewmodel-2.3.1\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\1889a0a7d87c90f742417215e8893f4a\transformed\viewpager-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b9285c31282f3730ceea9be0e00b15d8\transformed\slidingpanelayout-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a615cc6b241d9814a2895ba3452f0865\transformed\recyclerview-1.1.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.customview:customview:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\63c31b97c7616c83e49d7e28b134858c\transformed\customview-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.media:media:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\779521c2388de1209781c77216fea879\transformed\media-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\81ebd2df0bf5584015a596d312d014e4\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\181c8e2854958a0e385d1224d4e95c79\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.core:core-ktx:1.2.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fed4ea645431ebe73bea2b6204125410\transformed\jetified-core-ktx-1.2.0\AndroidManifest.xml:2:1-9:12
-MERGED from [androidx.transition:transition:1.2.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\484842014722b389a242f13f2489ca7a\transformed\transition-1.2.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\11f80344598ea7c2aa5d84ef2740469d\transformed\swiperefreshlayout-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\332e44624868091594648028616186e5\transformed\asynclayoutinflater-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.core:core:1.8.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fe0dba67bfac75aa58e7b93d33808165\transformed\core-1.8.0\AndroidManifest.xml:17:1-26:12
-MERGED from [androidx.exifinterface:exifinterface:1.3.2] C:\Users\Juan Espin\.gradle\caches\transforms-3\6138616cd479ddecf351da17f7392fd4\transformed\exifinterface-1.3.2\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\aae2458e117fc8cf46c6c0e0eba25151\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:17:1-37:12
-MERGED from [androidx.startup:startup-runtime:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\13d80db27eeb1b7f8279ad504eac1b76\transformed\jetified-startup-runtime-1.0.0\AndroidManifest.xml:17:1-33:12
-MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\84aae55f1c520831743cec7b2a201f4a\transformed\jetified-tracing-1.0.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\9f7a6f249cea3583ea891b2421e24fc6\transformed\cardview-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\172ef3d1b7a42acb4e69721a9c6da8e0\transformed\documentfile-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a58ddff23ae99d9b15cf65bc08f03e62\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.print:print:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4662973b01d16eafb11bc24711f32f21\transformed\print-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a9de27767a213361c9a6f3005faad1ea\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.lifecycle:lifecycle-runtime:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\554cf3858fbb3969faf2d3de6eaeebce\transformed\lifecycle-runtime-2.4.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b77b3d4c4b66880b38770930d4dc8f45\transformed\lifecycle-livedata-2.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.3.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\ac9d1a94e0dfd8e366df39019159aeb6\transformed\lifecycle-livedata-core-2.3.1\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\50164032edb9f678c1f5e79c6c6889d6\transformed\core-runtime-2.1.0\AndroidManifest.xml:17:1-24:12
-MERGED from [org.apache.cordova:framework:10.1.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\b294c7b79e70a99f26ef48fae3bee632\transformed\jetified-framework-10.1.1\AndroidManifest.xml:20:1-27:12
-MERGED from [androidx.annotation:annotation-experimental:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b2ffb75c7ede1f78772b204cf32e7af2\transformed\jetified-annotation-experimental-1.1.0\AndroidManifest.xml:17:1-24:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
+ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:2:1-46:12
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:2:1-46:12
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:2:1-46:12
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:2:1-46:12
+MERGED from [:capacitor-camera] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/node_modules/@capacitor/camera/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:2:1-15:12
+MERGED from [:capacitor-android] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/node_modules/@capacitor/android/capacitor/build/intermediates/merged_manifest/debug/AndroidManifest.xml:2:1-9:12
+MERGED from [:capacitor-cordova-android-plugins] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/capacitor-cordova-android-plugins/build/intermediates/merged_manifest/debug/AndroidManifest.xml:2:1-15:12
+MERGED from [com.google.android.material:material:1.3.0] /Users/jespin/.gradle/caches/transforms-3/6ee51927163680edde71f85b82388569/transformed/material-1.3.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /Users/jespin/.gradle/caches/transforms-3/b1da08f9429c71e1e371823a476df46d/transformed/constraintlayout-2.0.1/AndroidManifest.xml:2:1-11:12
+MERGED from [androidx.appcompat:appcompat:1.4.2] /Users/jespin/.gradle/caches/transforms-3/222361b7ec612e5a8c2b5419436ec4b3/transformed/appcompat-1.4.2/AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.gms:play-services-location:16.0.0] /Users/jespin/.gradle/caches/transforms-3/efbd031c2240493d4eabadc0144e4066/transformed/jetified-play-services-location-16.0.0/AndroidManifest.xml:2:1-9:12
+MERGED from [com.google.android.gms:play-services-base:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cb343ab112754994aec4ade2c426905f/transformed/jetified-play-services-base-16.0.1/AndroidManifest.xml:17:1-29:12
+MERGED from [com.google.android.gms:play-services-places-placereport:16.0.0] /Users/jespin/.gradle/caches/transforms-3/a57c573111b9a53e228315529e341f53/transformed/jetified-play-services-places-placereport-16.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.gms:play-services-tasks:16.0.1] /Users/jespin/.gradle/caches/transforms-3/afca836af1ea2a27cb1dafcdb3d692c9/transformed/jetified-play-services-tasks-16.0.1/AndroidManifest.xml:2:1-9:12
+MERGED from [com.google.android.gms:play-services-basement:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cbb2b7f7225e3606211cdbdc146f541a/transformed/jetified-play-services-basement-16.0.1/AndroidManifest.xml:17:1-28:12
+MERGED from [androidx.legacy:legacy-support-v4:1.0.0] /Users/jespin/.gradle/caches/transforms-3/c912996325fc5fcd1dcde1e84a4599da/transformed/legacy-support-v4-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] /Users/jespin/.gradle/caches/transforms-3/03ddc9d1d4c263191ba09003584505d9/transformed/legacy-support-core-ui-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.2.0] /Users/jespin/.gradle/caches/transforms-3/a6d37c42bb0192e018d1ec4632ead6c7/transformed/coordinatorlayout-1.2.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core-splashscreen:1.0.0-rc01] /Users/jespin/.gradle/caches/transforms-3/d8690702c9dd110447f72197a6c75d0f/transformed/jetified-core-splashscreen-1.0.0-rc01/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/jespin/.gradle/caches/transforms-3/fd08e2ab49dedac8cec1d9e262506670/transformed/cursoradapter-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.appcompat:appcompat-resources:1.4.2] /Users/jespin/.gradle/caches/transforms-3/08bf517f09f079ee7250b7ad81e3786c/transformed/jetified-appcompat-resources-1.4.2/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /Users/jespin/.gradle/caches/transforms-3/b3b6dba6a3fa7c80149cec02f96f553f/transformed/drawerlayout-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8d99fa9cb1da8c79eb5de4ababa2e0da/transformed/jetified-viewpager2-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.fragment:fragment:1.4.1] /Users/jespin/.gradle/caches/transforms-3/d19315d015ebaa49cc5758d71804e40f/transformed/fragment-1.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.4.0] /Users/jespin/.gradle/caches/transforms-3/60729c2da87061fbff08a0b1b893081f/transformed/jetified-activity-1.4.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.3.1] /Users/jespin/.gradle/caches/transforms-3/5ad95300bf0874bf71ed39589d20ff3c/transformed/jetified-lifecycle-viewmodel-savedstate-2.3.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.savedstate:savedstate:1.1.0] /Users/jespin/.gradle/caches/transforms-3/192375d9856aa0da27385fe9f52a7904/transformed/jetified-savedstate-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.0.0] /Users/jespin/.gradle/caches/transforms-3/4d33c33be05268b1933878b76401aced/transformed/jetified-emoji2-views-helper-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:17:1-37:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /Users/jespin/.gradle/caches/transforms-3/e1212ece46926db6ae0082c9f6716005/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/jespin/.gradle/caches/transforms-3/4aa1a099af7148c6493091a8bedd144d/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] /Users/jespin/.gradle/caches/transforms-3/b3848cc1d3b5d029edc85b81e91f32db/transformed/loader-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.3.1] /Users/jespin/.gradle/caches/transforms-3/ec757f98a7076b662fdfd612575b93ff/transformed/lifecycle-viewmodel-2.3.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/jespin/.gradle/caches/transforms-3/fb9bda8bdfc8481207d9d5e9b1070472/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8b777906b5f79ede1ee0a4bad868ed2b/transformed/slidingpanelayout-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] /Users/jespin/.gradle/caches/transforms-3/49ec733aae324e4f50e190109026c740/transformed/recyclerview-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.customview:customview:1.0.0] /Users/jespin/.gradle/caches/transforms-3/f5852fd35aa262e0315485899e7c684c/transformed/customview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media:media:1.0.0] /Users/jespin/.gradle/caches/transforms-3/1ca0464ff56afd3aa794b857d3c17a14/transformed/media-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/jespin/.gradle/caches/transforms-3/0a421e77e68cd8219501a6fc2c87549e/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/jespin/.gradle/caches/transforms-3/8a28143bba122e492d83b26afa01680b/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core-ktx:1.2.0] /Users/jespin/.gradle/caches/transforms-3/7e9bf885a169d0d82c0c4723df2326f2/transformed/jetified-core-ktx-1.2.0/AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.transition:transition:1.2.0] /Users/jespin/.gradle/caches/transforms-3/b50ed18cca91452259f0fc5f95b524ba/transformed/transition-1.2.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8ac2382ea699768d1281f8b8acfe87cd/transformed/swiperefreshlayout-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] /Users/jespin/.gradle/caches/transforms-3/cf8c22e33c04a367931864d161066662/transformed/asynclayoutinflater-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core:1.8.0] /Users/jespin/.gradle/caches/transforms-3/2918a66d163dea0404f53e82d285c4d8/transformed/core-1.8.0/AndroidManifest.xml:17:1-26:12
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /Users/jespin/.gradle/caches/transforms-3/0717a1125f70831c28616a4d29119c4b/transformed/exifinterface-1.3.2/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/jespin/.gradle/caches/transforms-3/4073ab3e820681ca8f60de7aed1ad955/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] /Users/jespin/.gradle/caches/transforms-3/bfeafe7ef567e3c3bafc6cad8993c039/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:17:1-37:12
+MERGED from [androidx.startup:startup-runtime:1.0.0] /Users/jespin/.gradle/caches/transforms-3/294cea1ede6c7437764dfd6f963b197d/transformed/jetified-startup-runtime-1.0.0/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.0.0] /Users/jespin/.gradle/caches/transforms-3/5460e3ab2bbee276915c010160b23633/transformed/jetified-tracing-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/jespin/.gradle/caches/transforms-3/9ec7308c41b824726f2a6683edb04e60/transformed/cardview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/jespin/.gradle/caches/transforms-3/c45e2920cb3e37029c5674265eac3a07/transformed/documentfile-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/jespin/.gradle/caches/transforms-3/32613e3d49c531d1e384f6ad0770cb47/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8c1f22cdc49f0944a453222e80276d64/transformed/print-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/jespin/.gradle/caches/transforms-3/bf8707a409a60fd60e4386de8cfb7d71/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.4.0] /Users/jespin/.gradle/caches/transforms-3/4b75aa40b09a8ffb278f4a400851841c/transformed/lifecycle-runtime-2.4.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] /Users/jespin/.gradle/caches/transforms-3/4e86e52e250dc7d2dd91a09c7cdbfd06/transformed/lifecycle-livedata-2.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.3.1] /Users/jespin/.gradle/caches/transforms-3/389ae3d579ac4ac06bad63da7993e684/transformed/lifecycle-livedata-core-2.3.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.arch.core:core-runtime:2.1.0] /Users/jespin/.gradle/caches/transforms-3/1f1aeb8bc3201f61253e95f05b841e77/transformed/core-runtime-2.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [org.apache.cordova:framework:10.1.1] /Users/jespin/.gradle/caches/transforms-3/26fb3e2db6f9e447127f4e65b845e87f/transformed/jetified-framework-10.1.1/AndroidManifest.xml:20:1-27:12
+MERGED from [androidx.annotation:annotation-experimental:1.1.0] /Users/jespin/.gradle/caches/transforms-3/823ed338d9e1ef38d7bab07ea632b39a/transformed/jetified-annotation-experimental-1.1.0/AndroidManifest.xml:17:1-24:12
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:2:1-46:12
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:2:1-46:12
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:2:1-46:12
 	package
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:3:5-32
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:3:5-32
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
 	android:versionName
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:2:1-46:12
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
 	android:versionCode
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:1-46:12
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:2:1-46:12
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
 	xmlns:android
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:2:11-69
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:2:11-69
 application
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:5:5-39:19
-MERGED from [:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:5-13:19
-MERGED from [:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:5-13:19
-MERGED from [com.google.android.material:material:1.3.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b8a47737c4480fd416221119b91f0fe8\transformed\material-1.3.0\AndroidManifest.xml:22:5-20
-MERGED from [com.google.android.material:material:1.3.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b8a47737c4480fd416221119b91f0fe8\transformed\material-1.3.0\AndroidManifest.xml:22:5-20
-MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\7bb95931ba83d32c6b7575c99092e9e5\transformed\constraintlayout-2.0.1\AndroidManifest.xml:9:5-20
-MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\7bb95931ba83d32c6b7575c99092e9e5\transformed\constraintlayout-2.0.1\AndroidManifest.xml:9:5-20
-MERGED from [com.google.android.gms:play-services-location:16.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\c7af10099098a5408bcb2ed069aa1646\transformed\jetified-play-services-location-16.0.0\AndroidManifest.xml:7:5-20
-MERGED from [com.google.android.gms:play-services-location:16.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\c7af10099098a5408bcb2ed069aa1646\transformed\jetified-play-services-location-16.0.0\AndroidManifest.xml:7:5-20
-MERGED from [com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:22:5-27:19
-MERGED from [com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:22:5-27:19
-MERGED from [com.google.android.gms:play-services-places-placereport:16.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4d323614799f4ea05fd94767935d5253\transformed\jetified-play-services-places-placereport-16.0.0\AndroidManifest.xml:22:5-20
-MERGED from [com.google.android.gms:play-services-places-placereport:16.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4d323614799f4ea05fd94767935d5253\transformed\jetified-play-services-places-placereport-16.0.0\AndroidManifest.xml:22:5-20
-MERGED from [com.google.android.gms:play-services-tasks:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\ee0205ab2c09c7ce2c3dd0aa366afaa0\transformed\jetified-play-services-tasks-16.0.1\AndroidManifest.xml:7:5-20
-MERGED from [com.google.android.gms:play-services-tasks:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\ee0205ab2c09c7ce2c3dd0aa366afaa0\transformed\jetified-play-services-tasks-16.0.1\AndroidManifest.xml:7:5-20
-MERGED from [com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:22:5-26:19
-MERGED from [com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:22:5-26:19
-MERGED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:25:5-35:19
-MERGED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:25:5-35:19
-MERGED from [androidx.core:core:1.8.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fe0dba67bfac75aa58e7b93d33808165\transformed\core-1.8.0\AndroidManifest.xml:24:5-89
-MERGED from [androidx.core:core:1.8.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fe0dba67bfac75aa58e7b93d33808165\transformed\core-1.8.0\AndroidManifest.xml:24:5-89
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\aae2458e117fc8cf46c6c0e0eba25151\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\aae2458e117fc8cf46c6c0e0eba25151\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:25:5-35:19
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:25:5-35:19
-MERGED from [androidx.startup:startup-runtime:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\13d80db27eeb1b7f8279ad504eac1b76\transformed\jetified-startup-runtime-1.0.0\AndroidManifest.xml:25:5-31:19
-MERGED from [androidx.startup:startup-runtime:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\13d80db27eeb1b7f8279ad504eac1b76\transformed\jetified-startup-runtime-1.0.0\AndroidManifest.xml:25:5-31:19
+ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:5:5-39:19
+MERGED from [:capacitor-cordova-android-plugins] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/capacitor-cordova-android-plugins/build/intermediates/merged_manifest/debug/AndroidManifest.xml:12:5-13:19
+MERGED from [:capacitor-cordova-android-plugins] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/capacitor-cordova-android-plugins/build/intermediates/merged_manifest/debug/AndroidManifest.xml:12:5-13:19
+MERGED from [com.google.android.material:material:1.3.0] /Users/jespin/.gradle/caches/transforms-3/6ee51927163680edde71f85b82388569/transformed/material-1.3.0/AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.material:material:1.3.0] /Users/jespin/.gradle/caches/transforms-3/6ee51927163680edde71f85b82388569/transformed/material-1.3.0/AndroidManifest.xml:22:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /Users/jespin/.gradle/caches/transforms-3/b1da08f9429c71e1e371823a476df46d/transformed/constraintlayout-2.0.1/AndroidManifest.xml:9:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /Users/jespin/.gradle/caches/transforms-3/b1da08f9429c71e1e371823a476df46d/transformed/constraintlayout-2.0.1/AndroidManifest.xml:9:5-20
+MERGED from [com.google.android.gms:play-services-location:16.0.0] /Users/jespin/.gradle/caches/transforms-3/efbd031c2240493d4eabadc0144e4066/transformed/jetified-play-services-location-16.0.0/AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-location:16.0.0] /Users/jespin/.gradle/caches/transforms-3/efbd031c2240493d4eabadc0144e4066/transformed/jetified-play-services-location-16.0.0/AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-base:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cb343ab112754994aec4ade2c426905f/transformed/jetified-play-services-base-16.0.1/AndroidManifest.xml:22:5-27:19
+MERGED from [com.google.android.gms:play-services-base:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cb343ab112754994aec4ade2c426905f/transformed/jetified-play-services-base-16.0.1/AndroidManifest.xml:22:5-27:19
+MERGED from [com.google.android.gms:play-services-places-placereport:16.0.0] /Users/jespin/.gradle/caches/transforms-3/a57c573111b9a53e228315529e341f53/transformed/jetified-play-services-places-placereport-16.0.0/AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.gms:play-services-places-placereport:16.0.0] /Users/jespin/.gradle/caches/transforms-3/a57c573111b9a53e228315529e341f53/transformed/jetified-play-services-places-placereport-16.0.0/AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.gms:play-services-tasks:16.0.1] /Users/jespin/.gradle/caches/transforms-3/afca836af1ea2a27cb1dafcdb3d692c9/transformed/jetified-play-services-tasks-16.0.1/AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-tasks:16.0.1] /Users/jespin/.gradle/caches/transforms-3/afca836af1ea2a27cb1dafcdb3d692c9/transformed/jetified-play-services-tasks-16.0.1/AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-basement:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cbb2b7f7225e3606211cdbdc146f541a/transformed/jetified-play-services-basement-16.0.1/AndroidManifest.xml:22:5-26:19
+MERGED from [com.google.android.gms:play-services-basement:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cbb2b7f7225e3606211cdbdc146f541a/transformed/jetified-play-services-basement-16.0.1/AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:25:5-35:19
+MERGED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:25:5-35:19
+MERGED from [androidx.core:core:1.8.0] /Users/jespin/.gradle/caches/transforms-3/2918a66d163dea0404f53e82d285c4d8/transformed/core-1.8.0/AndroidManifest.xml:24:5-89
+MERGED from [androidx.core:core:1.8.0] /Users/jespin/.gradle/caches/transforms-3/2918a66d163dea0404f53e82d285c4d8/transformed/core-1.8.0/AndroidManifest.xml:24:5-89
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/jespin/.gradle/caches/transforms-3/4073ab3e820681ca8f60de7aed1ad955/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/jespin/.gradle/caches/transforms-3/4073ab3e820681ca8f60de7aed1ad955/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] /Users/jespin/.gradle/caches/transforms-3/bfeafe7ef567e3c3bafc6cad8993c039/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:25:5-35:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] /Users/jespin/.gradle/caches/transforms-3/bfeafe7ef567e3c3bafc6cad8993c039/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:25:5-35:19
+MERGED from [androidx.startup:startup-runtime:1.0.0] /Users/jespin/.gradle/caches/transforms-3/294cea1ede6c7437764dfd6f963b197d/transformed/jetified-startup-runtime-1.0.0/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.0.0] /Users/jespin/.gradle/caches/transforms-3/294cea1ede6c7437764dfd6f963b197d/transformed/jetified-startup-runtime-1.0.0/AndroidManifest.xml:25:5-31:19
 	android:appComponentFactory
-		ADDED from [androidx.core:core:1.8.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fe0dba67bfac75aa58e7b93d33808165\transformed\core-1.8.0\AndroidManifest.xml:24:18-86
+		ADDED from [androidx.core:core:1.8.0] /Users/jespin/.gradle/caches/transforms-3/2918a66d163dea0404f53e82d285c4d8/transformed/core-1.8.0/AndroidManifest.xml:24:18-86
 	android:supportsRtl
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:12:9-35
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:12:9-35
 	android:label
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:8:9-41
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:8:9-41
 	android:roundIcon
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:9:9-54
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:9:9-54
 	android:icon
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:7:9-43
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:7:9-43
 	android:allowBackup
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:6:9-35
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:6:9-35
 	android:theme
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:13:9-40
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:13:9-40
 	android:networkSecurityConfig
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:10:9-69
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:10:9-69
 	android:usesCleartextTraffic
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:11:9-44
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:11:9-44
 activity#mobile.jbp.com.ec.MainActivity
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:15:9-28:20
+ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:15:9-28:20
 	android:label
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:18:13-56
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:18:13-56
 	android:launchMode
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:20:13-44
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:20:13-44
 	android:exported
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:21:13-36
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:21:13-36
 	android:configChanges
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:16:13-129
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:16:13-129
 	android:theme
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:19:13-62
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:19:13-62
 	android:name
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:17:13-58
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:17:13-58
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:23:13-26:29
+ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:23:13-26:29
 action#android.intent.action.MAIN
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:24:17-69
+ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:24:17-69
 	android:name
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:24:25-66
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:24:25-66
 category#android.intent.category.LAUNCHER
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:25:17-77
+ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:25:17-77
 	android:name
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:25:27-74
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:25:27-74
 uses-permission#android.permission.INTERNET
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:42:5-67
+ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:42:5-67
 	android:name
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:42:22-64
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:42:22-64
 uses-permission#android.permission.READ_EXTERNAL_STORAGE
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:44:5-80
+ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:44:5-80
 	android:name
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:44:22-77
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:44:22-77
 uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:45:5-81
+ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:45:5-81
 	android:name
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:45:22-78
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:45:22-78
 uses-sdk
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-MERGED from [:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
-MERGED from [:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
-MERGED from [:capacitor-android] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\android\capacitor\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
-MERGED from [:capacitor-android] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\android\capacitor\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
-MERGED from [:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:6:5-8:41
-MERGED from [:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:6:5-8:41
-MERGED from [com.google.android.material:material:1.3.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b8a47737c4480fd416221119b91f0fe8\transformed\material-1.3.0\AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.material:material:1.3.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b8a47737c4480fd416221119b91f0fe8\transformed\material-1.3.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\7bb95931ba83d32c6b7575c99092e9e5\transformed\constraintlayout-2.0.1\AndroidManifest.xml:5:5-7:41
-MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\7bb95931ba83d32c6b7575c99092e9e5\transformed\constraintlayout-2.0.1\AndroidManifest.xml:5:5-7:41
-MERGED from [androidx.appcompat:appcompat:1.4.2] C:\Users\Juan Espin\.gradle\caches\transforms-3\a8e52a507448d4b845688b4ff42bab35\transformed\appcompat-1.4.2\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.appcompat:appcompat:1.4.2] C:\Users\Juan Espin\.gradle\caches\transforms-3\a8e52a507448d4b845688b4ff42bab35\transformed\appcompat-1.4.2\AndroidManifest.xml:20:5-22:41
-MERGED from [com.google.android.gms:play-services-location:16.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\c7af10099098a5408bcb2ed069aa1646\transformed\jetified-play-services-location-16.0.0\AndroidManifest.xml:5:5-44
-MERGED from [com.google.android.gms:play-services-location:16.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\c7af10099098a5408bcb2ed069aa1646\transformed\jetified-play-services-location-16.0.0\AndroidManifest.xml:5:5-44
-MERGED from [com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.gms:play-services-places-placereport:16.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4d323614799f4ea05fd94767935d5253\transformed\jetified-play-services-places-placereport-16.0.0\AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.gms:play-services-places-placereport:16.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4d323614799f4ea05fd94767935d5253\transformed\jetified-play-services-places-placereport-16.0.0\AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.gms:play-services-tasks:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\ee0205ab2c09c7ce2c3dd0aa366afaa0\transformed\jetified-play-services-tasks-16.0.1\AndroidManifest.xml:5:5-44
-MERGED from [com.google.android.gms:play-services-tasks:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\ee0205ab2c09c7ce2c3dd0aa366afaa0\transformed\jetified-play-services-tasks-16.0.1\AndroidManifest.xml:5:5-44
-MERGED from [com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.legacy:legacy-support-v4:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\d6b890891f8d4b65c55f895708839979\transformed\legacy-support-v4-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.legacy:legacy-support-v4:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\d6b890891f8d4b65c55f895708839979\transformed\legacy-support-v4-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\58a2048d07db1460a2563d5fc6e976ba\transformed\legacy-support-core-ui-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\58a2048d07db1460a2563d5fc6e976ba\transformed\legacy-support-core-ui-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.2.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\96bfe7ff07b49e78a3a68f6b88db966e\transformed\coordinatorlayout-1.2.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.2.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\96bfe7ff07b49e78a3a68f6b88db966e\transformed\coordinatorlayout-1.2.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.core:core-splashscreen:1.0.0-rc01] C:\Users\Juan Espin\.gradle\caches\transforms-3\86f2c94e123f7d631ee33b23bd175149\transformed\jetified-core-splashscreen-1.0.0-rc01\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.core:core-splashscreen:1.0.0-rc01] C:\Users\Juan Espin\.gradle\caches\transforms-3\86f2c94e123f7d631ee33b23bd175149\transformed\jetified-core-splashscreen-1.0.0-rc01\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\d4488bf82a46967f585a72807db195de\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\d4488bf82a46967f585a72807db195de\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.appcompat:appcompat-resources:1.4.2] C:\Users\Juan Espin\.gradle\caches\transforms-3\41d6025b73a5b19c933572877ed2e11c\transformed\jetified-appcompat-resources-1.4.2\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.appcompat:appcompat-resources:1.4.2] C:\Users\Juan Espin\.gradle\caches\transforms-3\41d6025b73a5b19c933572877ed2e11c\transformed\jetified-appcompat-resources-1.4.2\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fb5f1a396d63e2855da3803514443261\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fb5f1a396d63e2855da3803514443261\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\7a322cd0061dae1b270abb354d7835d4\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\7a322cd0061dae1b270abb354d7835d4\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.fragment:fragment:1.4.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\5a219d3c068ea5506e18d296bb64f392\transformed\fragment-1.4.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.fragment:fragment:1.4.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\5a219d3c068ea5506e18d296bb64f392\transformed\fragment-1.4.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.activity:activity:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\e71ceb52ca75293c5a48d5623b54fa45\transformed\jetified-activity-1.4.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.activity:activity:1.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\e71ceb52ca75293c5a48d5623b54fa45\transformed\jetified-activity-1.4.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.3.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\4b4e9ed46d1ee3454b142d39e515f7b5\transformed\jetified-lifecycle-viewmodel-savedstate-2.3.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.3.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\4b4e9ed46d1ee3454b142d39e515f7b5\transformed\jetified-lifecycle-viewmodel-savedstate-2.3.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.savedstate:savedstate:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\274cb68ed4def82466c61bde728c0c76\transformed\jetified-savedstate-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.savedstate:savedstate:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\274cb68ed4def82466c61bde728c0c76\transformed\jetified-savedstate-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.emoji2:emoji2-views-helper:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\513c0c0696e5d489aa246e9add669fdb\transformed\jetified-emoji2-views-helper-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.emoji2:emoji2-views-helper:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\513c0c0696e5d489aa246e9add669fdb\transformed\jetified-emoji2-views-helper-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\24ffde749b47c7b823abec7492b898c2\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\24ffde749b47c7b823abec7492b898c2\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a54aa3ef23ce62803280185b3fa1d384\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a54aa3ef23ce62803280185b3fa1d384\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.loader:loader:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\473ac422c13cd8be0cc878694deba9aa\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.loader:loader:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\473ac422c13cd8be0cc878694deba9aa\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.3.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\fc928c6024f0f10289319ffe6c0278c6\transformed\lifecycle-viewmodel-2.3.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.3.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\fc928c6024f0f10289319ffe6c0278c6\transformed\lifecycle-viewmodel-2.3.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\1889a0a7d87c90f742417215e8893f4a\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\1889a0a7d87c90f742417215e8893f4a\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b9285c31282f3730ceea9be0e00b15d8\transformed\slidingpanelayout-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b9285c31282f3730ceea9be0e00b15d8\transformed\slidingpanelayout-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a615cc6b241d9814a2895ba3452f0865\transformed\recyclerview-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a615cc6b241d9814a2895ba3452f0865\transformed\recyclerview-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.customview:customview:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\63c31b97c7616c83e49d7e28b134858c\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.customview:customview:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\63c31b97c7616c83e49d7e28b134858c\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media:media:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\779521c2388de1209781c77216fea879\transformed\media-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media:media:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\779521c2388de1209781c77216fea879\transformed\media-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\81ebd2df0bf5584015a596d312d014e4\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\81ebd2df0bf5584015a596d312d014e4\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\181c8e2854958a0e385d1224d4e95c79\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\181c8e2854958a0e385d1224d4e95c79\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.core:core-ktx:1.2.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fed4ea645431ebe73bea2b6204125410\transformed\jetified-core-ktx-1.2.0\AndroidManifest.xml:5:5-7:41
-MERGED from [androidx.core:core-ktx:1.2.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fed4ea645431ebe73bea2b6204125410\transformed\jetified-core-ktx-1.2.0\AndroidManifest.xml:5:5-7:41
-MERGED from [androidx.transition:transition:1.2.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\484842014722b389a242f13f2489ca7a\transformed\transition-1.2.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.transition:transition:1.2.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\484842014722b389a242f13f2489ca7a\transformed\transition-1.2.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\11f80344598ea7c2aa5d84ef2740469d\transformed\swiperefreshlayout-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\11f80344598ea7c2aa5d84ef2740469d\transformed\swiperefreshlayout-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\332e44624868091594648028616186e5\transformed\asynclayoutinflater-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\332e44624868091594648028616186e5\transformed\asynclayoutinflater-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.core:core:1.8.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fe0dba67bfac75aa58e7b93d33808165\transformed\core-1.8.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.core:core:1.8.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\fe0dba67bfac75aa58e7b93d33808165\transformed\core-1.8.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.exifinterface:exifinterface:1.3.2] C:\Users\Juan Espin\.gradle\caches\transforms-3\6138616cd479ddecf351da17f7392fd4\transformed\exifinterface-1.3.2\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.exifinterface:exifinterface:1.3.2] C:\Users\Juan Espin\.gradle\caches\transforms-3\6138616cd479ddecf351da17f7392fd4\transformed\exifinterface-1.3.2\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\aae2458e117fc8cf46c6c0e0eba25151\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\aae2458e117fc8cf46c6c0e0eba25151\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.startup:startup-runtime:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\13d80db27eeb1b7f8279ad504eac1b76\transformed\jetified-startup-runtime-1.0.0\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.startup:startup-runtime:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\13d80db27eeb1b7f8279ad504eac1b76\transformed\jetified-startup-runtime-1.0.0\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\84aae55f1c520831743cec7b2a201f4a\transformed\jetified-tracing-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\84aae55f1c520831743cec7b2a201f4a\transformed\jetified-tracing-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\9f7a6f249cea3583ea891b2421e24fc6\transformed\cardview-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\9f7a6f249cea3583ea891b2421e24fc6\transformed\cardview-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\172ef3d1b7a42acb4e69721a9c6da8e0\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\172ef3d1b7a42acb4e69721a9c6da8e0\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a58ddff23ae99d9b15cf65bc08f03e62\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a58ddff23ae99d9b15cf65bc08f03e62\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.print:print:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4662973b01d16eafb11bc24711f32f21\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.print:print:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\4662973b01d16eafb11bc24711f32f21\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a9de27767a213361c9a6f3005faad1ea\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\a9de27767a213361c9a6f3005faad1ea\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.lifecycle:lifecycle-runtime:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\554cf3858fbb3969faf2d3de6eaeebce\transformed\lifecycle-runtime-2.4.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-runtime:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\554cf3858fbb3969faf2d3de6eaeebce\transformed\lifecycle-runtime-2.4.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b77b3d4c4b66880b38770930d4dc8f45\transformed\lifecycle-livedata-2.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b77b3d4c4b66880b38770930d4dc8f45\transformed\lifecycle-livedata-2.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.3.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\ac9d1a94e0dfd8e366df39019159aeb6\transformed\lifecycle-livedata-core-2.3.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.3.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\ac9d1a94e0dfd8e366df39019159aeb6\transformed\lifecycle-livedata-core-2.3.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\50164032edb9f678c1f5e79c6c6889d6\transformed\core-runtime-2.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\50164032edb9f678c1f5e79c6c6889d6\transformed\core-runtime-2.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [org.apache.cordova:framework:10.1.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\b294c7b79e70a99f26ef48fae3bee632\transformed\jetified-framework-10.1.1\AndroidManifest.xml:25:5-44
-MERGED from [org.apache.cordova:framework:10.1.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\b294c7b79e70a99f26ef48fae3bee632\transformed\jetified-framework-10.1.1\AndroidManifest.xml:25:5-44
-MERGED from [androidx.annotation:annotation-experimental:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b2ffb75c7ede1f78772b204cf32e7af2\transformed\jetified-annotation-experimental-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.annotation:annotation-experimental:1.1.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\b2ffb75c7ede1f78772b204cf32e7af2\transformed\jetified-annotation-experimental-1.1.0\AndroidManifest.xml:20:5-22:41
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+MERGED from [:capacitor-camera] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/node_modules/@capacitor/camera/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-7:41
+MERGED from [:capacitor-camera] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/node_modules/@capacitor/camera/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-7:41
+MERGED from [:capacitor-android] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/node_modules/@capacitor/android/capacitor/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-7:41
+MERGED from [:capacitor-android] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/node_modules/@capacitor/android/capacitor/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-7:41
+MERGED from [:capacitor-cordova-android-plugins] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/capacitor-cordova-android-plugins/build/intermediates/merged_manifest/debug/AndroidManifest.xml:6:5-8:41
+MERGED from [:capacitor-cordova-android-plugins] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/capacitor-cordova-android-plugins/build/intermediates/merged_manifest/debug/AndroidManifest.xml:6:5-8:41
+MERGED from [com.google.android.material:material:1.3.0] /Users/jespin/.gradle/caches/transforms-3/6ee51927163680edde71f85b82388569/transformed/material-1.3.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.material:material:1.3.0] /Users/jespin/.gradle/caches/transforms-3/6ee51927163680edde71f85b82388569/transformed/material-1.3.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /Users/jespin/.gradle/caches/transforms-3/b1da08f9429c71e1e371823a476df46d/transformed/constraintlayout-2.0.1/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /Users/jespin/.gradle/caches/transforms-3/b1da08f9429c71e1e371823a476df46d/transformed/constraintlayout-2.0.1/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.appcompat:appcompat:1.4.2] /Users/jespin/.gradle/caches/transforms-3/222361b7ec612e5a8c2b5419436ec4b3/transformed/appcompat-1.4.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat:1.4.2] /Users/jespin/.gradle/caches/transforms-3/222361b7ec612e5a8c2b5419436ec4b3/transformed/appcompat-1.4.2/AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.gms:play-services-location:16.0.0] /Users/jespin/.gradle/caches/transforms-3/efbd031c2240493d4eabadc0144e4066/transformed/jetified-play-services-location-16.0.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-location:16.0.0] /Users/jespin/.gradle/caches/transforms-3/efbd031c2240493d4eabadc0144e4066/transformed/jetified-play-services-location-16.0.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-base:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cb343ab112754994aec4ade2c426905f/transformed/jetified-play-services-base-16.0.1/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-base:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cb343ab112754994aec4ade2c426905f/transformed/jetified-play-services-base-16.0.1/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-places-placereport:16.0.0] /Users/jespin/.gradle/caches/transforms-3/a57c573111b9a53e228315529e341f53/transformed/jetified-play-services-places-placereport-16.0.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-places-placereport:16.0.0] /Users/jespin/.gradle/caches/transforms-3/a57c573111b9a53e228315529e341f53/transformed/jetified-play-services-places-placereport-16.0.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-tasks:16.0.1] /Users/jespin/.gradle/caches/transforms-3/afca836af1ea2a27cb1dafcdb3d692c9/transformed/jetified-play-services-tasks-16.0.1/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-tasks:16.0.1] /Users/jespin/.gradle/caches/transforms-3/afca836af1ea2a27cb1dafcdb3d692c9/transformed/jetified-play-services-tasks-16.0.1/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-basement:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cbb2b7f7225e3606211cdbdc146f541a/transformed/jetified-play-services-basement-16.0.1/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-basement:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cbb2b7f7225e3606211cdbdc146f541a/transformed/jetified-play-services-basement-16.0.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-v4:1.0.0] /Users/jespin/.gradle/caches/transforms-3/c912996325fc5fcd1dcde1e84a4599da/transformed/legacy-support-v4-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-v4:1.0.0] /Users/jespin/.gradle/caches/transforms-3/c912996325fc5fcd1dcde1e84a4599da/transformed/legacy-support-v4-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] /Users/jespin/.gradle/caches/transforms-3/03ddc9d1d4c263191ba09003584505d9/transformed/legacy-support-core-ui-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] /Users/jespin/.gradle/caches/transforms-3/03ddc9d1d4c263191ba09003584505d9/transformed/legacy-support-core-ui-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.2.0] /Users/jespin/.gradle/caches/transforms-3/a6d37c42bb0192e018d1ec4632ead6c7/transformed/coordinatorlayout-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.2.0] /Users/jespin/.gradle/caches/transforms-3/a6d37c42bb0192e018d1ec4632ead6c7/transformed/coordinatorlayout-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core-splashscreen:1.0.0-rc01] /Users/jespin/.gradle/caches/transforms-3/d8690702c9dd110447f72197a6c75d0f/transformed/jetified-core-splashscreen-1.0.0-rc01/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core-splashscreen:1.0.0-rc01] /Users/jespin/.gradle/caches/transforms-3/d8690702c9dd110447f72197a6c75d0f/transformed/jetified-core-splashscreen-1.0.0-rc01/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/jespin/.gradle/caches/transforms-3/fd08e2ab49dedac8cec1d9e262506670/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/jespin/.gradle/caches/transforms-3/fd08e2ab49dedac8cec1d9e262506670/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.4.2] /Users/jespin/.gradle/caches/transforms-3/08bf517f09f079ee7250b7ad81e3786c/transformed/jetified-appcompat-resources-1.4.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat-resources:1.4.2] /Users/jespin/.gradle/caches/transforms-3/08bf517f09f079ee7250b7ad81e3786c/transformed/jetified-appcompat-resources-1.4.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /Users/jespin/.gradle/caches/transforms-3/b3b6dba6a3fa7c80149cec02f96f553f/transformed/drawerlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /Users/jespin/.gradle/caches/transforms-3/b3b6dba6a3fa7c80149cec02f96f553f/transformed/drawerlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8d99fa9cb1da8c79eb5de4ababa2e0da/transformed/jetified-viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8d99fa9cb1da8c79eb5de4ababa2e0da/transformed/jetified-viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.4.1] /Users/jespin/.gradle/caches/transforms-3/d19315d015ebaa49cc5758d71804e40f/transformed/fragment-1.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.4.1] /Users/jespin/.gradle/caches/transforms-3/d19315d015ebaa49cc5758d71804e40f/transformed/fragment-1.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.4.0] /Users/jespin/.gradle/caches/transforms-3/60729c2da87061fbff08a0b1b893081f/transformed/jetified-activity-1.4.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.4.0] /Users/jespin/.gradle/caches/transforms-3/60729c2da87061fbff08a0b1b893081f/transformed/jetified-activity-1.4.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.3.1] /Users/jespin/.gradle/caches/transforms-3/5ad95300bf0874bf71ed39589d20ff3c/transformed/jetified-lifecycle-viewmodel-savedstate-2.3.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.3.1] /Users/jespin/.gradle/caches/transforms-3/5ad95300bf0874bf71ed39589d20ff3c/transformed/jetified-lifecycle-viewmodel-savedstate-2.3.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.savedstate:savedstate:1.1.0] /Users/jespin/.gradle/caches/transforms-3/192375d9856aa0da27385fe9f52a7904/transformed/jetified-savedstate-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.savedstate:savedstate:1.1.0] /Users/jespin/.gradle/caches/transforms-3/192375d9856aa0da27385fe9f52a7904/transformed/jetified-savedstate-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.emoji2:emoji2-views-helper:1.0.0] /Users/jespin/.gradle/caches/transforms-3/4d33c33be05268b1933878b76401aced/transformed/jetified-emoji2-views-helper-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.emoji2:emoji2-views-helper:1.0.0] /Users/jespin/.gradle/caches/transforms-3/4d33c33be05268b1933878b76401aced/transformed/jetified-emoji2-views-helper-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /Users/jespin/.gradle/caches/transforms-3/e1212ece46926db6ae0082c9f6716005/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /Users/jespin/.gradle/caches/transforms-3/e1212ece46926db6ae0082c9f6716005/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/jespin/.gradle/caches/transforms-3/4aa1a099af7148c6493091a8bedd144d/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/jespin/.gradle/caches/transforms-3/4aa1a099af7148c6493091a8bedd144d/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /Users/jespin/.gradle/caches/transforms-3/b3848cc1d3b5d029edc85b81e91f32db/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /Users/jespin/.gradle/caches/transforms-3/b3848cc1d3b5d029edc85b81e91f32db/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.3.1] /Users/jespin/.gradle/caches/transforms-3/ec757f98a7076b662fdfd612575b93ff/transformed/lifecycle-viewmodel-2.3.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.3.1] /Users/jespin/.gradle/caches/transforms-3/ec757f98a7076b662fdfd612575b93ff/transformed/lifecycle-viewmodel-2.3.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/jespin/.gradle/caches/transforms-3/fb9bda8bdfc8481207d9d5e9b1070472/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/jespin/.gradle/caches/transforms-3/fb9bda8bdfc8481207d9d5e9b1070472/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8b777906b5f79ede1ee0a4bad868ed2b/transformed/slidingpanelayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8b777906b5f79ede1ee0a4bad868ed2b/transformed/slidingpanelayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] /Users/jespin/.gradle/caches/transforms-3/49ec733aae324e4f50e190109026c740/transformed/recyclerview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] /Users/jespin/.gradle/caches/transforms-3/49ec733aae324e4f50e190109026c740/transformed/recyclerview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.0.0] /Users/jespin/.gradle/caches/transforms-3/f5852fd35aa262e0315485899e7c684c/transformed/customview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] /Users/jespin/.gradle/caches/transforms-3/f5852fd35aa262e0315485899e7c684c/transformed/customview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media:media:1.0.0] /Users/jespin/.gradle/caches/transforms-3/1ca0464ff56afd3aa794b857d3c17a14/transformed/media-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media:media:1.0.0] /Users/jespin/.gradle/caches/transforms-3/1ca0464ff56afd3aa794b857d3c17a14/transformed/media-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/jespin/.gradle/caches/transforms-3/0a421e77e68cd8219501a6fc2c87549e/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/jespin/.gradle/caches/transforms-3/0a421e77e68cd8219501a6fc2c87549e/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/jespin/.gradle/caches/transforms-3/8a28143bba122e492d83b26afa01680b/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/jespin/.gradle/caches/transforms-3/8a28143bba122e492d83b26afa01680b/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core-ktx:1.2.0] /Users/jespin/.gradle/caches/transforms-3/7e9bf885a169d0d82c0c4723df2326f2/transformed/jetified-core-ktx-1.2.0/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.core:core-ktx:1.2.0] /Users/jespin/.gradle/caches/transforms-3/7e9bf885a169d0d82c0c4723df2326f2/transformed/jetified-core-ktx-1.2.0/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.transition:transition:1.2.0] /Users/jespin/.gradle/caches/transforms-3/b50ed18cca91452259f0fc5f95b524ba/transformed/transition-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.2.0] /Users/jespin/.gradle/caches/transforms-3/b50ed18cca91452259f0fc5f95b524ba/transformed/transition-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8ac2382ea699768d1281f8b8acfe87cd/transformed/swiperefreshlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8ac2382ea699768d1281f8b8acfe87cd/transformed/swiperefreshlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] /Users/jespin/.gradle/caches/transforms-3/cf8c22e33c04a367931864d161066662/transformed/asynclayoutinflater-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] /Users/jespin/.gradle/caches/transforms-3/cf8c22e33c04a367931864d161066662/transformed/asynclayoutinflater-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.8.0] /Users/jespin/.gradle/caches/transforms-3/2918a66d163dea0404f53e82d285c4d8/transformed/core-1.8.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.8.0] /Users/jespin/.gradle/caches/transforms-3/2918a66d163dea0404f53e82d285c4d8/transformed/core-1.8.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /Users/jespin/.gradle/caches/transforms-3/0717a1125f70831c28616a4d29119c4b/transformed/exifinterface-1.3.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /Users/jespin/.gradle/caches/transforms-3/0717a1125f70831c28616a4d29119c4b/transformed/exifinterface-1.3.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/jespin/.gradle/caches/transforms-3/4073ab3e820681ca8f60de7aed1ad955/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/jespin/.gradle/caches/transforms-3/4073ab3e820681ca8f60de7aed1ad955/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] /Users/jespin/.gradle/caches/transforms-3/bfeafe7ef567e3c3bafc6cad8993c039/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] /Users/jespin/.gradle/caches/transforms-3/bfeafe7ef567e3c3bafc6cad8993c039/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.0.0] /Users/jespin/.gradle/caches/transforms-3/294cea1ede6c7437764dfd6f963b197d/transformed/jetified-startup-runtime-1.0.0/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.0.0] /Users/jespin/.gradle/caches/transforms-3/294cea1ede6c7437764dfd6f963b197d/transformed/jetified-startup-runtime-1.0.0/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.0.0] /Users/jespin/.gradle/caches/transforms-3/5460e3ab2bbee276915c010160b23633/transformed/jetified-tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] /Users/jespin/.gradle/caches/transforms-3/5460e3ab2bbee276915c010160b23633/transformed/jetified-tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/jespin/.gradle/caches/transforms-3/9ec7308c41b824726f2a6683edb04e60/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/jespin/.gradle/caches/transforms-3/9ec7308c41b824726f2a6683edb04e60/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/jespin/.gradle/caches/transforms-3/c45e2920cb3e37029c5674265eac3a07/transformed/documentfile-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/jespin/.gradle/caches/transforms-3/c45e2920cb3e37029c5674265eac3a07/transformed/documentfile-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/jespin/.gradle/caches/transforms-3/32613e3d49c531d1e384f6ad0770cb47/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/jespin/.gradle/caches/transforms-3/32613e3d49c531d1e384f6ad0770cb47/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8c1f22cdc49f0944a453222e80276d64/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /Users/jespin/.gradle/caches/transforms-3/8c1f22cdc49f0944a453222e80276d64/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/jespin/.gradle/caches/transforms-3/bf8707a409a60fd60e4386de8cfb7d71/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/jespin/.gradle/caches/transforms-3/bf8707a409a60fd60e4386de8cfb7d71/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.4.0] /Users/jespin/.gradle/caches/transforms-3/4b75aa40b09a8ffb278f4a400851841c/transformed/lifecycle-runtime-2.4.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.4.0] /Users/jespin/.gradle/caches/transforms-3/4b75aa40b09a8ffb278f4a400851841c/transformed/lifecycle-runtime-2.4.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] /Users/jespin/.gradle/caches/transforms-3/4e86e52e250dc7d2dd91a09c7cdbfd06/transformed/lifecycle-livedata-2.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] /Users/jespin/.gradle/caches/transforms-3/4e86e52e250dc7d2dd91a09c7cdbfd06/transformed/lifecycle-livedata-2.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.3.1] /Users/jespin/.gradle/caches/transforms-3/389ae3d579ac4ac06bad63da7993e684/transformed/lifecycle-livedata-core-2.3.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.3.1] /Users/jespin/.gradle/caches/transforms-3/389ae3d579ac4ac06bad63da7993e684/transformed/lifecycle-livedata-core-2.3.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.1.0] /Users/jespin/.gradle/caches/transforms-3/1f1aeb8bc3201f61253e95f05b841e77/transformed/core-runtime-2.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.1.0] /Users/jespin/.gradle/caches/transforms-3/1f1aeb8bc3201f61253e95f05b841e77/transformed/core-runtime-2.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [org.apache.cordova:framework:10.1.1] /Users/jespin/.gradle/caches/transforms-3/26fb3e2db6f9e447127f4e65b845e87f/transformed/jetified-framework-10.1.1/AndroidManifest.xml:25:5-44
+MERGED from [org.apache.cordova:framework:10.1.1] /Users/jespin/.gradle/caches/transforms-3/26fb3e2db6f9e447127f4e65b845e87f/transformed/jetified-framework-10.1.1/AndroidManifest.xml:25:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.1.0] /Users/jespin/.gradle/caches/transforms-3/823ed338d9e1ef38d7bab07ea632b39a/transformed/jetified-annotation-experimental-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.annotation:annotation-experimental:1.1.0] /Users/jespin/.gradle/caches/transforms-3/823ed338d9e1ef38d7bab07ea632b39a/transformed/jetified-annotation-experimental-1.1.0/AndroidManifest.xml:20:5-22:41
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
 	android:targetSdkVersion
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
-		INJECTED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
+		INJECTED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml
 meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:35:13-37:64
+ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:35:13-37:64
 	android:resource
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:37:17-51
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:37:17-51
 	android:name
-		ADDED from D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\app\src\main\AndroidManifest.xml:36:17-67
+		ADDED from /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/app/src/main/AndroidManifest.xml:36:17-67
 queries
-ADDED from [:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-13:15
+ADDED from [:capacitor-camera] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/node_modules/@capacitor/camera/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:9:5-13:15
 intent#action:name:android.media.action.IMAGE_CAPTURE
-ADDED from [:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-12:18
+ADDED from [:capacitor-camera] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/node_modules/@capacitor/camera/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:10:9-12:18
 action#android.media.action.IMAGE_CAPTURE
-ADDED from [:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-73
+ADDED from [:capacitor-camera] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/node_modules/@capacitor/camera/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:11:13-73
 	android:name
-		ADDED from [:capacitor-camera] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\node_modules\@capacitor\camera\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:21-70
+		ADDED from [:capacitor-camera] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/node_modules/@capacitor/camera/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:11:21-70
 uses-permission#android.permission.ACCESS_NETWORK_STATE
-ADDED from [:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:5-79
+ADDED from [:capacitor-cordova-android-plugins] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/capacitor-cordova-android-plugins/build/intermediates/merged_manifest/debug/AndroidManifest.xml:10:5-79
 	android:name
-		ADDED from [:capacitor-cordova-android-plugins] D:\DesarrolloSw\appMobile\CrmMobile\crm-mobile\android\capacitor-cordova-android-plugins\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:22-76
+		ADDED from [:capacitor-cordova-android-plugins] /Users/jespin/Documents/Desarrollo/CrmMobile/crm-mobile/android/capacitor-cordova-android-plugins/build/intermediates/merged_manifest/debug/AndroidManifest.xml:10:22-76
 activity#com.google.android.gms.common.api.GoogleApiActivity
-ADDED from [com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:23:9-26:75
+ADDED from [com.google.android.gms:play-services-base:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cb343ab112754994aec4ade2c426905f/transformed/jetified-play-services-base-16.0.1/AndroidManifest.xml:23:9-26:75
 	android:exported
-		ADDED from [com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:25:13-37
+		ADDED from [com.google.android.gms:play-services-base:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cb343ab112754994aec4ade2c426905f/transformed/jetified-play-services-base-16.0.1/AndroidManifest.xml:25:13-37
 	android:theme
-		ADDED from [com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:26:13-72
+		ADDED from [com.google.android.gms:play-services-base:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cb343ab112754994aec4ade2c426905f/transformed/jetified-play-services-base-16.0.1/AndroidManifest.xml:26:13-72
 	android:name
-		ADDED from [com.google.android.gms:play-services-base:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\596280623b6aa4ef37e28a6bbfba6974\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:24:13-79
+		ADDED from [com.google.android.gms:play-services-base:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cb343ab112754994aec4ade2c426905f/transformed/jetified-play-services-base-16.0.1/AndroidManifest.xml:24:13-79
 meta-data#com.google.android.gms.version
-ADDED from [com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:23:9-25:69
+ADDED from [com.google.android.gms:play-services-basement:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cbb2b7f7225e3606211cdbdc146f541a/transformed/jetified-play-services-basement-16.0.1/AndroidManifest.xml:23:9-25:69
 	android:value
-		ADDED from [com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:25:13-66
+		ADDED from [com.google.android.gms:play-services-basement:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cbb2b7f7225e3606211cdbdc146f541a/transformed/jetified-play-services-basement-16.0.1/AndroidManifest.xml:25:13-66
 	android:name
-		ADDED from [com.google.android.gms:play-services-basement:16.0.1] C:\Users\Juan Espin\.gradle\caches\transforms-3\f8c00b5722d8d3f80f7eafc462d5cc68\transformed\jetified-play-services-basement-16.0.1\AndroidManifest.xml:24:13-58
+		ADDED from [com.google.android.gms:play-services-basement:16.0.1] /Users/jespin/.gradle/caches/transforms-3/cbb2b7f7225e3606211cdbdc146f541a/transformed/jetified-play-services-basement-16.0.1/AndroidManifest.xml:24:13-58
 provider#androidx.startup.InitializationProvider
-ADDED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:26:9-34:20
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:26:9-34:20
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:26:9-34:20
-MERGED from [androidx.startup:startup-runtime:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\13d80db27eeb1b7f8279ad504eac1b76\transformed\jetified-startup-runtime-1.0.0\AndroidManifest.xml:26:9-30:34
-MERGED from [androidx.startup:startup-runtime:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\13d80db27eeb1b7f8279ad504eac1b76\transformed\jetified-startup-runtime-1.0.0\AndroidManifest.xml:26:9-30:34
+ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:26:9-34:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] /Users/jespin/.gradle/caches/transforms-3/bfeafe7ef567e3c3bafc6cad8993c039/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:26:9-34:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.0] /Users/jespin/.gradle/caches/transforms-3/bfeafe7ef567e3c3bafc6cad8993c039/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:26:9-34:20
+MERGED from [androidx.startup:startup-runtime:1.0.0] /Users/jespin/.gradle/caches/transforms-3/294cea1ede6c7437764dfd6f963b197d/transformed/jetified-startup-runtime-1.0.0/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.0.0] /Users/jespin/.gradle/caches/transforms-3/294cea1ede6c7437764dfd6f963b197d/transformed/jetified-startup-runtime-1.0.0/AndroidManifest.xml:26:9-30:34
 	tools:node
-		ADDED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:30:13-31
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:30:13-31
 	android:authorities
-		ADDED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:28:13-68
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:28:13-68
 	android:exported
-		ADDED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:29:13-37
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:29:13-37
 	android:name
-		ADDED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:27:13-67
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:27:13-67
 meta-data#androidx.emoji2.text.EmojiCompatInitializer
-ADDED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:31:13-33:52
+ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:31:13-33:52
 	android:value
-		ADDED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:33:17-49
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:33:17-49
 	android:name
-		ADDED from [androidx.emoji2:emoji2:1.0.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\8876b0ef355d9d3e8b47dae2b38cca4c\transformed\jetified-emoji2-1.0.0\AndroidManifest.xml:32:17-75
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/jespin/.gradle/caches/transforms-3/ad05a3001abfdb4ecbc74bee4e192844/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:32:17-75
 meta-data#androidx.lifecycle.ProcessLifecycleInitializer
-ADDED from [androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:31:13-33:52
+ADDED from [androidx.lifecycle:lifecycle-process:2.4.0] /Users/jespin/.gradle/caches/transforms-3/bfeafe7ef567e3c3bafc6cad8993c039/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:31:13-33:52
 	android:value
-		ADDED from [androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:33:17-49
+		ADDED from [androidx.lifecycle:lifecycle-process:2.4.0] /Users/jespin/.gradle/caches/transforms-3/bfeafe7ef567e3c3bafc6cad8993c039/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:33:17-49
 	android:name
-		ADDED from [androidx.lifecycle:lifecycle-process:2.4.0] C:\Users\Juan Espin\.gradle\caches\transforms-3\31fc96d9881c54f9b47ddec530ec8052\transformed\jetified-lifecycle-process-2.4.0\AndroidManifest.xml:32:17-78
+		ADDED from [androidx.lifecycle:lifecycle-process:2.4.0] /Users/jespin/.gradle/caches/transforms-3/bfeafe7ef567e3c3bafc6cad8993c039/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:32:17-78
