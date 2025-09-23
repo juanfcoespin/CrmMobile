@@ -72,7 +72,7 @@ export class BodegaServices{
   }
   getLotesConStockByCodArticulo(codArticulo){
     let url = ConfigUtils.getUrlFromEndPointName('bodega');
-    url+='/getLotesConStockByCodArticulo/'+codArticulo;
+    url+='/getLotesConStockByCodArticulo/'+codArticulo+'/impreso'; //para idicar que cod poe es para una etiqueta impresa
     console.log(url);
     return this.http.get<any>(url);
   }

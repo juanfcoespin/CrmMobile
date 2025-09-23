@@ -1061,7 +1061,7 @@ let PickingProduccionPage = class PickingProduccionPage extends _basePage__WEBPA
             console.log(this.sts);
             this.numSts = this.sts.length;
             if (!despuesDeTrasnsferir && this.numSts == 0)
-                this.show("No se ha encontrado ninguna solicitud de traslado asociada a OF Liberadas con los criterios seleccionados!!");
+                this.show("No se ha encontrado ninguna solicitud de traslado abierta con reserva de lotes de Materia priama asociada a OFs Liberadas con los criterios seleccionados!!");
         }, error => {
             if (error) {
                 console.log(error);

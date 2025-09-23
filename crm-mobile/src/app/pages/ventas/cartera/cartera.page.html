@@ -37,7 +37,7 @@
       <div *ngIf="r.showDocs">
         <div *ngFor="let doc of r.docs ; let docIndex = index" [attr.data-index]="docIndex">
           <div style="text-align: center;">
-            <ion-button *ngIf="!doc.habilitado" fill="outline" (click)="habilitar(doc)">Habilitar</ion-button>
+            <ion-button *ngIf="!doc.habilitado && doc.tipoDocumento!='Saldo a Favor'" fill="outline" (click)="habilitar(doc)">Habilitar</ion-button>
             <ion-item *ngIf="doc.verComentarioCobroPorExcepcion" >
               <ion-textarea placeholder="Comentario de cobro por excepción" [(ngModel)] ="doc.comentarioCobroPorExcepcion"></ion-textarea>
             </ion-item>

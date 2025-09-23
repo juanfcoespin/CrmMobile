@@ -2193,7 +2193,7 @@ let BodegaServices = class BodegaServices {
     }
     getLotesConStockByCodArticulo(codArticulo) {
         let url = _utils_configUtils__WEBPACK_IMPORTED_MODULE_0__.ConfigUtils.getUrlFromEndPointName('bodega');
-        url += '/getLotesConStockByCodArticulo/' + codArticulo;
+        url += '/getLotesConStockByCodArticulo/' + codArticulo + '/impreso'; //para idicar que cod poe es para una etiqueta impresa
         console.log(url);
         return this.http.get(url);
     }
@@ -4913,8 +4913,13 @@ const urlSignalR="http://signalr.jbp.com.ec";*/
 const urlVmf="servicesvmftest.jbp.com.ec";
 const urlAppWeb="apptest.jbp.com.ec";
 const urlSignalR="http://signalr.jbp.com.ec";*/
-//produccion
-const url = "services.jbp.com.ec";
+//produccion Ventas
+/*const url="services.jbp.com.ec";
+const urlVmf="servicesvmf.jbp.com.ec";
+const urlAppWeb="app.jbp.com.ec";
+const urlSignalR="http://signalr.jbp.com.ec";*/
+//produccion Bodega
+const url = "services2.jbp.com.ec";
 const urlVmf = "servicesvmf.jbp.com.ec";
 const urlAppWeb = "app.jbp.com.ec";
 const urlSignalR = "http://signalr.jbp.com.ec";

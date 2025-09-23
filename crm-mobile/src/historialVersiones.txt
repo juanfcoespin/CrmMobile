@@ -1,3 +1,10 @@
+Versión: 3.5.0.8 (22 Sep 2025)
+ - Cobranza:
+  Incluir saldos a favor en cartera
+Versión: 3.5.0.7 (09 Sep 2025)
+ - Bodega:
+  Se muestra un mensaje mas detallado en el picking cuando no hay reserva de componentes o si la ST está cerrada
+  se actualizan los codigos poe conforme a reunión del 15Sep2025 (priscila castro, Adalida Linares, Rodrigo Aponte) 
 Versión: 3.5.0.5 (16 Jun 2025)
  - bodega:
   - corregir visualización entrada de mercancía
@@ -82,7 +89,7 @@ Versión: 3.4.7.0 (06 Feb 2025)
  - Establecer la cant de bultos en la etiqueta de PT conforme al inventario existente.
 3.4.6.05 (08 Jul 2024)
  bodega:
- - ajutar tamaño etiqueta
+ - ajustar tamaño etiqueta
 3.4.6.04 (08 Jul 2024)
  bodega:
  - incluir la cant por caja en etiqueta de PT

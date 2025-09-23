@@ -11,11 +11,17 @@ const urlVmf="servicesvmftest.jbp.com.ec";
 const urlAppWeb="apptest.jbp.com.ec";
 const urlSignalR="http://signalr.jbp.com.ec";*/
 
-//produccion
+//produccion Ventas
 const url="services.jbp.com.ec";
 const urlVmf="servicesvmf.jbp.com.ec";
 const urlAppWeb="app.jbp.com.ec";
 const urlSignalR="http://signalr.jbp.com.ec";
+
+//produccion Bodega
+/*const url="services2.jbp.com.ec";
+const urlVmf="servicesvmf.jbp.com.ec";
+const urlAppWeb="app.jbp.com.ec";
+const urlSignalR="http://signalr.jbp.com.ec";*/
 
 
 const conf=[
