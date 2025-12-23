@@ -311,6 +311,10 @@ let PagoPage = class PagoPage extends _basePage__WEBPACK_IMPORTED_MODULE_10__.Ba
                     this.show("Debe registrar la fecha de la transferencia!!");
                     return false;
                 }
+                if (!this.validarFechaNoMayorActual(this.currentTipoPago.fechaTransferencia)) {
+                    this.show("La Fecha de transferencia no puede ser mayor a la actual!!");
+                    return false;
+                }
                 if (!this.currentTipoPago.CodigoCuentaJB) {
                     this.show("Debe registrar la cuenta de la transferencia!!");
                     return false;
@@ -340,6 +344,48 @@ let PagoPage = class PagoPage extends _basePage__WEBPACK_IMPORTED_MODULE_10__.Ba
                 break;
         }
         return true;
+    }
+    validarFechaNoMayorActual(input, compararHora = false) {
+        const fecha = this.toValidDate(input);
+        if (!fecha)
+            return false; // opción: lanzar error si prefieres
+        const ahora = new Date();
+        if (compararHora) {
+            // comparar con precisión de milisegundos
+            return fecha.getTime() <= ahora.getTime();
+        }
+        else {
+            // comparar solo la parte de la fecha (día/mes/año)
+            const fechaSinHora = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
+            const hoySinHora = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+            return fechaSinHora.getTime() <= hoySinHora.getTime();
+        }
+    }
+    toValidDate(input) {
+        if (input == null)
+            return null;
+        if (input instanceof Date) {
+            return isNaN(input.getTime()) ? null : input;
+        }
+        if (typeof input === 'number') {
+            const d = new Date(input);
+            return isNaN(d.getTime()) ? null : d;
+        }
+        if (typeof input === 'string') {
+            // Si viene en formato "YYYY-MM-DD" es mejor parsearlo manualmente para evitar problemas de zona horaria
+            const ymd = input.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (ymd) {
+                const year = Number(ymd[1]);
+                const month = Number(ymd[2]) - 1; // months 0-11
+                const day = Number(ymd[3]);
+                const d = new Date(year, month, day);
+                return isNaN(d.getTime()) ? null : d;
+            }
+            // Intentar parseo general (ISO, timestamps en string, etc.)
+            const d = new Date(input);
+            return isNaN(d.getTime()) ? null : d;
+        }
+        return null;
     }
     setBancoTxt() {
         this.setBancoTxt2(this.currentTipoPago);
@@ -488,10 +534,10 @@ let PagoPage = class PagoPage extends _basePage__WEBPACK_IMPORTED_MODULE_10__.Ba
         this.confirmarImprimir();
     }
     truncarNumTransferencia() {
-        // en sap el NumTransferencia máximo es de 8 caracteres... se trunca a esta longitud
+        // en sap el NumTransferencia máximo es de 10 caracteres... se trunca a esta longitud
         console.log(this.currentTipoPago.NumTransferencia);
-        if (this.currentTipoPago.NumTransferencia && this.currentTipoPago.NumTransferencia > 0 && this.currentTipoPago.NumTransferencia.toString().length > 8)
-            this.currentTipoPago.NumTransferencia = this.currentTipoPago.NumTransferencia.toString().substring(0, 8);
+        if (this.currentTipoPago.NumTransferencia && this.currentTipoPago.NumTransferencia > 0 && this.currentTipoPago.NumTransferencia.toString().length > 10)
+            this.currentTipoPago.NumTransferencia = this.currentTipoPago.NumTransferencia.toString().substring(0, 10);
         console.log(this.currentTipoPago);
     }
     setNumRecibo() {
@@ -620,7 +666,7 @@ module.exports = "ion-item-divider {\n  --background: #0c1548;\n  color: white;\
   \*************************************************************/
 /***/ ((module) => {
 
-module.exports = "<ion-content>\n  <div *ngIf=\"!isEditingTipoPago\">\n    <div *ngIf=\"pago && pago.client\">\n      <p><b>Cliente:</b> {{pago.client}}</p>\n    </div>\n    <h3 class=\"totalSaldo2\">A pagar: USD {{transform(pago.totalAPagar)}} </h3>\n    <ion-item-divider>\n      Facturas a Pagar\n    </ion-item-divider>\n    <ion-item *ngFor=\"let doc of pago.facturasAPagar\">\n      <app-pago-item [doc]=\"doc\"></app-pago-item>\n    </ion-item>\n    <ion-item>\n      <ion-label class=\"totalSaldo2\">Pagado: {{pago.totalPagado}}</ion-label>\n    </ion-item>\n    <ion-item-divider>\n      Registro de pagos\n    </ion-item-divider>\n    <div style=\"text-align: center;\">\n      <ion-button fill=\"outline\" (click)=\"agregarTipoPago();\">Agregar</ion-button>\n    </div>\n    <!-- Detalle Pagos -->\n    <ion-item-sliding #slidingItem *ngFor=\"let tp of pago.tiposPago\">\n      <ion-item>\n        <div class=\"tipoPago\">\n          <span><b>Tipo:</b> {{tp.tipoPago}}</span><br>\n          <span><b>Monto:</b> {{tp.monto}} USD</span><br>\n          <span *ngIf=\"tp.bancoTxt\"><b>Banco:</b> {{tp.bancoTxt}}<br></span>\n          <span *ngIf=\"tp.NumTransferencia\"><b>Num Transf:</b> {{tp.NumTransferencia}}<br></span>\n          <span *ngIf=\"tp.NumCheque\"><b>Num Cheque:</b> {{tp.NumCheque}}<br></span>\n          <span *ngIf=\"tp.Posfechado\"><b>Post Fechado:</b> {{tp.Posfechado}}<br></span>\n          <span *ngIf=\"tp.FechaVencimientoChequeStr\"><b>F. Venc:</b> {{tp.FechaVencimientoChequeStr.substring(0,10)}}</span>\n        </div>\n      </ion-item>\n      <ion-item-options>\n        <ion-item-option (click)=\"editTipoPago(tp)\">\n          Editar\n        </ion-item-option>\n        <ion-item-option style=\"background-color: red;\" (click)=\"deseaBorrar(tp)\">\n          Borrar\n        </ion-item-option>\n      </ion-item-options>\n    </ion-item-sliding>\n    <!-- fotos respaldo -->\n    <ion-item-sliding #slidingItem *ngFor=\"let img of pago.fotosComprobantes; let i=index\">\n      <ion-item>\n        <ion-img [src]=\"photoService.getPhoto(img)\"></ion-img>\n      </ion-item>\n      <ion-item-options>\n        <ion-item-option style=\"background-color: red;\" (click)=\"deseaBorrarFoto(i)\">\n          Borrar\n        </ion-item-option>\n      </ion-item-options>\n    </ion-item-sliding>\n    \n    <ion-item-divider>\n      <ion-label>Comentarios del pago</ion-label>\n    </ion-item-divider>\n    <ion-item>\n      <ion-textarea [(ngModel)]=\"pago.comment\" placeholder=\"Ingrese aquí su comentario...\"></ion-textarea>\n    </ion-item>\n    <ion-button expand=\"block\" fill=\"clear\" (click)=\"tomarFoto();\">\n      <ion-icon name=\"camera\"></ion-icon>\n      Tomar Foto Comprobantes Pago\n    </ion-button>\n    <ion-button expand=\"block\" (click)=\"registrarPago();\">Guardar Pago e imprimir</ion-button>\n  </div>\n\n  <!-- agregar / editar tipo pago-->\n  <div *ngIf=\"isEditingTipoPago\">\n    <ion-item>\n      <ion-label position=\"stacked\">Tipo Pago:</ion-label>\n      <ion-select [(ngModel)]=\"currentTipoPago.tipoPago\" okText=\"Aceptar\" cancelText=\"Cancelar\">\n        <ion-select-option value=\"Transferencia\">Transferencia</ion-select-option>\n        <ion-select-option value=\"Efectivo\">Efectivo</ion-select-option>\n        <ion-select-option value=\"Cheque\">Cheque</ion-select-option>\n      </ion-select>\n    </ion-item>\n    <app-date *ngIf=\"currentTipoPago.tipoPago=='Transferencia'\" label=\"Fecha Transferencia\" [(dateValue)]=\"currentTipoPago.fechaTransferencia\"></app-date>\n    <ion-item>\n      <ion-label position=\"stacked\">Monto Pago:</ion-label>\n      <ion-input type=\"number\" min=\"0\" [(ngModel)]=\"currentTipoPago.monto\"></ion-input>\n    </ion-item>\n    <div *ngIf=\"currentTipoPago.tipoPago=='Transferencia'\">\n      <ion-item >\n        <ion-label position=\"stacked\">CuentaBanco JB:</ion-label>\n        <ion-select [(ngModel)]=\"currentTipoPago.CodigoCuentaJB\" okText=\"Aceptar\" cancelText=\"Cancelar\">\n          <ion-select-option *ngFor=\"let b of bancosJB\" value=\"{{b.code}}\">{{b.name}}</ion-select-option>\n        </ion-select>\n      </ion-item>\n    </div>\n    <ion-item *ngIf=\"currentTipoPago.tipoPago=='Transferencia'\">\n      <ion-label position=\"stacked\">Num Transferencia:</ion-label>\n      <ion-input type=\"number\" min=\"0\" [(ngModel)]=\"currentTipoPago.NumTransferencia\"></ion-input>\n    </ion-item>\n    \n    <app-search-combo *ngIf=\"currentTipoPago.tipoPago=='Cheque'\" [data]=\"bancos\"\n        (selectedItemChange)=\"onBancoSelected($event)\"\n          label=\"Banco Cheque\"></app-search-combo>\n    <ion-item *ngIf=\"currentTipoPago.tipoPago=='Cheque'\">\n      <ion-label>Posfechado?:</ion-label>\n      <ion-select [(ngModel)]=\"currentTipoPago.Posfechado\" okText=\"Aceptar\" cancelText=\"Cancelar\">\n        <ion-select-option value=\"S\">SI</ion-select-option>\n        <ion-select-option value=\"N\">NO</ion-select-option>\n      </ion-select>\n    </ion-item>\n    <ion-item *ngIf=\"currentTipoPago.tipoPago=='Cheque'\">\n      <ion-label>Num Cheque:</ion-label>\n      <ion-input type=\"number\" min=\"0\" [(ngModel)]=\"currentTipoPago.NumCheque\"></ion-input>\n    </ion-item>\n    <app-date *ngIf=\"currentTipoPago.tipoPago=='Cheque'\"\n     label=\"Fec. Vencimiento:\" \n     [(dateValue)]=\"currentTipoPago.FechaVencimientoChequeStr\"></app-date>\n    <ion-list style=\"text-align: center;\">\n      <ion-button fill=\"outline\" (click)=\"registrarTipoPago();\">Aceptar</ion-button>\n      <ion-button fill=\"outline\" (click)=\"cancelEditTipoPago();\">Cancelar</ion-button>\n    </ion-list>\n  </div>\n</ion-content>";
+module.exports = "<ion-content>\n  <div *ngIf=\"!isEditingTipoPago\">\n    <div *ngIf=\"pago && pago.client\">\n      <p><b>Cliente:</b> {{pago.client}}</p>\n    </div>\n    <h3 class=\"totalSaldo2\">A pagar: USD {{transform(pago.totalAPagar)}} </h3>\n    <ion-item-divider>\n      Facturas a Pagar\n    </ion-item-divider>\n    <ion-item *ngFor=\"let doc of pago.facturasAPagar\">\n      <app-pago-item [doc]=\"doc\"></app-pago-item>\n    </ion-item>\n    <ion-item>\n      <ion-label class=\"totalSaldo2\">Pagado: {{pago.totalPagado}}</ion-label>\n    </ion-item>\n    <ion-item-divider>\n      Registro de pagos\n    </ion-item-divider>\n    <div style=\"text-align: center;\">\n      <ion-button fill=\"outline\" (click)=\"agregarTipoPago();\">Agregar</ion-button>\n    </div>\n    <!-- Detalle Pagos -->\n    <ion-item-sliding #slidingItem *ngFor=\"let tp of pago.tiposPago\">\n      <ion-item>\n        <div class=\"tipoPago\">\n          <span><b>Tipo:</b> {{tp.tipoPago}}</span><br>\n          <span><b>Monto:</b> {{tp.monto}} USD</span><br>\n          <span *ngIf=\"tp.bancoTxt\"><b>Banco:</b> {{tp.bancoTxt}}<br></span>\n          <span *ngIf=\"tp.NumTransferencia\"><b>Num Transf:</b> {{tp.NumTransferencia}}<br></span>\n          <span *ngIf=\"tp.NumCheque\"><b>Num Cheque:</b> {{tp.NumCheque}}<br></span>\n          <span *ngIf=\"tp.Posfechado\"><b>Post Fechado:</b> {{tp.Posfechado}}<br></span>\n          <span *ngIf=\"tp.FechaVencimientoChequeStr\"><b>F. Venc:</b> {{tp.FechaVencimientoChequeStr.substring(0,10)}}</span>\n        </div>\n      </ion-item>\n      <ion-item-options>\n        <ion-item-option (click)=\"editTipoPago(tp)\">\n          Editar\n        </ion-item-option>\n        <ion-item-option style=\"background-color: red;\" (click)=\"deseaBorrar(tp)\">\n          Borrar\n        </ion-item-option>\n      </ion-item-options>\n    </ion-item-sliding>\n    <!-- fotos respaldo -->\n    <ion-item-sliding #slidingItem *ngFor=\"let img of pago.fotosComprobantes; let i=index\">\n      <ion-item>\n        <ion-img [src]=\"photoService.getPhoto(img)\"></ion-img>\n      </ion-item>\n      <ion-item-options>\n        <ion-item-option style=\"background-color: red;\" (click)=\"deseaBorrarFoto(i)\">\n          Borrar\n        </ion-item-option>\n      </ion-item-options>\n    </ion-item-sliding>\n    \n    <ion-item-divider>\n      <ion-label>Comentarios del pago</ion-label>\n    </ion-item-divider>\n    <ion-item>\n      <ion-textarea [(ngModel)]=\"pago.comment\" placeholder=\"Ingrese aquí su comentario...\"></ion-textarea>\n    </ion-item>\n    <ion-button expand=\"block\" fill=\"clear\" (click)=\"tomarFoto();\">\n      <ion-icon name=\"camera\"></ion-icon>\n      Tomar Foto Comprobantes Pago\n    </ion-button>\n    <ion-button expand=\"block\" (click)=\"registrarPago();\">Guardar Pago e imprimir</ion-button>\n  </div>\n\n  <!-- agregar / editar tipo pago-->\n  <div *ngIf=\"isEditingTipoPago\">\n    <ion-item>\n      <ion-label position=\"stacked\">Tipo Pago:</ion-label>\n      <ion-select [(ngModel)]=\"currentTipoPago.tipoPago\" okText=\"Aceptar\" cancelText=\"Cancelar\">\n        <ion-select-option value=\"Transferencia\">Transferencia</ion-select-option>\n        <ion-select-option value=\"Efectivo\">Efectivo</ion-select-option>\n        <ion-select-option value=\"Cheque\">Cheque</ion-select-option>\n      </ion-select>\n    </ion-item>\n    <app-date *ngIf=\"currentTipoPago.tipoPago=='Transferencia'\" label=\"Fecha Transferencia\" [(dateValue)]=\"currentTipoPago.fechaTransferencia\"></app-date>\n    <ion-item>\n      <ion-label position=\"stacked\">Monto Pago:</ion-label>\n      <ion-input type=\"number\" min=\"0\" [(ngModel)]=\"currentTipoPago.monto\"></ion-input>\n    </ion-item>\n    <div *ngIf=\"currentTipoPago.tipoPago=='Transferencia'\">\n      <ion-item >\n        <ion-label position=\"stacked\">CuentaBanco JB:</ion-label>\n        <ion-select [(ngModel)]=\"currentTipoPago.CodigoCuentaJB\" okText=\"Aceptar\" cancelText=\"Cancelar\">\n          <ion-select-option *ngFor=\"let b of bancosJB\" value=\"{{b.code}}\">{{b.name}}</ion-select-option>\n        </ion-select>\n      </ion-item>\n    </div>\n    <ion-item *ngIf=\"currentTipoPago.tipoPago=='Transferencia'\">\n      <ion-label position=\"stacked\">Num Transferencia:</ion-label>\n      <ion-input [(ngModel)]=\"currentTipoPago.NumTransferencia\"></ion-input>\n    </ion-item>\n    \n    <app-search-combo *ngIf=\"currentTipoPago.tipoPago=='Cheque'\" [data]=\"bancos\"\n        (selectedItemChange)=\"onBancoSelected($event)\"\n          label=\"Banco Cheque\"></app-search-combo>\n    <ion-item *ngIf=\"currentTipoPago.tipoPago=='Cheque'\">\n      <ion-label>Posfechado?:</ion-label>\n      <ion-select [(ngModel)]=\"currentTipoPago.Posfechado\" okText=\"Aceptar\" cancelText=\"Cancelar\">\n        <ion-select-option value=\"S\">SI</ion-select-option>\n        <ion-select-option value=\"N\">NO</ion-select-option>\n      </ion-select>\n    </ion-item>\n    <ion-item *ngIf=\"currentTipoPago.tipoPago=='Cheque'\">\n      <ion-label>Num Cheque:</ion-label>\n      <ion-input type=\"number\" min=\"0\" [(ngModel)]=\"currentTipoPago.NumCheque\"></ion-input>\n    </ion-item>\n    <app-date *ngIf=\"currentTipoPago.tipoPago=='Cheque'\"\n     label=\"Fec. Vencimiento:\" \n     [(dateValue)]=\"currentTipoPago.FechaVencimientoChequeStr\"></app-date>\n    <ion-list style=\"text-align: center;\">\n      <ion-button fill=\"outline\" (click)=\"registrarTipoPago();\">Aceptar</ion-button>\n      <ion-button fill=\"outline\" (click)=\"cancelEditTipoPago();\">Cancelar</ion-button>\n    </ion-list>\n  </div>\n</ion-content>";
 
 /***/ })
 

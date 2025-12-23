@@ -200,6 +200,10 @@ export class PagoPage extends BasePage implements OnInit {
           this.show("Debe registrar la fecha de la transferencia!!");
           return false;
         }
+        if(!this.validarFechaNoMayorActual(this.currentTipoPago.fechaTransferencia)){
+          this.show("La Fecha de transferencia no puede ser mayor a la actual!!");
+          return false;
+        }
         if(!this.currentTipoPago.CodigoCuentaJB){
           this.show("Debe registrar la cuenta de la transferencia!!");
           return false;
@@ -230,6 +234,51 @@ export class PagoPage extends BasePage implements OnInit {
     }
     return true;
   }
+  validarFechaNoMayorActual(input, compararHora = false): boolean {
+    const fecha = this.toValidDate(input);
+    if (!fecha) return false; // opción: lanzar error si prefieres
+
+    const ahora = new Date();
+
+    if (compararHora) {
+      // comparar con precisión de milisegundos
+      return fecha.getTime() <= ahora.getTime();
+    } else {
+      // comparar solo la parte de la fecha (día/mes/año)
+      const fechaSinHora = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
+      const hoySinHora = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+      return fechaSinHora.getTime() <= hoySinHora.getTime();
+    }
+  }
+  toValidDate(input): Date | null {
+    if (input == null) return null;
+
+    if (input instanceof Date) {
+      return isNaN(input.getTime()) ? null : input;
+    }
+
+    if (typeof input === 'number') {
+      const d = new Date(input);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    if (typeof input === 'string') {
+      // Si viene en formato "YYYY-MM-DD" es mejor parsearlo manualmente para evitar problemas de zona horaria
+      const ymd = input.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (ymd) {
+        const year = Number(ymd[1]);
+        const month = Number(ymd[2]) - 1; // months 0-11
+        const day = Number(ymd[3]);
+        const d = new Date(year, month, day);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      // Intentar parseo general (ISO, timestamps en string, etc.)
+      const d = new Date(input);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+  return null;
+}
   setBancoTxt(){
     this.setBancoTxt2(this.currentTipoPago);
     if(this.pago && this.pago.tiposPago){
@@ -376,10 +425,10 @@ export class PagoPage extends BasePage implements OnInit {
     this.confirmarImprimir();
   }
   truncarNumTransferencia(){
-    // en sap el NumTransferencia máximo es de 8 caracteres... se trunca a esta longitud
+    // en sap el NumTransferencia máximo es de 10 caracteres... se trunca a esta longitud
     console.log(this.currentTipoPago.NumTransferencia);
-    if(this.currentTipoPago.NumTransferencia && this.currentTipoPago.NumTransferencia>0 && this.currentTipoPago.NumTransferencia.toString().length>8)
-        this.currentTipoPago.NumTransferencia=this.currentTipoPago.NumTransferencia.toString().substring(0,8);
+    if(this.currentTipoPago.NumTransferencia && this.currentTipoPago.NumTransferencia>0 && this.currentTipoPago.NumTransferencia.toString().length>10)
+        this.currentTipoPago.NumTransferencia=this.currentTipoPago.NumTransferencia.toString().substring(0,10);
     console.log(this.currentTipoPago);
     
   }

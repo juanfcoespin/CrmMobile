@@ -30,7 +30,6 @@ export class CarteraServices {
     let totalSaldoVencido=0;
     if(cartera){
       cartera.forEach(tipoDocumento=>{
-        console.log(tipoDocumento);
         if(tipoDocumento.docType=='Factura' || tipoDocumento.docType=='Cheque Protestado' || tipoDocumento.docType=='Saldo a Favor')
         if(tipoDocumento.ranges){
           tipoDocumento.ranges.forEach(r=>{
@@ -45,7 +44,6 @@ export class CarteraServices {
   }
   mapCartera(cartera){
     let ms=[];
-    console.log(cartera),
     cartera.forEach(c=>{
       // se carga el tipo documento por cada item de cartera
       // si no ha sido cargado previamente
@@ -72,7 +70,6 @@ export class CarteraServices {
             // para que los vendedores muestren esta información al cliente.
             r.showDocs=(c.TipoDocumento=='Factura' || c.TipoDocumento=='Cheque Protestado' || c.TipoDocumento=='Saldo a Favor');
             item.ranges.push(r);
-            console.log(r);
           }
           item.ranges.forEach(obj=>{
             if(obj.range==c.RangoDiasVencido){
@@ -98,7 +95,6 @@ export class CarteraServices {
               doc.pagosBorrador=c.PagosBorrador;
               doc.toPayMasProntoPago=DocCarteraMsg.getToPayMasProntoPago(doc);
               const sumRetenciones=DocCarteraMsg.getMontoRetenciones(doc);
-              console.log(doc);
               if(doc.tipoDocumento=='Saldo a Favor' || NumberUtils.round(doc.toPayMasProntoPago,2) > 
                 NumberUtils.round(sumRetenciones,2))//si el saldo no es la retención
                 obj.docs.push(doc);
@@ -119,13 +115,11 @@ export class CarteraServices {
      //se habilita el primer registro de cada tipo documento
      ms.forEach(tipoDocumento=>{
       if( (tipoDocumento.docType=='Factura' || tipoDocumento.docType=='Cheque Protestado') && tipoDocumento.ranges && tipoDocumento.ranges.length>0){
-        console.log(tipoDocumento);
         let firstDoc=tipoDocumento.ranges[0].docs[0];
         if(firstDoc && !firstDoc.isOnCache)
           firstDoc.habilitado=true;
       }
     });
-    console.log(ms);
     return ms;
   }
   

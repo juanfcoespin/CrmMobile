@@ -2306,7 +2306,6 @@ let CarteraServices = class CarteraServices {
         let totalSaldoVencido = 0;
         if (cartera) {
             cartera.forEach(tipoDocumento => {
-                console.log(tipoDocumento);
                 if (tipoDocumento.docType == 'Factura' || tipoDocumento.docType == 'Cheque Protestado' || tipoDocumento.docType == 'Saldo a Favor')
                     if (tipoDocumento.ranges) {
                         tipoDocumento.ranges.forEach(r => {
@@ -2321,74 +2320,71 @@ let CarteraServices = class CarteraServices {
     }
     mapCartera(cartera) {
         let ms = [];
-        console.log(cartera),
-            cartera.forEach(c => {
-                // se carga el tipo documento por cada item de cartera
-                // si no ha sido cargado previamente
-                if (!this.existDocType(c.TipoDocumento, ms)) {
-                    let item = {};
-                    item.docType = c.TipoDocumento;
-                    item.ranges = [];
-                    ms.push(item);
+        cartera.forEach(c => {
+            // se carga el tipo documento por cada item de cartera
+            // si no ha sido cargado previamente
+            if (!this.existDocType(c.TipoDocumento, ms)) {
+                let item = {};
+                item.docType = c.TipoDocumento;
+                item.ranges = [];
+                ms.push(item);
+            }
+            ms.forEach(item => {
+                if (item.docType == 'Nota Credito') {
+                    item.notasCredito = cartera.filter(c => c.TipoDocumento == 'Nota Credito');
                 }
-                ms.forEach(item => {
-                    if (item.docType == 'Nota Credito') {
-                        item.notasCredito = cartera.filter(c => c.TipoDocumento == 'Nota Credito');
-                    }
-                });
-                //documentos por tipo documento
-                ms.forEach(item => {
-                    if (item.docType == c.TipoDocumento) {
-                        if (!this.existRange(c.RangoDiasVencido, item.ranges) && c.TipoDocumento != 'Nota Credito') { //las notas de credito tienen un tratamiento diferente
-                            let r = {};
-                            r.range = c.RangoDiasVencido;
-                            r.totalRange = 0;
-                            r.docs = [];
-                            // se requiere visualizar los cheques protestados 
-                            // para que los vendedores muestren esta información al cliente.
-                            r.showDocs = (c.TipoDocumento == 'Factura' || c.TipoDocumento == 'Cheque Protestado' || c.TipoDocumento == 'Saldo a Favor');
-                            item.ranges.push(r);
-                            console.log(r);
-                        }
-                        item.ranges.forEach(obj => {
-                            if (obj.range == c.RangoDiasVencido) {
-                                let doc = new _msg_carteraMsg__WEBPACK_IMPORTED_MODULE_0__.DocCarteraMsg();
-                                obj.totalRange += c.SaldoVencido;
-                                /*if(c.TipoDocumento==eDocType.factura){
-                                  obj.totalRange+=c.SaldoVencido
-                                }
-                                if(c.TipoDocumento==eDocType.notaCredito){
-                                  obj.totalRange+=c.TotalDocumento
-                                }*/
-                                doc.total = c.TotalDocumento;
-                                doc.toPay = c.SaldoVencido;
-                                doc.numDoc = c.NumFolio;
-                                doc.IdFactura = c.IdFactura;
-                                doc.date = c.FechaDocumento;
-                                doc.dueDate = c.FechaVencimiento;
-                                doc.comentarios = c.Comentarios;
-                                ;
-                                doc.tipoDocumento = c.TipoDocumento;
-                                doc = this.getCacheDocState(doc); //para habilitar el siguiente documento para edición
-                                doc.retenciones = c.Retenciones;
-                                doc.pagos = c.Pagos;
-                                doc.pagosBorrador = c.PagosBorrador;
-                                doc.toPayMasProntoPago = _msg_carteraMsg__WEBPACK_IMPORTED_MODULE_0__.DocCarteraMsg.getToPayMasProntoPago(doc);
-                                const sumRetenciones = _msg_carteraMsg__WEBPACK_IMPORTED_MODULE_0__.DocCarteraMsg.getMontoRetenciones(doc);
-                                console.log(doc);
-                                if (doc.tipoDocumento == 'Saldo a Favor' || _utils_numberUtils__WEBPACK_IMPORTED_MODULE_3__.NumberUtils.round(doc.toPayMasProntoPago, 2) >
-                                    _utils_numberUtils__WEBPACK_IMPORTED_MODULE_3__.NumberUtils.round(sumRetenciones, 2)) //si el saldo no es la retención
-                                    obj.docs.push(doc);
-                                obj.docs = obj.docs.sort((a, b) => {
-                                    if (a.numDoc > b.numDoc)
-                                        return 1;
-                                    return -1;
-                                });
-                            }
-                        });
-                    }
-                });
             });
+            //documentos por tipo documento
+            ms.forEach(item => {
+                if (item.docType == c.TipoDocumento) {
+                    if (!this.existRange(c.RangoDiasVencido, item.ranges) && c.TipoDocumento != 'Nota Credito') { //las notas de credito tienen un tratamiento diferente
+                        let r = {};
+                        r.range = c.RangoDiasVencido;
+                        r.totalRange = 0;
+                        r.docs = [];
+                        // se requiere visualizar los cheques protestados 
+                        // para que los vendedores muestren esta información al cliente.
+                        r.showDocs = (c.TipoDocumento == 'Factura' || c.TipoDocumento == 'Cheque Protestado' || c.TipoDocumento == 'Saldo a Favor');
+                        item.ranges.push(r);
+                    }
+                    item.ranges.forEach(obj => {
+                        if (obj.range == c.RangoDiasVencido) {
+                            let doc = new _msg_carteraMsg__WEBPACK_IMPORTED_MODULE_0__.DocCarteraMsg();
+                            obj.totalRange += c.SaldoVencido;
+                            /*if(c.TipoDocumento==eDocType.factura){
+                              obj.totalRange+=c.SaldoVencido
+                            }
+                            if(c.TipoDocumento==eDocType.notaCredito){
+                              obj.totalRange+=c.TotalDocumento
+                            }*/
+                            doc.total = c.TotalDocumento;
+                            doc.toPay = c.SaldoVencido;
+                            doc.numDoc = c.NumFolio;
+                            doc.IdFactura = c.IdFactura;
+                            doc.date = c.FechaDocumento;
+                            doc.dueDate = c.FechaVencimiento;
+                            doc.comentarios = c.Comentarios;
+                            ;
+                            doc.tipoDocumento = c.TipoDocumento;
+                            doc = this.getCacheDocState(doc); //para habilitar el siguiente documento para edición
+                            doc.retenciones = c.Retenciones;
+                            doc.pagos = c.Pagos;
+                            doc.pagosBorrador = c.PagosBorrador;
+                            doc.toPayMasProntoPago = _msg_carteraMsg__WEBPACK_IMPORTED_MODULE_0__.DocCarteraMsg.getToPayMasProntoPago(doc);
+                            const sumRetenciones = _msg_carteraMsg__WEBPACK_IMPORTED_MODULE_0__.DocCarteraMsg.getMontoRetenciones(doc);
+                            if (doc.tipoDocumento == 'Saldo a Favor' || _utils_numberUtils__WEBPACK_IMPORTED_MODULE_3__.NumberUtils.round(doc.toPayMasProntoPago, 2) >
+                                _utils_numberUtils__WEBPACK_IMPORTED_MODULE_3__.NumberUtils.round(sumRetenciones, 2)) //si el saldo no es la retención
+                                obj.docs.push(doc);
+                            obj.docs = obj.docs.sort((a, b) => {
+                                if (a.numDoc > b.numDoc)
+                                    return 1;
+                                return -1;
+                            });
+                        }
+                    });
+                }
+            });
+        });
         ms.forEach(tipoDoc => {
             //se quitan todos los rangos que no tengan documentos
             tipoDoc.ranges = tipoDoc.ranges.filter(r => r.docs && r.docs.length > 0);
@@ -2396,13 +2392,11 @@ let CarteraServices = class CarteraServices {
         //se habilita el primer registro de cada tipo documento
         ms.forEach(tipoDocumento => {
             if ((tipoDocumento.docType == 'Factura' || tipoDocumento.docType == 'Cheque Protestado') && tipoDocumento.ranges && tipoDocumento.ranges.length > 0) {
-                console.log(tipoDocumento);
                 let firstDoc = tipoDocumento.ranges[0].docs[0];
                 if (firstDoc && !firstDoc.isOnCache)
                     firstDoc.habilitado = true;
             }
         });
-        console.log(ms);
         return ms;
     }
     getCacheDocState(doc) {

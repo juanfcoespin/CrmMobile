@@ -2306,7 +2306,7 @@ let CarteraServices = class CarteraServices {
         let totalSaldoVencido = 0;
         if (cartera) {
             cartera.forEach(tipoDocumento => {
-                if (tipoDocumento.docType == 'Factura' || tipoDocumento.docType == 'Cheque Protestado')
+                if (tipoDocumento.docType == 'Factura' || tipoDocumento.docType == 'Cheque Protestado' || tipoDocumento.docType == 'Saldo a Favor')
                     if (tipoDocumento.ranges) {
                         tipoDocumento.ranges.forEach(r => {
                             if (r.docs) {
@@ -2344,7 +2344,7 @@ let CarteraServices = class CarteraServices {
                         r.docs = [];
                         // se requiere visualizar los cheques protestados 
                         // para que los vendedores muestren esta información al cliente.
-                        r.showDocs = (c.TipoDocumento == 'Factura' || c.TipoDocumento == 'Cheque Protestado');
+                        r.showDocs = (c.TipoDocumento == 'Factura' || c.TipoDocumento == 'Cheque Protestado' || c.TipoDocumento == 'Saldo a Favor');
                         item.ranges.push(r);
                     }
                     item.ranges.forEach(obj => {
@@ -2372,7 +2372,7 @@ let CarteraServices = class CarteraServices {
                             doc.pagosBorrador = c.PagosBorrador;
                             doc.toPayMasProntoPago = _msg_carteraMsg__WEBPACK_IMPORTED_MODULE_0__.DocCarteraMsg.getToPayMasProntoPago(doc);
                             const sumRetenciones = _msg_carteraMsg__WEBPACK_IMPORTED_MODULE_0__.DocCarteraMsg.getMontoRetenciones(doc);
-                            if (_utils_numberUtils__WEBPACK_IMPORTED_MODULE_3__.NumberUtils.round(doc.toPayMasProntoPago, 2) >
+                            if (doc.tipoDocumento == 'Saldo a Favor' || _utils_numberUtils__WEBPACK_IMPORTED_MODULE_3__.NumberUtils.round(doc.toPayMasProntoPago, 2) >
                                 _utils_numberUtils__WEBPACK_IMPORTED_MODULE_3__.NumberUtils.round(sumRetenciones, 2)) //si el saldo no es la retención
                                 obj.docs.push(doc);
                             obj.docs = obj.docs.sort((a, b) => {
@@ -2392,7 +2392,6 @@ let CarteraServices = class CarteraServices {
         //se habilita el primer registro de cada tipo documento
         ms.forEach(tipoDocumento => {
             if ((tipoDocumento.docType == 'Factura' || tipoDocumento.docType == 'Cheque Protestado') && tipoDocumento.ranges && tipoDocumento.ranges.length > 0) {
-                console.log(tipoDocumento);
                 let firstDoc = tipoDocumento.ranges[0].docs[0];
                 if (firstDoc && !firstDoc.isOnCache)
                     firstDoc.habilitado = true;
@@ -4914,15 +4913,15 @@ const urlVmf="servicesvmftest.jbp.com.ec";
 const urlAppWeb="apptest.jbp.com.ec";
 const urlSignalR="http://signalr.jbp.com.ec";*/
 //produccion Ventas
-/*const url="services.jbp.com.ec";
-const urlVmf="servicesvmf.jbp.com.ec";
-const urlAppWeb="app.jbp.com.ec";
-const urlSignalR="http://signalr.jbp.com.ec";*/
-//produccion Bodega
-const url = "services2.jbp.com.ec";
+const url = "services.jbp.com.ec";
 const urlVmf = "servicesvmf.jbp.com.ec";
 const urlAppWeb = "app.jbp.com.ec";
 const urlSignalR = "http://signalr.jbp.com.ec";
+//produccion Bodega
+/*const url="services2.jbp.com.ec";
+const urlVmf="servicesvmf.jbp.com.ec";
+const urlAppWeb="app.jbp.com.ec";
+const urlSignalR="http://signalr.jbp.com.ec";*/
 const conf = [
     {
         "name": "urlWebServices",

@@ -1,3 +1,6 @@
+Versión: 3.5.0.9 (10 Nov 2025)
+ - Cobranza:
+  permitir registrar numero de transferencia bancaria de 10 caracteres o menos
 Versión: 3.5.0.8 (22 Sep 2025)
  - Cobranza:
   Incluir saldos a favor en cartera

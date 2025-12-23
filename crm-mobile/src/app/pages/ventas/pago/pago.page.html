@@ -91,7 +91,7 @@
     </div>
     <ion-item *ngIf="currentTipoPago.tipoPago=='Transferencia'">
       <ion-label position="stacked">Num Transferencia:</ion-label>
-      <ion-input type="number" min="0" [(ngModel)]="currentTipoPago.NumTransferencia"></ion-input>
+      <ion-input [(ngModel)]="currentTipoPago.NumTransferencia"></ion-input>
     </ion-item>
     
     <app-search-combo *ngIf="currentTipoPago.tipoPago=='Cheque'" [data]="bancos"
