@@ -108,14 +108,26 @@ export class ProcesarPickingProduccionPage extends BasePage implements OnInit {
         
     for(let codComponente of componentesConCantEnviadas){
       let componentes=this.st.Componentes.filter(p=>p.CodArticulo==codComponente);
-      for(let c of componentes){
-        if(!c.cantidadEnviada || c.cantidadEnviada<c.CantidadReservada){
+      /*for(let c of componentes){
+        let cantEnPsj=this.getCantEnPsj(c);
+        if(!c.cantidadEnviada || c.cantidadEnviada+cantEnPsj<c.CantidadReservada){
           this.show("Está incompleto el picking del componente ("+c.Articulo+"). falta hacer el picking del lote: "+c.Lote)
           return false
         }
-      }
+      }*/
     }
     return true;
+  }
+  getCantEnPsj(c){
+    let ms=0
+    console.log(c);
+    if(c.Ubicaciones && c.Ubicaciones.length>0){
+      c.Ubicaciones.forEach(u => {
+        if(u && u.Ubicacion=='MAT1-PSJ1')
+          ms+=u.Cantidad;
+      });
+    }
+    return ms;
   }
   
   traducirParaBackend(me) {

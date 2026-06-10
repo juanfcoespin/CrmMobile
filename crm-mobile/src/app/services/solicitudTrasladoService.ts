@@ -17,6 +17,7 @@ export class SolicitudTrasladoServices {
     getSts_OfLiberadas(filtro){
         console.log(filtro);
         const url = ConfigUtils.getUrlFromEndPointName('solicitudTransferencia')+'/getST_OF_Liberadas';
+        console.log(url);
         return this.http.post<any>(url,filtro);
     }
     getComponetesConLotesById(id){

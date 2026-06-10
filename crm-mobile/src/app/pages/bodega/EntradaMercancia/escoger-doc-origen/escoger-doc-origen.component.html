@@ -2,32 +2,32 @@
   <app-loading [show]="cargandoProveedores" text="Cargando Proveedores ..."></app-loading>
   <app-search-combo [data]="proveedores" (selectedItemChange)="onProveedorSelected($event)" label="Proveedor"></app-search-combo>
   <app-loading [show]="cargandoDocumentosOrigen" text="Cargando {{tipo}} ..."></app-loading>
-  <div *ngIf="this.documentosOrigen.length>0">
+  <div *ngIf="documentosOrigen && documentosOrigen.length>0">
     <ion-item-divider>{{tipo}}:</ion-item-divider>
     <ion-accordion-group>
-      <ion-accordion *ngFor="let documento of this.documentosOrigen" [value]="documento.DocNumOrigen">
-        <ion-item slot="header" color="light" style="font-size: 14px;">
-          <b>Num. Doc:</b>&nbsp;{{documento.DocNumOrigen}}&nbsp;&nbsp;<b>Fecha:</b>&nbsp;{{documento.Fecha}}
-        </ion-item>
-        <div slot="content" class="tablaResumen">
-          <table align="center">
-            <thead>
-              <th>Codigo</th>
-              <th>Artículo</th>
-              <th>Pedido</th>
-              <th>Pendiente</th>
-            </thead>
-            <tbody>
-              <tr *ngFor="let linea of documento.Lineas">
-                <td>{{linea.CodArticulo}}</td>
-                <td>{{linea.Articulo}}</td>
-                <td>{{linea.CantidadPedido}}({{linea.UnidadMedida}})</td>
-                <td align="right">{{linea.CantidadPendiente}}({{linea.UnidadMedida}})</td>
-              </tr>
-            </tbody>
-          </table>
-          <ion-button size="small" expand="block" (click)="ingresarMercancia(documento)">Ingresar Mercancia</ion-button>
-        </div>
+      <ion-accordion *ngFor="let documento of documentosOrigen" [value]="documento.DocNumOrigen">
+          <ion-item slot="header" color="light" style="font-size: 14px;">
+            <b>Num. Doc:</b>&nbsp;{{documento.DocNumOrigen}}&nbsp;&nbsp;<b>Fecha:</b>&nbsp;{{documento.Fecha}}
+          </ion-item>
+          <div slot="content" class="tablaResumen">
+            <table align="center">
+              <thead>
+                <th>Codigo</th>
+                <th>Artículo</th>
+                <th>Pedido</th>
+                <th>Pendiente</th>
+              </thead>
+              <tbody>
+                <tr *ngFor="let linea of documento.Lineas">
+                  <td>{{linea.CodArticulo}}</td>
+                  <td>{{linea.Articulo}}</td>
+                  <td>{{linea.CantidadPedido}}({{linea.UnidadMedida}})</td>
+                  <td align="right">{{linea.CantidadPendiente}}({{linea.UnidadMedida}})</td>
+                </tr>
+              </tbody>
+            </table>
+            <ion-button size="small" expand="block" (click)="ingresarMercancia(documento)">Ingresar Mercancia</ion-button>
+          </div>
       </ion-accordion>
     </ion-accordion-group>
   </div>

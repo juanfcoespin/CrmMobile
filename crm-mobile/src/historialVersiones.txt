@@ -1,3 +1,9 @@
+Versión 3.5.1.0 (09 jun 2026)
+ - Bodega:
+  Se bloquean los picking de componente que no son necesarios.
+Versión: 3.5.0.10 (23 Feb 2026)
+ - Entrada Mercancia
+  se corrige un bug al seleccionar el proveedor nacional
 Versión: 3.5.0.9 (10 Nov 2025)
  - Cobranza:
   permitir registrar numero de transferencia bancaria de 10 caracteres o menos

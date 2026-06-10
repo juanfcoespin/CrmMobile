@@ -4,6 +4,7 @@ import { AlertController } from '@ionic/angular';
 import { BasePage } from 'src/app/pages/basePage';
 import { BodegaServices } from 'src/app/services/bodegaServices';
 import { SocioNegocioServices } from 'src/app/services/socioNegocioServices';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-escoger-doc-origen',
@@ -23,7 +24,7 @@ export class EscogerDocOrigenComponent extends BasePage implements OnInit {
   constructor(ac:AlertController,  
     private bodegaService: BodegaServices, 
     public snService: SocioNegocioServices, 
-    private router: Router) {
+    private router: Router, private cd: ChangeDetectorRef) {
       super(ac);
     }
 
@@ -64,7 +65,6 @@ export class EscogerDocOrigenComponent extends BasePage implements OnInit {
             break;
       }
     }
-      this.cargarFacturasPorProveedor(proveedor);
   }
   
   
@@ -87,8 +87,12 @@ export class EscogerDocOrigenComponent extends BasePage implements OnInit {
         this.show(me.Error);
         return;
       }
-      this.documentosOrigen=me.Pedidos;
+      //this.documentosOrigen=me.Pedidos;
+      this.documentosOrigen = [...me.Pedidos]; // importante clonar
+      console.log(this.documentosOrigen);
+      console.log(this.documentosOrigen.length);
       this.documentosOrigen.forEach(f=>f.proveedor=proveedor.name);
+      this.cd.detectChanges(); // fuerza refresco
     },
       error=>this.showComunicationError(error)
     );

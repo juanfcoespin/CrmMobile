@@ -233,6 +233,7 @@ export class CatalogServices{
          * invocado desde la función: setCacheCatalog
          */
         console.log('checkPoint');
+        console.log(catalogName);
         if(!catalogName)
             return;
         if(this.sincronizandoCatalogo)

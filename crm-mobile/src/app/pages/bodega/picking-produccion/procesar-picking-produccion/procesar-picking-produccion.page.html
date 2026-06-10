@@ -47,7 +47,7 @@
             </span>
           </p>
           <p style="color: black; font-weight: bold;" *ngIf="c.cantidadEnviada">Cant. Enviada: {{c.cantidadEnviada}} {{c.UnidadMedida}}</p>
-          <div *ngIf="c.Ubicaciones">
+          <div *ngIf="c.Ubicaciones && c.RequierePicking">
             <ion-button *ngIf="!c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="success" slot="end">
               <ion-icon slot="start" name="cart-outline"></ion-icon>
               Procesar
@@ -56,6 +56,11 @@
               <ion-icon slot="start" name="cart-outline"></ion-icon>
               Editar
             </ion-button>
+          </div>
+          <div *ngIf="!c.RequierePicking" class="no-picking">
+              <ion-label>
+                😌 No se requiere picking!!<br>Bulto con lote requerido está en pesaje
+              </ion-label>
           </div>
           <p *ngIf="c.Lote" style="background-color: #FFF;">
             <app-server-notification  [(clear)]="borrarLogServer" (onClientIdSetted)="setClientId($event, c)"></app-server-notification>

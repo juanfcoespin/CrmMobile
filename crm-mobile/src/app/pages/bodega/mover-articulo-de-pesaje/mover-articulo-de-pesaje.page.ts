@@ -84,12 +84,15 @@ export class MoverArticuloDePesajePage extends BasePage implements OnInit {
     }
   }
   transferir(){
+    console.log(this.ms);
+    return;
     if(!this.valid())
       return;
     this.ms.ClientId=this.clientId;
     this.ms.Responsable = this.userService.currentUser.Nombre;
     console.log(this.ms);
     this.transfiriendo=true;
+    
     this.bodegaService.transferFromPesajeToMat(this.ms).subscribe(me=>{
       console.log(me);
       this.transfiriendo=false;
