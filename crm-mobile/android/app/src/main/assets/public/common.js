@@ -893,6 +893,8 @@ let MoverArticuloDePesajePage = class MoverArticuloDePesajePage extends _basePag
         }
     }
     transferir() {
+        console.log(this.ms);
+        return;
         if (!this.valid())
             return;
         this.ms.ClientId = this.clientId;
@@ -2439,7 +2441,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "a": () => (/* binding */ attachComponent),
 /* harmony export */   "d": () => (/* binding */ detachComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var D_proyectos_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 /* harmony import */ var _helpers_6e1e5b65_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./helpers-6e1e5b65.js */ 88345);
 
 
@@ -2449,7 +2451,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const attachComponent = /*#__PURE__*/function () {
-  var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (delegate, container, component, cssClasses, componentProps, inline) {
+  var _ref = (0,D_proyectos_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (delegate, container, component, cssClasses, componentProps, inline) {
     if (delegate) {
       return delegate.attachViewToDom(container, component, componentProps, cssClasses);
     }
@@ -2496,7 +2498,7 @@ const CoreDelegate = () => {
   let Reference;
 
   const attachViewToDom = /*#__PURE__*/function () {
-    var _ref2 = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (parentElement, userComponent, userComponentProps = {}, cssClasses = []) {
+    var _ref2 = (0,D_proyectos_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (parentElement, userComponent, userComponentProps = {}, cssClasses = []) {
       BaseComponent = parentElement;
       /**
        * If passing in a component via the `component` props
@@ -3093,7 +3095,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "h": () => (/* binding */ hostContext),
 /* harmony export */   "o": () => (/* binding */ openURL)
 /* harmony export */ });
-/* harmony import */ var _Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
+/* harmony import */ var D_proyectos_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 71670);
 
 
 /*!
@@ -3132,7 +3134,7 @@ const getClassMap = classes => {
 const SCHEME = /^[a-z][a-z0-9+\-.]*:/;
 
 const openURL = /*#__PURE__*/function () {
-  var _ref = (0,_Users_jespin_Documents_Desarrollo_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (url, ev, direction, animation) {
+  var _ref = (0,D_proyectos_CrmMobile_crm_mobile_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (url, ev, direction, animation) {
     if (url != null && url[0] !== '#' && !SCHEME.test(url)) {
       const router = document.querySelector('ion-router');
 
@@ -3383,7 +3385,7 @@ module.exports = "<ion-content>\n  <ion-radio-group [(ngModel)]=\"tipoEm\">\n   
   \*****************************************************************************************************************/
 /***/ ((module) => {
 
-module.exports = "<ion-content>\n  <app-loading [show]=\"cargandoArticulos\" text=\"Cargando Articulos ...\"></app-loading>\n  <app-search-combo \n    #searchArticulo   \n    *ngIf=\"this.articulos.length>0\"  \n    [data]=\"articulos\" \n    (selectedItemChange)=\"onArticuloSelected($event, searchArticulo)\"\n    label=\"Articulo con stock\"></app-search-combo>\n  <app-loading [show]=\"cargandoLotes\" text=\"Cargando Lotes ...\"></app-loading>\n  <div *ngIf=\"this.lotes.length>0\">\n    <ion-item-divider>Lotes:</ion-item-divider>\n    <ion-accordion-group #acQREM>\n      <ion-accordion *ngFor=\"let l of this.lotes\" [value]=\"l.Lote\">\n        <ion-item slot=\"header\" color=\"light\">\n          <div class=\"entradaResumen\" >\n            <table cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n              <thead>\n                <th *ngIf=\"!l.EsPT\">Fabricante</th>\n                <th *ngIf=\"l.EsPT\">Titular</th>\n                <th>Lote</th>\n                <th *ngIf=\"!l.EsPT\">F. Ingreso</th>\n                <th align=\"center\" *ngIf=\"!l.EsPT\">Cant.</th>\n                <th align=\"center\" *ngIf=\"l.EsPT\">Cant. Por Caja</th>\n              </thead>\n              <tbody>\n                <tr>\n                  <td *ngIf=\"!l.EsPT\">{{l.Fabricante}}</td>\n                  <td *ngIf=\"l.EsPT\">{{l.Cliente}}</td>\n                  <td width=\"100\">{{l.Lote}}</td>\n                  <td width=\"60\" *ngIf=\"!l.EsPT\">{{l.FechaIngreso}}</td>\n                  <td *ngIf=\"!l.EsPT\">{{l.Cantidad}}</td>\n                  <td *ngIf=\"l.EsPT\">{{l.CantidadPT}}</td>\n                </tr>\n              </tbody>\n            </table>\n          </div>\n        </ion-item>\n        <div slot=\"content\">\n          <table align=\"center\">\n            <tr>\n              <td>\n                <app-print-qr-em [data]=\"l\"></app-print-qr-em>\n              </td>\n            </tr>\n          </table>\n        </div>  \n      </ion-accordion>\n    </ion-accordion-group>\n  </div>\n</ion-content>\n";
+module.exports = "<ion-content>\n  <app-loading [show]=\"cargandoArticulos\" text=\"Cargando Articulos ...\"></app-loading>\n  <app-search-combo #searchArticulo *ngIf=\"this.articulos.length>0\" [data]=\"articulos\"\n    (selectedItemChange)=\"onArticuloSelected($event, searchArticulo)\" label=\"Articulo con stock\"></app-search-combo>\n  <app-loading [show]=\"cargandoLotes\" text=\"Cargando Lotes ...\"></app-loading>\n  <div *ngIf=\"this.lotes.length>0\">\n    <ion-item-divider>Lotes:</ion-item-divider>\n    <ion-accordion-group #acQREM>\n      <ion-accordion *ngFor=\"let l of this.lotes\" [value]=\"l.Lote\">\n        <ion-item slot=\"header\" color=\"light\">\n          <div class=\"entradaResumen\">\n            <table cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n              <thead>\n                <th *ngIf=\"!l.EsPT\">Fabricante</th>\n                <th *ngIf=\"l.EsPT\">Titular</th>\n                <th>Lote</th>\n                <th *ngIf=\"!l.EsPT\">F. Ingreso</th>\n                <th align=\"center\" *ngIf=\"!l.EsPT\">Cant.</th>\n                <th align=\"center\" *ngIf=\"l.EsPT\">Cant. Por Caja</th>\n              </thead>\n              <tbody>\n                <tr>\n                  <td *ngIf=\"!l.EsPT\">{{l.Fabricante}}</td>\n                  <td *ngIf=\"l.EsPT\">{{l.Cliente}}</td>\n                  <td width=\"100\">{{l.Lote}}</td>\n                  <td width=\"60\" *ngIf=\"!l.EsPT\">{{l.FechaIngreso}}</td>\n                  <td *ngIf=\"!l.EsPT\">{{l.Cantidad}}</td>\n                  <td *ngIf=\"l.EsPT\">{{l.CantidadPT}}</td>\n                </tr>\n              </tbody>\n            </table>\n          </div>\n        </ion-item>\n        <div slot=\"content\">\n          <table align=\"center\">\n            <tr>\n              <td>\n                <app-print-qr-em [data]=\"l\"></app-print-qr-em>\n              </td>\n            </tr>\n          </table>\n        </div>\n      </ion-accordion>\n    </ion-accordion-group>\n  </div>\n</ion-content>";
 
 /***/ }),
 

@@ -41,6 +41,19 @@
       <ion-label position="floating">Cant. a mover ({{ubicacionesYDetArticulo.UnidadMedida}})</ion-label>
       <ion-input type="number" [(ngModel)]="currentMovimiento.Cantidad"></ion-input>
     </ion-item>
+    <ion-item *ngIf="esLoteProductoTerminado()">
+      <ion-label position="floating">Cant. Bultos</ion-label>
+      <ion-input 
+        type="number" 
+        step="1" 
+        min="1" 
+        inputmode="numeric" 
+        pattern="[0-9]*" 
+        (keypress)="soloEnteros($event)" 
+        (ionChange)="cantBultosChange($event)" 
+        [(ngModel)]="currentMovimiento.CantidadBultos">
+      </ion-input>
+    </ion-item>
     <app-read-qr 
         #rqr
         label="Ubicación Destino" 
@@ -61,6 +74,7 @@
           <th>Bodega Desde</th>
           <th>Ubicación Desde</th>
           <th>Cantidad</th>
+          <th *ngIf="esLoteProductoTerminado()">Cant. Bultos</th>
           <th>Bodega Hasta</th>
           <th>Ubicación Hasta</th>
         </thead>
@@ -69,6 +83,7 @@
             <td>{{mov.CodBodegaDesde}}</td>
             <td>{{mov.UbicacionDesde}}</td>
             <td>{{mov.Cantidad}}</td>
+            <td *ngIf="esLoteProductoTerminado()">{{mov.CantidadBultos}}</td>
             <td>{{mov.CodBodegaHasta}}</td>
             <td>{{mov.UbicacionHasta}}</td>
             <td>

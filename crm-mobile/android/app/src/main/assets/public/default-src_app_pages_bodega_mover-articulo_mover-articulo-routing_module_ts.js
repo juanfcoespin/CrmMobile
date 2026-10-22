@@ -88,6 +88,31 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
         this.editingMovimiento = false;
     }
     ngOnInit() { }
+    // Todos los lotes que empiezan por H corresponden a Producto Terminado (PT).
+    // Para estos lotes se requiere registrar la cantidad de bultos a transferir hacia SAP (OWTR.U_CantBultos).
+    esLoteProductoTerminado() {
+        var _a, _b;
+        const rawLote = ((_a = this.ubicacionesYDetArticulo) === null || _a === void 0 ? void 0 : _a.Lote) || ((_b = this.ms) === null || _b === void 0 ? void 0 : _b.Lote) || '';
+        const lote = rawLote.split('&')[0].trim();
+        return lote.toUpperCase().startsWith('H');
+    }
+    soloEnteros(e) {
+        const charCode = (e.which) ? e.which : e.keyCode;
+        // Solo permitir números del 0 al 9 (códigos ASCII 48 a 57). Bloquear punto, coma, signos, etc.
+        if (charCode < 48 || charCode > 57) {
+            e.preventDefault();
+            return false;
+        }
+        return true;
+    }
+    cantBultosChange(e) {
+        if (this.currentMovimiento && this.currentMovimiento.CantidadBultos !== undefined && this.currentMovimiento.CantidadBultos !== null && this.currentMovimiento.CantidadBultos !== '') {
+            const valorStr = this.currentMovimiento.CantidadBultos.toString();
+            if (valorStr.includes('.') || valorStr.includes(',')) {
+                this.currentMovimiento.CantidadBultos = parseInt(valorStr, 10) || null;
+            }
+        }
+    }
     loteArticuloChange(loteYcodArticulo) {
         console.log(loteYcodArticulo);
         this.getUbicacionesYDetArticuloPorLote(loteYcodArticulo);
@@ -127,6 +152,22 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
             this.show("La cantidad registrada debe ser > 0 !!");
             return false;
         }
+        // Validación de bultos para Producto Terminado (lotes que empiezan por H)
+        if (this.esLoteProductoTerminado()) {
+            if (this.currentMovimiento.CantidadBultos === undefined || this.currentMovimiento.CantidadBultos === null || this.currentMovimiento.CantidadBultos === '') {
+                this.show("Debe registrar la cantidad de bultos para el lote de Producto Terminado!!");
+                return false;
+            }
+            const bultos = Number(this.currentMovimiento.CantidadBultos);
+            if (bultos <= 0) {
+                this.show("La cantidad de bultos para el lote de Producto Terminado debe ser > 0 !!");
+                return false;
+            }
+            if (!Number.isInteger(bultos)) {
+                this.show("La cantidad de bultos debe ser un número entero!!");
+                return false;
+            }
+        }
         let cantEnMovimientos = 0;
         this.ms.movimientos.filter(p => p.UbicacionDesde == this.desde.Ubicacion).forEach(m => cantEnMovimientos += m.Cantidad);
         cantEnMovimientos += this.currentMovimiento.Cantidad;
@@ -153,6 +194,16 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
             const movimiento = src_app_utils_objectUtils__WEBPACK_IMPORTED_MODULE_5__.ObjectUtils.getObjectCopy(this.currentMovimiento);
             movimiento.CodBodegaDesde = this.desde.CodBodegaDesde;
             movimiento.UbicacionDesde = this.desde.Ubicacion;
+            // Para lotes de Producto Terminado (lotes 'H'), se guarda la cantidad de bultos para OWTR.U_CantBultos
+            if (this.esLoteProductoTerminado()) {
+                const bultos = parseInt(this.currentMovimiento.CantidadBultos, 10) || 0;
+                movimiento.CantidadBultos = bultos;
+                movimiento.U_CantBultos = bultos;
+            }
+            else {
+                delete movimiento.CantidadBultos;
+                delete movimiento.U_CantBultos;
+            }
             if (!movimiento.key) { //nuevo
                 movimiento.key = src_app_utils_stringUtils__WEBPACK_IMPORTED_MODULE_6__.StringUtils.getUnicKey();
                 this.ms.movimientos.push(movimiento);
@@ -239,6 +290,21 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
         }
         if (!this.ms || !this.ms.movimientos || this.ms.movimientos.length == 0) {
             this.show("Debe registrar al menos un movimiento");
+            return false;
+        }
+        // Verificación de bultos para lotes de Producto Terminado (lotes 'H')
+        if (this.esLoteProductoTerminado()) {
+            for (let m of this.ms.movimientos) {
+                const bultos = Number(m.CantidadBultos);
+                if (!bultos || bultos <= 0) {
+                    this.show("Todos los movimientos para lotes de Producto Terminado (lotes 'H') deben tener Cantidad de Bultos > 0!!");
+                    return false;
+                }
+                if (!Number.isInteger(bultos)) {
+                    this.show("Todos los movimientos para lotes de Producto Terminado (lotes 'H') deben tener Cantidad de Bultos entera!!");
+                    return false;
+                }
+            }
         }
         return true;
     }
@@ -257,6 +323,12 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
         console.log('clear');
         this.ubicacionesYDetArticulo = {};
         this.desde = {};
+        this.currentMovimiento = {};
+        if (this.ms) {
+            this.ms.movimientos = [];
+            delete this.ms.U_CantBultos;
+            delete this.ms.CantidadBultos;
+        }
     }
     transferir() {
         return (0,tslib__WEBPACK_IMPORTED_MODULE_8__.__awaiter)(this, void 0, void 0, function* () {
@@ -265,6 +337,16 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
                 return;
             }
             this.ms.Responsable = this.userService.currentUser.Nombre;
+            // Para lotes de Producto Terminado (lotes 'H'), se totalizan los bultos para la cabecera OWTR (U_CantBultos)
+            if (this.esLoteProductoTerminado()) {
+                const totalBultos = this.ms.movimientos.reduce((sum, m) => sum + (Number(m.CantidadBultos) || 0), 0);
+                this.ms.U_CantBultos = totalBultos;
+                this.ms.CantidadBultos = totalBultos;
+            }
+            else {
+                delete this.ms.U_CantBultos;
+                delete this.ms.CantidadBultos;
+            }
             console.log(this.ms);
             var me = yield this.getContenidoUbicacionDestino();
             console.log(me);
@@ -309,6 +391,7 @@ let MoverArticuloPage = class MoverArticuloPage extends _basePage__WEBPACK_IMPOR
                     this.ms = {};
                     this.ubicacionesYDetArticulo = {};
                     this.desde = {};
+                    this.currentMovimiento = {};
                 }
             }
             else {
@@ -386,7 +469,7 @@ module.exports = ".error {\n  color: red;\n  font-size: 12px;\n}\n\n.tablaResume
   \*********************************************************************************/
 /***/ ((module) => {
 
-module.exports = "<ion-content>\n  <app-read-qr label=\"QR Lote de Articulo\"  [(valor)]=\"ms.Lote\" tipo=\"lote\" \n    (valorChange)=\"loteArticuloChange($event)\" (valorClear)=\"clearLote()\"></app-read-qr>\n  <div *ngIf=\"cargando\">Cargando...</div>\n  <ion-list *ngIf=\"ubicacionesYDetArticulo.CodArticulo\">\n    <ion-item-divider color=\"primary\">Info del Lote:</ion-item-divider>\n    <ion-item>\n      <ion-label>Cod. Articulo</ion-label>\n      <ion-note slot=\"end\">{{ubicacionesYDetArticulo.CodArticulo}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Articulo</ion-label>\n      <ion-note slot=\"end\">{{ubicacionesYDetArticulo.Articulo}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Lote</ion-label>\n      <ion-note slot=\"end\">{{ubicacionesYDetArticulo.Lote}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Unidad</ion-label>\n      <ion-note slot=\"end\">{{ubicacionesYDetArticulo.UnidadMedida}}</ion-note>\n    </ion-item>\n    <ion-item-divider color=\"secondary\">Mover de:</ion-item-divider>\n    <ion-list *ngIf=\"ubicacionesYDetArticulo.UbicacionesCantidad\">\n      <ion-radio-group [(ngModel)]=\"desde\" (ionChange)=\"ubicacionCantDesdeChange($event)\">\n        <ion-list-header>\n          <ion-label>\n            Seleccione la ubicación de donde quiere transferir el artículo:\n          </ion-label>\n        </ion-list-header>\n        <ion-item *ngFor=\"let uc of ubicacionesYDetArticulo.UbicacionesCantidad\">\n          <ion-label>{{uc.Ubicacion}}<br>({{uc.CantUbicacion}} {{ubicacionesYDetArticulo.UnidadMedida}})</ion-label>\n          <ion-radio [value]=\"uc\"></ion-radio>\n        </ion-item>\n      </ion-radio-group>\n    </ion-list>\n  </ion-list>\n  <ion-list *ngIf=\"desde && desde.Ubicacion\">\n    <ion-item-divider color=\"secondary\">Mover a:</ion-item-divider>\n    <ion-item>\n      <ion-label position=\"floating\">Cant. a mover ({{ubicacionesYDetArticulo.UnidadMedida}})</ion-label>\n      <ion-input type=\"number\" [(ngModel)]=\"currentMovimiento.Cantidad\"></ion-input>\n    </ion-item>\n    <app-read-qr \n        #rqr\n        label=\"Ubicación Destino\" \n        tipo=\"ubicacion\" \n        requiereCambioBodega=\"true\"\n        [(valor)]=\"currentMovimiento.UbicacionHasta\"\n        [(codBodegaSeleccionada)]=\"currentMovimiento.CodBodegaHasta\">\n    </app-read-qr>\n    <!-- agregar ubicacion cantidad -->\n    <ion-list style=\"text-align: center;\" *ngIf=\"currentMovimiento\">\n      <ion-button fill=\"clear\" *ngIf=\"!this.editingMovimiento\" (click)=\"guardarUbicacionCantidadHasta(rqr);\" >Agregar</ion-button>\n      <ion-button fill=\"clear\" *ngIf=\"this.editingMovimiento\" (click)=\"guardarUbicacionCantidadHasta(rqr);\" >Aceptar</ion-button>\n      <ion-button fill=\"clear\" (click)=\"cancelEditUbicacionCantHasta(rqr);\" >Cancelar</ion-button>\n    </ion-list>\n    <div class=\"tablaResumen\" *ngIf=\"this.ms.movimientos && this.ms.movimientos.length>0\">\n      <table  align=\"center\">\n        <thead>\n          <th>Bodega Desde</th>\n          <th>Ubicación Desde</th>\n          <th>Cantidad</th>\n          <th>Bodega Hasta</th>\n          <th>Ubicación Hasta</th>\n        </thead>\n        <tbody>\n          <tr *ngFor=\"let mov of this.ms.movimientos\">\n            <td>{{mov.CodBodegaDesde}}</td>\n            <td>{{mov.UbicacionDesde}}</td>\n            <td>{{mov.Cantidad}}</td>\n            <td>{{mov.CodBodegaHasta}}</td>\n            <td>{{mov.UbicacionHasta}}</td>\n            <td>\n              <ion-icon name=\"create\" style=\"color: green; zoom:2.0;\" (click)=\"editUbicacionCantidadHasta(mov.key)\"></ion-icon>\n            </td>\n            <td *ngIf=\"!this.editingAL && !pedidoGuardado\">\n              <ion-icon name=\"trash\" style=\"color: red; zoom:2.0;\" (click)=\"deseaBorrar(mov.key)\"></ion-icon>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n   \n    <!--transferir-->\n    <ion-button expand=\"block\" *ngIf=\"!transfiriendo\" (click)=\"transferir()\">Transferir</ion-button>\n    <ion-button expand=\"block\"  disabled *ngIf=\"transfiriendo\">\n      <ion-spinner  name=\"crescent\"></ion-spinner> Transfiriendo...\n    </ion-button>\n  </ion-list>\n</ion-content>\n";
+module.exports = "<ion-content>\n  <app-read-qr label=\"QR Lote de Articulo\"  [(valor)]=\"ms.Lote\" tipo=\"lote\" \n    (valorChange)=\"loteArticuloChange($event)\" (valorClear)=\"clearLote()\"></app-read-qr>\n  <div *ngIf=\"cargando\">Cargando...</div>\n  <ion-list *ngIf=\"ubicacionesYDetArticulo.CodArticulo\">\n    <ion-item-divider color=\"primary\">Info del Lote:</ion-item-divider>\n    <ion-item>\n      <ion-label>Cod. Articulo</ion-label>\n      <ion-note slot=\"end\">{{ubicacionesYDetArticulo.CodArticulo}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Articulo</ion-label>\n      <ion-note slot=\"end\">{{ubicacionesYDetArticulo.Articulo}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Lote</ion-label>\n      <ion-note slot=\"end\">{{ubicacionesYDetArticulo.Lote}}</ion-note>\n    </ion-item>\n    <ion-item>\n      <ion-label>Unidad</ion-label>\n      <ion-note slot=\"end\">{{ubicacionesYDetArticulo.UnidadMedida}}</ion-note>\n    </ion-item>\n    <ion-item-divider color=\"secondary\">Mover de:</ion-item-divider>\n    <ion-list *ngIf=\"ubicacionesYDetArticulo.UbicacionesCantidad\">\n      <ion-radio-group [(ngModel)]=\"desde\" (ionChange)=\"ubicacionCantDesdeChange($event)\">\n        <ion-list-header>\n          <ion-label>\n            Seleccione la ubicación de donde quiere transferir el artículo:\n          </ion-label>\n        </ion-list-header>\n        <ion-item *ngFor=\"let uc of ubicacionesYDetArticulo.UbicacionesCantidad\">\n          <ion-label>{{uc.Ubicacion}}<br>({{uc.CantUbicacion}} {{ubicacionesYDetArticulo.UnidadMedida}})</ion-label>\n          <ion-radio [value]=\"uc\"></ion-radio>\n        </ion-item>\n      </ion-radio-group>\n    </ion-list>\n  </ion-list>\n  <ion-list *ngIf=\"desde && desde.Ubicacion\">\n    <ion-item-divider color=\"secondary\">Mover a:</ion-item-divider>\n    <ion-item>\n      <ion-label position=\"floating\">Cant. a mover ({{ubicacionesYDetArticulo.UnidadMedida}})</ion-label>\n      <ion-input type=\"number\" [(ngModel)]=\"currentMovimiento.Cantidad\"></ion-input>\n    </ion-item>\n    <ion-item *ngIf=\"esLoteProductoTerminado()\">\n      <ion-label position=\"floating\">Cant. Bultos</ion-label>\n      <ion-input \n        type=\"number\" \n        step=\"1\" \n        min=\"1\" \n        inputmode=\"numeric\" \n        pattern=\"[0-9]*\" \n        (keypress)=\"soloEnteros($event)\" \n        (ionChange)=\"cantBultosChange($event)\" \n        [(ngModel)]=\"currentMovimiento.CantidadBultos\">\n      </ion-input>\n    </ion-item>\n    <app-read-qr \n        #rqr\n        label=\"Ubicación Destino\" \n        tipo=\"ubicacion\" \n        requiereCambioBodega=\"true\"\n        [(valor)]=\"currentMovimiento.UbicacionHasta\"\n        [(codBodegaSeleccionada)]=\"currentMovimiento.CodBodegaHasta\">\n    </app-read-qr>\n    <!-- agregar ubicacion cantidad -->\n    <ion-list style=\"text-align: center;\" *ngIf=\"currentMovimiento\">\n      <ion-button fill=\"clear\" *ngIf=\"!this.editingMovimiento\" (click)=\"guardarUbicacionCantidadHasta(rqr);\" >Agregar</ion-button>\n      <ion-button fill=\"clear\" *ngIf=\"this.editingMovimiento\" (click)=\"guardarUbicacionCantidadHasta(rqr);\" >Aceptar</ion-button>\n      <ion-button fill=\"clear\" (click)=\"cancelEditUbicacionCantHasta(rqr);\" >Cancelar</ion-button>\n    </ion-list>\n    <div class=\"tablaResumen\" *ngIf=\"this.ms.movimientos && this.ms.movimientos.length>0\">\n      <table  align=\"center\">\n        <thead>\n          <th>Bodega Desde</th>\n          <th>Ubicación Desde</th>\n          <th>Cantidad</th>\n          <th *ngIf=\"esLoteProductoTerminado()\">Cant. Bultos</th>\n          <th>Bodega Hasta</th>\n          <th>Ubicación Hasta</th>\n        </thead>\n        <tbody>\n          <tr *ngFor=\"let mov of this.ms.movimientos\">\n            <td>{{mov.CodBodegaDesde}}</td>\n            <td>{{mov.UbicacionDesde}}</td>\n            <td>{{mov.Cantidad}}</td>\n            <td *ngIf=\"esLoteProductoTerminado()\">{{mov.CantidadBultos}}</td>\n            <td>{{mov.CodBodegaHasta}}</td>\n            <td>{{mov.UbicacionHasta}}</td>\n            <td>\n              <ion-icon name=\"create\" style=\"color: green; zoom:2.0;\" (click)=\"editUbicacionCantidadHasta(mov.key)\"></ion-icon>\n            </td>\n            <td *ngIf=\"!this.editingAL && !pedidoGuardado\">\n              <ion-icon name=\"trash\" style=\"color: red; zoom:2.0;\" (click)=\"deseaBorrar(mov.key)\"></ion-icon>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n   \n    <!--transferir-->\n    <ion-button expand=\"block\" *ngIf=\"!transfiriendo\" (click)=\"transferir()\">Transferir</ion-button>\n    <ion-button expand=\"block\"  disabled *ngIf=\"transfiriendo\">\n      <ion-spinner  name=\"crescent\"></ion-spinner> Transfiriendo...\n    </ion-button>\n  </ion-list>\n</ion-content>\n";
 
 /***/ })
 

@@ -1,18 +1,14 @@
 <ion-content>
   <app-loading [show]="cargandoArticulos" text="Cargando Articulos ..."></app-loading>
-  <app-search-combo 
-    #searchArticulo   
-    *ngIf="this.articulos.length>0"  
-    [data]="articulos" 
-    (selectedItemChange)="onArticuloSelected($event, searchArticulo)"
-    label="Articulo con stock"></app-search-combo>
+  <app-search-combo #searchArticulo *ngIf="this.articulos.length>0" [data]="articulos"
+    (selectedItemChange)="onArticuloSelected($event, searchArticulo)" label="Articulo con stock"></app-search-combo>
   <app-loading [show]="cargandoLotes" text="Cargando Lotes ..."></app-loading>
   <div *ngIf="this.lotes.length>0">
     <ion-item-divider>Lotes:</ion-item-divider>
     <ion-accordion-group #acQREM>
       <ion-accordion *ngFor="let l of this.lotes" [value]="l.Lote">
         <ion-item slot="header" color="light">
-          <div class="entradaResumen" >
+          <div class="entradaResumen">
             <table cellpadding="0" cellspacing="0" width="100%">
               <thead>
                 <th *ngIf="!l.EsPT">Fabricante</th>
@@ -43,7 +39,7 @@
               </td>
             </tr>
           </table>
-        </div>  
+        </div>
       </ion-accordion>
     </ion-accordion-group>
   </div>

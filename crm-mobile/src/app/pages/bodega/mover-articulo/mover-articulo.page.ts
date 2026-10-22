@@ -41,6 +41,33 @@ export class MoverArticuloPage extends BasePage implements OnInit {
    }
 
   ngOnInit() {}
+
+  // Todos los lotes que empiezan por H corresponden a Producto Terminado (PT).
+  // Para estos lotes se requiere registrar la cantidad de bultos a transferir hacia SAP (OWTR.U_CantBultos).
+  esLoteProductoTerminado(): boolean {
+    const rawLote = this.ubicacionesYDetArticulo?.Lote || this.ms?.Lote || '';
+    const lote = rawLote.split('&')[0].trim();
+    return lote.toUpperCase().startsWith('H');
+  }
+
+  soloEnteros(e: any): boolean {
+    const charCode = (e.which) ? e.which : e.keyCode;
+    // Solo permitir números del 0 al 9 (códigos ASCII 48 a 57). Bloquear punto, coma, signos, etc.
+    if (charCode < 48 || charCode > 57) {
+      e.preventDefault();
+      return false;
+    }
+    return true;
+  }
+
+  cantBultosChange(e: any) {
+    if (this.currentMovimiento && this.currentMovimiento.CantidadBultos !== undefined && this.currentMovimiento.CantidadBultos !== null && this.currentMovimiento.CantidadBultos !== '') {
+      const valorStr = this.currentMovimiento.CantidadBultos.toString();
+      if (valorStr.includes('.') || valorStr.includes(',')) {
+        this.currentMovimiento.CantidadBultos = parseInt(valorStr, 10) || null;
+      }
+    }
+  }
  
   loteArticuloChange(loteYcodArticulo){
     console.log(loteYcodArticulo);
@@ -80,6 +107,22 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       this.show("La cantidad registrada debe ser > 0 !!");
       return false;
     }
+    // Validación de bultos para Producto Terminado (lotes que empiezan por H)
+    if(this.esLoteProductoTerminado()){
+      if(this.currentMovimiento.CantidadBultos === undefined || this.currentMovimiento.CantidadBultos === null || this.currentMovimiento.CantidadBultos === ''){
+        this.show("Debe registrar la cantidad de bultos para el lote de Producto Terminado!!");
+        return false;
+      }
+      const bultos = Number(this.currentMovimiento.CantidadBultos);
+      if(bultos <= 0){
+        this.show("La cantidad de bultos para el lote de Producto Terminado debe ser > 0 !!");
+        return false;
+      }
+      if(!Number.isInteger(bultos)){
+        this.show("La cantidad de bultos debe ser un número entero!!");
+        return false;
+      }
+    }
     let cantEnMovimientos=0;
     this.ms.movimientos.filter(p=>p.UbicacionDesde==this.desde.Ubicacion).forEach(m=>cantEnMovimientos+=m.Cantidad);
     cantEnMovimientos+=this.currentMovimiento.Cantidad;
@@ -106,6 +149,15 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       const movimiento=ObjectUtils.getObjectCopy(this.currentMovimiento);
       movimiento.CodBodegaDesde = this.desde.CodBodegaDesde;
       movimiento.UbicacionDesde = this.desde.Ubicacion;
+      // Para lotes de Producto Terminado (lotes 'H'), se guarda la cantidad de bultos para OWTR.U_CantBultos
+      if(this.esLoteProductoTerminado()){
+        const bultos = parseInt(this.currentMovimiento.CantidadBultos, 10) || 0;
+        movimiento.CantidadBultos = bultos;
+        movimiento.U_CantBultos = bultos;
+      } else {
+        delete movimiento.CantidadBultos;
+        delete movimiento.U_CantBultos;
+      }
       if(!movimiento.key){//nuevo
         movimiento.key=StringUtils.getUnicKey();
         this.ms.movimientos.push(movimiento);
@@ -189,7 +241,22 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       return false;
     }
     if(!this.ms || !this.ms.movimientos || this.ms.movimientos.length==0){
-      this.show("Debe registrar al menos un movimiento")
+      this.show("Debe registrar al menos un movimiento");
+      return false;
+    }
+    // Verificación de bultos para lotes de Producto Terminado (lotes 'H')
+    if (this.esLoteProductoTerminado()) {
+      for (let m of this.ms.movimientos) {
+        const bultos = Number(m.CantidadBultos);
+        if (!bultos || bultos <= 0) {
+          this.show("Todos los movimientos para lotes de Producto Terminado (lotes 'H') deben tener Cantidad de Bultos > 0!!");
+          return false;
+        }
+        if (!Number.isInteger(bultos)) {
+          this.show("Todos los movimientos para lotes de Producto Terminado (lotes 'H') deben tener Cantidad de Bultos entera!!");
+          return false;
+        }
+      }
     }
     return true;
   }
@@ -208,6 +275,12 @@ export class MoverArticuloPage extends BasePage implements OnInit {
     console.log('clear');
     this.ubicacionesYDetArticulo={};
     this.desde={};
+    this.currentMovimiento={};
+    if (this.ms) {
+      this.ms.movimientos = [];
+      delete this.ms.U_CantBultos;
+      delete this.ms.CantidadBultos;
+    }
   }
   async transferir(){
     console.log(this.ms);
@@ -215,6 +288,15 @@ export class MoverArticuloPage extends BasePage implements OnInit {
       return;
     }
     this.ms.Responsable=this.userService.currentUser.Nombre;
+    // Para lotes de Producto Terminado (lotes 'H'), se totalizan los bultos para la cabecera OWTR (U_CantBultos)
+    if (this.esLoteProductoTerminado()) {
+      const totalBultos = this.ms.movimientos.reduce((sum, m) => sum + (Number(m.CantidadBultos) || 0), 0);
+      this.ms.U_CantBultos = totalBultos;
+      this.ms.CantidadBultos = totalBultos;
+    } else {
+      delete this.ms.U_CantBultos;
+      delete this.ms.CantidadBultos;
+    }
     console.log(this.ms);
     var me = await this.getContenidoUbicacionDestino();
     console.log(me);
@@ -253,7 +335,8 @@ export class MoverArticuloPage extends BasePage implements OnInit {
           this.userService.log(msg);
           this.ms={};
           this.ubicacionesYDetArticulo={};
-          this.desde={}
+          this.desde={};
+          this.currentMovimiento={};
         }
       }else{
         this.show("ups... algo salió mal");

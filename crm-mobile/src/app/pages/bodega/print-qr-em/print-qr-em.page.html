@@ -23,28 +23,30 @@
   </tr>
 </table>
 <ion-button expand="block" (click)="generateImageDataQr()" *ngIf="!this.base64Img">
-  Cargar Vista Previa 
+  Cargar Vista Previa
 </ion-button>
 <ion-button expand="block" color="warning" (click)="printQr()" *ngIf="this.imgBultos.length==this.data.Bultos">
   Imprimir QR(s)
 </ion-button>
 <div *ngIf="cargandoVistaPrevia">
-  <ion-spinner name="crescent" ></ion-spinner> Cargando Vista Previa...
+  <ion-spinner name="crescent"></ion-spinner> Cargando Vista Previa...
 </div>
 <div *ngIf="!this.base64Img">
   <div id="image-section{{idComponent}}">
-    <table  cellpadding="0" cellspacing="0" >
+    <table cellpadding="0" cellspacing="0">
       <tr>
         <td>
-          <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg"  margin="0" errorCorrectionLevel="M"></qrcode>
+          <qrcode [qrdata]="stringData" allowEmptyString="true" [elementType]="svg" margin="0" errorCorrectionLevel="M">
+          </qrcode>
         </td>
         <td class="contornoData">
-          <table cellpadding="0" cellspacing="0" >
+          <table cellpadding="0" cellspacing="0">
             <tr>
               <td colspan="2" align="center">
                 <table cellpadding="0" cellspacing="0">
                   <tr>
-                    <td style="padding-right: 10px; padding-top: 10px;"><img src="../../../../assets/img/logo.svg" width="25px"></td>
+                    <td style="padding-right: 10px; padding-top: 10px;"><img src="../../../../assets/img/logo.svg"
+                        width="25px"></td>
                     <td style="font-size: 8px;"><b>{{data.EsPT?data.CodPoePT:data.CodPoe}}</b></td>
                   </tr>
                 </table>
@@ -56,7 +58,7 @@
             <tr *ngIf="data.EsPT">
               <td colspan="2"><b>Titular del Producto</b></td>
             </tr>
-            <tr  *ngIf="data.EsPT">
+            <tr *ngIf="data.EsPT">
               <td colspan="2">{{data.Cliente}}</td>
             </tr>
             <tr *ngIf="data.EsPT">
@@ -65,7 +67,7 @@
             <tr *ngIf="!data.EsPT">
               <td colspan="2"><b>Fabricante</b></td>
             </tr>
-            <tr  *ngIf="!data.EsPT">
+            <tr *ngIf="!data.EsPT">
               <td colspan="2">{{data.Fabricante}}</td>
             </tr>
             <tr *ngIf="!data.EsPT">
@@ -77,14 +79,22 @@
             <tr>
               <td>
                 <table>
-                  <tr><td><b>CodArticulo</b>:</td></tr>
-                  <tr><td>{{data.CodArticulo}}</td></tr>
+                  <tr>
+                    <td><b>CodArticulo</b>:</td>
+                  </tr>
+                  <tr>
+                    <td>{{data.CodArticulo}}</td>
+                  </tr>
                 </table>
               </td>
               <td>
                 <table>
-                  <tr><td><b>Lote</b>:</td></tr>
-                  <tr><td>{{data.Lote}}</td></tr>
+                  <tr>
+                    <td><b>Lote</b>:</td>
+                  </tr>
+                  <tr>
+                    <td>{{data.Lote}}</td>
+                  </tr>
                 </table>
               </td>
             </tr>
