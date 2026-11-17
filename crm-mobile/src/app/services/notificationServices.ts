@@ -351,8 +351,19 @@ export class NotificationServices{
             error=>{
                 console.log(error);
                 this.busy.next(false);
+                let serverMsg = '';
+                if (typeof error?.error === 'string') {
+                    serverMsg = error.error;
+                } else if (error?.error?.message || error?.error?.Message || error?.error?.error) {
+                    serverMsg = error.error.message || error.error.Message || error.error.error;
+                } else if (error?.message) {
+                    serverMsg = error.message;
+                }
+                const mensajeFinal = serverMsg 
+                    ? 'Error al sincronizar ' + titulo + ': ' + serverMsg 
+                    : 'Error de comunicación, intente mas tarde!';
                 this.showMessageFromControl(
-                    'Error de comunicación, intente mas tarde!',
+                    mensajeFinal,
                     idControl
                 );
             }

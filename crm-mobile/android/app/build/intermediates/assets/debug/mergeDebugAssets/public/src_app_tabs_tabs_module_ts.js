@@ -42,7 +42,7 @@ const routes = [
             },
             {
                 path: 'pago',
-                loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-src_app_components_date_date_component_ts-src_app_components_search-combo_search-comb-46d2b9"), __webpack_require__.e("default-src_app_services_photo_service_ts"), __webpack_require__.e("src_app_pages_ventas_pago_pago_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ../pages/ventas/pago/pago.module */ 96578)).then(m => m.PagoPageModule)
+                loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-src_app_components_date_date_component_ts-src_app_components_search-combo_search-comb-46d2b9"), __webpack_require__.e("default-node_modules_capacitor_core_dist_index_js"), __webpack_require__.e("src_app_pages_ventas_pago_pago_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ../pages/ventas/pago/pago.module */ 96578)).then(m => m.PagoPageModule)
             },
             {
                 path: 'printPago',
@@ -62,7 +62,7 @@ const routes = [
             },
             {
                 path: 'config',
-                loadChildren: () => __webpack_require__.e(/*! import() */ "src_app_pages_config_config_module_ts").then(__webpack_require__.bind(__webpack_require__, /*! ../pages/config/config.module */ 87564)).then(m => m.ConfigPageModule)
+                loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_capacitor_core_dist_index_js"), __webpack_require__.e("src_app_pages_config_config_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ../pages/config/config.module */ 87564)).then(m => m.ConfigPageModule)
             },
             {
                 path: 'product',
@@ -128,7 +128,7 @@ const routes = [
             },
             {
                 path: 'registrarVisitaDetalle',
-                loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-src_app_services_photo_service_ts"), __webpack_require__.e("default-src_app_pages_vmf_visita_registro-vm_registro-vm-routing_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ../pages/vmf/visita/registro-vm/registro-vm-routing.module */ 31709))
+                loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_capacitor_core_dist_index_js"), __webpack_require__.e("default-src_app_pages_vmf_visita_registro-vm_registro-vm-routing_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ../pages/vmf/visita/registro-vm/registro-vm-routing.module */ 31709))
                     .then(m => m.RegistroVMPageRoutingModule)
             },
             {

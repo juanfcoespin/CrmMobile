@@ -132,7 +132,18 @@ export class OrderServices{
             error=>{
                 console.log(error);
                 this.busy.next(false);
-                this.showMessage.next('Error de comunicación, intente mas tarde! ' + error);
+                let serverMsg = '';
+                if (typeof error?.error === 'string') {
+                    serverMsg = error.error;
+                } else if (error?.error?.message || error?.error?.Message || error?.error?.error) {
+                    serverMsg = error.error.message || error.error.Message || error.error.error;
+                } else if (error?.message) {
+                    serverMsg = error.message;
+                }
+                const mensajeFinal = serverMsg 
+                    ? 'Error al sincronizar: ' + serverMsg 
+                    : 'Error de comunicación, intente mas tarde!';
+                this.showMessage.next(mensajeFinal);
             }
         );
         

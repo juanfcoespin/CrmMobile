@@ -316,7 +316,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var src_app_services_storageService__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! src/app/services/storageService */ 75532);
 /* harmony import */ var src_app_services_carteraServices__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! src/app/services/carteraServices */ 3857);
 /* harmony import */ var src_app_services_userServices__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! src/app/services/userServices */ 48048);
-/* harmony import */ var _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @awesome-cordova-plugins/location-accuracy/ngx */ 72041);
+/* harmony import */ var _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @awesome-cordova-plugins/location-accuracy/ngx */ 59427);
 /* harmony import */ var src_app_services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! src/app/services/socioNegocioServices */ 14374);
 
 

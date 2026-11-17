@@ -69,4 +69,21 @@ export class StorageServices{
             console.log(this.error);
         }
     }
+
+    async getPendingCacheData(): Promise<{ orders: any[], pagos: any[], pedidos: any[], visitas: any[], reacciones: any[] }> {
+        await this.storage.create();
+        const orders = (await this.prepareGetObject2('orders')) || [];
+        const pagos = (await this.prepareGetObject2('pagos')) || [];
+        const pedidos = (await this.prepareGetObject2('pedidos')) || [];
+        const visitas = (await this.prepareGetObject2('visitas')) || [];
+        const reacciones = (await this.prepareGetObject2('reacciones')) || [];
+
+        return {
+            orders: Array.isArray(orders) ? orders : [],
+            pagos: Array.isArray(pagos) ? pagos : [],
+            pedidos: Array.isArray(pedidos) ? pedidos : [],
+            visitas: Array.isArray(visitas) ? visitas : [],
+            reacciones: Array.isArray(reacciones) ? reacciones : []
+        };
+    }
  }

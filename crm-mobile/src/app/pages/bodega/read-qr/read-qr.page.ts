@@ -29,6 +29,18 @@ export class ReadQrPage implements OnInit {
 
   @Input()
   tipo:string; //lote o ubicacion
+
+  private _codBodegaSeleccionada: string;
+  @Input()
+  get codBodegaSeleccionada(): string {
+    return this._codBodegaSeleccionada;
+  }
+  set codBodegaSeleccionada(value: string) {
+    this._codBodegaSeleccionada = value;
+    if (value && (!this.bodegaSeleccionada || this.bodegaSeleccionada.name !== value)) {
+      this.bodegaSeleccionada = { name: value };
+    }
+  }
   
   @Output() valorChange = new EventEmitter();
   @Output() valorClear = new EventEmitter();
@@ -63,10 +75,13 @@ export class ReadQrPage implements OnInit {
       //console.log(codBodega);
       this.ocultarUbicacion=!this.bodegaTieneUbicaciones(codBodega);
       //console.log(this.ocultarUbicacion);
+      this._codBodegaSeleccionada = codBodega;
       this.codBodegaSeleccionadaChange.emit(codBodega);
     }
   }
   onBodegaBorrada(){
+    this._codBodegaSeleccionada = null;
+    this.codBodegaSeleccionadaChange.emit(null);
     this.clearQr();
   }
   setCatalogoBodega(){
@@ -139,6 +154,10 @@ export class ReadQrPage implements OnInit {
           else
             codBodega=UserServices.codBodegaPorDefecto;
           if(codBodega){
+            if(this._codBodegaSeleccionada !== codBodega){
+              this._codBodegaSeleccionada = codBodega;
+              this.codBodegaSeleccionadaChange.emit(codBodega);
+            }
             this.valor=codBodega+'-'+this.valor;
             this.validarUbicacion();
           }else{

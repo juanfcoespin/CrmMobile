@@ -1319,5 +1319,8 @@ sub {
 .sc-ion-label-md-h{
     white-space: normal !important;
 }*/
+.alert-message {
+  white-space: pre-line;
+}
 
 /*# sourceMappingURL=styles.css.map*/
