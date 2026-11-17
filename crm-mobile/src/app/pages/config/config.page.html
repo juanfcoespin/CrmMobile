@@ -41,7 +41,7 @@
         <table align="center">
             <tr>
                 <td class="title" style="padding-top: 15px;" align="center">
-                    <h6>Versión: 3.6.0 (24 oct 2026)</h6>
+                    <h6>Versión: 3.6.1 (17 nov 2026)</h6>
                 </td>
             </tr>
             <tr>
@@ -59,18 +59,21 @@
             </tr>
         </table>
         <app-config-vendor></app-config-vendor>
-        <ion-item-divider>
-            <ion-label>Copia de Seguridad</ion-label>
-        </ion-item-divider>
-        <div style="text-align: center; padding: 15px 10px 25px 10px;">
-            <ion-button (click)="exportarDatos()" [disabled]="exportando">
-                <ion-spinner *ngIf="exportando" name="crescent"></ion-spinner>
-                <ion-icon *ngIf="!exportando" slot="start" name="download-outline"></ion-icon>
-                {{ exportando ? 'Exportando...' : 'Exportar Datos' }}
-            </ion-button>
-            <p style="font-size: 12px; color: var(--ion-color-medium, #666); margin-top: 8px;">
-                Descarga en formato JSON los pedidos y cobros pendientes de sincronizar
-            </p>
+        
+        <div *ngIf="!esPerfilBodega">
+            <ion-item-divider>
+                <ion-label>Copia de Seguridad</ion-label>
+            </ion-item-divider>
+            <div style="text-align: center; padding: 15px 10px 25px 10px;">
+                <ion-button (click)="exportarDatos()" [disabled]="exportando">
+                    <ion-spinner *ngIf="exportando" name="crescent"></ion-spinner>
+                    <ion-icon *ngIf="!exportando" slot="start" name="download-outline"></ion-icon>
+                    {{ exportando ? 'Exportando...' : 'Exportar Datos' }}
+                </ion-button>
+                <p style="font-size: 12px; color: var(--ion-color-medium, #666); margin-top: 8px;">
+                    Descarga en formato JSON los pedidos y cobros pendientes de sincronizar
+                </p>
+            </div>
         </div>
     </ion-item-group>
 </ion-content>
