@@ -92,8 +92,16 @@ const routes: Routes = [
         loadChildren: () => import('../pages/bodega/mover-articulo/mover-articulo-routing.module').then(m => m.MoverArticuloPageRoutingModule)
       },
       {
+        path: 'tipoPicking',
+        loadChildren: () => import('../pages/bodega/picking-produccion/escoger-tipo-picking/escoger-tipo-picking.module').then(m => m.EscogerTipoPickingPageModule)
+      },
+      {
         path: 'pickingProduccion',
         loadChildren: () => import('../pages/bodega/picking-produccion/picking-produccion-routing.module').then(m => m.PickingProduccionPageRoutingModule)
+      },
+      {
+        path: 'pickingCampania',
+        loadChildren: () => import('../pages/bodega/picking-produccion/picking-campania/picking-campania.module').then(m => m.PickingCampaniaPageModule)
       },
       {
         path: 'sacarDePesaje',
@@ -104,6 +112,12 @@ const routes: Routes = [
         loadChildren: () => 
         import('../pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion-routing.module')
         .then(m => m.ProcesarPickingProduccionPageRoutingModule)
+      },
+      {
+        path: 'procesarPickingCampania',
+        loadChildren: () =>
+        import('../pages/bodega/picking-produccion/procesar-picking-campania/procesar-picking-campania.module')
+        .then(m => m.ProcesarPickingCampaniaPageModule)
       },
       {
         path: 'registrarVisita',

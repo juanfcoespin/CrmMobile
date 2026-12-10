@@ -31,6 +31,7 @@ export class AppComponent {
   private _previousUrl: string;
   private _currentUrl: string;
   private _routeHistory: string[];
+  private _isGoingBack: boolean = false;
   private redirectedTologin: boolean;
 
   constructor(
@@ -93,14 +94,24 @@ export class AppComponent {
       ];
 
     const tempUrl = this._currentUrl;
-    if(tempUrl!='/')
-      this._previousUrl = tempUrl;
-    this._currentUrl = event.url;
-    this._routeHistory.push(this._previousUrl);
+    const nextUrl = event.url;
+    const pageName = this.getPageName(nextUrl);
+    const bloquedPage = pageName ? pagesToHideBackButton.find(u => u == pageName) : null;
+
+    if (this._isGoingBack) {
+      this._isGoingBack = false;
+    } else if (tempUrl && tempUrl !== '/' && tempUrl !== '' && tempUrl !== nextUrl) {
+      this._routeHistory.push(tempUrl);
+    }
+
+    if (bloquedPage) {
+      this._routeHistory = [];
+    }
+
+    this._currentUrl = nextUrl;
+    this._previousUrl = this._routeHistory.length > 0 ? this._routeHistory[this._routeHistory.length - 1] : null;
     this.changePageTitle(this._currentUrl);
-    let pageName=this.getPageName(this._currentUrl);
     if(pageName!=''){
-      let bloquedPage= (pagesToHideBackButton.find(u=>u==pageName));
       this.viewBackButton=(!bloquedPage);
       
     }else{ // porque siempre que se cambia de página primero pasa por la pagina vacía
@@ -144,6 +155,18 @@ export class AppComponent {
     });
   }
   myGoBack(){
-    this.router.navigateByUrl(this._previousUrl);
+    const targetUrl = this._routeHistory.pop();
+    if (targetUrl) {
+      this._isGoingBack = true;
+      this.router.navigateByUrl(targetUrl).then(navigated => {
+        if (!navigated) {
+          this._isGoingBack = false;
+        }
+      }).catch(() => {
+        this._isGoingBack = false;
+      });
+    } else {
+      this.router.navigateByUrl('/tabs/home');
+    }
   }
 }

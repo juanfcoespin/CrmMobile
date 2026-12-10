@@ -25,4 +25,9 @@ export class SolicitudTrasladoServices {
         console.log(url);
         return this.http.get<any>(url);
     }
+    GetComponetesConLotesByCampania(id){
+        const url = ConfigUtils.getUrlFromEndPointName('solicitudTransferencia')+'/GetComponetesConLotesByCampania/'+id;
+        console.log(url);
+        return this.http.get<any>(url);
+    }
 }

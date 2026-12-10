@@ -1,0 +1,25 @@
+<ion-content>
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Seleccione el tipo de picking</ion-label>
+    </ion-list-header>
+    <ion-item button detail="true" class="opcion-picking" (click)="irAPickingOF()">
+      <ion-avatar slot="start">
+        <ion-icon class="opcion-icon" name="document-text-outline"></ion-icon>
+      </ion-avatar>
+      <ion-label class="ion-text-wrap">
+        <h3>Picking por OF</h3>
+        <p>Picking de solicitudes de transferencia asociadas a Órdenes de Fabricación liberadas</p>
+      </ion-label>
+    </ion-item>
+    <ion-item button detail="true" class="opcion-picking" (click)="irAPickingCampania()">
+      <ion-avatar slot="start">
+        <ion-icon class="opcion-icon" name="layers-outline"></ion-icon>
+      </ion-avatar>
+      <ion-label class="ion-text-wrap">
+        <h3>Picking por Campaña</h3>
+        <p>Picking de insumos por campañas de producción activas</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

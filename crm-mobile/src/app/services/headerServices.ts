@@ -80,9 +80,17 @@ export class HeaderServices{
           title="Mover Articulos";
           subTitle="Dentro de la bodega";
           break;
+        case '/tabs/tipoPicking':
+          title="Picking Producción";
+          subTitle="Seleccione el tipo de picking";
+          break;
         case '/tabs/pickingProduccion':
           title="Picking Producción";
-          subTitle="Materia Prima - Material de Empaque";
+          subTitle="Por Orden de Fabricación";
+          break;
+        case '/tabs/pickingCampania':
+          title="Picking Producción";
+          subTitle="Por Campaña";
           break;
         case '/tabs/sacarDePesaje':
           title="Sacar MP de Pesaje";
@@ -91,6 +99,10 @@ export class HeaderServices{
         case '/tabs/procesarPickingProduccion':
           title="Procesar Picking";
           subTitle="Producción";
+          break;
+        case '/tabs/procesarPickingCampania':
+          title="Procesar Picking";
+          subTitle="Campaña";
           break;
         case '/tabs/registrarVisita':
           title="Visitas";

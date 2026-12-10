@@ -1,0 +1,29 @@
+.campania-titulo {
+    font-weight: bold;
+    white-space: normal;
+}
+
+.transfer-actions {
+    text-align: center;
+    padding: 8px 0;
+}
+
+.component-bg-compleated {
+    background-color: rgb(211, 246, 159);
+}
+
+.no-picking {
+    background: #fff8db;
+    color: #b78103;
+    padding: 3px;
+    border-radius: 8px;
+    border-left: 4px solid #f4c542;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.warning-requerido {
+    color: #b71c1c;
+    font-size: 12px;
+    font-weight: 600;
+}

@@ -1,9 +1,9 @@
 //local
-// const url = "dev.jbp.com.ec";
-// const urlVmf = "localhost:3000";
-// const urlAppWeb = "apptest.jbp.com.ec" || "localhost:4200";
-// //const urlSignalR="http://localhost:5002";
-// const urlSignalR = "http://signalr.jbp.com.ec";
+const url = "dev.jbp.com.ec";
+const urlVmf = "localhost:3000";
+const urlAppWeb = "apptest.jbp.com.ec" || "localhost:4200";
+//const urlSignalR="http://localhost:5002";
+const urlSignalR = "http://signalr.jbp.com.ec";
 
 //pruebas
 /*const url="test.jbp.com.ec";
@@ -18,10 +18,10 @@ const urlSignalR="http://signalr.jbp.com.ec";*/
 // const urlSignalR = "http://signalr.jbp.com.ec";
 
 //produccion Bodega
-const url = "services2.jbp.com.ec";
-const urlVmf = "servicesvmf.jbp.com.ec";
-const urlAppWeb = "app.jbp.com.ec";
-const urlSignalR = "http://signalr.jbp.com.ec";
+// const url = "services2.jbp.com.ec";
+// const urlVmf = "servicesvmf.jbp.com.ec";
+// const urlAppWeb = "app.jbp.com.ec";
+// const urlSignalR = "http://signalr.jbp.com.ec";
 
 //produccion pesaje
 /*const url="services3.jbp.com.ec";
@@ -122,6 +122,10 @@ const conf = [
             {
                 "endPointName": "solicitudTransferencia",
                 "url": "http://" + url + "/api/st"
+            },
+            {
+                "endPointName": "campania",
+                "url": "http://" + url + "/api/of/campania"
             },
             {
                 "endPointName": "urlConsultaLoteArticulo",

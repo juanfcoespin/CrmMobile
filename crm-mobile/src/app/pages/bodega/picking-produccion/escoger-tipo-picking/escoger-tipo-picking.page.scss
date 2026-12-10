@@ -1,0 +1,21 @@
+.opcion-icon {
+    zoom: 2.0;
+    color: rgb(5, 26, 83);
+}
+
+.opcion-picking {
+    cursor: pointer;
+    margin-bottom: 6px;
+    --background-hover: #f1f1f1;
+    --background-hover-opacity: 1;
+    --background-focused: #f1f1f1;
+    --background-focused-opacity: 1;
+    --background-activated: #f1f1f1;
+    --background-activated-opacity: 1;
+
+    &:hover,
+    &:focus,
+    &:focus-within {
+        --background: #f1f1f1;
+    }
+}

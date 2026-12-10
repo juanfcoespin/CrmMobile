@@ -1,0 +1,74 @@
+<ion-content>
+  <app-loading [show]="cargandoLotes" text="Cargando Componentes ..."></app-loading>
+  <ion-item-divider color="primary">
+    <ion-label>Detalle Campaña</ion-label>
+  </ion-item-divider>
+  <ion-item *ngIf="campania && campania.NOMBRE">
+    <ion-label class="ion-text-wrap">
+      <h3 class="campania-titulo">{{campania.NOMBRE}}</h3>
+      <p>Cód. Artículo: {{campania.COD_ARTICULO}}</p>
+      <p>Desde: {{campania.FECHA_DESDE | date:'dd/MM/yyyy'}} - Hasta: {{campania.FECHA_HASTA | date:'dd/MM/yyyy'}}</p>
+      <p *ngIf="ofs.length > 0"><b>OFs ({{ofs.length}}):</b> {{getResumenOfs()}}</p>
+    </ion-label>
+  </ion-item>
+
+  <div class="transfer-actions">
+    <div *ngIf="!transfiriendo">
+      <ion-button [disabled]="!readyToTransfer" (click)="transferirTodo()">Efectuar Transferencia</ion-button>
+    </div>
+    <ion-button disabled *ngIf="transfiriendo">
+      <ion-spinner name="crescent"></ion-spinner> Transfiriendo...
+    </ion-button>
+  </div>
+
+  <ion-list>
+    <ion-item-group>
+      <ion-item-divider color="success">
+        <ion-label>Componentes / Insumos</ion-label>
+      </ion-item-divider>
+      <ion-item *ngIf="!cargandoLotes && componentes.length === 0">
+        <ion-label class="ion-text-wrap">No hay componentes disponibles para esta campaña.</ion-label>
+      </ion-item>
+      <ion-item *ngFor="let c of componentes">
+        <ion-label class="ion-text-wrap" [ngClass]="{'component-bg-compleated': c.cantidadEnviada > 0 && cumpleCantidadRequeridaPorCodigo(c.CodArticulo)}">
+          <h4>{{c.Articulo}}</h4>
+          <h4>({{c.CodArticulo}})</h4>
+          <p>Cant. Requerida: {{c.Cantidad}} {{c.UnidadMedida}}</p>
+          <p>Cant. Lote Reservada: {{c.CantidadReservada}} {{c.UnidadMedida}}</p>
+          <p>Bodega Destino: {{c.BodegaDestino}}</p>
+          <p *ngIf="c.Lote" style="color: green;">Lote: {{c.Lote}}</p>
+          <p *ngIf="c.Ubicaciones" style="color: rgb(0, 81, 128);">
+            Ubicaciones:<br>
+            <span *ngFor="let u of c.Ubicaciones">
+              <b>{{u.Ubicacion}}</b> ({{u.Cantidad}} {{c.UnidadMedida}}) <br>
+            </span>
+          </p>
+          <p style="color: black; font-weight: bold;" *ngIf="c.cantidadEnviada">
+            Cant. Enviada: {{c.cantidadEnviada}} {{c.UnidadMedida}}
+          </p>
+          <p class="warning-requerido" *ngIf="c.cantidadEnviada > 0 && !cumpleCantidadRequeridaPorCodigo(c.CodArticulo)">
+            Total seleccionado ({{getTotalSeleccionadoComponente(c.CodArticulo)}} {{c.UnidadMedida}}) aún es menor a lo requerido ({{c.Cantidad}} {{c.UnidadMedida}})
+          </p>
+          <div *ngIf="c.Ubicaciones && c.RequierePicking">
+            <ion-button *ngIf="!c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="success" slot="end">
+              <ion-icon slot="start" name="cart-outline"></ion-icon>
+              Procesar
+            </ion-button>
+            <ion-button *ngIf="c.cantidadEnviada" (click)="transferir(c)" fill="outline" color="warning" slot="end">
+              <ion-icon slot="start" name="cart-outline"></ion-icon>
+              Editar
+            </ion-button>
+          </div>
+          <div *ngIf="!c.RequierePicking" class="no-picking">
+            <ion-label>
+              😌 No se requiere picking!!<br>Bulto con lote requerido está en pesaje
+            </ion-label>
+          </div>
+          <p *ngIf="c.Lote" style="background-color: #FFF;">
+            <app-server-notification [clear]="borrarLogServer" (onClientIdSetted)="setClientId($event, c)"></app-server-notification>
+          </p>
+        </ion-label>
+      </ion-item>
+    </ion-item-group>
+  </ion-list>
+</ion-content>

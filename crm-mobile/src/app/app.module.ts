@@ -43,6 +43,7 @@ import { SafePipe } from './pipes/safePipe';
 import { LocationAccuracy } from '@awesome-cordova-plugins/location-accuracy/ngx';
 import { SolicitudTrasladoServices } from './services/solicitudTrasladoService';
 import { PickingLoteComponent } from './pages/bodega/picking-produccion/procesar-picking-produccion/picking-lote/picking-lote.component';
+import { CampaniaOfsModalComponent } from './pages/bodega/picking-produccion/campania-ofs-modal/campania-ofs-modal.component';
 import { ProcesarPickingProduccionPageModule } from './pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion.module';
 import { PickingServices } from './services/pickingServices';
 import { BuscaBodegaComponent } from './components/busca-bodega/busca-bodega.component';
@@ -66,7 +67,8 @@ import { ReadQrPage } from './pages/bodega/read-qr/read-qr.page';
     AppComponent,
     HeaderComponent, 
     SafePipe, 
-    PickingLoteComponent, 
+    PickingLoteComponent,
+    CampaniaOfsModalComponent,
     ProductInfoComponent,
     BuscaBodegaComponent, 
     FicheroComponent,

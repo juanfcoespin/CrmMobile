@@ -1,0 +1,25 @@
+<ion-content>
+  <ion-button expand="block" *ngIf="!cargandoCampanias" (click)="getCampanias()">
+    <ion-icon slot="start" name="refresh-outline"></ion-icon>
+    Actualizar Campañas
+  </ion-button>
+  <ion-button expand="block" disabled *ngIf="cargandoCampanias">
+    <ion-spinner name="crescent"></ion-spinner> Cargando campañas ...
+  </ion-button>
+  <ion-item *ngIf="!cargandoCampanias && campanias.length > 0">
+    <b>{{campanias.length}}</b> &nbsp;Campañas pendientes de picking
+  </ion-item>
+  <ion-item *ngIf="!cargandoCampanias && campanias.length === 0">
+    <ion-label>No se encontraron campañas disponibles.</ion-label>
+  </ion-item>
+  <ion-list *ngIf="campanias.length > 0">
+    <ion-item *ngFor="let c of campanias" class="campania-item" button detail="false" (click)="seleccionarCampania(c)">
+      <ion-label class="ion-text-wrap">
+        <h3 class="campania-nombre">{{c.NOMBRE}}</h3>
+        <p>Cód. Artículo: {{c.COD_ARTICULO}}</p>
+        <p>Desde: {{c.FECHA_DESDE | date:'dd/MM/yyyy'}} - Hasta: {{c.FECHA_HASTA | date:'dd/MM/yyyy'}}</p>
+        <p *ngIf="c.DESCRIPCION">{{c.DESCRIPCION}}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

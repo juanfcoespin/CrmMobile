@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Resumen de OFs - Campaña</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="medium" (click)="cerrar()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item-divider color="primary">
+    <ion-label>Campaña Seleccionada</ion-label>
+  </ion-item-divider>
+  <ion-item *ngIf="campania">
+    <ion-label class="ion-text-wrap">
+      <h3 class="campania-titulo">{{campania.NOMBRE}}</h3>
+      <p>Cód. Artículo: {{campania.COD_ARTICULO}}</p>
+      <p>Desde: {{campania.FECHA_DESDE | date:'dd/MM/yyyy'}} - Hasta: {{campania.FECHA_HASTA | date:'dd/MM/yyyy'}}</p>
+    </ion-label>
+  </ion-item>
+
+  <div *ngIf="cargando" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando OFs de la campaña...</p>
+  </div>
+
+  <ng-container *ngIf="!cargando">
+    <ion-item-divider color="secondary" class="resumen-divider">
+      <ion-label>OFs a Pesar ({{ofs.length}})</ion-label>
+    </ion-item-divider>
+
+    <ion-item *ngIf="ofs.length === 0">
+      <ion-label class="ion-text-wrap">No se encontraron OFs asociadas a esta campaña.</ion-label>
+    </ion-item>
+
+    <ion-list *ngIf="ofs.length > 0">
+      <ion-item *ngFor="let ofItem of ofs">
+        <ion-label class="ion-text-wrap">
+          <h3 class="of-titulo">OF: {{ofItem.NRO_OF}} &nbsp;|&nbsp; ST: {{ofItem.ID_ST}}</h3>
+          <p><b>Lote:</b> {{ofItem.LOTE}}</p>
+          <p><b>Estado OF:</b> {{ofItem.ESTADO_OF}} &nbsp;|&nbsp; <b>Pesaje:</b> {{ofItem.ESTADO_PESAJE}}</p>
+          <p><b>Inicio:</b> {{ofItem.FECHA_INICIO | date:'dd/MM/yyyy'}} - <b>Fin:</b> {{ofItem.FECHA_FINALIZACION | date:'dd/MM/yyyy'}}</p>
+          <p *ngIf="ofItem.FECHA_FABRICACION"><b>Fabricación:</b> {{ofItem.FECHA_FABRICACION | date:'dd/MM/yyyy'}}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ng-container>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button color="medium" fill="clear" (click)="cerrar()">Cerrar</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button color="primary" fill="solid" [disabled]="cargando || ofs.length === 0" (click)="procesarPicking()">
+        <ion-icon slot="start" name="cart-outline"></ion-icon>
+        Procesar Picking
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>
