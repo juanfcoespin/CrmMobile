@@ -3,7 +3,7 @@ const url = "dev.jbp.com.ec";
 const urlVmf = "localhost:3000";
 const urlAppWeb = "apptest.jbp.com.ec" || "localhost:4200";
 //const urlSignalR="http://localhost:5002";
-const urlSignalR = "http://signalr.jbp.com.ec";
+const urlSignalR = "http://signalr.jbp.com.ec"; 
 
 //pruebas
 /*const url="test.jbp.com.ec";
