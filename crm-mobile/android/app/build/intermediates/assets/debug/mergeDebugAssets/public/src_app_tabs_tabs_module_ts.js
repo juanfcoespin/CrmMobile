@@ -109,8 +109,16 @@ const routes = [
                 loadChildren: () => __webpack_require__.e(/*! import() */ "default-src_app_pages_bodega_mover-articulo_mover-articulo-routing_module_ts").then(__webpack_require__.bind(__webpack_require__, /*! ../pages/bodega/mover-articulo/mover-articulo-routing.module */ 61984)).then(m => m.MoverArticuloPageRoutingModule)
             },
             {
+                path: 'tipoPicking',
+                loadChildren: () => __webpack_require__.e(/*! import() */ "src_app_pages_bodega_picking-produccion_escoger-tipo-picking_escoger-tipo-picking_module_ts").then(__webpack_require__.bind(__webpack_require__, /*! ../pages/bodega/picking-produccion/escoger-tipo-picking/escoger-tipo-picking.module */ 2378)).then(m => m.EscogerTipoPickingPageModule)
+            },
+            {
                 path: 'pickingProduccion',
                 loadChildren: () => __webpack_require__.e(/*! import() */ "common").then(__webpack_require__.bind(__webpack_require__, /*! ../pages/bodega/picking-produccion/picking-produccion-routing.module */ 19702)).then(m => m.PickingProduccionPageRoutingModule)
+            },
+            {
+                path: 'pickingCampania',
+                loadChildren: () => __webpack_require__.e(/*! import() */ "src_app_pages_bodega_picking-produccion_picking-campania_picking-campania_module_ts").then(__webpack_require__.bind(__webpack_require__, /*! ../pages/bodega/picking-produccion/picking-campania/picking-campania.module */ 24476)).then(m => m.PickingCampaniaPageModule)
             },
             {
                 path: 'sacarDePesaje',
@@ -120,6 +128,11 @@ const routes = [
                 path: 'procesarPickingProduccion',
                 loadChildren: () => __webpack_require__.e(/*! import() */ "default-src_app_pages_bodega_picking-produccion_procesar-picking-produccion_procesar-picking--8250f1").then(__webpack_require__.bind(__webpack_require__, /*! ../pages/bodega/picking-produccion/procesar-picking-produccion/procesar-picking-produccion-routing.module */ 58891))
                     .then(m => m.ProcesarPickingProduccionPageRoutingModule)
+            },
+            {
+                path: 'procesarPickingCampania',
+                loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("common"), __webpack_require__.e("src_app_pages_bodega_picking-produccion_procesar-picking-campania_procesar-picking-campania_m-6fc24c")]).then(__webpack_require__.bind(__webpack_require__, /*! ../pages/bodega/picking-produccion/procesar-picking-campania/procesar-picking-campania.module */ 61180))
+                    .then(m => m.ProcesarPickingCampaniaPageModule)
             },
             {
                 path: 'registrarVisita',

@@ -68,7 +68,7 @@ export class RegistroEMPage extends BasePage implements OnInit {
   guardarAsignacionLote(linea){
     console.log(linea);
     if(!this.asignacionLoteValida(linea)){
-      this.show("Por favor corriga los errores de registro antes de agregar!!");
+      this.show("Por favor corrija los errores de registro antes de agregar!!");
       return;
     }
     this.documento.Lineas.forEach(l=>{

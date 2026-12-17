@@ -432,7 +432,7 @@ let HomePage = class HomePage extends _basePage__WEBPACK_IMPORTED_MODULE_2__.Bas
                     path = 'tabs/moverArticulos';
                     break;
                 case 'Picking Producción':
-                    path = 'tabs/pickingProduccion';
+                    path = 'tabs/tipoPicking';
                     break;
                 case 'Sacar Lotes de Pesaje':
                     path = 'tabs/sacarDePesaje';

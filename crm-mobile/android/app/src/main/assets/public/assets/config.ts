@@ -12,16 +12,16 @@ const urlAppWeb="apptest.jbp.com.ec";
 const urlSignalR="http://signalr.jbp.com.ec";*/
 
 //produccion Ventas
-const url = "services.jbp.com.ec";
-const urlVmf = "servicesvmf.jbp.com.ec";
-const urlAppWeb = "app.jbp.com.ec";
-const urlSignalR = "http://signalr.jbp.com.ec";
-
-//produccion Bodega
-// const url = "services2.jbp.com.ec";
+// const url = "services.jbp.com.ec";
 // const urlVmf = "servicesvmf.jbp.com.ec";
 // const urlAppWeb = "app.jbp.com.ec";
 // const urlSignalR = "http://signalr.jbp.com.ec";
+
+//produccion Bodega
+const url = "services2.jbp.com.ec";
+const urlVmf = "servicesvmf.jbp.com.ec";
+const urlAppWeb = "app.jbp.com.ec";
+const urlSignalR = "http://signalr.jbp.com.ec";
 
 //produccion pesaje
 /*const url="services3.jbp.com.ec";
@@ -122,6 +122,10 @@ const conf = [
             {
                 "endPointName": "solicitudTransferencia",
                 "url": "http://" + url + "/api/st"
+            },
+            {
+                "endPointName": "campania",
+                "url": "http://" + url + "/api/of/campania"
             },
             {
                 "endPointName": "urlConsultaLoteArticulo",

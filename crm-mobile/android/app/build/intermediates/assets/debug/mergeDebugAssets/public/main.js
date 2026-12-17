@@ -233,6 +233,7 @@ let AppComponent = class AppComponent {
         this.statusMessage = null;
         this.esBddPruebas = false;
         this.mostrarHeader = true;
+        this._isGoingBack = false;
         var tmp = performance.getEntriesByType("navigation")[0];
         console.log(tmp.type);
         //cuando se está desarrollando cada que se hace un cambio se actualiza la página y toca manualmente ir al login
@@ -281,14 +282,22 @@ let AppComponent = class AppComponent {
             'client'
         ];
         const tempUrl = this._currentUrl;
-        if (tempUrl != '/')
-            this._previousUrl = tempUrl;
-        this._currentUrl = event.url;
-        this._routeHistory.push(this._previousUrl);
+        const nextUrl = event.url;
+        const pageName = this.getPageName(nextUrl);
+        const bloquedPage = pageName ? pagesToHideBackButton.find(u => u == pageName) : null;
+        if (this._isGoingBack) {
+            this._isGoingBack = false;
+        }
+        else if (tempUrl && tempUrl !== '/' && tempUrl !== '' && tempUrl !== nextUrl) {
+            this._routeHistory.push(tempUrl);
+        }
+        if (bloquedPage) {
+            this._routeHistory = [];
+        }
+        this._currentUrl = nextUrl;
+        this._previousUrl = this._routeHistory.length > 0 ? this._routeHistory[this._routeHistory.length - 1] : null;
         this.changePageTitle(this._currentUrl);
-        let pageName = this.getPageName(this._currentUrl);
         if (pageName != '') {
-            let bloquedPage = (pagesToHideBackButton.find(u => u == pageName));
             this.viewBackButton = (!bloquedPage);
         }
         else { // porque siempre que se cambia de página primero pasa por la pagina vacía
@@ -329,7 +338,20 @@ let AppComponent = class AppComponent {
         });
     }
     myGoBack() {
-        this.router.navigateByUrl(this._previousUrl);
+        const targetUrl = this._routeHistory.pop();
+        if (targetUrl) {
+            this._isGoingBack = true;
+            this.router.navigateByUrl(targetUrl).then(navigated => {
+                if (!navigated) {
+                    this._isGoingBack = false;
+                }
+            }).catch(() => {
+                this._isGoingBack = false;
+            });
+        }
+        else {
+            this.router.navigateByUrl('/tabs/home');
+        }
     }
 };
 AppComponent.ctorParameters = () => [
@@ -364,20 +386,20 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "AppModule": () => (/* binding */ AppModule)
 /* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! tslib */ 34929);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! @angular/core */ 3184);
-/* harmony import */ var _angular_platform_browser__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! @angular/platform-browser */ 50318);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(/*! @angular/router */ 52816);
-/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! @ionic/angular */ 93819);
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _angular_platform_browser__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! @angular/platform-browser */ 50318);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(/*! @angular/router */ 52816);
+/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! @ionic/angular */ 93819);
 /* harmony import */ var _ionic_native_splash_screen_ngx__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ionic-native/splash-screen/ngx */ 16618);
 /* harmony import */ var _ionic_native_status_bar_ngx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @ionic-native/status-bar/ngx */ 68);
 /* harmony import */ var _app_routing_module__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./app-routing.module */ 90158);
 /* harmony import */ var _app_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./app.component */ 55041);
 /* harmony import */ var _ionic_native_network_ngx__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ionic-native/network/ngx */ 33532);
-/* harmony import */ var _ionic_storage_angular__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! @ionic/storage-angular */ 65640);
+/* harmony import */ var _ionic_storage_angular__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(/*! @ionic/storage-angular */ 65640);
 /* harmony import */ var _services_networkServices__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./services/networkServices */ 60404);
 /* harmony import */ var _components_header_header_component__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/header/header.component */ 43646);
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! @angular/common/http */ 28784);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! @angular/common/http */ 28784);
 /* harmony import */ var _services_clientServices__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./services/clientServices */ 94117);
 /* harmony import */ var _services_storageService__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./services/storageService */ 75532);
 /* harmony import */ var _services_orderServices__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./services/orderServices */ 30891);
@@ -385,7 +407,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_numberUtils__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./utils/numberUtils */ 35508);
 /* harmony import */ var _services_headerServices__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./services/headerServices */ 55493);
 /* harmony import */ var _services_notificationServices__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./services/notificationServices */ 58600);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! @angular/forms */ 90587);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! @angular/forms */ 90587);
 /* harmony import */ var _services_userServices__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./services/userServices */ 48048);
 /* harmony import */ var _services_catalogServices__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./services/catalogServices */ 32881);
 /* harmony import */ var _services_tabServices__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./services/tabServices */ 30884);
@@ -401,27 +423,29 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _pages_configPages_sync_catalogs_sync_catalogs_module__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./pages/configPages/sync-catalogs/sync-catalogs.module */ 1825);
 /* harmony import */ var _services_bodegaServices__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./services/bodegaServices */ 39369);
 /* harmony import */ var _awesome_cordova_plugins_printer_ngx__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @awesome-cordova-plugins/printer/ngx */ 68509);
-/* harmony import */ var angularx_qrcode__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! angularx-qrcode */ 49876);
+/* harmony import */ var angularx_qrcode__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! angularx-qrcode */ 49876);
 /* harmony import */ var _services_printServices__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./services/printServices */ 70453);
 /* harmony import */ var _pipes_safePipe__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./pipes/safePipe */ 25974);
 /* harmony import */ var _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! @awesome-cordova-plugins/location-accuracy/ngx */ 59427);
 /* harmony import */ var _services_solicitudTrasladoService__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./services/solicitudTrasladoService */ 42091);
 /* harmony import */ var _pages_bodega_picking_produccion_procesar_picking_produccion_picking_lote_picking_lote_component__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./pages/bodega/picking-produccion/procesar-picking-produccion/picking-lote/picking-lote.component */ 73845);
-/* harmony import */ var _services_pickingServices__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./services/pickingServices */ 21316);
-/* harmony import */ var _components_busca_bodega_busca_bodega_component__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./components/busca-bodega/busca-bodega.component */ 3393);
-/* harmony import */ var _services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./services/socioNegocioServices */ 14374);
-/* harmony import */ var _pages_bodega_EntradaMercancia_escoger_doc_origen_escoger_doc_origen_component__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./pages/bodega/EntradaMercancia/escoger-doc-origen/escoger-doc-origen.component */ 97026);
-/* harmony import */ var _components_product_info_product_info_component__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./components/product-info/product-info.component */ 9346);
-/* harmony import */ var _services_medicoServices__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./services/medicoServices */ 78539);
-/* harmony import */ var _services_visitaServices__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./services/visitaServices */ 92444);
-/* harmony import */ var _services_representanteServices__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./services/representanteServices */ 92857);
-/* harmony import */ var _services_pedidoServices__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./services/pedidoServices */ 30265);
-/* harmony import */ var _components_progress_kpi_progress_kpi_component__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./components/progress-kpi/progress-kpi.component */ 82852);
-/* harmony import */ var _pages_vmf_componentes_fichero_fichero_component__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./pages/vmf/componentes/fichero/fichero.component */ 57214);
-/* harmony import */ var _services_configServices__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./services/configServices */ 78042);
-/* harmony import */ var _services_vendedorNegocioServices__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./services/vendedorNegocioServices */ 49829);
-/* harmony import */ var _services_signalrServices__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./services/signalrServices */ 28671);
-/* harmony import */ var _pages_bodega_read_qr_read_qr_page__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./pages/bodega/read-qr/read-qr.page */ 87442);
+/* harmony import */ var _pages_bodega_picking_produccion_campania_ofs_modal_campania_ofs_modal_component__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./pages/bodega/picking-produccion/campania-ofs-modal/campania-ofs-modal.component */ 93266);
+/* harmony import */ var _services_pickingServices__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./services/pickingServices */ 21316);
+/* harmony import */ var _components_busca_bodega_busca_bodega_component__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./components/busca-bodega/busca-bodega.component */ 3393);
+/* harmony import */ var _services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./services/socioNegocioServices */ 14374);
+/* harmony import */ var _pages_bodega_EntradaMercancia_escoger_doc_origen_escoger_doc_origen_component__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./pages/bodega/EntradaMercancia/escoger-doc-origen/escoger-doc-origen.component */ 97026);
+/* harmony import */ var _components_product_info_product_info_component__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./components/product-info/product-info.component */ 9346);
+/* harmony import */ var _services_medicoServices__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./services/medicoServices */ 78539);
+/* harmony import */ var _services_visitaServices__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./services/visitaServices */ 92444);
+/* harmony import */ var _services_representanteServices__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./services/representanteServices */ 92857);
+/* harmony import */ var _services_pedidoServices__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./services/pedidoServices */ 30265);
+/* harmony import */ var _components_progress_kpi_progress_kpi_component__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./components/progress-kpi/progress-kpi.component */ 82852);
+/* harmony import */ var _pages_vmf_componentes_fichero_fichero_component__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./pages/vmf/componentes/fichero/fichero.component */ 57214);
+/* harmony import */ var _services_configServices__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./services/configServices */ 78042);
+/* harmony import */ var _services_vendedorNegocioServices__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./services/vendedorNegocioServices */ 49829);
+/* harmony import */ var _services_signalrServices__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./services/signalrServices */ 28671);
+/* harmony import */ var _pages_bodega_read_qr_read_qr_page__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! ./pages/bodega/read-qr/read-qr.page */ 87442);
+
 
 
 
@@ -482,35 +506,36 @@ __webpack_require__.r(__webpack_exports__);
 
 let AppModule = class AppModule {
 };
-AppModule = (0,tslib__WEBPACK_IMPORTED_MODULE_49__.__decorate)([
-    (0,_angular_core__WEBPACK_IMPORTED_MODULE_50__.NgModule)({
+AppModule = (0,tslib__WEBPACK_IMPORTED_MODULE_50__.__decorate)([
+    (0,_angular_core__WEBPACK_IMPORTED_MODULE_51__.NgModule)({
         declarations: [
             _app_component__WEBPACK_IMPORTED_MODULE_3__.AppComponent,
             _components_header_header_component__WEBPACK_IMPORTED_MODULE_6__.HeaderComponent,
             _pipes_safePipe__WEBPACK_IMPORTED_MODULE_30__.SafePipe,
             _pages_bodega_picking_produccion_procesar_picking_produccion_picking_lote_picking_lote_component__WEBPACK_IMPORTED_MODULE_33__.PickingLoteComponent,
-            _components_product_info_product_info_component__WEBPACK_IMPORTED_MODULE_38__.ProductInfoComponent,
-            _components_busca_bodega_busca_bodega_component__WEBPACK_IMPORTED_MODULE_35__.BuscaBodegaComponent,
-            _pages_vmf_componentes_fichero_fichero_component__WEBPACK_IMPORTED_MODULE_44__.FicheroComponent,
-            _pages_bodega_EntradaMercancia_escoger_doc_origen_escoger_doc_origen_component__WEBPACK_IMPORTED_MODULE_37__.EscogerDocOrigenComponent,
-            _components_progress_kpi_progress_kpi_component__WEBPACK_IMPORTED_MODULE_43__.ProgressKpiComponent,
+            _pages_bodega_picking_produccion_campania_ofs_modal_campania_ofs_modal_component__WEBPACK_IMPORTED_MODULE_34__.CampaniaOfsModalComponent,
+            _components_product_info_product_info_component__WEBPACK_IMPORTED_MODULE_39__.ProductInfoComponent,
+            _components_busca_bodega_busca_bodega_component__WEBPACK_IMPORTED_MODULE_36__.BuscaBodegaComponent,
+            _pages_vmf_componentes_fichero_fichero_component__WEBPACK_IMPORTED_MODULE_45__.FicheroComponent,
+            _pages_bodega_EntradaMercancia_escoger_doc_origen_escoger_doc_origen_component__WEBPACK_IMPORTED_MODULE_38__.EscogerDocOrigenComponent,
+            _components_progress_kpi_progress_kpi_component__WEBPACK_IMPORTED_MODULE_44__.ProgressKpiComponent,
             //SearchComboComponent,
-            _pages_bodega_read_qr_read_qr_page__WEBPACK_IMPORTED_MODULE_48__.ReadQrPage
+            _pages_bodega_read_qr_read_qr_page__WEBPACK_IMPORTED_MODULE_49__.ReadQrPage
         ],
         entryComponents: [],
         imports: [
-            _angular_platform_browser__WEBPACK_IMPORTED_MODULE_51__.BrowserModule,
-            _angular_common_http__WEBPACK_IMPORTED_MODULE_52__.HttpClientModule,
+            _angular_platform_browser__WEBPACK_IMPORTED_MODULE_52__.BrowserModule,
+            _angular_common_http__WEBPACK_IMPORTED_MODULE_53__.HttpClientModule,
             _components_client_info_client_info_module__WEBPACK_IMPORTED_MODULE_22__.ClientInfoModule,
             _components_loading_loading_module__WEBPACK_IMPORTED_MODULE_23__.LoadingModule,
             _components_pago_item_pago_item_module__WEBPACK_IMPORTED_MODULE_24__.PagoItemModule,
             _pages_configPages_config_vendor_config_vendor_module__WEBPACK_IMPORTED_MODULE_25__.ConfigVendorPageModule,
             _pages_configPages_sync_catalogs_sync_catalogs_module__WEBPACK_IMPORTED_MODULE_26__.SyncCatalogsPageModule,
-            _angular_forms__WEBPACK_IMPORTED_MODULE_53__.FormsModule,
-            angularx_qrcode__WEBPACK_IMPORTED_MODULE_54__.QRCodeModule,
-            _angular_forms__WEBPACK_IMPORTED_MODULE_53__.ReactiveFormsModule,
-            _ionic_angular__WEBPACK_IMPORTED_MODULE_55__.IonicModule.forRoot(),
-            _ionic_storage_angular__WEBPACK_IMPORTED_MODULE_56__.IonicStorageModule.forRoot(),
+            _angular_forms__WEBPACK_IMPORTED_MODULE_54__.FormsModule,
+            angularx_qrcode__WEBPACK_IMPORTED_MODULE_55__.QRCodeModule,
+            _angular_forms__WEBPACK_IMPORTED_MODULE_54__.ReactiveFormsModule,
+            _ionic_angular__WEBPACK_IMPORTED_MODULE_56__.IonicModule.forRoot(),
+            _ionic_storage_angular__WEBPACK_IMPORTED_MODULE_57__.IonicStorageModule.forRoot(),
             _app_routing_module__WEBPACK_IMPORTED_MODULE_2__.AppRoutingModule
         ],
         exports: [
@@ -520,7 +545,7 @@ AppModule = (0,tslib__WEBPACK_IMPORTED_MODULE_49__.__decorate)([
             _ionic_native_status_bar_ngx__WEBPACK_IMPORTED_MODULE_1__.StatusBar,
             _ionic_native_splash_screen_ngx__WEBPACK_IMPORTED_MODULE_0__.SplashScreen,
             _ionic_native_network_ngx__WEBPACK_IMPORTED_MODULE_4__.Network,
-            { provide: _angular_router__WEBPACK_IMPORTED_MODULE_57__.RouteReuseStrategy, useClass: _ionic_angular__WEBPACK_IMPORTED_MODULE_55__.IonicRouteStrategy },
+            { provide: _angular_router__WEBPACK_IMPORTED_MODULE_58__.RouteReuseStrategy, useClass: _ionic_angular__WEBPACK_IMPORTED_MODULE_56__.IonicRouteStrategy },
             _services_networkServices__WEBPACK_IMPORTED_MODULE_5__.NetworkServices,
             _services_clientServices__WEBPACK_IMPORTED_MODULE_7__.ClientServices,
             _services_storageService__WEBPACK_IMPORTED_MODULE_8__.StorageServices,
@@ -542,15 +567,15 @@ AppModule = (0,tslib__WEBPACK_IMPORTED_MODULE_49__.__decorate)([
             _services_printServices__WEBPACK_IMPORTED_MODULE_29__.PrintServices,
             _awesome_cordova_plugins_location_accuracy_ngx__WEBPACK_IMPORTED_MODULE_31__.LocationAccuracy,
             _awesome_cordova_plugins_printer_ngx__WEBPACK_IMPORTED_MODULE_28__.Printer,
-            _services_pickingServices__WEBPACK_IMPORTED_MODULE_34__.PickingServices,
-            _services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_36__.SocioNegocioServices,
-            _services_medicoServices__WEBPACK_IMPORTED_MODULE_39__.MedicoServices,
-            _services_visitaServices__WEBPACK_IMPORTED_MODULE_40__.VisitaServices,
-            _services_representanteServices__WEBPACK_IMPORTED_MODULE_41__.RepresentanteServices,
-            _services_pedidoServices__WEBPACK_IMPORTED_MODULE_42__.PedidoServices,
-            _services_configServices__WEBPACK_IMPORTED_MODULE_45__.ConfigServices,
-            _services_vendedorNegocioServices__WEBPACK_IMPORTED_MODULE_46__.VendedorServices,
-            _services_signalrServices__WEBPACK_IMPORTED_MODULE_47__.SignalRService,
+            _services_pickingServices__WEBPACK_IMPORTED_MODULE_35__.PickingServices,
+            _services_socioNegocioServices__WEBPACK_IMPORTED_MODULE_37__.SocioNegocioServices,
+            _services_medicoServices__WEBPACK_IMPORTED_MODULE_40__.MedicoServices,
+            _services_visitaServices__WEBPACK_IMPORTED_MODULE_41__.VisitaServices,
+            _services_representanteServices__WEBPACK_IMPORTED_MODULE_42__.RepresentanteServices,
+            _services_pedidoServices__WEBPACK_IMPORTED_MODULE_43__.PedidoServices,
+            _services_configServices__WEBPACK_IMPORTED_MODULE_46__.ConfigServices,
+            _services_vendedorNegocioServices__WEBPACK_IMPORTED_MODULE_47__.VendedorServices,
+            _services_signalrServices__WEBPACK_IMPORTED_MODULE_48__.SignalRService,
         ],
         bootstrap: [_app_component__WEBPACK_IMPORTED_MODULE_3__.AppComponent]
     })
@@ -1353,6 +1378,90 @@ EscogerDocOrigenComponent = (0,tslib__WEBPACK_IMPORTED_MODULE_8__.__decorate)([
 
 /***/ }),
 
+/***/ 93266:
+/*!****************************************************************************************************!*\
+  !*** ./src/app/pages/bodega/picking-produccion/campania-ofs-modal/campania-ofs-modal.component.ts ***!
+  \****************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "CampaniaOfsModalComponent": () => (/* binding */ CampaniaOfsModalComponent)
+/* harmony export */ });
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _campania_ofs_modal_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./campania-ofs-modal.component.html?ngResource */ 78670);
+/* harmony import */ var _campania_ofs_modal_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./campania-ofs-modal.component.scss?ngResource */ 69897);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ionic/angular */ 93819);
+/* harmony import */ var src_app_pages_basePage__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! src/app/pages/basePage */ 94552);
+/* harmony import */ var src_app_services_pickingServices__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! src/app/services/pickingServices */ 21316);
+
+
+
+
+
+
+
+let CampaniaOfsModalComponent = class CampaniaOfsModalComponent extends src_app_pages_basePage__WEBPACK_IMPORTED_MODULE_2__.BasePage {
+    constructor(ac, modalCtrl, pickingService) {
+        super(ac);
+        this.modalCtrl = modalCtrl;
+        this.pickingService = pickingService;
+        this.ofs = [];
+        this.cargando = false;
+    }
+    ngOnInit() {
+        this.cargarOfs();
+    }
+    /**
+     * Consulta las órdenes de fabricación vinculadas a la campaña seleccionada.
+     */
+    cargarOfs() {
+        if (!this.campania || !this.campania.ID) {
+            return;
+        }
+        this.cargando = true;
+        this.pickingService.getOfsByCampania(this.campania.ID).subscribe(resp => {
+            this.cargando = false;
+            if (resp && resp.error) {
+                this.show(resp.error);
+                return;
+            }
+            this.ofs = Array.isArray(resp) ? resp : [];
+        }, error => {
+            this.cargando = false;
+            console.log(error);
+            this.show((error && error.message) ? error.message : 'Error al cargar las OFs de la campaña');
+        });
+    }
+    cerrar() {
+        this.modalCtrl.dismiss(null, 'cancel');
+    }
+    procesarPicking() {
+        this.modalCtrl.dismiss({ campania: this.campania, ofs: this.ofs }, 'procesar');
+    }
+};
+CampaniaOfsModalComponent.ctorParameters = () => [
+    { type: _ionic_angular__WEBPACK_IMPORTED_MODULE_4__.AlertController },
+    { type: _ionic_angular__WEBPACK_IMPORTED_MODULE_4__.ModalController },
+    { type: src_app_services_pickingServices__WEBPACK_IMPORTED_MODULE_3__.PickingServices }
+];
+CampaniaOfsModalComponent.propDecorators = {
+    campania: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_5__.Input }]
+};
+CampaniaOfsModalComponent = (0,tslib__WEBPACK_IMPORTED_MODULE_6__.__decorate)([
+    (0,_angular_core__WEBPACK_IMPORTED_MODULE_5__.Component)({
+        selector: 'app-campania-ofs-modal',
+        template: _campania_ofs_modal_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
+        styles: [_campania_ofs_modal_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__]
+    })
+], CampaniaOfsModalComponent);
+
+
+
+/***/ }),
+
 /***/ 73845:
 /*!********************************************************************************************************************!*\
   !*** ./src/app/pages/bodega/picking-produccion/procesar-picking-produccion/picking-lote/picking-lote.component.ts ***!
@@ -1626,6 +1735,15 @@ let ReadQrPage = class ReadQrPage {
             }
         });
     }
+    get codBodegaSeleccionada() {
+        return this._codBodegaSeleccionada;
+    }
+    set codBodegaSeleccionada(value) {
+        this._codBodegaSeleccionada = value;
+        if (value && (!this.bodegaSeleccionada || this.bodegaSeleccionada.name !== value)) {
+            this.bodegaSeleccionada = { name: value };
+        }
+    }
     ngOnInit() {
         if (this.tipo == 'ubicacion') {
             this.setCatalogoUbicaciones();
@@ -1642,10 +1760,13 @@ let ReadQrPage = class ReadQrPage {
             //console.log(codBodega);
             this.ocultarUbicacion = !this.bodegaTieneUbicaciones(codBodega);
             //console.log(this.ocultarUbicacion);
+            this._codBodegaSeleccionada = codBodega;
             this.codBodegaSeleccionadaChange.emit(codBodega);
         }
     }
     onBodegaBorrada() {
+        this._codBodegaSeleccionada = null;
+        this.codBodegaSeleccionadaChange.emit(null);
         this.clearQr();
     }
     setCatalogoBodega() {
@@ -1718,6 +1839,10 @@ let ReadQrPage = class ReadQrPage {
                     else
                         codBodega = src_app_services_userServices__WEBPACK_IMPORTED_MODULE_4__.UserServices.codBodegaPorDefecto;
                     if (codBodega) {
+                        if (this._codBodegaSeleccionada !== codBodega) {
+                            this._codBodegaSeleccionada = codBodega;
+                            this.codBodegaSeleccionadaChange.emit(codBodega);
+                        }
                         this.valor = codBodega + '-' + this.valor;
                         this.validarUbicacion();
                     }
@@ -1745,6 +1870,7 @@ ReadQrPage.propDecorators = {
     requiereCambioBodega: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_7__.Input }],
     placeholder: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_7__.Input }],
     tipo: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_7__.Input }],
+    codBodegaSeleccionada: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_7__.Input }],
     valorChange: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_7__.Output }],
     valorClear: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_7__.Output }],
     onError: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_7__.Output }],
@@ -3074,9 +3200,17 @@ let HeaderServices = class HeaderServices {
                 title = "Mover Articulos";
                 subTitle = "Dentro de la bodega";
                 break;
+            case '/tabs/tipoPicking':
+                title = "Picking Producción";
+                subTitle = "Seleccione el tipo de picking";
+                break;
             case '/tabs/pickingProduccion':
                 title = "Picking Producción";
-                subTitle = "Materia Prima - Material de Empaque";
+                subTitle = "Por Orden de Fabricación";
+                break;
+            case '/tabs/pickingCampania':
+                title = "Picking Producción";
+                subTitle = "Por Campaña";
                 break;
             case '/tabs/sacarDePesaje':
                 title = "Sacar MP de Pesaje";
@@ -3085,6 +3219,10 @@ let HeaderServices = class HeaderServices {
             case '/tabs/procesarPickingProduccion':
                 title = "Procesar Picking";
                 subTitle = "Producción";
+                break;
+            case '/tabs/procesarPickingCampania':
+                title = "Procesar Picking";
+                subTitle = "Campaña";
                 break;
             case '/tabs/registrarVisita':
                 title = "Visitas";
@@ -4041,14 +4179,41 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "PickingServices": () => (/* binding */ PickingServices)
 /* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! tslib */ 34929);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! tslib */ 34929);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 3184);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/common/http */ 28784);
+/* harmony import */ var _utils_configUtils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/configUtils */ 52196);
+
+
 
 
 let PickingServices = class PickingServices {
+    constructor(http) {
+        this.http = http;
+    }
+    /**
+     * Obtiene el listado de campañas activas desde el endpoint configurado.
+     */
+    getCampanias() {
+        const url = _utils_configUtils__WEBPACK_IMPORTED_MODULE_0__.ConfigUtils.getUrlFromEndPointName('campania') + '/activas';
+        console.log(url);
+        return this.http.get(url);
+    }
+    /**
+     * Obtiene las órdenes de fabricación asociadas a una campaña.
+     */
+    getOfsByCampania(idCampania) {
+        const url = _utils_configUtils__WEBPACK_IMPORTED_MODULE_0__.ConfigUtils.getUrlFromEndPointName('campania') + '/' + idCampania;
+        console.log(url);
+        return this.http.get(url);
+    }
 };
-PickingServices = (0,tslib__WEBPACK_IMPORTED_MODULE_0__.__decorate)([
-    (0,_angular_core__WEBPACK_IMPORTED_MODULE_1__.Injectable)()
+PickingServices.currentCampaniaOfs = [];
+PickingServices.ctorParameters = () => [
+    { type: _angular_common_http__WEBPACK_IMPORTED_MODULE_1__.HttpClient }
+];
+PickingServices = (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__decorate)([
+    (0,_angular_core__WEBPACK_IMPORTED_MODULE_3__.Injectable)()
 ], PickingServices);
 
 
@@ -4375,6 +4540,11 @@ let SolicitudTrasladoServices = class SolicitudTrasladoServices {
     }
     getComponetesConLotesById(id) {
         const url = _utils_configUtils__WEBPACK_IMPORTED_MODULE_0__.ConfigUtils.getUrlFromEndPointName('solicitudTransferencia') + '/GetComponetesConLotesById/' + id;
+        console.log(url);
+        return this.http.get(url);
+    }
+    GetComponetesConLotesByCampania(id) {
+        const url = _utils_configUtils__WEBPACK_IMPORTED_MODULE_0__.ConfigUtils.getUrlFromEndPointName('solicitudTransferencia') + '/GetComponetesConLotesByCampania/' + id;
         console.log(url);
         return this.http.get(url);
     }
@@ -4966,15 +5136,15 @@ const urlVmf="servicesvmftest.jbp.com.ec";
 const urlAppWeb="apptest.jbp.com.ec";
 const urlSignalR="http://signalr.jbp.com.ec";*/
 //produccion Ventas
-const url = "services.jbp.com.ec";
-const urlVmf = "servicesvmf.jbp.com.ec";
-const urlAppWeb = "app.jbp.com.ec";
-const urlSignalR = "http://signalr.jbp.com.ec";
-//produccion Bodega
-// const url = "services2.jbp.com.ec";
+// const url = "services.jbp.com.ec";
 // const urlVmf = "servicesvmf.jbp.com.ec";
 // const urlAppWeb = "app.jbp.com.ec";
 // const urlSignalR = "http://signalr.jbp.com.ec";
+//produccion Bodega
+const url = "services2.jbp.com.ec";
+const urlVmf = "servicesvmf.jbp.com.ec";
+const urlAppWeb = "app.jbp.com.ec";
+const urlSignalR = "http://signalr.jbp.com.ec";
 //produccion pesaje
 /*const url="services3.jbp.com.ec";
 const urlVmf="servicesvmf.jbp.com.ec";
@@ -5072,6 +5242,10 @@ const conf = [
             {
                 "endPointName": "solicitudTransferencia",
                 "url": "http://" + url + "/api/st"
+            },
+            {
+                "endPointName": "campania",
+                "url": "http://" + url + "/api/of/campania"
             },
             {
                 "endPointName": "urlConsultaLoteArticulo",
@@ -5576,6 +5750,17 @@ module.exports = ".tablaResumen {\n  padding-top: 20px;\n  padding-bottom: 10px;
 
 /***/ }),
 
+/***/ 69897:
+/*!*****************************************************************************************************************!*\
+  !*** ./src/app/pages/bodega/picking-produccion/campania-ofs-modal/campania-ofs-modal.component.scss?ngResource ***!
+  \*****************************************************************************************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = ".loading-container {\n  text-align: center;\n  padding: 24px 12px;\n}\n\n.campania-titulo {\n  font-weight: bold;\n  white-space: normal;\n}\n\n.resumen-divider {\n  margin-top: 12px;\n}\n\n.of-titulo {\n  font-weight: bold;\n  color: #3880ff;\n  color: var(--ion-color-primary, #3880ff);\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImNhbXBhbmlhLW9mcy1tb2RhbC5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNJLGtCQUFBO0VBQ0Esa0JBQUE7QUFDSjs7QUFFQTtFQUNJLGlCQUFBO0VBQ0EsbUJBQUE7QUFDSjs7QUFFQTtFQUNJLGdCQUFBO0FBQ0o7O0FBRUE7RUFDSSxpQkFBQTtFQUNBLGNBQUE7RUFBQSx3Q0FBQTtBQUNKIiwiZmlsZSI6ImNhbXBhbmlhLW9mcy1tb2RhbC5jb21wb25lbnQuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbIi5sb2FkaW5nLWNvbnRhaW5lciB7XG4gICAgdGV4dC1hbGlnbjogY2VudGVyO1xuICAgIHBhZGRpbmc6IDI0cHggMTJweDtcbn1cblxuLmNhbXBhbmlhLXRpdHVsbyB7XG4gICAgZm9udC13ZWlnaHQ6IGJvbGQ7XG4gICAgd2hpdGUtc3BhY2U6IG5vcm1hbDtcbn1cblxuLnJlc3VtZW4tZGl2aWRlciB7XG4gICAgbWFyZ2luLXRvcDogMTJweDtcbn1cblxuLm9mLXRpdHVsbyB7XG4gICAgZm9udC13ZWlnaHQ6IGJvbGQ7XG4gICAgY29sb3I6IHZhcigtLWlvbi1jb2xvci1wcmltYXJ5LCAjMzg4MGZmKTtcbn1cbiJdfQ== */";
+
+/***/ }),
+
 /***/ 41436:
 /*!*********************************************************************************************************************************!*\
   !*** ./src/app/pages/bodega/picking-produccion/procesar-picking-produccion/picking-lote/picking-lote.component.scss?ngResource ***!
@@ -5727,6 +5912,17 @@ module.exports = "<div class=\"contenedorPadre\">\n  <table width=\"100%\" heigh
 
 "use strict";
 module.exports = "\n  <app-loading [show]=\"cargandoProveedores\" text=\"Cargando Proveedores ...\"></app-loading>\n  <app-search-combo [data]=\"proveedores\" (selectedItemChange)=\"onProveedorSelected($event)\" label=\"Proveedor\"></app-search-combo>\n  <app-loading [show]=\"cargandoDocumentosOrigen\" text=\"Cargando {{tipo}} ...\"></app-loading>\n  <div *ngIf=\"documentosOrigen && documentosOrigen.length>0\">\n    <ion-item-divider>{{tipo}}:</ion-item-divider>\n    <ion-accordion-group>\n      <ion-accordion *ngFor=\"let documento of documentosOrigen\" [value]=\"documento.DocNumOrigen\">\n          <ion-item slot=\"header\" color=\"light\" style=\"font-size: 14px;\">\n            <b>Num. Doc:</b>&nbsp;{{documento.DocNumOrigen}}&nbsp;&nbsp;<b>Fecha:</b>&nbsp;{{documento.Fecha}}\n          </ion-item>\n          <div slot=\"content\" class=\"tablaResumen\">\n            <table align=\"center\">\n              <thead>\n                <th>Codigo</th>\n                <th>Artículo</th>\n                <th>Pedido</th>\n                <th>Pendiente</th>\n              </thead>\n              <tbody>\n                <tr *ngFor=\"let linea of documento.Lineas\">\n                  <td>{{linea.CodArticulo}}</td>\n                  <td>{{linea.Articulo}}</td>\n                  <td>{{linea.CantidadPedido}}({{linea.UnidadMedida}})</td>\n                  <td align=\"right\">{{linea.CantidadPendiente}}({{linea.UnidadMedida}})</td>\n                </tr>\n              </tbody>\n            </table>\n            <ion-button size=\"small\" expand=\"block\" (click)=\"ingresarMercancia(documento)\">Ingresar Mercancia</ion-button>\n          </div>\n      </ion-accordion>\n    </ion-accordion-group>\n  </div>\n\n";
+
+/***/ }),
+
+/***/ 78670:
+/*!*****************************************************************************************************************!*\
+  !*** ./src/app/pages/bodega/picking-produccion/campania-ofs-modal/campania-ofs-modal.component.html?ngResource ***!
+  \*****************************************************************************************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = "<ion-header>\n  <ion-toolbar>\n    <ion-title>Resumen de OFs - Campaña</ion-title>\n    <ion-buttons slot=\"end\">\n      <ion-button color=\"medium\" (click)=\"cerrar()\">Cerrar</ion-button>\n    </ion-buttons>\n  </ion-toolbar>\n</ion-header>\n\n<ion-content class=\"ion-padding\">\n  <ion-item-divider color=\"primary\">\n    <ion-label>Campaña Seleccionada</ion-label>\n  </ion-item-divider>\n  <ion-item *ngIf=\"campania\">\n    <ion-label class=\"ion-text-wrap\">\n      <h3 class=\"campania-titulo\">{{campania.NOMBRE}}</h3>\n      <p>Cód. Artículo: {{campania.COD_ARTICULO}}</p>\n      <p>Desde: {{campania.FECHA_DESDE | date:'dd/MM/yyyy'}} - Hasta: {{campania.FECHA_HASTA | date:'dd/MM/yyyy'}}</p>\n    </ion-label>\n  </ion-item>\n\n  <div *ngIf=\"cargando\" class=\"loading-container\">\n    <ion-spinner name=\"crescent\"></ion-spinner>\n    <p>Cargando OFs de la campaña...</p>\n  </div>\n\n  <ng-container *ngIf=\"!cargando\">\n    <ion-item-divider color=\"secondary\" class=\"resumen-divider\">\n      <ion-label>OFs a Pesar ({{ofs.length}})</ion-label>\n    </ion-item-divider>\n\n    <ion-item *ngIf=\"ofs.length === 0\">\n      <ion-label class=\"ion-text-wrap\">No se encontraron OFs asociadas a esta campaña.</ion-label>\n    </ion-item>\n\n    <ion-list *ngIf=\"ofs.length > 0\">\n      <ion-item *ngFor=\"let ofItem of ofs\">\n        <ion-label class=\"ion-text-wrap\">\n          <h3 class=\"of-titulo\">OF: {{ofItem.NRO_OF}} &nbsp;|&nbsp; ST: {{ofItem.ID_ST}}</h3>\n          <p><b>Lote:</b> {{ofItem.LOTE}}</p>\n          <p><b>Estado OF:</b> {{ofItem.ESTADO_OF}} &nbsp;|&nbsp; <b>Pesaje:</b> {{ofItem.ESTADO_PESAJE}}</p>\n          <p><b>Inicio:</b> {{ofItem.FECHA_INICIO | date:'dd/MM/yyyy'}} - <b>Fin:</b> {{ofItem.FECHA_FINALIZACION | date:'dd/MM/yyyy'}}</p>\n          <p *ngIf=\"ofItem.FECHA_FABRICACION\"><b>Fabricación:</b> {{ofItem.FECHA_FABRICACION | date:'dd/MM/yyyy'}}</p>\n        </ion-label>\n      </ion-item>\n    </ion-list>\n  </ng-container>\n</ion-content>\n\n<ion-footer>\n  <ion-toolbar>\n    <ion-buttons slot=\"start\">\n      <ion-button color=\"medium\" fill=\"clear\" (click)=\"cerrar()\">Cerrar</ion-button>\n    </ion-buttons>\n    <ion-buttons slot=\"end\">\n      <ion-button color=\"primary\" fill=\"solid\" [disabled]=\"cargando || ofs.length === 0\" (click)=\"procesarPicking()\">\n        <ion-icon slot=\"start\" name=\"cart-outline\"></ion-icon>\n        Procesar Picking\n      </ion-button>\n    </ion-buttons>\n  </ion-toolbar>\n</ion-footer>\n";
 
 /***/ }),
 
